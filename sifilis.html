@@ -1,0 +1,1304 @@
+﻿<!DOCTYPE html>
+
+<html lang="id">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SAKTI Interaktif · Sifilis &amp; IMS · Naskah Drama</title>
+<meta content="Aplikasi SAKTI Sifilis dan Infeksi Menular Seksual berbasis sastra naskah drama dengan gambar tokoh komik, slide adegan, refleksi SAKTI, rencana aksi, dan ringkasan." name="description"/>
+<style>
+:root{
+  --navy:#061536; --navy2:#0b1f4a; --purple:#6732c9; --purple2:#8b5cf6; --orange:#f7a22a; --red:#ef4c61; --green:#27ae60; --teal:#12998f; --blue:#1f75d6;
+  --ink:#0c1737; --muted:#667085; --card:#ffffff; --bg:#f5f7ff; --soft:#f7f8ff; --line:#e8ecf5; --shadow:0 20px 55px rgba(9,25,58,.12); --shadow2:0 10px 28px rgba(9,25,58,.10); --radius:26px; --font:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+}
+*{box-sizing:border-box} html{scroll-behavior:smooth} body{margin:0;font-family:var(--font);color:var(--ink);background:linear-gradient(180deg,#eef5ff 0%,#ffffff 52%,#f6f8ff 100%);min-height:100vh;overflow-x:hidden} button,input,textarea{font-family:inherit} button{cursor:pointer}
+body.dark{--ink:#eef3ff;--muted:#b7c2dc;--card:#101d3e;--bg:#081634;--line:rgba(255,255,255,.12);--soft:#121f46;background:#050b1e;color:#eef3ff}
+body.dark .app{background:#07122f} body.dark .card,body.dark .panel,body.dark .module,body.dark .stage,body.dark .dialogue-panel,body.dark .character-card,body.dark .choicebox,body.dark .summary-box,body.dark .info-card{background:#0d1b3b;color:#eef3ff;border-color:rgba(255,255,255,.12)} body.dark p, body.dark li, body.dark .muted, body.dark .dialogue-text{color:#d8e0f4} body.dark textarea{background:#071632;color:#fff;border-color:rgba(255,255,255,.16)}
+body.reading{font-size:18px}
+.app{max-width:1180px;margin:0 auto;background:#fff;border-radius:0 0 34px 34px;box-shadow:0 30px 80px rgba(6,21,54,.14);overflow:hidden;position:relative;min-height:100vh}
+.top{background:linear-gradient(135deg,var(--navy),#071b45 70%,#0b1c48);color:#fff;border-radius:0 0 42px 42px;padding:18px 30px;display:flex;align-items:center;justify-content:space-between;gap:18px;position:sticky;top:0;z-index:80;box-shadow:0 18px 40px rgba(6,21,54,.25)}
+.brand{display:flex;align-items:center;gap:14px;min-width:270px} .brand-mark{width:86px;height:58px;display:grid;place-items:center;border-radius:18px;overflow:hidden;background:rgba(255,255,255,.06)} .brand-mark img{width:86px;height:58px;object-fit:contain;filter:drop-shadow(0 8px 15px rgba(0,0,0,.22))}
+.brand-title b{display:block;font-size:1.95rem;letter-spacing:.05em;color:#f6a53b;font-family:Georgia,serif;line-height:1} .brand-title span{display:block;font-size:.72rem;color:#e9eefc;font-weight:700;line-height:1.2;margin-top:3px}
+.topic{display:flex;align-items:center;gap:14px;flex:1;justify-content:flex-start} .topic .pill{background:linear-gradient(135deg,#9158ff,#5a32bf);padding:9px 22px;border-radius:999px;font-size:1.25rem;font-weight:900;box-shadow:inset 0 1px 0 rgba(255,255,255,.25)} .topic .txt b{font-size:1.18rem;font-weight:800} .topic .txt span{display:block;font-size:.92rem;color:#f2f4ff;margin-top:3px}
+.top-actions{display:flex;align-items:center;gap:10px} .icon-btn,.mode-btn{border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.06);color:#fff;border-radius:999px;min-height:48px;padding:0 16px;font-weight:800;display:flex;align-items:center;gap:8px;backdrop-filter:blur(10px)} .icon-btn{width:52px;justify-content:center;padding:0;font-size:1.25rem} .menu-btn{display:none}
+.hero{position:relative;background:linear-gradient(90deg,#fff8ed 0%,#fff3df 42%,#e9f1ff 100%);padding:28px 30px 24px;overflow:hidden} .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:18px;align-items:stretch} .hero-copy{padding:22px 8px} .eyebrow{display:inline-flex;background:#fff;border:1px solid #f2d69a;color:#8a4b00;border-radius:999px;padding:8px 13px;font-weight:1000;margin-bottom:12px} h1{margin:0;color:#071b45;font-size:clamp(2.25rem,4.8vw,4.5rem);letter-spacing:-.06em;line-height:.98} .hero-copy p{font-size:1.08rem;line-height:1.72;color:#33405f;max-width:62ch} .cta-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.btn{border:none;border-radius:15px;padding:12px 16px;font-weight:1000;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;transition:.18s} .btn:hover{transform:translateY(-2px);filter:brightness(1.02)} .btn.primary{background:linear-gradient(135deg,var(--purple),var(--purple2));color:#fff;box-shadow:0 12px 24px rgba(103,50,201,.24)} .btn.orange{background:linear-gradient(135deg,#f7a22a,#ffbe5d);color:#211000;box-shadow:0 12px 24px rgba(247,162,42,.22)} .btn.secondary{background:#fff;color:#37147b;border:1px solid #ded3ff;box-shadow:var(--shadow2)} .btn.ghost{background:#f5f1ff;color:#37147b;border:1px solid #ded3ff} .btn.green{background:linear-gradient(135deg,#179a58,#32bf7a);color:#fff}
+.hero-stage{background:rgba(255,255,255,.9);border:1px solid #e8ecf5;border-radius:30px;box-shadow:var(--shadow);padding:14px;min-height:380px;display:flex;flex-direction:column;gap:12px} .stage-title{display:flex;align-items:center;justify-content:space-between;gap:12px} .stage-title b{font-size:1.02rem;color:#1b2d62} .stage-title span{background:#fff1dc;color:#97540a;border-radius:999px;padding:6px 10px;font-weight:900;font-size:.82rem}
+.mini-clinic{position:relative;flex:1;border-radius:24px;overflow:hidden;background:linear-gradient(180deg,#dfeaff 0%,#f7f9ff 46%,#e8edf6 46%,#dce3ee 100%);border:1px solid #d8e0ef;min-height:280px} .clinic-window{position:absolute;right:8%;top:9%;width:22%;height:25%;border-radius:16px;background:linear-gradient(180deg,#dceeff,#fff);border:5px solid #fff;box-shadow:var(--shadow2)} .clinic-desk{position:absolute;left:8%;right:8%;bottom:7%;height:18%;background:linear-gradient(180deg,#9b6c3b,#704b2c);border-radius:26px 26px 16px 16px;box-shadow:0 -10px 30px rgba(0,0,0,.08)} .clinic-badge{position:absolute;left:8%;top:9%;background:#fff;border:1px solid #dde6f4;border-radius:14px;padding:10px 12px;font-weight:1000;color:#10275d;box-shadow:var(--shadow2)}
+.cast-line{position:absolute;left:3%;right:3%;bottom:9%;display:flex;justify-content:space-around;align-items:flex-end;gap:10px;z-index:4} .actor{width:31%;max-width:172px;min-width:90px;position:relative;display:flex;flex-direction:column;align-items:center;transition:.28s;filter:drop-shadow(0 18px 22px rgba(6,21,54,.20))} .actor.active{transform:translateY(-10px) scale(1.06);filter:drop-shadow(0 22px 24px rgba(103,50,201,.34))} .actor.dim{opacity:.6;transform:translateY(6px) scale(.95);filter:grayscale(.08) saturate(.78)} .actor-figure{position:relative;width:100%;padding:7px;border-radius:24px;background:rgba(255,255,255,.88);border:1px solid rgba(255,255,255,.85);backdrop-filter:blur(4px)} .actor-img{display:block;width:100%;height:auto;max-height:250px;object-fit:contain;object-position:bottom center} .nameplate{margin-top:8px;background:#fff;color:#172244;border:1px solid #e6eaf4;border-radius:999px;padding:6px 10px;font-weight:1000;font-size:.82rem;box-shadow:var(--shadow2)} body.dark .actor-figure{background:rgba(13,27,59,.88);border-color:rgba(255,255,255,.12)} body.dark .nameplate{background:#0d1b3b;color:#eef3ff;border-color:rgba(255,255,255,.12)}
+.tabs{display:grid;grid-template-columns:repeat(11,1fr);gap:8px;background:#fff;padding:14px 18px;position:sticky;top:86px;z-index:60;border-bottom:1px solid var(--line);box-shadow:0 10px 25px rgba(6,21,54,.05)} .tab{border:1px solid #e4e7f1;background:#fff;color:#203058;border-radius:16px;padding:10px 8px;font-weight:900;display:flex;flex-direction:column;align-items:center;gap:4px;min-height:62px} .tab .ico{font-size:1.25rem} .tab.active{background:linear-gradient(135deg,var(--purple),var(--purple2));color:#fff;border-color:transparent;box-shadow:0 12px 24px rgba(103,50,201,.20)}
+.section{display:none;padding:0 18px 24px;animation:fade .25s ease} .section.active{display:block} @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.grid-dashboard{display:grid;grid-template-columns:1.05fr .95fr;gap:16px} .card,.panel,.module,.info-card{background:#fff;border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow2);padding:18px;overflow:hidden;position:relative} .card-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px} .card-label{display:inline-flex;align-items:center;gap:8px;background:#f1eaff;color:#3b197c;border-radius:10px;padding:8px 14px;font-weight:1000;text-transform:uppercase;letter-spacing:.02em} .card-count{background:#f3edff;color:#3d2480;border-radius:999px;padding:7px 12px;font-weight:900}
+h2{margin:0 0 12px;color:#0a1840;font-size:clamp(1.55rem,3vw,2.4rem)} h3{margin:0 0 9px;color:#17244a} p,li{line-height:1.68;color:#34405f} .muted{color:var(--muted)} body.dark h2,body.dark h3{color:#f1f5ff}
+.character-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;text-align:center;margin-top:6px} .character-card{border:1px solid var(--line);border-radius:22px;padding:14px;background:#fff;box-shadow:var(--shadow2)} .character-card .actor{width:100%;max-width:190px;margin:0 auto;min-width:100px} .character-card .actor-figure{background:linear-gradient(180deg,#f8fbff 0%,#eef3ff 100%);border-color:#e3e7f2} .character-card .actor-img{max-height:310px} .character-card b{display:block;margin-top:12px;font-size:1rem} .character-card span{font-size:.88rem;line-height:1.35;display:block;color:#172244} body.dark .character-card span{color:#dbe4ff}
+.scene-preview{display:grid;grid-template-columns:1.15fr .85fr;gap:16px;align-items:center} .scene-copy b{font-size:1.05rem;color:#5a32bf} .scene-copy h3{font-size:1.35rem} .feature-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:16px} .feature{border:1px solid var(--line);border-radius:22px;padding:16px;background:#fff;box-shadow:var(--shadow2)} .feature .big{font-size:2rem}
+.stage-wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:16px} .stage{border:1px solid var(--line);border-radius:26px;box-shadow:var(--shadow2);padding:16px;background:#fff} .stage .mini-clinic{min-height:430px} .dialogue-panel{border:1px solid var(--line);border-radius:26px;box-shadow:var(--shadow2);padding:18px;background:#fff;display:flex;flex-direction:column;gap:12px} .scene-meta{display:flex;gap:8px;flex-wrap:wrap} .badge{border-radius:999px;background:#f3edff;color:#3d2480;padding:7px 10px;font-weight:900;font-size:.86rem} .dialogue-speaker{display:inline-flex;align-items:center;gap:8px;background:#fff3df;color:#8a4b00;border-radius:999px;padding:8px 12px;font-weight:1000;width:max-content} .dialogue-text{font-size:1.2rem;line-height:1.78;color:#1b2748;border-left:5px solid var(--purple);padding:6px 0 6px 14px;min-height:120px} .dialogue-controls{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:auto} .round{width:46px;height:46px;border-radius:50%;border:none;background:#f1edff;color:#3e1d87;font-size:1.2rem;font-weight:900} .scene-list{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px} .scene-chip{border:1px solid #ded3ff;background:#fff;color:#3b197c;border-radius:999px;padding:9px 11px;font-weight:900} .scene-chip.active{background:linear-gradient(135deg,var(--purple),var(--purple2));color:#fff}
+.choicebox{background:#fff;border:1px solid var(--line);border-radius:22px;padding:16px;box-shadow:var(--shadow2);margin:12px 0} .choice-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px} .choice{border:2px solid #ded3ff;border-radius:999px;background:#fff;color:#37147b;font-weight:1000;padding:10px 14px} .choice.selected{background:linear-gradient(135deg,var(--purple),var(--purple2));color:#fff;border-color:transparent} textarea{width:100%;min-height:130px;resize:vertical;border:2px solid #deddf2;border-radius:18px;padding:14px 16px;outline:0;font-size:1rem;line-height:1.6} textarea:focus{border-color:var(--purple);box-shadow:0 0 0 4px rgba(103,50,201,.12)}
+.story-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:16px 0}.story-card{position:relative;background:#fff;border:1px solid var(--line);border-radius:20px;padding:20px 18px 18px;box-shadow:var(--shadow2)}.story-card.wide{grid-column:span 2}.story-no{position:absolute;right:18px;top:14px;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;color:#fff;background:var(--purple);font-weight:900}.story-card h3{padding-right:50px;margin:0 0 8px}.story-card img{width:100%;max-height:420px;object-fit:contain;background:#f4f2fa;border-radius:16px;margin-bottom:12px;box-shadow:var(--shadow2)}.story-card p{margin:0 0 8px;line-height:1.75}.story-card p:last-child{margin-bottom:0}
+@media(max-width:720px){.story-grid{grid-template-columns:1fr}.story-card.wide{grid-column:span 1}}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:14px} .three-col{display:grid;grid-template-columns:repeat(3,1fr);gap:14px} .reflection-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px} .action-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px} .action-item{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:18px;padding:14px;background:#fff;box-shadow:var(--shadow2)} .action-item input{transform:scale(1.25);margin-top:5px} .summary-box{white-space:pre-wrap;background:#fbfaff;border:1px solid var(--line);border-radius:22px;padding:18px;min-height:180px;line-height:1.7} .footer{text-align:center;color:#667085;padding:22px;font-size:.9rem} .progress{height:10px;background:#ececf5;border-radius:999px;overflow:hidden;margin:14px 0} .bar{height:100%;width:0;background:linear-gradient(90deg,var(--orange),var(--purple2));transition:.25s} .notice{background:#fff9ed;border-left:6px solid var(--orange);border-radius:18px;padding:14px 16px;color:#4b371b;margin:14px 0} body.dark .notice{background:#1a233f;color:#ffe1b7}
+ 
+
+body.dark .hero{background:linear-gradient(90deg,#081634 0%,#101d3e 52%,#0b1f4a 100%)}
+body.dark .hero-copy h1{color:#f7a22a}
+body.dark .hero-copy p{color:#d8e0f4}
+body.dark .eyebrow{background:#162754;border-color:rgba(255,255,255,.14);color:#ffd99a}
+body.dark .hero-stage{background:#0d1b3b;border-color:rgba(255,255,255,.12)}
+body.dark .mini-clinic{background:linear-gradient(180deg,#122b5a 0%,#0d1b3b 46%,#172447 46%,#101a34 100%);border-color:rgba(255,255,255,.12)}
+body.dark .clinic-window{background:linear-gradient(180deg,#173d73,#0d1b3b);border-color:#1f3263}
+body.dark .clinic-badge{background:#101d3e;color:#eef3ff;border-color:rgba(255,255,255,.12)}
+body.dark .clinic-desk{background:linear-gradient(180deg,#6f4c2b,#4a301c)}
+body.dark .feature{background:#0d1b3b;color:#eef3ff;border-color:rgba(255,255,255,.12)}
+body.dark .feature p{color:#d8e0f4}
+body.dark .tab{background:#0d1b3b;color:#d8e0f4;border-color:rgba(255,255,255,.12)}
+body.dark .tab.active{background:linear-gradient(135deg,var(--purple),var(--purple2));color:#fff}
+body.dark .card-label,body.dark .card-count,body.dark .badge{background:#1a2a5c;color:#dccfff}
+body.dark .btn.secondary{background:#101d3e;color:#eef3ff;border-color:rgba(255,255,255,.16)}
+body.dark .btn.ghost{background:#1a2a5c;color:#eef3ff;border-color:rgba(255,255,255,.16)}
+body.dark .choice{background:#101d3e;color:#eef3ff;border-color:rgba(255,255,255,.16)}
+body.dark .scene-chip{background:#101d3e;color:#eef3ff;border-color:rgba(255,255,255,.16)}
+body.dark .scene-chip.active{background:linear-gradient(135deg,var(--purple),var(--purple2));color:#fff}
+body.dark .dialogue-speaker{background:#3a2710;color:#ffd89b}
+body.dark .summary-box{background:#081634}
+body.dark .action-item{background:#0d1b3b;color:#eef3ff;border-color:rgba(255,255,255,.12)}
+body.dark .action-item span{color:#d8e0f4}
+
+@media(max-width:1050px){.tabs{grid-template-columns:repeat(6,1fr)}}
+@media(max-width:980px){.top{align-items:flex-start}.topic{display:none}.menu-btn{display:flex}.tabs{grid-template-columns:repeat(4,1fr)}.hero-grid,.grid-dashboard,.stage-wrap,.scene-preview,.two-col{grid-template-columns:1fr}.feature-grid,.three-col{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:720px){.app{border-radius:0}.top{padding:12px 14px;border-radius:0 0 26px 26px}.brand{min-width:0}.brand-mark,.brand-mark img{width:70px;height:50px}.brand-title b{font-size:1.55rem}.brand-title span{font-size:.64rem}.top-actions .mode-btn{display:none}.hero{padding:18px 14px}.hero-grid{gap:10px}.hero-copy p{font-size:1rem}.hero-stage{min-height:auto}.mini-clinic{min-height:270px}.stage .mini-clinic{min-height:360px}.tabs{display:none;position:fixed;top:74px;left:10px;right:10px;grid-template-columns:repeat(2,1fr);max-height:74vh;overflow:auto;z-index:99;border-radius:22px;box-shadow:var(--shadow)}.tabs.open{display:grid}.section{padding:0 10px 20px}.character-strip,.reflection-grid,.feature-grid,.three-col,.action-grid{grid-template-columns:1fr}.stage-wrap{gap:10px}.dialogue-text{font-size:1.05rem;min-height:90px}.actor{min-width:78px;max-width:135px}.actor-figure{padding:4px;border-radius:18px}.actor-img{max-height:170px}.nameplate{font-size:.72rem;padding:5px 7px} h1{font-size:2.25rem} .btn{width:100%} .dialogue-controls .btn{width:auto}  body{padding-bottom:70px}}
+@media print{.top,.tabs,.cta-row,.dialogue-controls,.scene-list,.footer,.section{display:block!important}body,.app{background:#fff;box-shadow:none}.card,.panel,.stage,.dialogue-panel{box-shadow:none;border:1px solid #ddd}}
+
+/* === FINAL FIX: tata letak tokoh komik pada panggung kecil === */
+.mini-clinic{isolation:isolate}
+.clinic-badge{z-index:7;max-width:44%;font-size:.9rem;line-height:1.2}
+.cast-line{left:6%;right:6%;bottom:12%;gap:8px;align-items:flex-end}
+.actor{max-width:138px;min-width:62px;width:29%;filter:drop-shadow(0 14px 16px rgba(6,21,54,.16))}
+.actor.active{transform:translateY(-6px) scale(1.03)}
+.actor.dim{opacity:.82;transform:translateY(2px) scale(.93)}
+.actor-figure{background:transparent!important;border:0!important;padding:0!important;border-radius:0!important;backdrop-filter:none!important}
+.actor-img{max-height:206px;filter:none}
+.nameplate{margin-top:4px;font-size:.78rem;padding:5px 9px;white-space:nowrap}
+
+/* Beranda kanan: pratinjau besar tetap muat */
+#heroClinic .cast-line{left:7%;right:7%;bottom:10%}
+#heroClinic .actor{max-width:135px;width:29%}
+#heroClinic .actor-img{max-height:214px}
+
+/* Kartu alur drama: panggung sangat kecil, tokoh harus lebih kecil dan tidak terpotong */
+.scene-preview .mini-clinic{min-height:270px}
+.scene-preview .cast-line{left:5%;right:5%;bottom:14%;gap:5px}
+.scene-preview .actor{max-width:92px;min-width:50px;width:28%}
+.scene-preview .actor-img{max-height:158px}
+.scene-preview .nameplate{font-size:.68rem;padding:4px 7px}
+
+/* Slide adegan utama: tokoh boleh lebih besar */
+.stage .cast-line{left:8%;right:8%;bottom:10%}
+.stage .actor{max-width:150px;width:29%}
+.stage .actor-img{max-height:255px}
+
+/* Kartu tokoh: tampil sebagai lembar tokoh, bukan panggung mini */
+.character-card .actor{max-width:205px;width:100%}
+.character-card .actor-img{max-height:330px}
+.character-card .actor.active{transform:none}
+
+/* Dark mode tetap bersih tanpa kotak putih */
+body.dark .actor-figure{background:transparent!important;border:0!important}
+body.dark .mini-clinic{box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+
+@media(max-width:720px){
+  .cast-line{left:5%;right:5%;bottom:12%;gap:5px}
+  #heroClinic .actor,.stage .actor{max-width:104px;min-width:54px;width:29%}
+  #heroClinic .actor-img{max-height:162px}
+  .stage .actor-img{max-height:190px}
+  .scene-preview .actor{max-width:84px}
+  .scene-preview .actor-img{max-height:132px}
+  .nameplate{font-size:.65rem;padding:4px 6px}
+  .clinic-badge{font-size:.75rem;max-width:48%;padding:7px 9px}
+}
+
+
+/* === PREMIUM HOME DASHBOARD SETARA TBC === */
+.hero{
+  background:
+    radial-gradient(circle at 78% 18%, rgba(255,255,255,.9) 0 9%, transparent 10%),
+    linear-gradient(90deg,#fff7eb 0%,#fff1dc 40%,#e9f1ff 100%);
+}
+.hero:after{
+  content:"“Periksa hari ini,\nsembuhkan esok hari.”";
+  white-space:pre-line; position:absolute; right:34px; top:38px;
+  background:#fff6df; color:#8a4b00; border:1px solid #f3d99e;
+  border-radius:14px; padding:12px 16px; font-weight:900; font-size:.86rem;
+  transform:rotate(5deg); box-shadow:0 14px 22px rgba(141,78,10,.12);
+}
+.hero-stage{min-height:360px}
+#heroClinic{background:
+  linear-gradient(90deg,rgba(255,255,255,.62),rgba(255,255,255,.15)),
+  linear-gradient(180deg,#fff9ed 0%,#edf3ff 52%,#dce7f8 52%,#d8e0ed 100%);
+}
+#heroClinic .cast-line{bottom:7%; left:4%; right:4%}
+#heroClinic .actor{max-width:180px; width:31%}
+#heroClinic .actor-img{max-height:285px}
+#heroClinic .nameplate{font-size:.82rem}
+
+.premium-home-grid{
+  display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:16px;
+}
+.dash-card,.widget-card{
+  background:#fff; border:1px solid var(--line); border-radius:18px;
+  box-shadow:0 10px 28px rgba(9,25,58,.08); padding:14px; overflow:hidden;
+}
+.dash-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.dash-head span{
+  background:#efe5ff;color:#47229a;border-radius:10px;padding:8px 12px;
+  font-weight:1000;font-size:.82rem;letter-spacing:.02em;
+}
+.dash-head b{background:#f3edff;color:#47229a;border-radius:999px;padding:8px 12px}
+.mini-text{font-size:.86rem;color:#667085;margin:0 0 10px;line-height:1.45}
+.character-strip.compact{grid-template-columns:repeat(3,1fr);gap:8px}
+.character-strip.compact .character-card{
+  padding:8px;border-radius:16px;box-shadow:none;background:#fbfcff;
+}
+.character-strip.compact .actor{max-width:98px;min-width:60px}
+.character-strip.compact .actor-img{max-height:122px}
+.character-strip.compact .character-card b{font-size:.78rem;margin-top:6px}
+.character-strip.compact .character-card span{display:none}
+
+.scene-mini-layout{display:grid;grid-template-columns:1fr .92fr;gap:14px;align-items:stretch}
+.scene-art{
+  position:relative;min-height:245px;border-radius:20px;overflow:hidden;border:1px solid #dce6f4;
+  background:linear-gradient(180deg,#e5eeff 0%,#f9fbff 50%,#dce3ee 50%,#d3dce9 100%);
+}
+.scene-art .clinic-window{right:8%;top:13%;width:23%;height:25%}
+.scene-art .clinic-badge.small{left:7%;top:12%;font-size:.72rem;padding:7px 9px;max-width:50%}
+.scene-art .clinic-desk{left:6%;right:6%;bottom:7%;height:18%}
+.scene-art .cast-line{left:4%;right:4%;bottom:11%;gap:4px}
+.scene-art .actor{max-width:86px;min-width:48px;width:29%}
+.scene-art .actor-img{max-height:145px}
+.scene-art .nameplate{font-size:.62rem;padding:4px 6px}
+
+.scene-desc{padding:6px 0}
+.scene-desc .episode{font-size:.78rem;color:#5a32bf;font-weight:1000}
+.scene-desc h3{font-size:1.15rem;line-height:1.12;margin:4px 0 8px;color:#091837}
+.scene-desc p{font-size:.92rem;line-height:1.5;margin:0 0 12px;color:#465372}
+.micro-btn{
+  border:1px solid #ded3ff;background:#fff;border-radius:12px;padding:9px 11px;
+  font-size:.78rem;font-weight:1000;display:inline-flex;align-items:center;justify-content:center;
+  width:100%;text-decoration:none;color:#43239b;
+}
+.micro-btn.purple{background:#fff;color:#5a32bf;border-color:#dcd0ff}
+.micro-btn.purple:hover,.micro-btn.green-btn:hover,.micro-btn.amber-btn:hover,.micro-btn.rose-btn:hover,.micro-btn.blue-btn:hover,.micro-btn.support-btn:hover,.micro-btn.teal-btn:hover{transform:translateY(-1px)}
+.dashboard-widget-grid{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:14px;
+}
+.widget-card{min-height:238px}
+.widget-card.support,.widget-card.commit{grid-column:span 2;min-height:210px}
+.widget-title{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.widget-title span{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;font-size:1rem}
+.widget-title b{font-size:.78rem;line-height:1.2}
+.widget-card.green .widget-title span{background:#dff8ea}
+.widget-card.amber .widget-title span{background:#fff0c7}
+.widget-card.rose .widget-title span{background:#ffe2e6}
+.widget-card.blue .widget-title span{background:#dceeff}
+.widget-card.support .widget-title span{background:#efe5ff}
+.widget-card.commit .widget-title span{background:#dff8f5}
+.widget-sub{font-size:.82rem;line-height:1.45;color:#667085;margin:0 0 10px}
+.ring-box{
+  margin:8px auto 10px;width:92px;height:92px;border-radius:50%;display:grid;place-items:center;
+  background:conic-gradient(#21b765 0deg,#eaf3f0 0deg);border:8px solid #eef8f3;color:#083b29
+}
+.ring-box strong{font-size:1.05rem}.ring-box small{display:block;text-align:center;margin-top:-24px;color:#667085}
+.mini-checks,.quick-notes,.commit-list{display:grid;gap:6px;font-size:.78rem;color:#34405f}
+.mini-checks label,.quick-notes label,.commit-list label{display:flex;gap:6px;align-items:flex-start}
+.reminder-list{display:grid;gap:8px}
+.reminder-list div{border:1px solid #f2dfaf;border-radius:12px;padding:8px;background:#fffaf0}
+.reminder-list b{display:block;color:#8a4b00;font-size:.76rem}
+.reminder-list span{font-size:.77rem;color:#4c566d}
+.edu-list{padding-left:18px;margin:0 0 10px}.edu-list li{font-size:.82rem;line-height:1.45;margin:4px 0}
+.support-box{background:#f7f1ff;border:1px solid #e8dfff;border-radius:16px;padding:12px;min-height:90px}
+.support-box p{margin:0;font-size:.9rem;color:#473267}
+.signature-box{
+  margin-top:10px;border:1px dashed #8dd8c9;background:#f0fffb;border-radius:16px;padding:12px;text-align:center
+}
+.signature-box span{font-size:.72rem;color:#54877c;display:block}.signature-box b{font-size:1.05rem;color:#00836f}
+.green-btn{border-color:#bcebd0;color:#12834d;background:#f2fff7}.amber-btn{border-color:#f1dfa8;color:#8a4b00;background:#fffaf0}.rose-btn{border-color:#ffd2da;color:#b92940;background:#fff7f9}.blue-btn{border-color:#c9e0ff;color:#1059a5;background:#f2f8ff}.support-btn{border-color:#e1d2ff;color:#5a32bf;background:#fbf8ff}.teal-btn{border-color:#bfeee7;color:#00836f;background:#f0fffb}
+
+body.dark .dash-card,body.dark .widget-card{background:#0d1b3b;border-color:rgba(255,255,255,.12)}
+body.dark .dash-head span,body.dark .dash-head b{background:#1a2a5c;color:#e4d8ff}
+body.dark .mini-text,body.dark .widget-sub,body.dark .scene-desc p{color:#d8e0f4}
+body.dark .scene-desc h3{color:#fff}
+body.dark .scene-art{background:linear-gradient(180deg,#122b5a 0%,#0d1b3b 50%,#172447 50%,#101a34 100%);border-color:rgba(255,255,255,.12)}
+body.dark .character-strip.compact .character-card{background:#101d3e;border-color:rgba(255,255,255,.12)}
+body.dark .reminder-list div,body.dark .support-box,body.dark .signature-box{background:#101d3e;border-color:rgba(255,255,255,.12)}
+body.dark .mini-checks,body.dark .quick-notes,body.dark .commit-list,body.dark .reminder-list span{color:#d8e0f4}
+body.dark .ring-box{background:#14244c;border-color:#1d356b;color:#e9f5ff}
+
+@media(max-width:980px){
+  .premium-home-grid{grid-template-columns:1fr}
+  .dashboard-widget-grid{grid-template-columns:repeat(2,1fr)}
+  .widget-card.support,.widget-card.commit{grid-column:span 1}
+  #heroClinic .actor{max-width:150px}
+  #heroClinic .actor-img{max-height:230px}
+}
+@media(max-width:720px){
+  .hero:after{display:none}
+  .premium-home-grid,.dashboard-widget-grid{grid-template-columns:1fr}
+  .scene-mini-layout{grid-template-columns:1fr}
+  .scene-art{min-height:230px}
+  .scene-art .actor-img{max-height:132px}
+  #heroClinic .actor-img{max-height:172px}
+}
+
+
+/* === MATCHING BERANDA DENGAN POLA VISUAL TBC PREMIUM === */
+.app{max-width:1180px}
+.top{
+  border-radius:0 0 34px 34px;
+  padding:16px 30px;
+}
+.brand-mark,.brand-mark img{width:78px;height:58px}
+.brand-title b{font-size:2.05rem}
+.topic .pill{
+  min-width:126px;
+  text-align:center;
+  font-size:1.25rem;
+  padding:10px 28px;
+}
+.topic .txt b{font-size:1.35rem}
+.topic .txt span{font-size:.9rem}
+
+.hero{
+  margin:22px 18px 0;
+  border-radius:0;
+  min-height:416px;
+  padding:0;
+  background:
+    linear-gradient(90deg,rgba(255,250,239,.98) 0%,rgba(255,250,239,.95) 28%,rgba(255,250,239,.58) 48%,rgba(255,250,239,.08) 65%),
+    radial-gradient(circle at 74% 22%,rgba(255,255,255,.78) 0 10%,transparent 11%),
+    linear-gradient(135deg,#fff3df 0%,#e9f1ff 48%,#cfdcf2 100%);
+  overflow:hidden;
+  box-shadow:none;
+}
+.hero-grid{
+  display:block;
+  min-height:416px;
+  position:relative;
+}
+.hero-copy{
+  position:relative;
+  z-index:7;
+  width:50%;
+  padding:54px 0 42px 50px;
+}
+.eyebrow{
+  background:#fff8ea;
+  border:1px solid #eab867;
+  color:#8a4b00;
+  border-radius:999px;
+  padding:9px 15px;
+}
+.hero-copy h1{
+  max-width:620px;
+  font-size:clamp(3.45rem,5.8vw,5.45rem);
+  line-height:.96;
+  letter-spacing:-.065em;
+}
+.hero-copy p{
+  font-size:1.12rem;
+  max-width:570px;
+  line-height:1.65;
+  margin-top:18px;
+}
+.hero .btn{
+  border-radius:17px;
+  padding:15px 22px;
+  box-shadow:0 18px 30px rgba(92,45,196,.22);
+}
+.hero-stage{
+  position:absolute;
+  inset:0 0 0 auto;
+  width:62%;
+  min-height:416px;
+  padding:0;
+  border:0;
+  border-radius:0;
+  background:transparent;
+  box-shadow:none;
+}
+.hero-stage .stage-title{
+  display:none;
+}
+#heroClinic{
+  position:absolute;
+  inset:0;
+  min-height:416px;
+  border:0;
+  border-radius:0;
+  background:
+    linear-gradient(180deg,rgba(255,255,255,.18),rgba(255,255,255,.06)),
+    linear-gradient(180deg,#fff0d8 0%,#eaf2ff 51%,#d8e2f0 51%,#d1dbe8 100%);
+  box-shadow:none;
+}
+#heroClinic:before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:
+    radial-gradient(circle at 70% 18%,rgba(255,255,255,.72) 0 8%,transparent 9%),
+    radial-gradient(circle at 82% 32%,rgba(255,255,255,.48) 0 10%,transparent 11%),
+    linear-gradient(90deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.38) 46%,rgba(255,255,255,0) 100%);
+  z-index:1;
+}
+#heroClinic .clinic-window{
+  right:9%;
+  top:19%;
+  width:24%;
+  height:28%;
+  border-radius:22px;
+  opacity:.86;
+  z-index:2;
+}
+#heroClinic .clinic-badge{
+  left:42%;
+  top:53%;
+  opacity:.28;
+  font-size:1rem;
+  z-index:2;
+}
+#heroClinic .clinic-desk{
+  display:none;
+}
+#heroClinic .cast-line{
+  z-index:4;
+  left:18%;
+  right:3%;
+  bottom:3%;
+  justify-content:flex-end;
+  gap:16px;
+}
+#heroClinic .actor{
+  background:transparent;
+  width:29%;
+  max-width:190px;
+  opacity:.96;
+}
+#heroClinic .actor-img{
+  max-height:365px;
+}
+#heroClinic .actor[data-actor="nadia"]{
+  transform:translateY(-6px) scale(1.04);
+}
+#heroClinic .actor[data-actor="reno"]{
+  transform:translateY(8px) scale(.95);
+}
+#heroClinic .actor[data-actor="ina"]{
+  transform:translateY(10px) scale(.93);
+}
+#heroClinic .nameplate{display:none}
+.hero:after{
+  right:56px;
+  top:32px;
+  z-index:8;
+  font-size:.95rem;
+  padding:15px 22px;
+  transform:rotate(4deg);
+  box-shadow:0 16px 26px rgba(141,78,10,.16);
+}
+
+/* navigasi dibuat mengambang seperti contoh TBC */
+.tabs{
+  position:relative;
+  top:auto;
+  z-index:30;
+  margin:-38px 34px 16px;
+  padding:12px 14px;
+  border-radius:22px;
+  box-shadow:0 18px 42px rgba(9,25,58,.16);
+  border:1px solid rgba(226,232,246,.95);
+  background:rgba(255,255,255,.96);
+  backdrop-filter:blur(10px);
+}
+.tab{
+  min-height:72px;
+  border-radius:16px;
+  border:0;
+  box-shadow:none;
+  background:transparent;
+}
+.tab .ico{font-size:1.4rem}
+.tab.active{
+  background:linear-gradient(135deg,#f1e8ff,#e9dfff);
+  color:#431b9c;
+  box-shadow:none;
+}
+
+/* dashboard dimulai tepat setelah nav */
+.section{padding:0 34px 24px}
+.premium-home-grid{
+  margin-top:0;
+  grid-template-columns:1.05fr .95fr;
+}
+.dash-card,.widget-card{
+  border-radius:20px;
+  box-shadow:0 12px 28px rgba(9,25,58,.08);
+}
+.scene-mini-layout{
+  grid-template-columns:1.05fr .95fr;
+}
+.scene-art{
+  min-height:270px;
+}
+.scene-art .actor-img{max-height:150px}
+.scene-desc h3{
+  font-size:1.35rem;
+  line-height:1.08;
+}
+
+/* rapikan dark mode mengikuti versi TBC */
+body.dark .hero{
+  background:
+    linear-gradient(90deg,rgba(8,22,52,.98) 0%,rgba(8,22,52,.94) 30%,rgba(8,22,52,.45) 52%,rgba(8,22,52,.05) 72%),
+    radial-gradient(circle at 74% 22%,rgba(255,255,255,.12) 0 10%,transparent 11%),
+    linear-gradient(135deg,#081634 0%,#101d3e 48%,#0b1f4a 100%);
+}
+body.dark #heroClinic{
+  background:
+    linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.02)),
+    linear-gradient(180deg,#122b5a 0%,#0d1b3b 51%,#172447 51%,#101a34 100%);
+}
+body.dark .tabs{
+  background:rgba(13,27,59,.96);
+  border-color:rgba(255,255,255,.12);
+}
+body.dark .tab{
+  background:transparent;
+  color:#dbe4ff;
+}
+body.dark .tab.active{
+  background:linear-gradient(135deg,#5a32bf,#8b5cf6);
+  color:#fff;
+}
+body.dark .hero:after{
+  background:#3a2710;
+  color:#ffd89b;
+  border-color:rgba(255,255,255,.14);
+}
+
+@media(max-width:980px){
+  .hero{min-height:auto;margin:12px 10px 0;border-radius:0}
+  .hero-grid{display:grid;grid-template-columns:1fr;min-height:auto}
+  .hero-copy{width:100%;padding:34px 26px 16px}
+  .hero-stage{
+    position:relative;
+    width:100%;
+    min-height:330px;
+  }
+  #heroClinic{position:relative;min-height:330px;border-radius:0}
+  #heroClinic .cast-line{left:4%;right:4%;justify-content:space-around}
+  #heroClinic .actor-img{max-height:245px}
+  .tabs{margin:-22px 18px 16px;grid-template-columns:repeat(4,1fr)}
+  .section{padding:0 18px 24px}
+}
+@media(max-width:720px){
+  .hero-copy{padding:26px 18px 12px}
+  .hero-copy h1{font-size:2.75rem}
+  .hero-copy p{font-size:1rem}
+  .hero .btn{width:100%}
+  .hero-stage,#heroClinic{min-height:270px}
+  #heroClinic .actor-img{max-height:178px}
+  .tabs{display:none;margin:0;position:fixed;top:74px;left:10px;right:10px;grid-template-columns:repeat(2,1fr);border-radius:22px}
+  .tabs.open{display:grid}
+  .section{padding:0 10px 20px}
+}
+
+
+/* === FINAL AUDIT LOCK: struktur beranda, navigasi, dark mode, dan HP dikunci === */
+body .app{max-width:1180px;margin:0 auto}
+body .top{background:linear-gradient(135deg,#061536,#071b45 72%,#0b1c48)!important;border-radius:0 0 34px 34px!important;box-shadow:0 18px 40px rgba(6,21,54,.24)!important}
+body .hero{
+  margin:22px 18px 0!important;
+  padding:0!important;
+  min-height:416px!important;
+  border-radius:0!important;
+  overflow:hidden!important;
+  background:
+    linear-gradient(90deg,rgba(255,250,239,.98) 0%,rgba(255,250,239,.95) 28%,rgba(255,250,239,.58) 48%,rgba(255,250,239,.08) 65%),
+    radial-gradient(circle at 74% 22%,rgba(255,255,255,.78) 0 10%,transparent 11%),
+    linear-gradient(135deg,#fff3df 0%,#e9f1ff 48%,#cfdcf2 100%)!important;
+}
+body .hero-grid{display:block!important;min-height:416px!important;position:relative!important}
+body .hero-copy{position:relative!important;z-index:7!important;width:50%!important;padding:54px 0 42px 50px!important}
+body .hero-copy h1{font-size:clamp(3.45rem,5.8vw,5.45rem)!important;line-height:.96!important;letter-spacing:-.065em!important;color:#061536!important}
+body .hero-copy p{font-size:1.12rem!important;line-height:1.65!important;max-width:570px!important;color:#0b2a5d!important}
+body .hero-stage{position:absolute!important;inset:0 0 0 auto!important;width:62%!important;min-height:416px!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+body .hero-stage .stage-title{display:none!important}
+body #heroClinic{position:absolute!important;inset:0!important;min-height:416px!important;border:0!important;border-radius:0!important;box-shadow:none!important;background:linear-gradient(180deg,rgba(255,255,255,.18),rgba(255,255,255,.06)),linear-gradient(180deg,#fff0d8 0%,#eaf2ff 51%,#d8e2f0 51%,#d1dbe8 100%)!important}
+body #heroClinic .clinic-desk{display:none!important}
+body #heroClinic .clinic-badge{left:42%!important;top:53%!important;opacity:.28!important;z-index:2!important}
+body #heroClinic .cast-line{left:18%!important;right:3%!important;bottom:3%!important;justify-content:flex-end!important;gap:16px!important}
+body #heroClinic .actor{width:29%!important;max-width:190px!important;min-width:72px!important;opacity:.96!important}
+body #heroClinic .actor-img{max-height:365px!important}
+body #heroClinic .nameplate{display:none!important}
+body .tabs{
+  position:relative!important;
+  top:auto!important;
+  z-index:30!important;
+  margin:-38px 34px 16px!important;
+  padding:12px 14px!important;
+  border-radius:22px!important;
+  box-shadow:0 18px 42px rgba(9,25,58,.16)!important;
+  border:1px solid rgba(226,232,246,.95)!important;
+  background:rgba(255,255,255,.96)!important;
+  backdrop-filter:blur(10px)!important;
+}
+body .tab{min-height:72px!important;border-radius:16px!important;border:0!important;box-shadow:none!important;background:transparent!important;color:#06245a!important}
+body .tab.active{background:linear-gradient(135deg,#6d37d8,#8b5cf6)!important;color:#fff!important}
+body .section{padding:0 34px 24px!important}
+body .premium-home-grid{margin-top:0!important;display:grid!important;grid-template-columns:1.05fr .95fr!important;gap:16px!important}
+body .dashboard-widget-grid{display:grid!important;grid-template-columns:repeat(4,1fr)!important;gap:14px!important;margin-top:14px!important}
+body .widget-card.support,body .widget-card.commit{grid-column:span 2!important}
+body .dash-card,body .widget-card{border-radius:20px!important;box-shadow:0 12px 28px rgba(9,25,58,.08)!important}
+body .scene-art{min-height:270px!important}
+body .scene-art .actor{max-width:86px!important;width:29%!important;min-width:48px!important}
+body .scene-art .actor-img{max-height:145px!important}
+body .scene-art .nameplate{font-size:.62rem!important;padding:4px 6px!important;display:block!important}
+body .character-strip.compact .actor-img{max-height:122px!important}
+body .character-strip.compact .character-card span{display:none!important}
+
+body.dark .hero{
+  background:
+    linear-gradient(90deg,rgba(8,22,52,.98) 0%,rgba(8,22,52,.94) 30%,rgba(8,22,52,.45) 52%,rgba(8,22,52,.05) 72%),
+    radial-gradient(circle at 74% 22%,rgba(255,255,255,.12) 0 10%,transparent 11%),
+    linear-gradient(135deg,#081634 0%,#101d3e 48%,#0b1f4a 100%)!important;
+}
+body.dark .hero-copy h1{color:#f7a22a!important}
+body.dark .hero-copy p{color:#d8e0f4!important}
+body.dark #heroClinic{background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.02)),linear-gradient(180deg,#122b5a 0%,#0d1b3b 51%,#172447 51%,#101a34 100%)!important}
+body.dark .tabs{background:rgba(13,27,59,.96)!important;border-color:rgba(255,255,255,.12)!important}
+body.dark .tab{background:transparent!important;color:#dbe4ff!important}
+body.dark .tab.active{background:linear-gradient(135deg,#5a32bf,#8b5cf6)!important;color:#fff!important}
+body.dark .dash-card,body.dark .widget-card{background:#0d1b3b!important;border-color:rgba(255,255,255,.12)!important}
+body.dark .scene-desc h3,body.dark .widget-title b{color:#eef3ff!important}
+body.dark .mini-text,body.dark .widget-sub,body.dark .scene-desc p{color:#d8e0f4!important}
+
+@media(max-width:980px){
+  body .hero{min-height:auto!important;margin:12px 10px 0!important}
+  body .hero-grid{display:grid!important;grid-template-columns:1fr!important;min-height:auto!important}
+  body .hero-copy{width:100%!important;padding:34px 26px 16px!important}
+  body .hero-stage{position:relative!important;width:100%!important;min-height:330px!important}
+  body #heroClinic{position:relative!important;min-height:330px!important}
+  body #heroClinic .cast-line{left:4%!important;right:4%!important;justify-content:space-around!important}
+  body #heroClinic .actor-img{max-height:245px!important}
+  body .tabs{margin:-22px 18px 16px!important;grid-template-columns:repeat(4,1fr)!important}
+  body .section{padding:0 18px 24px!important}
+  body .premium-home-grid{grid-template-columns:1fr!important}
+  body .dashboard-widget-grid{grid-template-columns:repeat(2,1fr)!important}
+  body .widget-card.support,body .widget-card.commit{grid-column:span 1!important}
+}
+@media(max-width:720px){
+  body .hero{margin:0!important}
+  body .hero-copy{padding:26px 18px 12px!important}
+  body .hero-copy h1{font-size:2.75rem!important}
+  body .hero-copy p{font-size:1rem!important}
+  body .hero-stage,body #heroClinic{min-height:270px!important}
+  body #heroClinic .actor-img{max-height:178px!important}
+  body .tabs{display:none!important;margin:0!important;position:fixed!important;top:74px!important;left:10px!important;right:10px!important;grid-template-columns:repeat(2,1fr)!important;border-radius:22px!important}
+  body .tabs.open{display:grid!important}
+  body .section{padding:0 10px 20px!important}
+  body .premium-home-grid,body .dashboard-widget-grid{grid-template-columns:1fr!important}
+}
+
+
+/* === FIX VISUAL: Pelacak Pemeriksaan aktif === */
+#homeTrackerRing{transition:background .25s ease, transform .2s ease}
+#homeTrackerRing strong{display:block;font-size:1.18rem}
+#homeTrackerRing small{display:block;margin-top:-28px}
+.mini-checks input[data-home-track]{accent-color:#21b765}
+.mini-checks label{cursor:pointer}
+.mini-checks label:has(input[data-home-track]:checked){font-weight:800;color:#0d7d4a}
+body.dark .mini-checks label:has(input[data-home-track]:checked){color:#8df0bd}
+body.dark #homeTrackerRing{background:conic-gradient(#21b765 0deg,#1b2d5e 0deg)!important;border-color:#234174}
+
+
+/* === FIX FINAL: Hero beranda hilang saat masuk ke tahapan, mengikuti perilaku aplikasi TBC === */
+body.not-home .hero{
+  display:none!important;
+}
+body.not-home .tabs{
+  margin:14px 34px 18px!important;
+  position:sticky!important;
+  top:86px!important;
+  border-radius:22px!important;
+  z-index:70!important;
+}
+body.not-home .section{
+  padding-top:4px!important;
+}
+body.not-home .tabs .tab.active{
+  box-shadow:0 10px 22px rgba(103,50,201,.18)!important;
+}
+@media(max-width:980px){
+  body.not-home .tabs{
+    margin:12px 18px 18px!important;
+    top:82px!important;
+  }
+}
+@media(max-width:720px){
+  body.not-home .tabs{
+    display:none!important;
+    position:fixed!important;
+    top:74px!important;
+    left:10px!important;
+    right:10px!important;
+    margin:0!important;
+  }
+  body.not-home .tabs.open{
+    display:grid!important;
+  }
+}
+
+</style>
+<style id="sakti-home-return-style">
+.sakti-home-return{position:fixed;right:18px;bottom:18px;z-index:2147483000;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:11px 16px;border-radius:8px;background:#153f84;color:#fff!important;text-decoration:none!important;font-family:Arial,Helvetica,sans-serif;font-size:14px;font-weight:900;line-height:1;box-shadow:0 16px 34px rgba(21,63,132,.24);border:1px solid rgba(255,255,255,.28)}
+.sakti-home-return:hover,.sakti-home-return:focus-visible{transform:translateY(-2px);outline:3px solid rgba(39,100,216,.28);outline-offset:3px}
+@media(max-width:640px){.sakti-home-return{left:10px;right:10px;bottom:10px;width:auto;min-height:48px;border-radius:8px}.sakti-home-return span{white-space:nowrap}}
+@media print{.sakti-home-return{display:none!important}}
+</style>
+<link href="sakti_assets/premium.css" rel="stylesheet"/>
+</head>
+<body>
+<a aria-label="Kembali ke Katalog" class="sakti-home-return" href="index.html#katalog"><span>Kembali ke Katalog</span></a>
+<div class="app">
+<header class="top">
+<div class="brand">
+<div class="brand-mark"><img alt="Logo SAKTI" src="sifilis_assets/asset-001-3e75db2045.png"/></div>
+<div class="brand-title"><b>SAKTI</b><span>Platform Literasi Kesehatan Interaktif</span></div>
+</div>
+<div class="topic">
+<div class="pill">IMS</div>
+<div class="txt"><b>Sastra · Naskah Drama</b><span>Sadari · Aktif · Kritis · Terbuka · Imersif</span></div>
+</div>
+<div class="top-actions">
+<button class="mode-btn" id="readBtn" type="button">A+ Mode Baca</button>
+<button class="mode-btn" id="darkBtn" type="button">🌙 Dark</button>
+<button class="icon-btn menu-btn" id="menuBtn" type="button">☰</button>
+</div>
+</header>
+<section class="hero" id="topHero">
+<div class="hero-grid">
+<div class="hero-copy">
+<span class="eyebrow">Media Literasi Kesehatan Berbasis Drama</span>
+<h1>Berani Periksa, Bukan Aib</h1>
+<p>Cerita interaktif tentang keberanian memeriksakan diri, keterbukaan bersama pasangan, dan pengobatan yang dijalani dengan tenang, rahasia, serta tidak menghakimi.</p>
+<div class="cta-row">
+<button class="btn primary" data-nav="cerita" type="button">Baca Cerita</button>
+<button class="btn orange" data-nav="tokoh" type="button">Lihat Tokoh Komik</button>
+<button class="btn secondary" data-nav="petunjuk" type="button">Petunjuk</button>
+</div>
+</div>
+<div class="hero-stage">
+<div class="stage-title"><b>Cerita Utama</b><span>Cerpen Edukasi Kesehatan</span></div>
+<div class="mini-clinic" id="heroClinic"><div class="clinic-window"></div><div class="clinic-badge">Klinik Dermatologi</div><div class="clinic-desk"></div><div class="cast-line" id="heroCast"></div></div>
+</div>
+</div>
+</section>
+<nav aria-label="Navigasi aplikasi" class="tabs" id="tabs">
+<button class="tab active" data-nav="awal materi" type="button"><span class="ico">🏠</span><span>Awal Materi</span></button>
+<button class="tab" data-nav="petunjuk" type="button"><span class="ico">📌</span><span>Petunjuk</span></button>
+<button class="tab" data-nav="tokoh" type="button"><span class="ico">👥</span><span>Tokoh</span></button>
+<button class="tab" data-nav="cerita" type="button"><span class="ico">🎭</span><span>Cerita</span></button>
+<button class="tab" data-nav="sadari" type="button"><span class="ico">S</span><span>Sadari</span></button>
+<button class="tab" data-nav="aktif" type="button"><span class="ico">A</span><span>Aktif</span></button>
+<button class="tab" data-nav="kritis" type="button"><span class="ico">K</span><span>Kritis</span></button>
+<button class="tab" data-nav="terbuka" type="button"><span class="ico">T</span><span>Terbuka</span></button>
+<button class="tab" data-nav="imersif" type="button"><span class="ico">I</span><span>Imersif</span></button>
+<button class="tab" data-nav="aksi" type="button"><span class="ico">✓</span><span>Aksi</span></button>
+<button class="tab" data-nav="ringkasan" type="button"><span class="ico">📝</span><span>Ringkasan</span></button>
+</nav>
+<main>
+<section class="section active" id="beranda">
+<div class="premium-home-grid">
+<article class="dash-card story-card">
+<div class="dash-head"><span>TOKOH CERITA</span></div>
+<p class="mini-text">Kenali tokoh dalam drama “Ikhtiar di Ruang Periksa”.</p>
+<div class="character-strip compact" id="characterStrip"></div>
+<button class="micro-btn purple" data-nav="tokoh" type="button">Lihat Semua Tokoh →</button>
+</article>
+<article class="dash-card scene-card-premium">
+<div class="dash-head"><span>CERITA</span></div>
+<p class="mini-text">Naskah Ikhtiar di Ruang Periksa, dapat dibaca lengkap dari awal.</p>
+<div class="scene-mini-layout">
+<div class="scene-art">
+<div class="clinic-window"></div>
+<div class="clinic-badge small">Ruang Periksa</div>
+<div class="clinic-desk"></div>
+<div class="cast-line" id="dashCast"></div>
+</div>
+<div class="scene-desc">
+<span class="episode">Adegan 1</span>
+<h2>Kenali Sejak Awal</h2>
+<p>Luka tanpa nyeri dan ruam bukan untuk disembunyikan, melainkan perlu diperiksa.</p>
+<button class="micro-btn purple" data-nav="cerita" type="button">Baca Cerita →</button>
+</div>
+</div>
+</article>
+</div>
+<div class="dashboard-widget-grid">
+<article class="widget-card green">
+<div class="widget-title"><span>✅</span><b>PELACAK PEMERIKSAAN</b></div>
+<p class="widget-sub">Pantau kesiapan langkah pemeriksaan.</p>
+<div class="ring-box" id="homeTrackerRing"><strong id="homeTrackerCount">0/4</strong><small>langkah</small></div>
+<div class="mini-checks">
+<label><input data-home-track="" type="checkbox"/> Konsultasi tenaga kesehatan</label>
+<label><input data-home-track="" type="checkbox"/> Tes RPR/TPHA</label>
+<label><input data-home-track="" type="checkbox"/> Pemeriksaan pasangan</label>
+<label><input data-home-track="" type="checkbox"/> Kontrol ulang bila diminta</label>
+</div>
+<button class="micro-btn green-btn" data-nav="aksi" type="button">Lihat Rencana Aksi →</button>
+</article>
+<article class="widget-card amber">
+<div class="widget-title"><span>⏰</span><b>PENGINGAT TINDAKAN</b></div>
+<p class="widget-sub">Catat jadwal penting agar tidak tertunda.</p>
+<div class="reminder-list">
+<div><b>Hari ini</b><span>Konsultasi atau daftar layanan IMS/VCT</span></div>
+<div><b>Besok</b><span>Diskusi tenang dengan pasangan</span></div>
+<div><b>Kontrol</b><span>Ikuti jadwal dokter sampai tuntas</span></div>
+</div>
+<button class="micro-btn amber-btn" data-nav="terbuka" type="button">Baca Pengobatan →</button>
+</article>
+<article class="widget-card rose">
+<div class="widget-title"><span>📝</span><b>CATATAN REFLEKSI</b></div>
+<p class="widget-sub">Tuliskan rasa cemas, pertanyaan, dan hal yang perlu dibicarakan.</p>
+<div class="quick-notes">
+<label><input type="checkbox"/> Malu</label>
+<label><input type="checkbox"/> Takut</label>
+<label><input type="checkbox"/> Cemas pada pasangan</label>
+<label><input type="checkbox"/> Ingin bertanya ke dokter</label>
+</div>
+<button class="micro-btn rose-btn" data-nav="kritis" type="button">Isi Refleksi →</button>
+</article>
+<article class="widget-card blue">
+<div class="widget-title"><span>📘</span><b>EDUKASI SIFILIS</b></div>
+<p class="widget-sub">Baca inti informasi tanpa stigma.</p>
+<ul class="edu-list">
+<li>Sifilis dapat disembuhkan.</li>
+<li>Pemeriksaan pasangan penting.</li>
+<li>Layanan bersifat rahasia.</li>
+<li>Menunda bisa meningkatkan risiko komplikasi.</li>
+</ul>
+<button class="micro-btn blue-btn" data-nav="aktif" type="button">Baca Selengkapnya →</button>
+</article>
+<article class="widget-card support">
+<div class="widget-title"><span>🤝</span><b>DUKUNGAN ORANG TERDEKAT</b></div>
+<p class="widget-sub">Dukungan pasangan dan keluarga dapat membuat proses pemeriksaan lebih ringan.</p>
+<div class="support-box">
+<p>“Bicara baik-baik, periksa bersama, dan jalani pengobatan sampai tuntas.”</p>
+</div>
+<button class="micro-btn support-btn" data-nav="imersif" type="button">Baca Dukungan →</button>
+</article>
+<article class="widget-card commit">
+<div class="widget-title"><span>🟢</span><b>KOMITMEN SAYA</b></div>
+<p class="widget-sub">Tandai komitmen kecil yang siap dilakukan.</p>
+<div class="commit-list">
+<label><input type="checkbox"/> Saya berani memeriksakan diri</label>
+<label><input type="checkbox"/> Saya siap bicara dengan pasangan</label>
+<label><input type="checkbox"/> Saya akan mengikuti anjuran dokter</label>
+</div>
+<div class="signature-box">
+<span>Tanda Tangan</span>
+<b>Saya Siap</b>
+</div>
+<button class="micro-btn teal-btn" data-nav="ringkasan" type="button">Buat Komitmen →</button>
+</article>
+</div>
+</section>
+<section class="section" id="petunjuk">
+<article class="panel">
+<h2>Petunjuk Penggunaan Media</h2>
+<p>Media ini berbasis drama. Anda akan mengikuti kisah Pak Reno, Ibu Ina, dan dr. Nadia secara bertahap dari awal hingga akhir. Setiap tahap SAKTI dilengkapi pernyataan afirmatif, bacaan singkat, refleksi, dan rencana tindakan.</p>
+<div class="two-col">
+<div class="info-card">
+<h3>Cara Menggunakan</h3>
+<ol>
+<li>Baca petunjuk dan pembuka dengan tenang.</li>
+<li>Kenali tokoh pada lembar tokoh komik.</li>
+<li>Baca cerita lengkap pada bagian Cerita.</li>
+<li>Masuk ke tahap Sadari, Aktif, Kritis, Terbuka, dan Imersif.</li>
+<li>Isi refleksi sesuai pengalaman atau perasaan Anda.</li>
+<li>Gunakan ringkasan sebagai catatan pribadi.</li>
+</ol>
+</div>
+<div class="info-card">
+<h3>Pembuka</h3>
+<p>Assalamualaikum warahmatullahi wabarakatuh. Salam sehat untuk Anda. Semoga Allah melindungi Anda dan memberi kekuatan di setiap langkah perjalanan Anda. Amin.</p>
+<p>Media ini hadir untuk menemani, bukan untuk menilai atau menghakimi, tetapi untuk mendampingi dengan informasi yang benar dan hati yang terbuka.</p>
+</div>
+</div>
+<div class="notice">Materi ini bersifat edukatif dan tidak menggantikan pemeriksaan dokter. Layanan IMS/VCT di puskesmas atau RSUD bersifat rahasia.</div>
+<div class="cta-row"><button class="btn secondary" data-nav="awal materi" type="button">Kembali</button><button class="btn primary" data-nav="tokoh" type="button">Lanjut ke Tokoh</button></div>
+</article>
+</section>
+<section class="section" id="tokoh">
+<article class="panel">
+<h2>Lembar Tokoh Komik</h2>
+<p class="muted">Tokoh dibuat terlebih dahulu sebagai gambar komik, lalu diintegrasikan ke dalam aplikasi. Nama tokoh dicetak tebal pada setiap baris dialog di bagian Cerita agar pembaca mudah mengikuti alurnya.</p>
+<div class="character-strip" id="bigCharacters"></div>
+<div class="notice">Tokoh komik dipakai untuk memperkuat pengalaman membaca naskah drama karena penyakit PMS pada platform SAKTI termasuk kategori <b>Sastra · Cerpen/Naskah Drama</b>, bukan teks informatif biasa dan bukan infografis.</div>
+<div class="cta-row"><button class="btn secondary" data-nav="petunjuk" type="button">Kembali</button><button class="btn primary" data-nav="cerita" type="button">Lanjut ke Cerita</button></div>
+</article>
+</section>
+<section class="section" id="cerita">
+<article class="panel">
+<div class="head"><span>NASKAH UTAMA</span><b>Ikhtiar di Ruang Periksa</b></div>
+<h2>Ikhtiar di Ruang Periksa — Alur Cerita Lengkap</h2>
+<p class="lead">Cerita berikut disusun bertahap mengikuti perjalanan Pak Reno dan Ibu Ina: dari gejala yang dianggap sepele, dugaan diagnosis, kabar medis yang menenangkan, hingga keberanian menjalani pemeriksaan bersama.</p>
+<div class="story-grid">
+<article class="story-card wide"><span class="story-no">01</span><img alt="Kenali Sejak Awal" loading="lazy" src="sifilis_assets/Adegan%201.png"/><h3>Kenali Sejak Awal</h3><p><b>dr. Nadia:</b> Selamat pagi. Saya dr. Nadia. Pak Reno? Silakan duduk. Keluhannya apa?</p><p><b>Pak Reno:</b> Hmmm... Begini Dok, di telapak tangan dan kaki saya ada ruam. Saya kira hanya alergi biasa, tapi anehnya sudah berlangsung tiga minggu.</p><p><b>dr. Nadia:</b> Baik. Apa ada keluhan lain, Pak?</p><p><b>Pak Reno:</b> Iya Dok, kadang saya merasa demam. Beberapa waktu lalu ada luka kecil, tetapi sudah sembuh sendiri. Kalau tidak salah sekitar dua bulan lalu.</p><p><b>dr. Nadia:</b> Apakah lukanya nyeri?</p><p><b>Pak Reno:</b> Tidak sama sekali, Dok. Makanya saya anggap sepele.</p><p><b>dr. Nadia:</b> Di mana letaknya?</p><p><b>Pak Reno:</b> Di... di bagian kemaluan saya, Dok.</p></article>
+<article class="story-card"><span class="story-no">02</span><img alt="Dugaan Diagnosis dan Pemeriksaan Pasangan" loading="lazy" src="sifilis_assets/Adegan%202.png"/><h3>Dugaan Diagnosis dan Pemeriksaan Pasangan</h3><p><b>dr. Nadia:</b> Pak Reno, dari ciri-ciri yang Bapak sampaikan, luka tanpa nyeri yang sembuh sendiri lalu muncul ruam di telapak tangan dan kaki adalah pola yang khas pada sifilis. Kita perlu tes darah untuk memastikan.</p><p><b>Pak Reno:</b> Sifilis? Saya bukan... maksud saya, saya tidak...</p><p><b>dr. Nadia:</b> Pak Reno, sifilis bisa menyerang siapa saja. Saya tidak menyalahkan Bapak. Yang penting sekarang diagnosis yang tepat agar bisa segera ditangani.</p><p><b>Ibu Ina:</b> Maaf, Dok. Saya Ina, istri Pak Reno. Boleh saya masuk?</p><p><b>Pak Reno:</b> Ina? Kamu ikut?</p><p><b>Ibu Ina:</b> Ayah bilang ini periksa biasa. Tapi sudah lama sekali, saya khawatir.</p><p><b>dr. Nadia:</b> Justru bagus Ibu ada di sini. Sifilis adalah infeksi bakteri yang ditularkan melalui kontak seksual. Gejalanya sering tampak ringan lalu hilang sendiri.</p><p><b>Ibu Ina:</b> Artinya... apakah saya juga bisa tertular, Dok?</p><p><b>dr. Nadia:</b> Ibu juga perlu diperiksa. Jika Bapak positif, maka Ibu wajib dites.</p></article>
+<article class="story-card"><span class="story-no">03</span><img alt="Keheningan dan Kabar Baik Medis" loading="lazy" src="sifilis_assets/Adegan%203.png"/><h3>Keheningan dan Kabar Baik Medis</h3><p><b>Ibu Ina:</b> Ayah... kamu tahu sejak kapan?</p><p><b>Pak Reno:</b> Aku tidak tahu, Bu. Sungguh. Aku benar-benar tidak tahu ini bisa sepenting ini.</p><p><b>dr. Nadia:</b> Bu Ina, Pak Reno. Jika memang terkonfirmasi, sifilis bisa disembuhkan. Saat ini Penicillin masih sangat efektif. Yang paling penting adalah tidak menunda pengobatan.</p><p><b>Ibu Ina:</b> Kalau sudah terlambat bagaimana, Dok? Apakah suami saya sudah terlambat?</p><p><b>dr. Nadia:</b> Jika tidak diobati bertahun-tahun, sifilis bisa menyerang jantung dan sistem saraf. Tapi Pak Reno datang di waktu yang masih tergolong awal. Masih sangat bisa ditangani.</p><p><b>Pak Reno:</b> Maafkan saya, Bu.</p></article>
+<article class="story-card"><span class="story-no">04</span><img alt="Tes, Pelaporan, dan Kerahasiaan" loading="lazy" src="sifilis_assets/Adegan%204.png"/><h3>Tes, Pelaporan, dan Kerahasiaan</h3><p><b>dr. Nadia:</b> Saya akan minta kalian berdua melakukan tes darah sekarang, yaitu RPR dan TPHA. Keduanya penting untuk memastikan diagnosis.</p><p><b>Pak Reno:</b> Dok... apakah kami harus melapor? Kalau iya, ini harus dilaporkan ke mana-mana?</p><p><b>dr. Nadia:</b> Ada prosedur pelaporan ke dinas kesehatan, Pak. Tapi tenang saja, ini bersifat rahasia. Tujuannya bukan menghukum, melainkan memutus rantai penularan.</p><p><b>Ibu Ina:</b> Baik, Dok. Jadi kami harus menjalani pemeriksaan bersama?</p><p><b>dr. Nadia:</b> Betul, Bu. Pemeriksaan dan pengobatan bersama membantu mencegah penularan ulang.</p></article>
+<article class="story-card"><span class="story-no">05</span><img alt="Langkah Berani Hari Ini" loading="lazy" src="sifilis_assets/Adegan%205.png"/><h3>Langkah Berani Hari Ini</h3><p><b>dr. Nadia:</b> Bapak dan Ibu, saya tahu ini berat. Tapi kalian datang saja itu sudah sesuatu yang positif. Itu langkah paling berani dan paling benar hari ini.</p><p><b>Ibu Ina:</b> Baik, Dok. Terima kasih banyak. Ayo, Pak.</p><p><b>Pak Reno:</b> Terima kasih, Dok. Saya akan mengikuti pemeriksaannya.</p><p><b>dr. Nadia:</b> InsyaAllah Pak Reno bisa disembuhkan, Bu Ina. Kita jalani langkahnya satu per satu.</p></article>
+</div>
+<div class="cta-row"><button class="btn secondary" data-nav="tokoh" type="button">Kembali</button><button class="btn primary" data-nav="sadari" type="button">Lanjut ke Sadari</button></div>
+</article>
+</section>
+<section class="section" id="sadari">
+<article class="panel">
+<h2>S — Sadari — Pernyataan Niat</h2>
+<p>Pada tahap ini, Anda diajak menyadari bahwa membaca informasi tentang sifilis adalah bentuk keberanian dan kepedulian terhadap diri sendiri serta orang yang dicintai.</p>
+<div class="choicebox"><b>♥ Saya membaca informasi ini dengan niat memahami kondisi saya secara benar, agar saya bisa mengambil langkah yang tepat tanpa rasa takut dan tanpa rasa malu yang menghambat.</b><div class="choice-row" data-choice="sadari1"><button class="choice" type="button">SETUJU</button><button class="choice" type="button">SIAP</button><button class="choice" type="button">OKE</button><button class="choice" type="button">BISMILLAH</button></div></div>
+<div class="choicebox"><b>♥ Saya percaya bahwa datang memeriksakan diri adalah langkah paling berani dan paling benar yang bisa saya lakukan hari ini.</b><div class="choice-row" data-choice="sadari2"><button class="choice" type="button">SETUJU</button><button class="choice" type="button">SIAP</button><button class="choice" type="button">OKE</button><button class="choice" type="button">BISMILLAH</button></div></div>
+<div class="notice">Gejala yang dianggap sepele bisa menjadi tanda penting. Membaca dan memeriksakan diri bukan tanda lemah, melainkan bentuk tanggung jawab.</div>
+<div class="cta-row"><button class="btn secondary" data-nav="cerita" type="button">Kembali ke Cerita</button><button class="btn primary" data-nav="aktif" type="button">Lanjut ke Aktif</button></div>
+</article>
+</section>
+<section class="section" id="aktif">
+<article class="panel">
+<h2>A — Aktif — Membaca Teks Utama</h2>
+<p>Pada tahap ini, Anda menyerap informasi penting tentang sifilis sambil menghubungkannya dengan peristiwa dalam drama.</p>
+<div class="two-col">
+<div class="info-card">
+<h3>Apa Itu Sifilis?</h3>
+<p>Sifilis adalah infeksi bakteri <i>Treponema pallidum</i> yang ditularkan melalui kontak seksual. Gejalanya sering tampak ringan lalu hilang sendiri, sehingga banyak orang tidak segera memeriksakan diri.</p>
+</div>
+<div class="info-card">
+<h3>Mengapa Pasangan Perlu Diperiksa?</h3>
+<p>Jika salah satu pasangan positif, pasangan seksual perlu diperiksa. Pemeriksaan bersama bukan bentuk tuduhan, melainkan perlindungan agar tidak terjadi penularan ulang.</p>
+</div>
+</div>
+<div class="three-col" style="margin-top:14px">
+<div class="info-card"><h3>Gejala Primer</h3><p>Luka kecil tanpa nyeri di area genital, mulut, atau kulit. Luka bisa sembuh sendiri sehingga sering diabaikan.</p></div>
+<div class="info-card"><h3>Gejala Sekunder</h3><p>Ruam di telapak tangan dan kaki, demam ringan, serta pembengkakan kelenjar getah bening.</p></div>
+<div class="info-card"><h3>Pemeriksaan</h3><p>RPR dan TPHA merupakan dua tes darah yang digunakan untuk membantu memastikan diagnosis sifilis.</p></div>
+</div>
+<div class="notice">Catatan: Informasi ini tidak menggantikan diagnosis dokter. Pemeriksaan dan pengobatan harus mengikuti arahan tenaga kesehatan.</div>
+<div class="reflection-grid" style="margin-top:14px"><div class="choicebox"><label><b>Menurut saya, bagian penting dari cerita Ikhtiar di Ruang Periksa adalah…</b></label><textarea aria-label="Tuliskan refleksi Anda" data-save="r9" placeholder="Tuliskan refleksi Anda..."></textarea></div></div>
+<div class="cta-row"><button class="btn secondary" data-nav="sadari" type="button">Kembali</button><button class="btn primary" data-nav="kritis" type="button">Lanjut ke Kritis</button></div>
+</article>
+</section>
+<section class="section" id="kritis">
+<article class="panel">
+<h2>K — Kritis — Refleksi Diri</h2>
+<p>Pada tahap ini, Anda menghubungkan isi drama dengan pengalaman, perasaan, dan pertanyaan yang ingin disampaikan kepada tenaga kesehatan.</p>
+<div class="reflection-grid">
+<div class="choicebox"><label><b>Hal dari drama ini yang paling relevan dengan kondisi atau perasaan saya saat ini adalah…</b></label><textarea aria-label="Tuliskan refleksi Anda" data-save="r1" placeholder="Tuliskan refleksi Anda..."></textarea></div>
+<div class="choicebox"><label><b>Perasaan yang muncul saat saya membaca momen keheningan antara Reno dan Ina adalah…</b></label><textarea aria-label="Tuliskan perasaan Anda" data-save="r2" placeholder="Tuliskan perasaan Anda..."></textarea></div>
+<div class="choicebox"><label><b>Satu pertanyaan yang ingin saya sampaikan kepada dokter saya setelah membaca ini adalah…</b></label><textarea aria-label="Tuliskan pertanyaan Anda" data-save="r3" placeholder="Tuliskan pertanyaan Anda..."></textarea></div>
+<div class="choicebox"><label><b>Informasi yang paling menguatkan saya untuk tidak menunda pemeriksaan adalah…</b></label><textarea aria-label="Tuliskan informasi penting" data-save="r4" placeholder="Tuliskan informasi penting..."></textarea></div>
+</div>
+<div class="cta-row"><button class="btn secondary" data-nav="aktif" type="button">Kembali</button><button class="btn primary" data-nav="terbuka" type="button">Lanjut ke Terbuka</button></div>
+</article>
+</section>
+<section class="section" id="terbuka">
+<article class="panel">
+<h2>T — Terbuka — Pengobatan dan Kerahasiaan</h2>
+<p>Pada tahap ini, Anda diajak menerima secara terbuka bahwa pengobatan yang tepat, pemeriksaan pasangan, dan layanan rahasia adalah pilihan terbaik.</p>
+<div class="choicebox"><b>♥ Saya ingin memahami bahwa sifilis bisa disembuhkan dan bahwa datang hari ini adalah langkah paling benar yang bisa saya ambil untuk diri saya dan orang yang saya cintai.</b><div class="choice-row" data-choice="terbuka1"><button class="choice" type="button">SETUJU</button><button class="choice" type="button">SIAP</button><button class="choice" type="button">OKE</button><button class="choice" type="button">BISMILLAH</button></div></div>
+<div class="choicebox"><b>♥ Dengan mengikuti pengobatan secara tuntas bersama pasangan saya, saya sedang melindungi diri kami berdua dan memutus rantai penularan.</b><div class="choice-row" data-choice="terbuka2"><button class="choice" type="button">SETUJU</button><button class="choice" type="button">SIAP</button><button class="choice" type="button">OKE</button><button class="choice" type="button">BISMILLAH</button></div></div>
+<div class="two-col">
+<div class="info-card"><h3>Yang Perlu Diketahui</h3><ol><li>Sifilis stadium awal sangat responsif terhadap Penicillin sesuai anjuran dokter.</li><li>Pasangan seksual perlu diperiksa dan diobati bersama bila diperlukan.</li><li>Pelaporan kesehatan bersifat rahasia dan bertujuan memutus rantai penularan.</li><li>Semakin cepat ditangani, semakin besar peluang mencegah komplikasi.</li></ol></div>
+<div class="choicebox"><label><b>Setelah membaca bagian ini, hal yang membuat saya lebih terbuka untuk memeriksakan diri adalah…</b></label><textarea aria-label="Tuliskan jawaban Anda" data-save="r5" placeholder="Tuliskan jawaban Anda..."></textarea></div>
+</div>
+<div class="cta-row"><button class="btn secondary" data-nav="kritis" type="button">Kembali</button><button class="btn primary" data-nav="imersif" type="button">Lanjut ke Imersif</button></div>
+</article>
+</section>
+<section class="section" id="imersif">
+<article class="panel">
+<h2>I — Imersif — Penghayatan</h2>
+<p>Pada tahap terakhir, Anda diajak meresapi bahwa mencari informasi dan datang memeriksakan diri adalah tanda keberanian, bukan aib dan bukan hukuman.</p>
+<div class="choicebox"><b>♥ Setiap informasi yang saya baca membawa saya lebih memahami kondisi saya dan pilihan yang tersedia untuk saya.</b><div class="choice-row" data-choice="imersif1"><button class="choice" type="button">SETUJU</button><button class="choice" type="button">SIAP</button><button class="choice" type="button">OKE</button><button class="choice" type="button">BISMILLAH</button></div></div>
+<div class="choicebox"><b>♥ Saya mengizinkan diri saya untuk menerima bahwa datang memeriksakan diri adalah tanda keberanian, bukan aib, bukan pula hukuman.</b><div class="choice-row" data-choice="imersif2"><button class="choice" type="button">SETUJU</button><button class="choice" type="button">SIAP</button><button class="choice" type="button">OKE</button><button class="choice" type="button">BISMILLAH</button></div></div>
+<div class="choicebox"><b>♥ Pengetahuan ini adalah anugerah, dan saya siap menghadapi setiap langkah pengobatan dengan lebih yakin dan lebih tenang.</b><div class="choice-row" data-choice="imersif3"><button class="choice" type="button">SETUJU</button><button class="choice" type="button">SIAP</button><button class="choice" type="button">OKE</button><button class="choice" type="button">BISMILLAH</button></div></div>
+<div class="choicebox"><label><b>Ternyata hal penting yang saya pahami dari drama ini adalah…</b></label><textarea aria-label="Tuliskan penghayatan akhir Anda" data-save="r6" placeholder="Tuliskan penghayatan akhir Anda..."></textarea></div>
+<div class="cta-row"><button class="btn secondary" data-nav="terbuka" type="button">Kembali</button><button class="btn primary" data-nav="aksi" type="button">Lanjut ke Aksi</button></div>
+</article>
+</section>
+<section class="section" id="aksi">
+<article class="panel">
+<h2>Langkah yang Bisa Dimulai Hari Ini</h2>
+<p>Pilih langkah konkret yang paling mungkin dilakukan. Pilihan ini akan masuk ke ringkasan pribadi Anda.</p>
+<div class="action-grid" id="actionGrid">
+<label class="action-item"><input type="checkbox" value="Menjalani pemeriksaan RPR dan TPHA sesuai anjuran dokter."/><span>Menjalani pemeriksaan RPR dan TPHA sesuai anjuran dokter.</span></label>
+<label class="action-item"><input type="checkbox" value="Mengajak pasangan untuk ikut diperiksa sebagai bentuk perlindungan bersama."/><span>Mengajak pasangan untuk ikut diperiksa sebagai bentuk perlindungan bersama.</span></label>
+<label class="action-item"><input type="checkbox" value="Mengikuti pengobatan dengan Penicillin atau terapi lain sesuai petunjuk dokter hingga tuntas."/><span>Mengikuti pengobatan dengan Penicillin atau terapi lain sesuai petunjuk dokter hingga tuntas.</span></label>
+<label class="action-item"><input type="checkbox" value="Mengingat bahwa layanan IMS/VCT bersifat rahasia dan bertujuan melindungi."/><span>Mengingat bahwa layanan IMS/VCT bersifat rahasia dan bertujuan melindungi.</span></label>
+<label class="action-item"><input type="checkbox" value="Mencatat pertanyaan yang ingin disampaikan kepada dokter atau petugas kesehatan."/><span>Mencatat pertanyaan yang ingin disampaikan kepada dokter atau petugas kesehatan.</span></label>
+<label class="action-item"><input type="checkbox" value="Tidak menunda pemeriksaan bila muncul luka, ruam, atau keluhan lain."/><span>Tidak menunda pemeriksaan bila muncul luka, ruam, atau keluhan lain.</span></label>
+</div>
+<div class="reflection-grid" style="margin-top:14px">
+<div class="choicebox"><label><b>Langkah konkret yang siap saya lakukan hari ini adalah…</b></label><textarea aria-label="Tuliskan langkah Anda" data-save="r7" placeholder="Tuliskan langkah Anda..."></textarea></div>
+<div class="choicebox"><label><b>Satu hal yang ingin saya sampaikan kepada orang terdekat setelah membaca drama ini adalah…</b></label><textarea aria-label="Tuliskan pesan Anda" data-save="r8" placeholder="Tuliskan pesan Anda..."></textarea></div>
+</div>
+<div class="cta-row"><button class="btn secondary" data-nav="imersif" type="button">Kembali</button><button class="btn primary" data-nav="ringkasan" id="makeSummary" type="button">Lihat Ringkasan</button></div>
+</article>
+</section>
+<section class="section" id="ringkasan">
+<article class="panel">
+<h2>Ringkasan Catatan Saya</h2>
+<p>Ringkasan ini disusun dari refleksi, pilihan respons, dan rencana aksi yang Anda isi. Data tersimpan pada browser perangkat ini.</p>
+<div class="summary-box" id="summaryBox"></div>
+<div class="choicebox"><b>♥ Setelah membaca drama ini, saya merasa lebih yakin bahwa sifilis bisa disembuhkan dan bahwa saya sudah melakukan hal yang benar dengan datang dan mencari informasi.</b><div class="choice-row" data-choice="akhir1"><button class="choice" type="button">SETUJU</button><button class="choice" type="button">SIAP</button><button class="choice" type="button">OKE</button><button class="choice" type="button">BISMILLAH</button></div></div>
+<div class="choicebox"><b>♥ Saya merasa lebih siap, lebih tenang, dan lebih berani untuk mengikuti setiap langkah pengobatan yang diperlukan.</b><div class="choice-row" data-choice="akhir2"><button class="choice" type="button">SETUJU</button><button class="choice" type="button">SIAP</button><button class="choice" type="button">OKE</button><button class="choice" type="button">BISMILLAH</button></div></div>
+<div class="notice">Informasi &amp; Bantuan: WhatsApp +62 821-1999-1197. Layanan VCT/IMS: Puskesmas atau RSUD terdekat, gratis dan rahasia.</div>
+<div class="cta-row"><button class="btn secondary" data-nav="aksi" type="button">Kembali ke Aksi</button><button class="btn green" id="copySummary" type="button">Salin Ringkasan</button><button class="btn orange" id="downloadSummary" type="button">Unduh TXT</button><button class="btn primary" onclick="window.print()" type="button">Cetak / Simpan PDF</button></div>
+<!-- SOURCE_ALIGNMENT_BEGIN -->
+<details class="source-alignment" style="margin-top:20px;border:1px solid rgba(21,63,132,.18);border-radius:12px;background:#f8fbff;padding:0;overflow:hidden;box-shadow:0 12px 30px rgba(15,35,70,.08)">
+<summary style="cursor:pointer;list-style:none;padding:18px 20px;background:linear-gradient(135deg,#e9f6ff,#f4fff8);font-weight:900;color:#153f84;display:flex;align-items:center;justify-content:space-between;gap:12px">
+<span>Naskah Sumber Lengkap - Sifilis/PMS</span>
+<span style="font-size:.82rem;color:#37606f;font-weight:800">Sastra - Naskah Drama</span>
+</summary>
+<div style="padding:18px 20px;color:#1d3444;background:#ffffff">
+<p style="margin:0 0 12px;color:#5b6b78"><b>Sumber:</b> D3_Sifilis_PMS.docx. Bagian ini ditambahkan agar aplikasi setia terhadap cakupan naskah sumber.</p>
+<p style="margin:8px 0;line-height:1.72">SAKTI Interaktif   Sifilis &amp; Infeksi Menular Seksual</p>
+<p style="margin:8px 0;line-height:1.72">Aplikasi Literasi Kesehatan Interaktif</p>
+<h3 style="margin:22px 0 8px;color:#153f84;font-size:1.05rem">Petunjuk Penggunaan Media</h3>
+<p style="margin:8px 0;line-height:1.72">Selamat datang! Ini adalah media interaktif berbasis drama yang dirancang khusus untuk Anda. Silakan baca dan ikuti setiap petunjuk hingga selesai:</p>
+<p style="margin:8px 0;line-height:1.72">“Ikhtiar di Ruang Periksa” adalah drama tentang Pak Reno dan Ibu Ina yang bersama menghadapi diagnosis sifilis dengan didampingi dr. Nadia.</p>
+<p style="margin:8px 0;line-height:1.72">Drama dibacakan secara bertahap di setiap bagian, mengikuti alurnya dari awal hingga akhir.</p>
+<p style="margin:8px 0;line-height:1.72">Ikuti setiap tahap dengan tenang dan sesuai kenyamanan Anda.</p>
+<p style="margin:8px 0;line-height:1.72">Selamat membaca dan semoga bermanfaat!</p>
+<h3 style="margin:22px 0 8px;color:#153f84;font-size:1.05rem">Pembuka</h3>
+<p style="margin:8px 0;line-height:1.72">Assalamualaikum warahmatullahi wabarakatuh. Salam sehat untuk Anda. Semoga Allah melindungi Anda dan memberi kekuatan di setiap langkah perjalanan Anda. Amin.</p>
+<p style="margin:8px 0;line-height:1.72">Selamat datang di ruang membaca SAKTI. Media ini hadir untuk menemani Anda, bukan untuk menilai atau menghakimi, tapi untuk mendampingi dengan informasi yang benar dan hati yang terbuka.</p>
+<p style="margin:18px 0 6px;font-weight:900;color:#153f84;letter-spacing:.18em">S</p>
+<p style="margin:8px 0;line-height:1.72">S — Sadari  —  Pernyataan Niat</p>
+<p style="margin:8px 0;line-height:1.72">Pada tahap ini, Anda diajak untuk menyadari bahwa membaca informasi ini adalah bentuk keberanian dan kepedulian Anda terhadap diri sendiri dan orang yang Anda cintai.</p>
+<p style="margin:8px 0;line-height:1.72">Silakan ucapkan pernyataan niat berikut dengan tenang:</p>
+<p style="margin:8px 0;line-height:1.72">♥  Saya membaca informasi ini dengan niat memahami kondisi saya secara benar, agar saya bisa mengambil langkah yang tepat tanpa rasa takut dan tanpa rasa malu yang menghambat.</p>
+<p style="margin:8px 0;line-height:1.72">SETUJU !</p>
+<p style="margin:8px 0;line-height:1.72">SIAP !</p>
+<p style="margin:8px 0;line-height:1.72">OKE !</p>
+<p style="margin:8px 0;line-height:1.72">BISMILLAH</p>
+<p style="margin:8px 0;line-height:1.72">♥  Saya percaya bahwa datang memeriksakan diri adalah langkah paling berani dan paling benar yang bisa saya lakukan hari ini.</p>
+<p style="margin:8px 0;line-height:1.72">SETUJU !</p>
+<p style="margin:8px 0;line-height:1.72">SIAP !</p>
+<p style="margin:8px 0;line-height:1.72">OKE !</p>
+<p style="margin:8px 0;line-height:1.72">BISMILLAH</p>
+<p style="margin:8px 0;line-height:1.72">Kenali Sejak Awal: Gejala yang Dianggap Sepele Bisa Menjadi Penting</p>
+<p style="margin:8px 0;line-height:1.72">Mungkin Anda pernah memiliki gejala yang datang lalu pergi dan Anda pikir itu tidak penting. Drama ini dimulai dari momen yang sangat manusiawi itu.</p>
+<p style="margin:8px 0;line-height:1.72">Di sebuah ruang periksa klinik dermatologi. dr. Nadia duduk di meja. Pak Reno masuk dengan canggung, mengenakan kemeja berlengan panjang.</p>
+<p style="margin:8px 0;line-height:1.72">dr. Nadia:</p>
+<p style="margin:8px 0;line-height:1.72">Selamat pagi. Saya dr. Nadia. Pak Reno? Silakan duduk. Keluhannya apa?</p>
+<p style="margin:8px 0;line-height:1.72">Reno:</p>
+<p style="margin:8px 0;line-height:1.72">(duduk, menghindari tatapan)</p>
+<p style="margin:8px 0;line-height:1.72">Hmmm... Begini dok, di telapak tangan dan kaki saya ada ruam, Dok. Saya kira ini hanya alergi biasa, tapi anehnya ini sudah berlangsung tiga minggu.</p>
+<p style="margin:8px 0;line-height:1.72">dr. Nadia:</p>
+<p style="margin:8px 0;line-height:1.72">Baik. Apa ada keluhan lain, Pak?</p>
+<p style="margin:8px 0;line-height:1.72">Reno:</p>
+<p style="margin:8px 0;line-height:1.72">(ragu)</p>
+<p style="margin:8px 0;line-height:1.72">Iya dok, ada. Kadang yang merasa demam. Dan beberapa waktu lalu ada luka kecil, tapi sudah sembuh sendiri. Kalau tidak salah sekitar dua bulan lalu.</p>
+<p style="margin:8px 0;line-height:1.72">dr. Nadia:</p>
+<p style="margin:8px 0;line-height:1.72">Apakah lukanya nyeri?</p>
+<p style="margin:8px 0;line-height:1.72">Reno:</p>
+<p style="margin:8px 0;line-height:1.72">Tidak sama sekali, Dok. Makanya saya anggap sepele.</p>
+<p style="margin:8px 0;line-height:1.72">dr. Nadia:</p>
+<p style="margin:8px 0;line-height:1.72">Oh begitu. Kalau boleh saya di mana letaknya?</p>
+<p style="margin:8px 0;line-height:1.72">Reno:</p>
+<p style="margin:8px 0;line-height:1.72">(berbisik dan malu-malu)</p>
+<p style="margin:8px 0;line-height:1.72">Di...di... di bagian kemaluan saya dok.</p>
+<p style="margin:8px 0;line-height:1.72">Luka tanpa nyeri yang sembuh sendiri lalu diikuti ruam di telapak tangan dan kaki merupakan pola khas sifilis yang sering dianggap sepele. Seperti Pak Reno, datang memeriksakan diri adalah langkah yang paling tepat dan paling penting.</p>
+<p style="margin:18px 0 6px;font-weight:900;color:#153f84;letter-spacing:.18em">A</p>
+<p style="margin:8px 0;line-height:1.72">A — Aktif  —  Membaca Teks Utama</p>
+<p style="margin:8px 0;line-height:1.72">Pada tahap ini, Anda diajak menyerap informasi penting tentang sifilis sambil mengikuti kelanjutan drama ini.</p>
+<h3 style="margin:22px 0 8px;color:#153f84;font-size:1.05rem">Apa Itu Sifilis dan Mengapa Pasangan Perlu Diperiksa Bersama?</h3>
+<p style="margin:8px 0;line-height:1.72">Sifilis adalah infeksi bakteri (Treponema pallidum) yang ditularkan melalui kontak seksual. Gejalanya sering tampak ringan lalu hilang sendiri dan itulah yang membuatnya berbahaya jika tidak segera ditangani. Sifilis BISA DISEMBUHKAN dengan Penicillin yang masih sangat efektif hingga saat ini.</p>
+<p style="margin:8px 0;line-height:1.72">Inilah momen ketika dr. Nadia menyampaikan dugaan diagnosisnya dan ketika Ina masuk, percakapan ini menjadi lebih dalam dari yang diperkirakan siapa pun.</p>
+<p style="margin:8px 0;line-height:1.72">Dr. Nadia memeriksa telapak tangan Reno dengan saksama, tampak lesi kemerahan berbentuk bercak merah beruntus  (makulopapular).</p>
+<p style="margin:8px 0;line-height:1.72">dr. Nadia:</p>
+<p style="margin:8px 0;line-height:1.72">(tersenyum, menyampaikan dengan tenang)</p>
+<p style="margin:8px 0;line-height:1.72">Pak Reno, saya perlu jujur. Dari ciri-ciri yang Bapak sampaikan, mulai dari luka tanpa nyeri yang sembuh sendiri, lalu muncul ruam di telapak tangan dan kaki, saya bisa menyimpulkan ini pola yang sangat khas pada sifilis. Kita perlu tes darah untuk memastikan.</p>
+<p style="margin:8px 0;line-height:1.72">Reno:</p>
+<p style="margin:8px 0;line-height:1.72">(melongo, merasa kaget terpukul)</p>
+<p style="margin:8px 0;line-height:1.72">Sifilis? Saya bukan... maksud saya, saya tidak... (terpotong)</p>
+<p style="margin:8px 0;line-height:1.72">dr. Nadia:</p>
+<p style="margin:8px 0;line-height:1.72">Pak Reno, sifilis bisa menyerang siapa saja. Saya tidak menyalahkan Bapak... Yang penting sekarang adalah diagnosis yang tepat agar bisa segera ditangani.</p>
+<p style="margin:8px 0;line-height:1.72">Pintu terbuka. Ina masuk, wajahnya cemas.</p>
+<p style="margin:8px 0;line-height:1.72">Ina:</p>
+<p style="margin:8px 0;line-height:1.72">Maaf, Dok. Saya Ina, istri Pak Reno. Boleh saya masuk?</p>
+<p style="margin:8px 0;line-height:1.72">Reno:</p>
+<p style="margin:8px 0;line-height:1.72">(kaget)</p>
+<p style="margin:8px 0;line-height:1.72">Ina? Kamu ikut?</p>
+<p style="margin:8px 0;line-height:1.72">Ina:</p>
+<p style="margin:8px 0;line-height:1.72">Ayah bilang ini periksa biasa. Tapi sudah lama sekali, saya khawatir.</p>
+<p style="margin:8px 0;line-height:1.72">dr. Nadia:</p>
+<p style="margin:8px 0;line-height:1.72">Oh iya, tidak apa Bu. Silakan masuk, Bu. Justru bagus Ibu ada di sini. (menunggu Ina duduk) Saya tadi baru menjelaskan kepada Pak Reno tentang kemungkinan diagnosis awal saya. Mungkin itu sifilis. Sifilis adalah infeksi bakteri yang ditularkan melalui kontak seksual. Yang membuatnya berbahaya adalah gejalanya sering tampak ringan lalu hilang sendiri. Gejalanya persis seperti yang dialami Pak Reno.</p>
+<p style="margin:8px 0;line-height:1.72">Ina:</p>
+<p style="margin:8px 0;line-height:1.72">(Kaget, melongo, suara bergetar)</p>
+<p style="margin:8px 0;line-height:1.72">Artinya... apakah saya juga bisa tertular, dok?</p>
+<p style="margin:8px 0;line-height:1.72">dr. Nadia:</p>
+<p style="margin:8px 0;line-height:1.72">Itulah mengapa saya katakan justru bagus ada Ibu di sini.  Ibu juga perlu diperiksa. Jika Bapak positif,  maka Ibu wajib dites.</p>
+<h3 style="margin:22px 0 8px;color:#153f84;font-size:1.05rem">Gejala Sifilis yang Perlu Dikenali:</h3>
+<p style="margin:8px 0;line-height:1.72">Tahap 1 (Primer): Luka kecil tanpa nyeri di area genital, mulut, atau kulit, terkadang sering sembuh sendiri tanpa disadari</p>
+<p style="margin:8px 0;line-height:1.72">Tahap 2 (Sekunder): Ruam di telapak tangan dan kaki, demam ringan, pembengkakan kelenjar getah bening</p>
+<p style="margin:8px 0;line-height:1.72">Banyak orang tidak menyadari terinfeksi karena gejala tampak sepele lalu menghilang</p>
+<p style="margin:8px 0;line-height:1.72">Pasangan seksual wajib diperiksa bersama untuk memutus rantai penularan</p>
+<h3 style="margin:22px 0 8px;color:#153f84;font-size:1.05rem">Pemeriksaan yang Perlu Anda Ketahui:</h3>
+<p style="margin:8px 0;line-height:1.72">RPR (Rapid Plasma Reagin) dan TPHA (Treponema Pallidum Hemagglutination Assay) adalah dua tes darah utama untuk memastikan diagnosis sifilis. Keduanya tersedia di klinik dan rumah sakit. Hasil tes menentukan langkah pengobatan selanjutnya.</p>
+<p style="margin:8px 0;line-height:1.72">Catatan: Materi ini tidak menggantikan diagnosis atau saran dokter Anda. Jika Anda memiliki pertanyaan tentang gejala atau pemeriksaan, segera konsultasikan dengan dokter atau petugas kesehatan.</p>
+<p style="margin:18px 0 6px;font-weight:900;color:#153f84;letter-spacing:.18em">K</p>
+<p style="margin:8px 0;line-height:1.72">K — Kritis  —  Refleksi Diri</p>
+<p style="margin:8px 0;line-height:1.72">Saatnya Anda merefleksikan apa yang baru saja Anda baca dan mengaitkannya dengan perjalanan Anda sendiri.</p>
+<p style="margin:8px 0;line-height:1.72">Perhatikan momen keheningan yang berat antara Reno dan Ina — dan bagaimana dr. Nadia memilih untuk menyampaikan kabar baik di tengah situasi itu: sifilis bisa disembuhkan. Itu bukan sekadar penghiburan, itu fakta medis.</p>
+<p style="margin:8px 0;line-height:1.72">Hening. Ina menatap Reno. Reno menunduk dalam.</p>
+<p style="margin:8px 0;line-height:1.72">Ina:</p>
+<p style="margin:8px 0;line-height:1.72">Ayah... kamu tahu sejak kapan?</p>
+<p style="margin:8px 0;line-height:1.72">Reno:</p>
+<p style="margin:8px 0;line-height:1.72">(menunduk dengan lemah)</p>
+<p style="margin:8px 0;line-height:1.72">Aku tidak tahu, Bu. Sungguh. Aku benar-benar tidak tahu ini bisa sepenting ini.</p>
+<p style="margin:8px 0;line-height:1.72">dr. Nadia:</p>
+<p style="margin:8px 0;line-height:1.72">(berbicara dengan lembut)</p>
+<p style="margin:8px 0;line-height:1.72">Bu Ina, Pak Reno. Saya rasa saya perlu menyampaikan ini, jika Bapak dan Ibu memang terkonfirmasi, sifilis bisa disembuhkan. InsyaAllah. Saat ini, Penicillin masih sangat efektif. Tidak ada resistensi terhadap obat ini hingga saat ini. Yang paling penting adalah tidak menunda pengobatan.</p>
+<p style="margin:8px 0;line-height:1.72">Silakan isi tabel refleksi berikut berdasarkan pengalaman dan perasaan Anda sendiri:</p>
+<p style="margin:7px 0;padding-left:12px;border-left:3px solid rgba(21,63,132,.22)">No.</p>
+<p style="margin:7px 0;padding-left:12px;border-left:3px solid rgba(21,63,132,.22)">KETIKA SAYA BACA</p>
+<p style="margin:7px 0;padding-left:12px;border-left:3px solid rgba(21,63,132,.22)">APA KATA SAYA</p>
+<p style="margin:8px 0;line-height:1.72">1.</p>
+<p style="margin:8px 0;line-height:1.72">Hal dari drama ini yang paling relevan dengan kondisi atau perasaan saya saat ini adalah…</p>
+<p style="margin:8px 0;line-height:1.72">2.</p>
+<p style="margin:8px 0;line-height:1.72">Perasaan yang muncul saat saya membaca momen keheningan antara Reno dan Ina adalah…</p>
+<p style="margin:8px 0;line-height:1.72">3.</p>
+<p style="margin:8px 0;line-height:1.72">Satu pertanyaan yang ingin saya sampaikan kepada dokter saya setelah membaca ini adalah…</p>
+<p style="margin:18px 0 6px;font-weight:900;color:#153f84;letter-spacing:.18em">T</p>
+<p style="margin:8px 0;line-height:1.72">T — Terbuka  —  Pernyataan Keterbukaan</p>
+<p style="margin:8px 0;line-height:1.72">Pada tahap ini, Anda diajak untuk menerima dengan terbuka bahwa pengobatan yang tepat dan tidak ditunda adalah pilihan terbaik  dan bahwa prosesnya bersifat rahasia dan tidak menghukum.</p>
+<p style="margin:8px 0;line-height:1.72">♥  Saya ingin memahami bahwa sifilis bisa disembuhkan — dan bahwa datang hari ini adalah langkah paling benar yang bisa saya ambil untuk diri saya dan orang yang saya cintai.</p>
+<p style="margin:8px 0;line-height:1.72">SETUJU !</p>
+<p style="margin:8px 0;line-height:1.72">SIAP !</p>
+<p style="margin:8px 0;line-height:1.72">OKE !</p>
+<p style="margin:8px 0;line-height:1.72">BISMILLAH</p>
+<p style="margin:8px 0;line-height:1.72">♥  Dengan mengikuti pengobatan secara tuntas bersama pasangan saya, saya sedang melindungi diri kami berdua dan memutus rantai penularan.</p>
+<p style="margin:8px 0;line-height:1.72">SETUJU !</p>
+<p style="margin:8px 0;line-height:1.72">SIAP !</p>
+<p style="margin:8px 0;line-height:1.72">OKE !</p>
+<p style="margin:8px 0;line-height:1.72">BISMILLAH</p>
+<p style="margin:8px 0;line-height:1.72">Perhatikan pertanyaan Ina yang paling berat  dan jawaban dr. Nadia yang jujur sekaligus penuh harapan. Lalu perhatikan bagaimana kekhawatiran Reno tentang pelaporan dijawab dengan menenangkan.</p>
+<p style="margin:8px 0;line-height:1.72">Ina:</p>
+<p style="margin:8px 0;line-height:1.72">(wajah sedih, menahan air mata)</p>
+<p style="margin:8px 0;line-height:1.72">Kalau sudah terlambat bagaimana, Dok. Apakah suami saya sudah terlambat?</p>
+<p style="margin:8px 0;line-height:1.72">dr. Nadia:</p>
+<p style="margin:8px 0;line-height:1.72">Jika tidak diobati bertahun-tahun, bisa menyerang jantung dan sistem saraf. Tapi, Alhamdulillahnya, Pak Reno datang di waktu yang masih tergolong awal. InsyaAllah... Masih sangat bisa ditangani.</p>
+<p style="margin:8px 0;line-height:1.72">Reno:</p>
+<p style="margin:8px 0;line-height:1.72">(mengangkat kepala, lirih)</p>
+<p style="margin:8px 0;line-height:1.72">Maafkan saya, Bu.</p>
+<p style="margin:8px 0;line-height:1.72">Ina tidak menjawab. Tangannya menggenggam tas di pangkuannya erat-erat.</p>
+<p style="margin:8px 0;line-height:1.72">dr. Nadia:</p>
+<p style="margin:8px 0;line-height:1.72">(berdiri, mengambil formulir)</p>
+<p style="margin:8px 0;line-height:1.72">Untuk saat ini, Saya akan minta kalian berdua melakukan tes darah sekarang. RPR dan TPHA. Kedua tes ini sangat penting, ini dua jenis tes yang kami gunakan untuk memastikan diagnosis. Hasilnya kita tunggu bersama, dan kita tentukan langkah selanjutnya.</p>
+<p style="margin:8px 0;line-height:1.72">Reno:</p>
+<p style="margin:8px 0;line-height:1.72">(pelan)</p>
+<p style="margin:8px 0;line-height:1.72">Dok... apakah kami harus melapor? Kalau iya, ini harus dilaporkan ke mana-mana?</p>
+<p style="margin:8px 0;line-height:1.72">dr. Nadia:</p>
+<p style="margin:8px 0;line-height:1.72">(tersenyum)</p>
+<p style="margin:8px 0;line-height:1.72">Ada prosedur pelaporan ke dinas kesehatan, Pak. Tapi Bapak dan Ibu tenang saja, ini bersifat rahasia. Tujuannya bukan menghukum, melainkan memutus rantai penularan agar orang lain tidak ikut terdampak.</p>
+<p style="margin:8px 0;line-height:1.72">Yang Perlu Anda Ketahui tentang Pengobatan Sifilis:</p>
+<p style="margin:8px 0;line-height:1.72">Sifilis stadium awal sangat responsif terhadap Penicillin dan tidak ada resistensi hingga saat ini</p>
+<p style="margin:8px 0;line-height:1.72">Pasangan seksual wajib diperiksa dan diobati bersama agar tidak terjadi reinfeksi</p>
+<p style="margin:8px 0;line-height:1.72">Pelaporan ke dinas kesehatan bersifat rahasia, tujuannya memutus rantai penularan, bukan menghukum</p>
+<p style="margin:8px 0;line-height:1.72">Semakin cepat diobati, semakin besar peluang sembuh total tanpa komplikasi</p>
+<p style="margin:18px 0 6px;font-weight:900;color:#153f84;letter-spacing:.18em">I</p>
+<p style="margin:8px 0;line-height:1.72">I — Imersif  —  Penghayatan</p>
+<p style="margin:8px 0;line-height:1.72">Pada tahap terakhir ini, Anda diajak meresapi akhir dari drama ini. Ini merupakan sebuah pengingat bahwa datang untuk memeriksakan keluahan adalah langkah pertama, dan langkah pertama itu sudah luar biasa.</p>
+<p style="margin:8px 0;line-height:1.72">♥  Setiap informasi yang saya baca membawa saya lebih memahami kondisi saya dan pilihan yang tersedia untuk saya.</p>
+<p style="margin:8px 0;line-height:1.72">SETUJU !</p>
+<p style="margin:8px 0;line-height:1.72">SIAP !</p>
+<p style="margin:8px 0;line-height:1.72">OKE !</p>
+<p style="margin:8px 0;line-height:1.72">BISMILLAH</p>
+<p style="margin:8px 0;line-height:1.72">♥  Saya mengizinkan diri saya untuk menerima bahwa datang memeriksakan diri adalah tanda keberanian, itu bukan aib, bukan pula hukuman.</p>
+<p style="margin:8px 0;line-height:1.72">SETUJU !</p>
+<p style="margin:8px 0;line-height:1.72">SIAP !</p>
+<p style="margin:8px 0;line-height:1.72">OKE !</p>
+<p style="margin:8px 0;line-height:1.72">BISMILLAH</p>
+<p style="margin:8px 0;line-height:1.72">♥  Pengetahuan ini adalah anugerah, dan saya siap menghadapi setiap langkah pengobatan dengan lebih yakin dan lebih tenang.</p>
+<p style="margin:8px 0;line-height:1.72">SETUJU !</p>
+<p style="margin:8px 0;line-height:1.72">SIAP !</p>
+<p style="margin:8px 0;line-height:1.72">OKE !</p>
+<p style="margin:8px 0;line-height:1.72">BISMILLAH</p>
+<p style="margin:8px 0;line-height:1.72">Inilah akhir dari drama ini, momen ketika Ina akhirnya mengangkat wajah, dan Reno serta Ina berjalan bersama menuju pintu. Bersama.</p>
+<p style="margin:8px 0;line-height:1.72">Reno mengangguk. Ina masih diam, menatap lantai.</p>
+<p style="margin:8px 0;line-height:1.72">dr. Nadia:</p>
+<p style="margin:8px 0;line-height:1.72">(dengan nada hangat)</p>
+<p style="margin:8px 0;line-height:1.72">Bapak/Ibu, Saya tahu ini berat. Tapi kalian datang saja itu sudah sesuatu yang positif. Itu sudah langkah paling berani dan paling benar yang bisa dilakukan hari ini. Untuk hari ini, kita cukupkan dulu. InsyaAllah Pak Reno bisa disembuhkan Bu Ina.</p>
+<p style="margin:8px 0;line-height:1.72">Ina akhirnya mengangkat wajah. Matanya basah, tapi ia mengangguk pelan.</p>
+<p style="margin:8px 0;line-height:1.72">Ina:</p>
+<p style="margin:8px 0;line-height:1.72">(lirih)</p>
+<p style="margin:8px 0;line-height:1.72">Baik, Dok. Terima kasih Banyak. Ayo, Pak.</p>
+<p style="margin:8px 0;line-height:1.72">Reno berdiri. Ia dan Ina berjalan bersama menuju pintu.</p>
+<p style="margin:8px 0;line-height:1.72">-Tamat-</p>
+<h3 style="margin:22px 0 8px;color:#153f84;font-size:1.05rem">Langkah yang Bisa Anda Mulai Hari Ini:</h3>
+<p style="margin:8px 0;line-height:1.72">Jalani pemeriksaan RPR dan TPHA sesuai anjuran dokter, jangan ditunda</p>
+<p style="margin:8px 0;line-height:1.72">Ajak pasangan Anda untuk ikut diperiksa karena langkah  ini bentuk perlindungan bersama, bukan tuduhan</p>
+<p style="margin:8px 0;line-height:1.72">Ikuti pengobatan dengan Penicillin hingga tuntas sesuai petunjuk dokter</p>
+<p style="margin:8px 0;line-height:1.72">Ingat: pelaporan ke dinas kesehatan bersifat rahasia, itu untuk melindungi orang lain, bukan menghukum Anda</p>
+<p style="margin:8px 0;line-height:1.72">Jika ada pertanyaan atau kekhawatiran, tanyakan kepada dokter atau petugas kesehatan Anda</p>
+<h3 style="margin:22px 0 8px;color:#153f84;font-size:1.05rem">Penutup</h3>
+<p style="margin:8px 0;line-height:1.72">Anda sudah membaca sampai di sini  dan itu bukan hal kecil. Seperti Pak Reno dan Bu Ina, Anda datang, Anda membaca, Anda mengambil langkah untuk memahami. InsyaAllah, dengan pengobatan yang tepat dan tidak ditunda, kesembuhan itu ada untuk Anda.</p>
+<h3 style="margin:22px 0 8px;color:#153f84;font-size:1.05rem">Refleksi Akhir</h3>
+<p style="margin:8px 0;line-height:1.72">Anda telah selesai membaca. Silakan renungkan: “Ternyata hal penting yang saya pahami dari drama ini adalah…”</p>
+<p style="margin:7px 0;padding-left:12px;border-left:3px solid rgba(21,63,132,.22)">No.</p>
+<p style="margin:7px 0;padding-left:12px;border-left:3px solid rgba(21,63,132,.22)">KETIKA SAYA BACA</p>
+<p style="margin:7px 0;padding-left:12px;border-left:3px solid rgba(21,63,132,.22)">APA KATA SAYA</p>
+<p style="margin:8px 0;line-height:1.72">1.</p>
+<p style="margin:8px 0;line-height:1.72">Langkah konkret yang siap saya lakukan hari ini dalam perjalanan pengobatan saya adalah…</p>
+<p style="margin:8px 0;line-height:1.72">2.</p>
+<p style="margin:8px 0;line-height:1.72">Satu hal yang ingin saya sampaikan kepada orang terdekat saya setelah membaca drama ini adalah…</p>
+<p style="margin:8px 0;line-height:1.72">♥  Setelah membaca drama ini, saya merasa lebih yakin bahwa sifilis bisa disembuhkan — dan bahwa saya sudah melakukan hal yang benar dengan datang dan mencari informasi.</p>
+<p style="margin:8px 0;line-height:1.72">SETUJU !</p>
+<p style="margin:8px 0;line-height:1.72">SIAP !</p>
+<p style="margin:8px 0;line-height:1.72">OKE !</p>
+<p style="margin:8px 0;line-height:1.72">BISMILLAH</p>
+<p style="margin:8px 0;line-height:1.72">♥  Saya merasa lebih siap, lebih tenang, dan lebih berani untuk mengikuti setiap langkah pengobatan yang diperlukan.</p>
+<p style="margin:8px 0;line-height:1.72">SETUJU !</p>
+<p style="margin:8px 0;line-height:1.72">SIAP !</p>
+<p style="margin:8px 0;line-height:1.72">OKE !</p>
+<p style="margin:8px 0;line-height:1.72">BISMILLAH</p>
+<p style="margin:8px 0;line-height:1.72">Informasi &amp; Bantuan</p>
+<p style="margin:8px 0;line-height:1.72">Jika Anda memerlukan informasi lebih lanjut atau pendampingan, silakan hubungi:</p>
+<p style="margin:8px 0;line-height:1.72">WhatsApp: +62 821-1999-1197</p>
+<p style="margin:8px 0;line-height:1.72">Layanan VCT/IMS: Puskesmas atau RSUD terdekat (gratis &amp; rahasia)</p>
+<p style="margin:8px 0;line-height:1.72">🌱 Terima kasih. Datang hari ini adalah langkah paling berani yang bisa Anda lakukan  dan itu luar biasa. 🌿</p>
+<h3 style="margin:22px 0 8px;color:#153f84;font-size:1.05rem">Daftar Referensi</h3>
+<p style="margin:8px 0;line-height:1.72">Stamm, L. V. (2015). Syphilis: antibiotic treatment and resistance. Epidemiology and Infection, 143(8), 1567–1574. https://doi.org/10.1017/S0950268814002830</p>
+<p style="margin:8px 0;line-height:1.72">Xiong, S., Liu, Z., Zhang, X., Huang, S., Ding, X., Zhou, J., Yao, J., Li, W., Liu, S., &amp; Zhao, F. (2023). Resurgence of syphilis: focusing on emerging clinical strategies and preclinical models. Journal of Translational Medicine, 21, 917. https://doi.org/10.1186/s12967-023-04685-4</p>
+<p style="margin:8px 0;line-height:1.72">Wojas-Pelc, A., Pastuszczak, M., Serwin, A. B., Rudnicka, I., Majewski, S., Czajkowski, R., Flisiak, I., Placek, W., Maj, J., Maleszka, R., &amp; Rudnicka, L. (2018). Syphilis: diagnostic and therapeutic recommendations of the Polish Dermatological Society. Part 1: early and late syphilis. Dermatology Review/Przegląd Dermatologiczny, 105(5), 563–581. https://doi.org/10.5114/dr.2018.79169</p>
+<p style="margin:8px 0;line-height:1.72">Whiting, C., Schwartzman, G., &amp; Khachemoune, A. (2023). Syphilis in dermatology: recognition and management. American Journal of Clinical Dermatology, 24(2), 287–297. https://doi.org/10.1007/s40257-022-00755-3</p>
+<p style="margin:8px 0;line-height:1.72">SAKTI Interaktif — Sifilis &amp; Infeksi Menular Seksual</p>
+</div>
+</details>
+<!-- SOURCE_ALIGNMENT_END -->
+</article>
+<article class="panel" style="margin-top:16px">
+<h2>Daftar Referensi</h2>
+<ol>
+<li>Stamm, L. V. (2015). Syphilis: antibiotic treatment and resistance. Epidemiology and Infection, 143(8), 1567–1574. https://doi.org/10.1017/S0950268814002830</li><li>Xiong, S., Liu, Z., Zhang, X., Huang, S., Ding, X., Zhou, J., Yao, J., Li, W., Liu, S., &amp; Zhao, F. (2023). Resurgence of syphilis: focusing on emerging clinical strategies and preclinical models. Journal of Translational Medicine, 21, 917. https://doi.org/10.1186/s12967-023-04685-4</li><li>Wojas-Pelc, A., Pastuszczak, M., Serwin, A. B., Rudnicka, I., Majewski, S., Czajkowski, R., Flisiak, I., Placek, W., Maj, J., Maleszka, R., &amp; Rudnicka, L. (2018). Syphilis: diagnostic and therapeutic recommendations of the Polish Dermatological Society. Part 1: early and late syphilis. Dermatology Review/PrzeglÄ…d Dermatologiczny, 105(5), 563–581. https://doi.org/10.5114/dr.2018.79169</li><li>Whiting, C., Schwartzman, G., &amp; Khachemoune, A. (2023). Syphilis in dermatology: recognition and management. American Journal of Clinical Dermatology, 24(2), 287–297. https://doi.org/10.1007/s40257-022-00755-3</li>
+</ol>
+</article>
+</section>
+</main>
+<footer class="footer">SAKTI Interaktif — Sifilis &amp; Infeksi Menular Seksual · Sastra · Naskah Drama · Sadari · Aktif · Kritis · Terbuka · Imersif</footer>
+</div>
+<script>
+const portraits={"nadia": "sifilis_assets/Tokoh%20Nadia.png", "reno": "sifilis_assets/Tokoh%20Reno.png", "ina": "sifilis_assets/Tokoh%20Ina.png"};
+const scenes=[{"id": "sadar", "stage": "S — Sadari", "title": "Kenali Sejak Awal", "caption": "Ruang periksa klinik dermatologi. Gejala yang dianggap sepele mulai dibaca sebagai tanda penting.", "mood": "Canggung, hati-hati, dan membutuhkan rasa aman.", "dialogues": [["nadia", "Selamat pagi. Saya dr. Nadia. Pak Reno? Silakan duduk. Keluhannya apa?"], ["reno", "Hmmm... Begini Dok, di telapak tangan dan kaki saya ada ruam. Saya kira hanya alergi biasa, tapi anehnya sudah berlangsung tiga minggu."], ["nadia", "Baik. Apa ada keluhan lain, Pak?"], ["reno", "Iya Dok, kadang saya merasa demam. Beberapa waktu lalu ada luka kecil, tetapi sudah sembuh sendiri. Kalau tidak salah sekitar dua bulan lalu."], ["nadia", "Apakah lukanya nyeri?"], ["reno", "Tidak sama sekali, Dok. Makanya saya anggap sepele."], ["nadia", "Di mana letaknya?"], ["reno", "Di... di bagian kemaluan saya, Dok."]], "takeaway": "Luka tanpa nyeri yang sembuh sendiri lalu diikuti ruam di telapak tangan dan kaki merupakan pola yang perlu diperiksa, bukan disembunyikan."}, {"id": "aktif", "stage": "A — Aktif", "title": "Dugaan Diagnosis dan Pemeriksaan Pasangan", "caption": "dr. Nadia membaca pola gejala, lalu menjelaskan perlunya tes darah dan pemeriksaan pasangan.", "mood": "Jujur, tenang, dan tidak menghakimi.", "dialogues": [["nadia", "Pak Reno, dari ciri-ciri yang Bapak sampaikan, luka tanpa nyeri yang sembuh sendiri lalu muncul ruam di telapak tangan dan kaki adalah pola yang khas pada sifilis. Kita perlu tes darah untuk memastikan."], ["reno", "Sifilis? Saya bukan... maksud saya, saya tidak..."], ["nadia", "Pak Reno, sifilis bisa menyerang siapa saja. Saya tidak menyalahkan Bapak. Yang penting sekarang diagnosis yang tepat agar bisa segera ditangani."], ["ina", "Maaf, Dok. Saya Ina, istri Pak Reno. Boleh saya masuk?"], ["reno", "Ina? Kamu ikut?"], ["ina", "Ayah bilang ini periksa biasa. Tapi sudah lama sekali, saya khawatir."], ["nadia", "Justru bagus Ibu ada di sini. Sifilis adalah infeksi bakteri yang ditularkan melalui kontak seksual. Gejalanya sering tampak ringan lalu hilang sendiri."], ["ina", "Artinya... apakah saya juga bisa tertular, Dok?"], ["nadia", "Ibu juga perlu diperiksa. Jika Bapak positif, maka Ibu wajib dites."]], "takeaway": "Sifilis perlu dipastikan melalui pemeriksaan darah. Pasangan perlu diperiksa bersama agar rantai penularan bisa diputus."}, {"id": "kritis", "stage": "K — Kritis", "title": "Keheningan dan Kabar Baik Medis", "caption": "Pasangan mulai memahami risiko, tetapi dokter menegaskan bahwa sifilis bisa disembuhkan bila pengobatan tidak ditunda.", "mood": "Berat, reflektif, tetapi tetap penuh harapan.", "dialogues": [["ina", "Ayah... kamu tahu sejak kapan?"], ["reno", "Aku tidak tahu, Bu. Sungguh. Aku benar-benar tidak tahu ini bisa sepenting ini."], ["nadia", "Bu Ina, Pak Reno. Jika memang terkonfirmasi, sifilis bisa disembuhkan. Saat ini Penicillin masih sangat efektif. Yang paling penting adalah tidak menunda pengobatan."], ["ina", "Kalau sudah terlambat bagaimana, Dok? Apakah suami saya sudah terlambat?"], ["nadia", "Jika tidak diobati bertahun-tahun, sifilis bisa menyerang jantung dan sistem saraf. Tapi Pak Reno datang di waktu yang masih tergolong awal. Masih sangat bisa ditangani."], ["reno", "Maafkan saya, Bu."]], "takeaway": "Kabar medis yang penting ialah sifilis dapat disembuhkan, terutama bila pemeriksaan dan pengobatan dilakukan tanpa menunda."}, {"id": "terbuka", "stage": "T — Terbuka", "title": "Tes, Pelaporan, dan Kerahasiaan", "caption": "Keterbukaan dibangun melalui informasi bahwa pemeriksaan dan pelaporan bertujuan melindungi, bukan menghukum.", "mood": "Menegangkan, tetapi menenangkan.", "dialogues": [["nadia", "Saya akan minta kalian berdua melakukan tes darah sekarang, yaitu RPR dan TPHA. Keduanya penting untuk memastikan diagnosis."], ["reno", "Dok... apakah kami harus melapor? Kalau iya, ini harus dilaporkan ke mana-mana?"], ["nadia", "Ada prosedur pelaporan ke dinas kesehatan, Pak. Tapi tenang saja, ini bersifat rahasia. Tujuannya bukan menghukum, melainkan memutus rantai penularan."], ["ina", "Baik, Dok. Jadi kami harus menjalani pemeriksaan bersama?"], ["nadia", "Betul, Bu. Pemeriksaan dan pengobatan bersama membantu mencegah penularan ulang."]], "takeaway": "Pelaporan kesehatan bersifat rahasia. Tujuannya adalah perlindungan, pelacakan, dan pemutusan rantai penularan."}, {"id": "imersif", "stage": "I — Imersif", "title": "Langkah Berani Hari Ini", "caption": "Akhir drama menegaskan bahwa datang memeriksakan diri adalah langkah berani, bukan aib.", "mood": "Hangat, lega, dan menguatkan.", "dialogues": [["nadia", "Bapak dan Ibu, saya tahu ini berat. Tapi kalian datang saja itu sudah sesuatu yang positif. Itu langkah paling berani dan paling benar hari ini."], ["ina", "Baik, Dok. Terima kasih banyak. Ayo, Pak."], ["reno", "Terima kasih, Dok. Saya akan mengikuti pemeriksaannya."], ["nadia", "InsyaAllah Pak Reno bisa disembuhkan, Bu Ina. Kita jalani langkahnya satu per satu."]], "takeaway": "Akhir drama menegaskan keberanian, pendampingan pasangan, dan harapan kesembuhan melalui langkah medis yang benar."}];
+const names={nadia:'dr. Nadia',reno:'Pak Reno',ina:'Ibu Ina'};
+const desc={nadia:'Dokter yang tenang, empatik, dan tidak menghakimi.',reno:'Pasien yang canggung, khawatir, tetapi mulai berani memeriksakan diri.',ina:'Istri yang cemas, peduli, dan berjalan bersama dalam proses pemeriksaan.'};
+let sceneIndex=0, dialogueIndex=0;
+function save(k,v){localStorage.setItem('sakti_sifilis_revisi_'+k,v)}
+function load(k){return localStorage.getItem('sakti_sifilis_revisi_'+k)||''}
+function actorHTML(who,active='',withPlate=true){return `<div class="actor ${active}" data-actor="${who}"><div class="actor-figure"><img class="actor-img" src="${portraits[who]}" alt="${names[who]}"></div>${withPlate?`<div class="nameplate">${names[who]}</div>`:''}</div>`}
+function castHTML(active){return ['nadia','reno','ina'].map(w=>actorHTML(w,w===active?'active':'dim',true)).join('')}
+function fillCasts(active='nadia'){['heroCast','dashCast','stageCast'].forEach(id=>{const el=document.getElementById(id); if(el) el.innerHTML=castHTML(active)})}
+function cardHTML(w){return `<div class="character-card">${actorHTML(w,'active',false)}<b>${names[w]}</b><span>${desc[w]}</span></div>`}
+function initCharacters(){document.getElementById('characterStrip').innerHTML=['nadia','reno','ina'].map(cardHTML).join('');document.getElementById('bigCharacters').innerHTML=['nadia','reno','ina'].map(cardHTML).join('')}
+function showNav(id){document.body.classList.toggle('not-home',id!=='beranda');document.querySelectorAll('.section').forEach(s=>s.classList.toggle('active',s.id===id));document.querySelectorAll('[data-nav]').forEach(b=>b.classList.toggle('active',b.dataset.nav===id));document.getElementById('tabs').classList.remove('open');window.scrollTo({top:0,behavior:'smooth'}); if(id==='ringkasan') buildSummary();}
+function renderAllScenes(){const stage=document.getElementById('sceneStage');if(!stage)return;stage.innerHTML=scenes.map(s=>{const mainSpeaker=s.dialogues[0][0];const dialogueHtml=s.dialogues.map(d=>'<p><b>'+names[d[0]]+':</b> '+d[1]+'</p>').join('');return '<div class="scene-block"><div class="scene-meta"><span class="badge">'+s.stage+'</span><span class="badge">'+s.title+'</span></div><div class="actor-figure"><img class="actor-img" src="'+portraits[mainSpeaker]+'" alt="'+names[mainSpeaker]+'"></div><p class="muted">'+s.caption+'</p><div class="dialogue-text">'+dialogueHtml+'</div><div class="notice"><b>Inti adegan:</b> '+s.takeaway+'</div></div>'}).join('<hr class="scene-divider"/>');fillCasts('nadia')}
+function getActions(){return Array.from(document.querySelectorAll('#actionGrid input:checked')).map(x=>'• '+x.value)}
+function persistActions(){save('actions',JSON.stringify(getActions()))}
+function buildSummary(){persistActions(); const actions=getActions(); const text=`RINGKASAN SAKTI SIFILIS & IMS
+
+Jenis teks: Sastra, Naskah Drama
+Judul drama: Ikhtiar di Ruang Periksa
+
+1. Hal paling relevan:
+${load('r1')||'-'}
+
+2. Perasaan saat membaca drama:
+${load('r2')||'-'}
+
+3. Pertanyaan untuk dokter:
+${load('r3')||'-'}
+
+4. Informasi yang menguatkan untuk tidak menunda pemeriksaan:
+${load('r4')||'-'}
+
+5. Hal yang membuat saya lebih terbuka:
+${load('r5')||'-'}
+
+6. Penghayatan akhir:
+${load('r6')||'-'}
+
+7. Langkah konkret hari ini:
+${load('r7')||'-'}
+
+8. Pesan kepada orang terdekat:
+${load('r8')||'-'}
+
+9. Rencana aksi:
+${actions.length?actions.join('\n'):'-'}
+
+Pernyataan akhir:
+Saya memahami bahwa datang memeriksakan diri adalah tanda keberanian. Sifilis dapat ditangani melalui pemeriksaan, pengobatan tuntas, pendampingan pasangan, dan layanan kesehatan yang rahasia.`; document.getElementById('summaryBox').textContent=text; return text;}
+
+function updateHomeTrack(){
+  const boxes=Array.from(document.querySelectorAll('[data-home-track]'));
+  const done=boxes.filter(b=>b.checked).length;
+  const ring=document.querySelector('.ring-box');
+  if(ring){
+    ring.querySelector('strong').textContent=done+'/'+boxes.length;
+    const deg=boxes.length?Math.round(done/boxes.length*360):0;
+    ring.style.background=`conic-gradient(#21b765 ${deg}deg,#eaf3f0 0deg)`;
+  }
+  save('homeTrack',JSON.stringify(boxes.map(b=>b.checked)));
+}
+
+document.addEventListener('DOMContentLoaded',()=>{const activeSection=document.querySelector('.section.active');document.body.classList.toggle('not-home',!!activeSection&&activeSection.id!=='beranda');initCharacters();fillCasts('nadia');renderAllScenes();document.querySelectorAll('[data-nav]').forEach(b=>b.addEventListener('click',()=>showNav(b.dataset.nav)));document.getElementById('menuBtn').onclick=()=>document.getElementById('tabs').classList.toggle('open');document.getElementById('darkBtn').onclick=()=>{document.body.classList.toggle('dark');localStorage.setItem('sakti_sifilis_revisi_dark',document.body.classList.contains('dark')?'1':'0')}; if(localStorage.getItem('sakti_sifilis_revisi_dark')==='1')document.body.classList.add('dark');document.getElementById('readBtn').onclick=()=>{document.body.classList.toggle('reading');localStorage.setItem('sakti_sifilis_revisi_read',document.body.classList.contains('reading')?'1':'0')}; if(localStorage.getItem('sakti_sifilis_revisi_read')==='1')document.body.classList.add('reading');document.querySelectorAll('textarea[data-save]').forEach(t=>{t.value=load(t.dataset.save);t.addEventListener('input',()=>save(t.dataset.save,t.value))});document.querySelectorAll('.choice-row').forEach(row=>{const key=row.dataset.choice; const saved=load(key); row.querySelectorAll('.choice').forEach(btn=>{if(btn.textContent.trim()===saved)btn.classList.add('selected');btn.onclick=()=>{row.querySelectorAll('.choice').forEach(b=>b.classList.remove('selected'));btn.classList.add('selected');save(key,btn.textContent.trim())}})});const savedActions=JSON.parse(load('actions')||'[]');document.querySelectorAll('#actionGrid input').forEach(input=>{input.checked=savedActions.some(v=>v.replace(/^• /,'')===input.value);input.addEventListener('change',persistActions)});document.getElementById('makeSummary').onclick=buildSummary;document.getElementById('copySummary').onclick=async()=>{const t=buildSummary();try{await navigator.clipboard.writeText(t);alert('Ringkasan berhasil disalin.')}catch(e){alert('Silakan salin manual.')}};document.getElementById('downloadSummary').onclick=()=>{const t=buildSummary();const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/plain;charset=utf-8'}));a.download='Ringkasan_SAKTI_Sifilis_IMS.txt';a.click();URL.revokeObjectURL(a.href)};});
+
+/* === FIX FINAL: Pelacak Pemeriksaan Beranda === */
+(function(){
+  function storageSet(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+  function storageGet(k){try{return localStorage.getItem(k)||''}catch(e){return ''}}
+  function refreshHomeTracker(){
+    const boxes = Array.from(document.querySelectorAll('input[data-home-track]'));
+    const total = boxes.length || 4;
+    const done = boxes.filter(b => b.checked).length;
+    const count = document.getElementById('homeTrackerCount') || document.querySelector('.ring-box strong');
+    const ring = document.getElementById('homeTrackerRing') || document.querySelector('.ring-box');
+    if(count){ count.textContent = done + '/' + total; }
+    if(ring){
+      const deg = total ? Math.round((done / total) * 360) : 0;
+      ring.style.background = 'conic-gradient(#21b765 ' + deg + 'deg, #eaf3f0 0deg)';
+      ring.setAttribute('aria-label', 'Pelacak pemeriksaan ' + done + ' dari ' + total + ' langkah');
+    }
+    storageSet('sakti_sifilis_home_tracker_fixed', JSON.stringify(boxes.map(b => b.checked)));
+  }
+  function initHomeTracker(){
+    const boxes = Array.from(document.querySelectorAll('input[data-home-track]'));
+    if(!boxes.length) return;
+    let saved = [];
+    try{ saved = JSON.parse(storageGet('sakti_sifilis_home_tracker_fixed') || '[]'); }catch(e){ saved = []; }
+    boxes.forEach((box, index) => {
+      if(typeof saved[index] === 'boolean') box.checked = saved[index];
+      box.removeEventListener('change', refreshHomeTracker);
+      box.addEventListener('change', refreshHomeTracker);
+    });
+    refreshHomeTracker();
+  }
+  document.addEventListener('DOMContentLoaded', initHomeTracker);
+  window.addEventListener('load', initHomeTracker);
+  window.refreshHomeTracker = refreshHomeTracker;
+})();
+
+</script>
+<!-- Audit fixed: homepage contrast, dark mode consistency, navigation targets, JS syntax, mobile responsiveness. -->
+<!-- Hero beranda otomatis disembunyikan pada semua tahapan selain Beranda, mengikuti pola aplikasi TBC. -->
+<script src="sakti_assets/premium.js"></script>
+</body>
+</html>

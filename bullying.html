@@ -1,0 +1,2499 @@
+<!DOCTYPE html>
+
+<html lang="id">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SAKTI Bullying &amp; Depresi Remaja · Sastra Drama</title>
+<meta content="Aplikasi SAKTI Bullying dan Depresi Remaja berbasis naskah drama dengan dashboard premium, tokoh animasi, slide adegan, cek aman, peta dukungan, catatan emosi, dan edukasi stop bullying." name="description"/>
+<style>
+:root{
+  --navy:#061536; --navy2:#0b1f4a; --purple:#6732c9; --purple2:#8b5cf6; --pink:#e84f91; --rose:#f05272; --green:#25a55f; --teal:#12998f; --blue:#1f75d6; --orange:#f7a22a; --ink:#0c1737; --muted:#667085; --line:#e8ecf5; --shadow:0 20px 55px rgba(9,25,58,.12); --shadow2:0 10px 28px rgba(9,25,58,.10); --font:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+}
+*{box-sizing:border-box} html{scroll-behavior:smooth} body{margin:0;font-family:var(--font);color:var(--ink);background:linear-gradient(180deg,#eef5ff 0%,#ffffff 52%,#f6f8ff 100%);min-height:100vh;overflow-x:hidden} button,input,textarea{font-family:inherit} button{cursor:pointer}
+.app{max-width:1180px;margin:0 auto;background:#fff;border-radius:0 0 34px 34px;box-shadow:0 30px 80px rgba(6,21,54,.14);overflow:hidden;position:relative;min-height:100vh}
+.top{background:linear-gradient(135deg,var(--navy),#071b45 70%,#0b1c48);color:#fff;border-radius:0 0 42px 42px;padding:18px 30px;display:flex;align-items:center;justify-content:space-between;gap:18px;position:sticky;top:0;z-index:80;box-shadow:0 18px 40px rgba(6,21,54,.25)}
+.brand{display:flex;align-items:center;gap:14px;min-width:282px} .brand-mark{width:88px;height:70px;flex:0 0 88px;display:flex;align-items:center;justify-content:center;overflow:visible} .brand-mark img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 4px 8px rgba(0,0,0,.24)) drop-shadow(0 0 3px rgba(255,255,255,.58))}
+.brand-title b{display:block;font-size:1.95rem;letter-spacing:.05em;color:#f6a53b;font-family:Georgia,serif;line-height:1;text-shadow:0 2px 8px rgba(0,0,0,.22)} .brand-title span{display:block;font-size:.86rem;color:#fff;font-weight:800;line-height:1.24;margin-top:3px;text-shadow:0 2px 6px rgba(0,0,0,.28)}
+.topic{display:flex;align-items:center;gap:14px;flex:1;justify-content:flex-start} .topic .pill{background:linear-gradient(135deg,#9158ff,#5a32bf);padding:9px 26px;border-radius:999px;font-size:1.35rem;font-weight:900;box-shadow:inset 0 1px 0 rgba(255,255,255,.25)} .topic .txt b{font-size:1.25rem;font-weight:850} .topic .txt span{display:block;font-size:1rem;color:#f2f4ff;margin-top:3px}
+.top-actions{display:flex;align-items:center;gap:12px} .icon-btn,.mode-btn{border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.06);color:#fff;border-radius:999px;min-height:52px;padding:0 18px;font-weight:850;display:flex;align-items:center;gap:10px;backdrop-filter:blur(10px)} .icon-btn{width:54px;justify-content:center;padding:0;font-size:1.3rem} .menu-btn{display:none}
+.hero{position:relative;min-height:405px;background:linear-gradient(90deg,#fff4fb 0%,#fff1f8 42%,#e9f1ff 100%);overflow:hidden} .hero::after{content:"";position:absolute;right:0;top:0;bottom:0;width:66%;background:url("bullying_assets/Tokoh%20Reza.png") center right/cover no-repeat;z-index:0} .hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(255,246,252,.98) 0%,rgba(255,246,252,.85) 36%,rgba(255,246,252,.12) 62%,rgba(255,255,255,0) 100%);z-index:1}
+.hero-content{position:relative;z-index:2;padding:52px 56px;max-width:620px} .hero h1{font-size:clamp(2.5rem,5.2vw,4.15rem);line-height:1.08;margin:0 0 22px;font-weight:1000;letter-spacing:-.04em;color:#111c3d;text-shadow:0 2px 0 rgba(255,255,255,.6)} .hero p{font-size:1.22rem;line-height:1.62;margin:0 0 28px;color:#102044;max-width:520px}
+.primary-start{border:none;border-radius:18px;background:linear-gradient(135deg,#7c48e8,#4f2eb8);color:#fff;padding:17px 26px;font-size:1.08rem;font-weight:900;box-shadow:0 14px 28px rgba(103,50,201,.32);display:inline-flex;align-items:center;gap:12px} .play{width:28px;height:28px;border-radius:50%;background:#fff;color:#6732c9;display:grid;place-items:center;font-weight:1000}
+.note-pin{position:absolute;right:34px;top:28px;z-index:3;background:#fff1b8;border-radius:8px;box-shadow:0 18px 28px rgba(6,21,54,.18);padding:20px 22px;max-width:240px;transform:rotate(4deg);font-family:Georgia,serif;font-size:1.02rem;line-height:1.45;text-align:center} .note-pin::before{content:"";position:absolute;right:28px;top:-18px;width:26px;height:26px;border-radius:50%;background:#5b42d6;box-shadow:0 5px 0 #31247c}
+.main-tabs{margin:-42px 18px 16px;position:relative;z-index:5;background:#fff;border:1px solid var(--line);border-radius:24px;padding:16px 12px;display:grid;grid-template-columns:repeat(9,1fr);gap:4px;box-shadow:var(--shadow)} .tab{border:none;background:#fff;color:#09183b;border-radius:18px;padding:8px 4px 10px;font-weight:850;display:flex;flex-direction:column;gap:5px;align-items:center;justify-content:center;min-height:76px;transition:.18s} .tab:hover,.tab.active{background:#f6f2ff;transform:translateY(-2px)} .tab .ico{font-size:2rem;line-height:1} .tab span{font-size:.88rem}
+.grid-dashboard{padding:0 18px 22px;display:grid;grid-template-columns:1.05fr .95fr;gap:16px} .card{background:#fff;border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow2);padding:18px;overflow:hidden;position:relative} .card-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px} .card-label{display:inline-flex;align-items:center;gap:8px;background:#f1eaff;color:#3b197c;border-radius:10px;padding:8px 14px;font-weight:1000;text-transform:uppercase;letter-spacing:.02em} .card-count{background:#f3edff;color:#3d2480;border-radius:999px;padding:7px 12px;font-weight:900}
+.character-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;text-align:center;margin-top:8px} .character img{width:100%;height:130px;object-fit:cover;object-position:center 15%;border-radius:16px;display:block} .character b{display:block;margin-top:8px;font-size:1rem} .character span{font-size:.86rem;line-height:1.3;display:block;color:#172244}
+.full-btn{width:100%;border:1px solid #ded3ff;background:#faf8ff;color:#341575;border-radius:14px;padding:12px 14px;font-weight:900;margin-top:14px;display:flex;justify-content:center;gap:10px;align-items:center}
+.scene-preview{display:grid;grid-template-columns:1.3fr .75fr;gap:16px;align-items:center} .scene-preview img{width:100%;height:250px;object-fit:contain;object-position:center center;background:linear-gradient(180deg,#f8fbff,#ffffff);padding:6px;border-radius:16px;display:block;box-shadow:0 12px 24px rgba(6,21,54,.16)} .scene-copy b{font-size:1.15rem;color:#2d197b} .scene-copy h3{margin:8px 0 8px;color:#0a1840;font-size:1.35rem} .scene-copy p{line-height:1.55;color:#29324f}
+.scene-controls{display:flex;align-items:center;justify-content:space-between;margin-top:12px;gap:12px} .round{width:42px;height:42px;border-radius:50%;border:none;background:#f1edff;color:#3e1d87;font-size:1.2rem;font-weight:900} .dots{display:flex;gap:8px} .dot{width:10px;height:10px;border-radius:50%;background:#d7d5df} .dot.active{background:#5f3bc6}
+.feature-grid{padding:0 18px 18px;display:grid;grid-template-columns:repeat(4,1fr);gap:16px} .feature-card{background:#fff;border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow2);padding:18px;min-height:278px} .feature-title{display:flex;gap:12px;align-items:center;border-radius:18px;padding:12px;margin-bottom:16px;font-weight:1000;text-transform:uppercase;line-height:1.25} .feature-title .circle{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:1.25rem}
+.green-head{background:#e9faee;color:#087334} .green-head .circle{background:#2dbd60} .orange-head{background:#fff4d8;color:#9a5700} .orange-head .circle{background:#f6a11a} .red-head{background:#ffebee;color:#b31425} .red-head .circle{background:#e64052} .blue-head{background:#eaf3ff;color:#0f52a7} .blue-head .circle{background:#1f75d6}
+.mood-scale{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:16px} .mood{border:none;border-radius:16px;background:#f7f2ff;color:#3d2480;padding:12px 2px;font-size:1.4rem;font-weight:1000} .mood.selected{background:linear-gradient(135deg,#6732c9,#8b5cf6);color:#fff} .meter{width:130px;height:130px;border-radius:50%;margin:16px auto 10px;display:grid;place-items:center;background:conic-gradient(#6732c9 0deg,#eef0f4 0deg);font-size:1.5rem;font-weight:1000;color:#0f2246;text-align:center} .meter small{display:block;font-size:.8rem;color:#667085}
+.support-row,.trigger-row,.stigma-row{background:#f8fbff;border:1px solid #dfecff;border-radius:13px;padding:10px;margin-bottom:8px;display:flex;gap:10px;align-items:flex-start;font-size:.93rem;line-height:1.45} .trigger-row input,.commit-list input,.action input{accent-color:#6732c9} .stigma-row{background:#f5f9ff} .mini-input{width:100%;border:1px solid #e3e8f4;border-radius:14px;padding:12px;margin-top:8px}
+.lower-grid{padding:0 18px 90px;display:grid;grid-template-columns:1fr 1.12fr;gap:16px} .support-img{width:100%;max-height:170px;object-fit:cover;border-radius:16px;margin-top:5px} .commit-list{display:grid;gap:9px;margin-top:8px} .commit-list label{display:flex;gap:10px;align-items:center;color:#16223e} .signature{position:absolute;right:22px;bottom:18px;width:160px;border:1px solid var(--line);border-radius:16px;padding:14px;background:#fff;text-align:center;color:#667085} .signature b{display:block;font-family:cursive;font-size:2rem;color:#6732c9;margin:8px 0}
+.section{display:none;padding:24px 18px 96px;animation:fade .25s ease} .section.active{display:block} @keyframes fade{from{opacity:.25;transform:translateY(8px)}to{opacity:1;transform:none}} .panel{background:#fff;border:1px solid var(--line);border-radius:26px;box-shadow:var(--shadow2);padding:24px;margin-bottom:16px} .panel h2{font-size:2rem;margin:0 0 12px;color:#102044}
+.banner{display:flex;justify-content:space-between;align-items:center;gap:12px;background:#f5f8ff;border:1px solid var(--line);border-radius:20px;padding:13px 15px;margin-bottom:18px} .badge{width:46px;height:46px;border-radius:15px;background:linear-gradient(135deg,#6732c9,#8b5cf6);color:#fff;display:grid;place-items:center;font-weight:1000} .bleft{display:flex;align-items:center;gap:12px} .chip{background:#f3edff;color:#3d2480;border-radius:999px;padding:7px 12px;font-weight:900}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px} .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px} .box,.story,.reflect{background:#fbfcff;border:1px solid var(--line);border-radius:20px;padding:16px;line-height:1.72} .amber{background:#fffaf0} .mint{background:#f1fff8} .blue{background:#eff6ff} .story{border-left:6px solid #6732c9;background:#fffdf8;margin-top:16px} .title{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
+.choices{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px} .choice{border:1px solid #ddd4ff;background:#fff;border-radius:999px;padding:9px 12px;font-weight:900;color:#341575} .choice.selected{background:#6732c9;color:#fff} textarea{width:100%;min-height:130px;border:1px solid var(--line);border-radius:16px;padding:14px;font-size:1rem;line-height:1.6;resize:vertical;background:#fff} textarea:focus{outline:none;border-color:#8b5cf6;box-shadow:0 0 0 4px rgba(139,92,246,.12)}
+.actions{display:grid;grid-template-columns:repeat(2,1fr);gap:12px} .action{display:flex;gap:10px;border:1px solid var(--line);border-radius:18px;padding:12px;background:#fff;line-height:1.55} .summary{white-space:pre-wrap;background:#f8fbff;border:1px solid var(--line);border-radius:18px;padding:18px;line-height:1.7;min-height:220px} .bottom{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px} .btn{border:none;border-radius:15px;padding:13px 17px;font-weight:1000;background:#f2f5ff;color:#102044} .btn.primary{background:linear-gradient(135deg,#6732c9,#8b5cf6);color:#fff} .btn.green{background:#edfdf3;color:#087334;border:1px solid #ccecd6}
+.scene-carousel{background:#fff;border:1px solid var(--line);border-radius:24px;padding:16px;box-shadow:var(--shadow2)} .scene-stage{min-height:410px} .scene-top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap;margin-bottom:14px} .scene-title{font-size:1.45rem;font-weight:1000;color:#341575} .scene-sub{margin-top:4px;color:#667085;font-weight:800} .scene-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px} .scene-cast{display:grid;grid-template-columns:1fr 1fr;gap:12px} .scene-cast img{width:100%;height:220px;object-fit:cover;border-radius:16px} .scene-text{background:#fffdf8;border-left:6px solid #6732c9;border-radius:20px;padding:16px;line-height:1.75} .scene-note{background:#f2fff7;border:1px dashed #bfe6cc;border-radius:16px;padding:12px;margin-top:12px} .scene-nav{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:14px} .scene-progress{height:10px;border-radius:999px;background:#ece9f4;flex:1;overflow:hidden} .scene-progress span{height:100%;display:block;background:linear-gradient(90deg,#6732c9,#2dbd60)} .scene-dots{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap} .scene-dot{width:11px;height:11px;border-radius:50%;border:none;background:#d9d4e8} .scene-dot.active{background:#6732c9} .scene-chip{border:2px solid #ded3ff;border-radius:999px;padding:8px 14px;background:#fff;color:#341575;font-weight:900}.scene-chip.active{background:linear-gradient(135deg,#6732c9,#8b5cf6);color:#fff;border-color:transparent}
+.safe-card{border:1px solid #ffcdd6;background:#fff7f8;border-radius:18px;padding:14px;margin:10px 0} .safe-card label{display:flex;gap:10px;margin:8px 0;align-items:flex-start} .safe-card input{margin-top:6px;accent-color:#e64052} .result-box{border-radius:18px;padding:14px;margin-top:12px;background:#f8fbff;border:1px solid #dfecff;white-space:pre-wrap} .result-box.urgent{background:#fff1f3;border-color:#ef94a4;color:#8a1430} .result-box.safe{background:#f1fff8;border-color:#b8e6c8;color:#0b6b3a}
+.mobile-bottom{position:fixed;left:50%;transform:translateX(-50%);bottom:16px;width:min(980px,calc(100% - 34px));background:rgba(255,255,255,.96);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:30px;padding:9px;display:grid;grid-template-columns:repeat(5,1fr);gap:6px;box-shadow:0 24px 55px rgba(9,25,58,.18);z-index:100} .mobile-bottom button{border:none;border-radius:20px;background:#fff;color:#30384b;min-height:58px;font-weight:900;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px} .mobile-bottom button.active{background:#f4edff;color:#6732c9} .mobile-bottom .center{background:linear-gradient(135deg,#6732c9,#8b5cf6);color:#fff;transform:translateY(-12px);border-radius:50%;width:74px;height:74px;margin:auto;box-shadow:0 18px 28px rgba(103,50,201,.32)}
+/* Dark Mode */
+body.dark{--ink:#f8fbff;--muted:#d5def0;--line:rgba(255,255,255,.18);background:#071126;color:#f8fbff} body.dark .app,body.dark .card,body.dark .panel,body.dark .feature-card,body.dark .box,body.dark .story,body.dark .reflect,body.dark .scene-carousel,body.dark .scene-stage,body.dark .scene-text,body.dark .summary,body.dark .mobile-bottom,body.dark .main-tabs{background:#111c35!important;color:#f8fbff!important;border-color:rgba(255,255,255,.18)!important} body.dark .feature-card *,body.dark .card *,body.dark .panel *,body.dark .box *,body.dark .story *,body.dark .reflect *,body.dark .scene-text *,body.dark .summary *,body.dark .commit-list *{color:#f8fbff!important} body.dark .hero{background:linear-gradient(90deg,#101b34,#1a2544)!important} body.dark .hero::before{background:linear-gradient(90deg,rgba(13,25,54,.94) 0%,rgba(13,25,54,.72) 48%,rgba(13,25,54,.12) 100%)!important} body.dark .hero h1,body.dark .hero p{color:#f8fbff!important;text-shadow:none} body.dark .tab,body.dark .mobile-bottom button,body.dark .btn:not(.primary),body.dark textarea,body.dark .support-row,body.dark .trigger-row,body.dark .stigma-row,body.dark .safe-card{background:#172642!important;color:#f8fbff!important;border-color:rgba(255,255,255,.20)!important} body.dark .tab.active,body.dark .mobile-bottom button.active,body.dark .chip,body.dark .card-label,body.dark .card-count{background:#2b2160!important;color:#fff!important} body.dark .feature-title{color:#fff!important;border:1px solid rgba(255,255,255,.14)} body.dark .green-head{background:linear-gradient(135deg,#087334,#16a34a)!important} body.dark .orange-head{background:linear-gradient(135deg,#9a5700,#f59e0b)!important} body.dark .red-head{background:linear-gradient(135deg,#9f1239,#ef4444)!important} body.dark .blue-head{background:linear-gradient(135deg,#0f52a7,#2563eb)!important} body.dark .meter{color:#f8fbff!important;background:conic-gradient(#8b5cf6 0deg,#24324c 0deg)} body.dark .meter small{color:#d5def0!important} body.dark .signature{background:#fff!important;color:#273043!important} body.dark .signature *{color:#273043!important} body.dark .signature b{color:#6732c9!important} body.dark .banner{background:#172642!important;color:#f8fbff!important;border-color:rgba(255,255,255,.18)!important} body.dark .banner *{color:#f8fbff!important} body.dark .note-pin{background:#fff1b8!important;color:#18213b!important}
+@media(max-width:950px){.top{border-radius:0 0 30px 30px;align-items:flex-start}.topic{display:none}.top-actions .mode-btn{display:none}.menu-btn{display:flex}.main-tabs{grid-template-columns:repeat(3,1fr);margin-top:12px}.grid-dashboard,.lower-grid,.scene-grid,.grid2{grid-template-columns:1fr}.feature-grid{grid-template-columns:repeat(2,1fr)}.hero{min-height:500px}.hero::after{width:100%;opacity:.58}.hero::before{background:linear-gradient(180deg,rgba(255,246,252,.96) 0%,rgba(255,246,252,.78) 50%,rgba(255,246,252,.12) 100%)}.hero-content{padding:44px 28px;max-width:none}.note-pin{display:none}}
+@media(max-width:640px){.app{border-radius:0}.top{padding:14px 16px}.brand-mark{width:70px;height:56px;flex-basis:70px}.brand-title b{font-size:1.35rem}.brand-title span{font-size:.74rem}.hero h1{font-size:2.45rem}.hero p{font-size:1.06rem}.main-tabs{display:none}.main-tabs.open{display:grid;grid-template-columns:repeat(2,1fr);margin:12px}.feature-grid,.character-strip,.scene-cast,.grid3,.actions{grid-template-columns:1fr}.feature-card{min-height:auto}.signature{position:static;margin-top:16px;width:100%}.section{padding-left:12px;padding-right:12px}.panel{padding:18px}.mobile-bottom{width:calc(100% - 18px);bottom:8px;border-radius:24px}.mobile-bottom button{font-size:.68rem}}
+
+/* ===== HERO IMAGE COMPOSITION FIX ===== */
+.hero{
+  min-height:430px !important;
+  background:
+    radial-gradient(320px 180px at 86% 18%, rgba(103,50,201,.10), transparent 70%),
+    linear-gradient(90deg,#fff4fb 0%,#fff1f8 42%,#e9f1ff 100%) !important;
+}
+.hero::after{
+  width:62% !important;
+  right:0 !important;
+  top:0 !important;
+  bottom:0 !important;
+  background-size:contain !important;
+  background-repeat:no-repeat !important;
+  background-position:right center !important;
+  opacity:1 !important;
+}
+.hero::before{
+  background:
+    linear-gradient(90deg,
+      rgba(255,246,252,.98) 0%,
+      rgba(255,246,252,.92) 34%,
+      rgba(255,246,252,.46) 54%,
+      rgba(255,255,255,.10) 72%,
+      rgba(255,255,255,0) 100%) !important;
+}
+.hero-content{
+  max-width:560px !important;
+}
+@media(max-width:950px){
+  .hero{
+    min-height:620px !important;
+    display:flex;
+    align-items:flex-start;
+  }
+  .hero::after{
+    width:100% !important;
+    height:52% !important;
+    top:auto !important;
+    bottom:0 !important;
+    background-size:contain !important;
+    background-position:center bottom !important;
+    opacity:.96 !important;
+  }
+  .hero::before{
+    background:
+      linear-gradient(180deg,
+        rgba(255,246,252,.98) 0%,
+        rgba(255,246,252,.94) 44%,
+        rgba(255,246,252,.60) 67%,
+        rgba(255,255,255,.10) 100%) !important;
+  }
+  .hero-content{
+    max-width:100% !important;
+    padding-bottom:250px !important;
+  }
+}
+@media(max-width:640px){
+  .hero{
+    min-height:660px !important;
+  }
+  .hero::after{
+    height:48% !important;
+    background-size:contain !important;
+    background-position:center bottom !important;
+  }
+  .hero-content{
+    padding:38px 24px 300px !important;
+  }
+  .hero h1{
+    font-size:2.35rem !important;
+  }
+}
+body.dark .hero::before{
+  background:
+    linear-gradient(90deg,
+      rgba(13,25,54,.96) 0%,
+      rgba(13,25,54,.88) 36%,
+      rgba(13,25,54,.46) 58%,
+      rgba(13,25,54,.10) 78%,
+      rgba(13,25,54,0) 100%) !important;
+}
+@media(max-width:950px){
+  body.dark .hero::before{
+    background:
+      linear-gradient(180deg,
+        rgba(13,25,54,.96) 0%,
+        rgba(13,25,54,.90) 46%,
+        rgba(13,25,54,.56) 70%,
+        rgba(13,25,54,.10) 100%) !important;
+  }
+}
+
+
+/* ===== FINAL IMAGE NO-CROP FIX FOR BULLYING APP ===== */
+.note-pin{
+  display:none !important;
+}
+.hero{
+  min-height:440px !important;
+  background:
+    radial-gradient(300px 180px at 88% 20%, rgba(103,50,201,.08), transparent 70%),
+    linear-gradient(90deg,#fff4fb 0%,#fff1f8 45%,#edf3ff 100%) !important;
+}
+.hero::after{
+  width:58% !important;
+  right:0 !important;
+  top:14px !important;
+  bottom:10px !important;
+  background-size:contain !important;
+  background-repeat:no-repeat !important;
+  background-position:center right !important;
+  opacity:1 !important;
+}
+.hero::before{
+  background:
+    linear-gradient(90deg,
+      rgba(255,246,252,.99) 0%,
+      rgba(255,246,252,.94) 35%,
+      rgba(255,246,252,.56) 55%,
+      rgba(255,255,255,.16) 76%,
+      rgba(255,255,255,0) 100%) !important;
+}
+.hero-content{
+  max-width:565px !important;
+}
+.character img,
+.character-card img,
+.scene-preview img,
+.scene-cast img,
+.support-img{
+  object-fit:contain !important;
+  object-position:center center !important;
+  background:linear-gradient(180deg,#f8fbff,#ffffff) !important;
+}
+.character img{
+  height:150px !important;
+  padding:4px;
+}
+.character.card img{
+  height:260px !important;
+}
+.scene-preview img{
+  height:250px !important;
+  padding:6px;
+}
+.scene-cast img{
+  height:260px !important;
+  padding:6px;
+}
+.support-img{
+  max-height:210px !important;
+  height:190px !important;
+  padding:6px;
+}
+.scene-stage img{
+  object-fit:contain !important;
+  object-position:center center !important;
+  background:linear-gradient(180deg,#f8fbff,#ffffff) !important;
+  max-height:none !important;
+  height:420px !important;
+  padding:8px;
+}
+.scene-grid > div:first-child{
+  background:#fff;
+  border-radius:20px;
+}
+@media(max-width:950px){
+  .hero{
+    min-height:650px !important;
+  }
+  .hero::after{
+    width:100% !important;
+    height:45% !important;
+    top:auto !important;
+    bottom:0 !important;
+    background-size:contain !important;
+    background-position:center bottom !important;
+  }
+  .hero-content{
+    padding-bottom:300px !important;
+  }
+  .scene-stage img{
+    height:360px !important;
+  }
+}
+@media(max-width:640px){
+  .hero{
+    min-height:690px !important;
+  }
+  .hero-content{
+    padding:36px 22px 330px !important;
+  }
+  .hero::after{
+    height:43% !important;
+  }
+  .character img,
+  .character.card img{
+    height:250px !important;
+  }
+  .scene-preview img,
+  .scene-stage img{
+    height:340px !important;
+  }
+}
+body.dark .scene-stage img,
+body.dark .character img,
+body.dark .scene-preview img,
+body.dark .support-img{
+  background:#172642 !important;
+}
+body.dark .hero::before{
+  background:
+    linear-gradient(90deg,
+      rgba(13,25,54,.98) 0%,
+      rgba(13,25,54,.92) 36%,
+      rgba(13,25,54,.55) 58%,
+      rgba(13,25,54,.15) 78%,
+      rgba(13,25,54,0) 100%) !important;
+}
+@media(max-width:950px){
+  body.dark .hero::before{
+    background:
+      linear-gradient(180deg,
+        rgba(13,25,54,.98) 0%,
+        rgba(13,25,54,.94) 48%,
+        rgba(13,25,54,.56) 72%,
+        rgba(13,25,54,.12) 100%) !important;
+  }
+}
+
+
+/* ===== PREMIUM QA PATCH: DARK MODE + MOBILE + READING ===== */
+body.reading{
+  font-size:18px;
+}
+body.reading p,
+body.reading li,
+body.reading .box,
+body.reading .story,
+body.reading .reflect,
+body.reading .summary,
+body.reading .scene-text,
+body.reading .scene-copy,
+body.reading .support-row,
+body.reading .trigger-row,
+body.reading .stigma-row,
+body.reading textarea{
+  line-height:1.9 !important;
+  letter-spacing:.01em;
+}
+body.reading .hero p,
+body.reading .panel p,
+body.reading .box p,
+body.reading .story p{
+  font-size:1.06em;
+}
+body.reading .choice,
+body.reading .btn,
+body.reading .tab{
+  font-size:1em;
+}
+
+body.dark{
+  --ink:#f7fbff;
+  --muted:#d3def0;
+  --line:rgba(255,255,255,.18);
+  background:#071126;
+  color:#f7fbff;
+}
+body.dark .app{
+  background:#071126 !important;
+  box-shadow:0 28px 80px rgba(0,0,0,.35);
+}
+body.dark .top{
+  background:linear-gradient(135deg,#09162f,#12254c 72%,#14285a) !important;
+  box-shadow:0 18px 42px rgba(0,0,0,.32);
+}
+body.dark .brand-title b{
+  color:#ffb14b !important;
+}
+body.dark .brand-title span,
+body.dark .topic .txt b,
+body.dark .topic .txt span{
+  color:#ffffff !important;
+}
+body.dark .topic .pill{
+  background:linear-gradient(135deg,#9d69ff,#6e48d8) !important;
+  color:#fff !important;
+}
+body.dark .icon-btn,
+body.dark .mode-btn{
+  background:rgba(255,255,255,.08) !important;
+  color:#fff !important;
+  border-color:rgba(255,255,255,.18) !important;
+}
+body.dark .hero{
+  background:
+    radial-gradient(320px 200px at 84% 18%, rgba(133,93,255,.15), transparent 70%),
+    linear-gradient(90deg,#0d1936 0%,#101f43 44%,#132754 100%) !important;
+}
+body.dark .hero::before{
+  background:
+    linear-gradient(90deg,
+      rgba(9,22,47,.97) 0%,
+      rgba(9,22,47,.90) 34%,
+      rgba(9,22,47,.58) 56%,
+      rgba(9,22,47,.15) 78%,
+      rgba(9,22,47,0) 100%) !important;
+}
+body.dark .hero h1,
+body.dark .hero p{
+  color:#f7fbff !important;
+  text-shadow:none !important;
+}
+body.dark .primary-start{
+  background:linear-gradient(135deg,#8c60ff,#5b35cf) !important;
+  color:#fff !important;
+}
+body.dark .play{
+  background:#fff !important;
+  color:#6732c9 !important;
+}
+body.dark .main-tabs,
+body.dark .mobile-bottom,
+body.dark .card,
+body.dark .feature-card,
+body.dark .panel,
+body.dark .scene-carousel,
+body.dark .box,
+body.dark .story,
+body.dark .reflect,
+body.dark .summary,
+body.dark .scene-stage,
+body.dark .scene-text,
+body.dark .safe-card,
+body.dark .banner{
+  background:#111c35 !important;
+  color:#f7fbff !important;
+  border-color:rgba(255,255,255,.18) !important;
+}
+body.dark .card *,
+body.dark .feature-card *,
+body.dark .panel *,
+body.dark .scene-carousel *,
+body.dark .box *,
+body.dark .story *,
+body.dark .reflect *,
+body.dark .summary *,
+body.dark .safe-card *{
+  color:inherit;
+}
+body.dark .card p,
+body.dark .feature-card p,
+body.dark .character span,
+body.dark .scene-copy p,
+body.dark .scene-sub,
+body.dark .scene-note,
+body.dark .support-row,
+body.dark .trigger-row,
+body.dark .stigma-row,
+body.dark .action span,
+body.dark .summary,
+body.dark .result-box,
+body.dark .safe-card label,
+body.dark .box p,
+body.dark .story p,
+body.dark .reflect label,
+body.dark .commit-list label{
+  color:#eef5ff !important;
+}
+body.dark .scene-title,
+body.dark .scene-copy h3,
+body.dark .panel h2,
+body.dark .box h3,
+body.dark .story h3{
+  color:#ffffff !important;
+}
+body.dark .tab,
+body.dark .mobile-bottom button,
+body.dark .full-btn,
+body.dark .btn:not(.primary),
+body.dark textarea,
+body.dark .support-row,
+body.dark .trigger-row,
+body.dark .stigma-row,
+body.dark .action,
+body.dark .result-box,
+body.dark .safe-card{
+  background:#172642 !important;
+  color:#f7fbff !important;
+  border-color:rgba(255,255,255,.18) !important;
+}
+body.dark .tab.active,
+body.dark .mobile-bottom button.active,
+body.dark .mobile-bottom .center,
+body.dark .chip,
+body.dark .card-label,
+body.dark .card-count{
+  background:#2b2160 !important;
+  color:#fff !important;
+}
+body.dark .round{
+  background:#1d2d54 !important;
+  color:#ffffff !important;
+}
+body.dark .green-head{background:linear-gradient(135deg,#0d7d3c,#1fb05a) !important;color:#fff !important;}
+body.dark .orange-head{background:linear-gradient(135deg,#9c5c00,#f4a61d) !important;color:#fff !important;}
+body.dark .red-head{background:linear-gradient(135deg,#9a1738,#ef4765) !important;color:#fff !important;}
+body.dark .blue-head{background:linear-gradient(135deg,#1256a4,#2f7be9) !important;color:#fff !important;}
+body.dark .feature-title .circle{
+  background:rgba(255,255,255,.18) !important;
+  color:#fff !important;
+}
+body.dark .meter{
+  color:#ffffff !important;
+  background:conic-gradient(#8b5cf6 0deg,#24324c 0deg) !important;
+}
+body.dark .meter small{
+  color:#d5def0 !important;
+}
+body.dark .mood{
+  background:#18294c !important;
+  color:#f7fbff !important;
+  border:1px solid rgba(255,255,255,.1) !important;
+}
+body.dark .mood.selected{
+  background:linear-gradient(135deg,#8b5cf6,#6732c9) !important;
+  color:#fff !important;
+}
+body.dark textarea{
+  color:#f7fbff !important;
+}
+body.dark textarea::placeholder{
+  color:#9fb2d0 !important;
+}
+body.dark .signature{
+  background:#ffffff !important;
+  color:#273043 !important;
+  border-color:#dfe4f0 !important;
+}
+body.dark .signature *{color:#273043 !important;}
+body.dark .signature b{color:#6732c9 !important;}
+body.dark .scene-stage img,
+body.dark .scene-preview img,
+body.dark .character img,
+body.dark .support-img{
+  background:#172642 !important;
+}
+body.dark .result-box.urgent{
+  background:#461728 !important;
+  color:#ffd9e3 !important;
+  border-color:#8f2d4c !important;
+}
+body.dark .result-box.safe{
+  background:#163728 !important;
+  color:#d5ffe5 !important;
+  border-color:#2c7a4d !important;
+}
+body.dark .action input,
+body.dark .trigger-row input,
+body.dark .commit-list input,
+body.dark .safe-card input{
+  accent-color:#8b5cf6;
+}
+body.dark [style*="background:#fff"],
+body.dark [style*="background: #fff"]{
+  background:#172642 !important;
+  color:#f7fbff !important;
+  border-color:rgba(255,255,255,.18) !important;
+}
+body.dark [style*="background:#f4edff"],
+body.dark [style*="background:#ebfffb"],
+body.dark [style*="background:#fff4d8"],
+body.dark [style*="background:#ffebee"],
+body.dark [style*="background:#eaf3ff"]{
+  background:#172642 !important;
+  color:#f7fbff !important;
+  border-color:rgba(255,255,255,.18) !important;
+}
+body.dark [style*="color:#3d2480"],
+body.dark [style*="color:#0b756b"],
+body.dark [style*="color:#9a5700"],
+body.dark [style*="color:#b31425"],
+body.dark [style*="color:#0f52a7"],
+body.dark [style*="color:#667085"]{
+  color:#f7fbff !important;
+}
+body.dark .mobile-bottom .center{
+  box-shadow:0 18px 30px rgba(0,0,0,.35);
+}
+
+@media(max-width:950px){
+  .top{
+    padding:16px 18px !important;
+    gap:12px;
+    align-items:center !important;
+    flex-wrap:wrap;
+  }
+  .brand{
+    min-width:0 !important;
+    flex:1 1 auto;
+  }
+  .top-actions{
+    margin-left:auto;
+  }
+  .top-actions .mode-btn{
+    display:inline-flex !important;
+    min-height:46px !important;
+    padding:0 14px !important;
+    font-size:.92rem !important;
+  }
+  .topic{
+    display:none !important;
+  }
+  .menu-btn{
+    display:flex !important;
+  }
+  .main-tabs{
+    display:none;
+  }
+  .main-tabs.open{
+    display:grid !important;
+    grid-template-columns:repeat(3,1fr) !important;
+    margin:12px 12px 4px !important;
+    padding:12px !important;
+    gap:8px !important;
+  }
+  .tab{
+    min-height:74px !important;
+    font-size:.92rem;
+  }
+  .hero{
+    min-height:660px !important;
+  }
+  .hero-content{
+    padding:38px 24px 292px !important;
+    max-width:100% !important;
+  }
+  .hero::after{
+    width:100% !important;
+    height:44% !important;
+    top:auto !important;
+    bottom:8px !important;
+    background-size:contain !important;
+    background-position:center bottom !important;
+  }
+  .hero h1{
+    max-width:90%;
+  }
+  .grid-dashboard,
+  .lower-grid,
+  .scene-grid,
+  .grid2{
+    grid-template-columns:1fr !important;
+  }
+  .feature-grid{
+    grid-template-columns:repeat(2,minmax(0,1fr)) !important;
+  }
+  .scene-preview{
+    grid-template-columns:1fr !important;
+  }
+  .scene-controls,
+  .title,
+  .banner{
+    flex-wrap:wrap;
+  }
+  .banner{
+    align-items:flex-start;
+  }
+  .scene-top{
+    gap:10px !important;
+  }
+  .scene-stage{
+    min-height:auto !important;
+  }
+  .scene-stage img{
+    height:340px !important;
+  }
+  .scene-cast{
+    grid-template-columns:repeat(2,minmax(0,1fr)) !important;
+  }
+  .lower-grid{
+    padding-bottom:104px !important;
+  }
+}
+@media(max-width:640px){
+  .app{
+    border-radius:0 !important;
+  }
+  .top{
+    padding:14px 14px 12px !important;
+  }
+  .brand{
+    width:100% !important;
+  }
+  .brand-title b{
+    font-size:1.45rem !important;
+  }
+  .brand-title span{
+    font-size:.72rem !important;
+  }
+  .top-actions{
+    width:100%;
+    display:grid !important;
+    grid-template-columns:52px 1fr 52px;
+    gap:8px !important;
+  }
+  .icon-btn,.mode-btn{
+    min-height:46px !important;
+  }
+  .mode-btn{
+    justify-content:center !important;
+    width:100% !important;
+    font-size:.9rem !important;
+  }
+  .main-tabs.open{
+    grid-template-columns:repeat(2,1fr) !important;
+    margin:10px !important;
+  }
+  .hero{
+    min-height:700px !important;
+  }
+  .hero-content{
+    padding:30px 18px 300px !important;
+  }
+  .hero h1{
+    font-size:2.18rem !important;
+    line-height:1.08 !important;
+    max-width:100% !important;
+  }
+  .hero p{
+    font-size:1rem !important;
+    line-height:1.62 !important;
+  }
+  .primary-start{
+    width:100%;
+    justify-content:center;
+    padding:15px 18px !important;
+  }
+  .grid-dashboard,
+  .feature-grid,
+  .lower-grid{
+    padding-left:12px !important;
+    padding-right:12px !important;
+  }
+  .card,
+  .feature-card,
+  .panel{
+    padding:15px !important;
+    border-radius:20px !important;
+  }
+  .character-strip{
+    grid-template-columns:repeat(2,minmax(0,1fr)) !important;
+    gap:10px !important;
+  }
+  .character img{
+    height:132px !important;
+  }
+  .scene-preview img{
+    height:220px !important;
+  }
+  .feature-grid{
+    grid-template-columns:1fr !important;
+    gap:12px !important;
+  }
+  .feature-card{
+    min-height:auto !important;
+  }
+  .grid3,
+  .actions{
+    grid-template-columns:1fr !important;
+  }
+  .scene-stage img{
+    height:280px !important;
+  }
+  .scene-cast{
+    grid-template-columns:1fr !important;
+  }
+  .scene-nav,
+  .scene-btns,
+  .scene-controls,
+  .bottom{
+    display:flex !important;
+    flex-wrap:wrap !important;
+    gap:10px !important;
+  }
+  .scene-nav .btn,
+  .scene-btns .btn,
+  .bottom .btn,
+  .full-btn,
+  .btn.primary{
+    width:100% !important;
+    justify-content:center !important;
+  }
+  .mobile-bottom{
+    width:calc(100% - 14px) !important;
+    bottom:7px !important;
+    border-radius:24px !important;
+    padding:7px !important;
+    gap:4px !important;
+  }
+  .mobile-bottom button{
+    min-height:54px !important;
+    font-size:.64rem !important;
+    padding:4px 2px !important;
+  }
+  .mobile-bottom .center{
+    width:66px !important;
+    height:66px !important;
+    transform:translateY(-10px) !important;
+  }
+  .section{
+    padding:18px 12px 98px !important;
+  }
+}
+
+
+/* ===== DARK MODE SCENE NOTE VISIBILITY FIX ===== */
+body.dark .scene-note{
+  background:#163728 !important;
+  color:#e8fff1 !important;
+  border:1px dashed #4fa574 !important;
+}
+body.dark .scene-note *{
+  color:#e8fff1 !important;
+}
+
+
+/* ===== FINAL COMPREHENSIVE QA PATCH ===== */
+.mobile-menu-panel{
+  display:none;
+}
+body.dark .amber,
+body.dark .mint,
+body.dark .blue{
+  background:#172642 !important;
+  color:#f7fbff !important;
+  border-color:rgba(255,255,255,.18) !important;
+}
+body.dark .scene-note{
+  background:#163728 !important;
+  color:#e8fff1 !important;
+  border:1px dashed #4fa574 !important;
+}
+body.dark .scene-note *{
+  color:#e8fff1 !important;
+}
+body.dark .scene-stage div:first-child,
+body.dark .scene-grid > div:first-child{
+  background:#111c35 !important;
+  border-color:rgba(255,255,255,.18) !important;
+}
+body.dark [style*="background:#fff"],
+body.dark [style*="background: #fff"],
+body.dark [style*="background:#fff;"],
+body.dark [style*="background:#fff4d8"],
+body.dark [style*="background:#ffebee"],
+body.dark [style*="background:#eaf3ff"],
+body.dark [style*="background:#f4edff"],
+body.dark [style*="background:#ebfffb"]{
+  background:#172642 !important;
+  color:#f7fbff !important;
+  border-color:rgba(255,255,255,.18) !important;
+}
+body.dark [style*="color:#667085"],
+body.dark [style*="color:#3d2480"],
+body.dark [style*="color:#0b756b"],
+body.dark [style*="color:#9a5700"],
+body.dark [style*="color:#b31425"],
+body.dark [style*="color:#0f52a7"],
+body.dark [style*="color:#341575"],
+body.dark [style*="color:#102044"]{
+  color:#f7fbff !important;
+}
+@media(max-width:950px){
+  .mobile-menu-panel{
+    display:none;
+    position:sticky;
+    top:82px;
+    z-index:79;
+    margin:10px 14px 0;
+    padding:12px;
+    border-radius:22px;
+    background:rgba(255,255,255,.96);
+    border:1px solid var(--line);
+    box-shadow:0 18px 38px rgba(9,25,58,.14);
+    backdrop-filter:blur(14px);
+    grid-template-columns:repeat(3,1fr);
+    gap:8px;
+  }
+  .mobile-menu-panel.open{
+    display:grid;
+  }
+  .mobile-menu-panel button{
+    border:none;
+    border-radius:16px;
+    background:#f6f2ff;
+    color:#341575;
+    padding:12px 8px;
+    min-height:46px;
+    font-weight:900;
+  }
+  .mobile-menu-panel button.active{
+    background:linear-gradient(135deg,#6732c9,#8b5cf6);
+    color:#fff;
+  }
+  body.dark .mobile-menu-panel{
+    background:rgba(17,28,53,.96) !important;
+    border-color:rgba(255,255,255,.18) !important;
+  }
+  body.dark .mobile-menu-panel button{
+    background:#172642 !important;
+    color:#f7fbff !important;
+    border:1px solid rgba(255,255,255,.14);
+  }
+  body.dark .mobile-menu-panel button.active{
+    background:#2b2160 !important;
+    color:#fff !important;
+  }
+}
+@media(max-width:640px){
+  .mobile-menu-panel{
+    top:118px;
+    margin:8px 10px 0;
+    grid-template-columns:repeat(2,1fr);
+    padding:10px;
+  }
+  .mobile-menu-panel button{
+    font-size:.86rem;
+    min-height:44px;
+  }
+  .top{
+    position:sticky;
+    top:0;
+  }
+  .section{
+    padding-bottom:112px !important;
+  }
+}
+
+
+/* ===== DRAMA TEXT ALIGNMENT PATCH ===== */
+.drama-block{
+  margin-top:16px;
+  display:grid;
+  gap:12px;
+}
+.stage-note{
+  background:#fffdf8;
+  border:1px solid #f0dfb7;
+  border-left:6px solid #f7a22a;
+  border-radius:18px;
+  padding:14px 16px;
+  line-height:1.72;
+  font-style:italic;
+}
+.dialogue-card{
+  background:#ffffff;
+  border:1px solid var(--line);
+  border-radius:18px;
+  padding:14px 16px;
+  line-height:1.72;
+}
+.dialogue-card b{
+  color:#341575;
+}
+.warning-box{
+  background:#fff7f8;
+  border:1px solid #ffcdd6;
+  border-left:6px solid #e64052;
+  border-radius:18px;
+  padding:14px 16px;
+  line-height:1.7;
+}
+.ref-table{
+  width:100%;
+  border-collapse:separate;
+  border-spacing:0;
+  margin-top:12px;
+  overflow:hidden;
+  border:1px solid var(--line);
+  border-radius:18px;
+}
+.ref-table th,
+.ref-table td{
+  border-bottom:1px solid var(--line);
+  padding:12px;
+  vertical-align:top;
+  text-align:left;
+}
+.ref-table th{
+  background:#f4edff;
+  color:#341575;
+}
+.ref-table tr:last-child td{
+  border-bottom:none;
+}
+.ref-table textarea{
+  min-height:88px;
+}
+.reference-list{
+  display:grid;
+  gap:10px;
+  margin-top:12px;
+  padding-left:18px;
+  line-height:1.65;
+}
+body.dark .stage-note{
+  background:#2d2616 !important;
+  color:#fff4d8 !important;
+  border-color:#7b5b18 !important;
+}
+body.dark .dialogue-card{
+  background:#172642 !important;
+  color:#f8fbff !important;
+  border-color:rgba(255,255,255,.18) !important;
+}
+body.dark .dialogue-card b{
+  color:#d9ccff !important;
+}
+body.dark .warning-box{
+  background:#461728 !important;
+  color:#ffd9e3 !important;
+  border-color:#8f2d4c !important;
+}
+body.dark .ref-table,
+body.dark .ref-table th,
+body.dark .ref-table td{
+  border-color:rgba(255,255,255,.18) !important;
+  color:#f8fbff !important;
+}
+body.dark .ref-table th{
+  background:#2b2160 !important;
+  color:#fff !important;
+}
+body.dark .reference-list,
+body.dark .reference-list *{
+  color:#f8fbff !important;
+}
+
+
+/* ===== ANIMATED DRAMA VISUALS PATCH ===== */
+.story-visual{
+  margin:18px 0 16px;
+  display:grid;
+  grid-template-columns:minmax(280px, 1.08fr) minmax(220px, .92fr);
+  gap:16px;
+  align-items:stretch;
+}
+.story-visual-card,
+.story-visual-side{
+  position:relative;
+  overflow:hidden;
+  border-radius:22px;
+  border:1px solid var(--line);
+  background:linear-gradient(180deg,#fbfdff,#f4f8ff);
+  box-shadow:0 14px 34px rgba(9,25,58,.10);
+}
+.story-visual-card{
+  min-height:280px;
+}
+.story-visual-card img{
+  width:100%;
+  height:100%;
+  min-height:280px;
+  object-fit:cover;
+  object-position:center;
+  display:block;
+  animation:scenePulse 8s ease-in-out infinite;
+}
+.story-visual-overlay{
+  position:absolute;
+  left:14px; right:14px; bottom:14px;
+  background:linear-gradient(180deg,rgba(8,22,54,.06),rgba(8,22,54,.78));
+  color:#fff;
+  border-radius:16px;
+  padding:14px 16px;
+  backdrop-filter: blur(6px);
+}
+.story-visual-overlay b{
+  display:block;
+  font-size:1rem;
+  margin-bottom:4px;
+}
+.story-visual-overlay span{
+  display:block;
+  line-height:1.5;
+  font-size:.94rem;
+  color:#f7fbff;
+}
+.story-visual-side{
+  padding:16px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  gap:12px;
+}
+.scene-badge{
+  align-self:flex-start;
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  border-radius:999px;
+  background:#efe8ff;
+  color:#341575;
+  font-weight:900;
+  padding:8px 14px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.5);
+}
+.scene-badge .dot{
+  width:10px; height:10px; border-radius:50%;
+  background:linear-gradient(135deg,#8b5cf6,#6732c9);
+  box-shadow:0 0 0 6px rgba(103,50,201,.12);
+}
+.story-visual-side h4{
+  margin:0;
+  color:#102044;
+  font-size:1.18rem;
+}
+.story-visual-side p{
+  margin:0;
+  color:#31415f;
+  line-height:1.68;
+}
+.scene-mini-points{
+  display:grid;
+  gap:8px;
+  margin-top:6px;
+}
+.scene-mini-points div{
+  background:#ffffff;
+  border:1px solid #e6ebf5;
+  border-radius:14px;
+  padding:10px 12px;
+  color:#1b2d52;
+  line-height:1.5;
+  font-size:.93rem;
+}
+.reveal-scene{
+  opacity:0;
+  transform:translateY(18px) scale(.985);
+  transition:opacity .55s ease, transform .55s ease;
+}
+.reveal-scene.show{
+  opacity:1;
+  transform:none;
+}
+@keyframes scenePulse{
+  0%,100%{transform:scale(1)}
+  50%{transform:scale(1.03)}
+}
+body.dark .story-visual-card,
+body.dark .story-visual-side{
+  background:linear-gradient(180deg,#13203e,#172948) !important;
+  border-color:rgba(255,255,255,.18) !important;
+}
+body.dark .story-visual-overlay{
+  background:linear-gradient(180deg,rgba(7,17,38,.10),rgba(7,17,38,.86)) !important;
+}
+body.dark .scene-badge{
+  background:#2b2160 !important;
+  color:#fff !important;
+}
+body.dark .story-visual-side h4,
+body.dark .story-visual-side p,
+body.dark .scene-mini-points div{
+  color:#f7fbff !important;
+}
+body.dark .scene-mini-points div{
+  background:#172642 !important;
+  border-color:rgba(255,255,255,.16) !important;
+}
+@media(max-width:850px){
+  .story-visual{
+    grid-template-columns:1fr;
+  }
+  .story-visual-card{
+    min-height:250px;
+  }
+  .story-visual-card img{
+    min-height:250px;
+  }
+}
+@media(max-width:640px){
+  .story-visual{
+    margin:14px 0 14px;
+    gap:12px;
+  }
+  .story-visual-card{
+    min-height:220px;
+  }
+  .story-visual-card img{
+    min-height:220px;
+  }
+  .story-visual-overlay{
+    left:10px; right:10px; bottom:10px;
+    padding:12px 13px;
+  }
+  .story-visual-side{
+    padding:14px;
+  }
+}
+
+
+/* ===== ULTRA PREMIUM DIALOGUE VISUAL PATCH ===== */
+.story{
+  position:relative;
+  overflow:hidden;
+}
+.story::before{
+  content:"";
+  position:absolute;
+  inset:0 0 auto 0;
+  height:130px;
+  background:linear-gradient(180deg,rgba(108,73,221,.08),transparent);
+  pointer-events:none;
+}
+.story-slider{
+  position:relative;
+  margin:18px 0 20px;
+  border:1px solid rgba(134,101,255,.18);
+  border-radius:26px;
+  overflow:hidden;
+  background:linear-gradient(135deg,#ffffff,#f6f8ff 55%,#fbf7ff);
+  box-shadow:0 22px 46px rgba(28,36,86,.13);
+}
+.story-slider-main{
+  position:relative;
+  min-height:360px;
+}
+.story-slide{
+  display:none;
+  grid-template-columns:minmax(280px,1.1fr) minmax(250px,.9fr);
+  gap:18px;
+  padding:18px;
+  align-items:stretch;
+}
+.story-slide.active{
+  display:grid;
+  animation:fadeSlide .7s ease both;
+}
+.story-slide-visual{
+  position:relative;
+  border-radius:22px;
+  overflow:hidden;
+  background:#edf2ff;
+  min-height:324px;
+}
+.story-slide-visual img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+  animation:kenburns 10s ease-in-out infinite;
+}
+.story-slide-overlay{
+  position:absolute;
+  left:14px; right:14px; bottom:14px;
+  display:flex; gap:10px; align-items:flex-end;
+}
+.story-slide-caption{
+  flex:1;
+  padding:12px 14px;
+  border-radius:16px;
+  color:#fff;
+  background:linear-gradient(180deg,rgba(9,24,64,.16),rgba(9,24,64,.84));
+  backdrop-filter:blur(8px);
+}
+.story-slide-caption b{display:block;margin-bottom:4px;font-size:1rem}
+.story-slide-caption span{font-size:.92rem;line-height:1.5;color:#f7fbff}
+.story-avatar-stack{
+  display:flex; align-items:flex-end;
+}
+.story-avatar{
+  width:64px; height:64px; border-radius:50%;
+  border:3px solid rgba(255,255,255,.95);
+  overflow:hidden;
+  background:linear-gradient(135deg,#efe8ff,#eaf2ff);
+  box-shadow:0 10px 22px rgba(9,24,64,.18);
+  margin-left:-12px;
+}
+.story-avatar:first-child{margin-left:0}
+.story-avatar img{
+  width:100%; height:100%; object-fit:cover; object-position:center 15%; display:block; animation:none;
+}
+.story-slide-copy{
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  gap:12px;
+}
+.story-slide-tag{
+  align-self:flex-start;
+  border-radius:999px;
+  padding:8px 14px;
+  font-weight:900;
+  letter-spacing:.01em;
+  background:linear-gradient(135deg,#6f43dd,#9d69ff);
+  color:#fff;
+  box-shadow:0 10px 24px rgba(103,50,201,.22);
+}
+.story-slide-copy h4{
+  margin:0;
+  font-size:1.3rem;
+  color:#122148;
+}
+.story-slide-copy p{
+  margin:0;
+  color:#334562;
+  line-height:1.72;
+}
+.story-progress{
+  height:5px;
+  background:#ece9f8;
+}
+.story-progress-bar{
+  width:0%;
+  height:100%;
+  background:linear-gradient(90deg,#7d4cff,#2bc7ff);
+  transition:width .3s linear;
+}
+.story-slider-bottom{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  padding:14px 16px 16px;
+}
+.story-slider-controls{
+  display:flex; gap:8px; align-items:center;
+}
+.story-slider-btn{
+  border:none;
+  width:40px; height:40px; border-radius:50%;
+  background:#f1edff;
+  color:#44238d;
+  font-size:1.15rem; font-weight:900;
+  box-shadow:0 8px 18px rgba(68,35,141,.12);
+}
+.story-slider-dots{
+  display:flex; gap:7px; flex-wrap:wrap;
+}
+.story-slider-dot{
+  width:10px; height:10px; border-radius:50%;
+  background:#d8d6e2; border:none;
+}
+.story-slider-dot.active{
+  background:#6b3ed8;
+  box-shadow:0 0 0 4px rgba(107,62,216,.14);
+}
+.story-slider-status{
+  font-weight:800;
+  color:#3b2b72;
+  font-size:.93rem;
+}
+.dialogue-card{
+  position:relative;
+  overflow:hidden;
+  display:grid;
+  grid-template-columns:70px 1fr;
+  gap:14px;
+  align-items:flex-start;
+  padding:16px 18px !important;
+  border-radius:20px;
+  border:1px solid #e5e8f5 !important;
+  background:linear-gradient(180deg,#ffffff,#fcfdff) !important;
+  box-shadow:0 12px 28px rgba(12,24,54,.07);
+}
+.dialogue-card::after{
+  content:"";
+  position:absolute;
+  inset:0 auto 0 0;
+  width:5px;
+  background:linear-gradient(180deg,#7f4fff,#b588ff);
+}
+.dialogue-avatar{
+  width:58px; height:58px; border-radius:18px;
+  overflow:hidden;
+  background:linear-gradient(135deg,#efe8ff,#edf5ff);
+  box-shadow:0 10px 22px rgba(53,34,117,.12);
+}
+.dialogue-avatar img{
+  width:100%; height:100%; object-fit:cover; object-position:center 15%; display:block;
+}
+.dialogue-avatar.initial{
+  display:grid; place-items:center;
+  font-weight:1000; color:#5024b8; font-size:1.1rem;
+}
+.dialogue-content b{
+  display:block;
+  color:#341575;
+  margin-bottom:5px;
+}
+.dialogue-emo{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  border-radius:999px;
+  background:#f5f0ff;
+  color:#5330b8;
+  padding:6px 10px;
+  font-size:.82rem;
+  font-weight:800;
+  margin:0 0 8px;
+}
+.stage-note{
+  position:relative;
+  overflow:hidden;
+  border-radius:20px !important;
+  box-shadow:0 12px 24px rgba(16,33,72,.06);
+}
+.stage-note::before{
+  content:"🎬";
+  position:absolute;
+  right:14px; top:12px;
+  font-style:normal;
+  font-size:1.1rem;
+  opacity:.8;
+}
+.dialogue-card.reveal,
+.stage-note.reveal{
+  opacity:0;
+  transform:translateY(16px);
+  transition:opacity .55s ease, transform .55s ease;
+}
+.dialogue-card.reveal.show,
+.stage-note.reveal.show{
+  opacity:1;
+  transform:none;
+}
+@keyframes fadeSlide{
+  from{opacity:0;transform:translateY(12px)}
+  to{opacity:1;transform:none}
+}
+@keyframes kenburns{
+  0%,100%{transform:scale(1)}
+  50%{transform:scale(1.04)}
+}
+body.dark .story-slider{
+  background:linear-gradient(135deg,#101b34,#142342 55%,#1a2850) !important;
+  border-color:rgba(255,255,255,.14) !important;
+  box-shadow:0 22px 46px rgba(0,0,0,.28);
+}
+body.dark .story-slide-visual{
+  background:#172642 !important;
+}
+body.dark .story-slide-caption{
+  background:linear-gradient(180deg,rgba(9,22,47,.14),rgba(9,22,47,.86)) !important;
+}
+body.dark .story-slide-copy h4,
+body.dark .story-slide-copy p,
+body.dark .story-slider-status{
+  color:#f7fbff !important;
+}
+body.dark .story-progress{
+  background:#213357 !important;
+}
+body.dark .story-slider-btn{
+  background:#203256 !important;
+  color:#fff !important;
+}
+body.dark .story-slider-dot{background:#4b5b79 !important}
+body.dark .story-slider-dot.active{background:#9d69ff !important}
+body.dark .dialogue-card{
+  background:linear-gradient(180deg,#172642,#1a2d4f) !important;
+  border-color:rgba(255,255,255,.12) !important;
+}
+body.dark .dialogue-card b,
+body.dark .dialogue-content,
+body.dark .dialogue-content *{
+  color:#f7fbff !important;
+}
+body.dark .dialogue-emo{
+  background:#2a215e !important;
+  color:#fff !important;
+}
+body.dark .dialogue-avatar{
+  background:#203256 !important;
+}
+@media(max-width:900px){
+  .story-slide{grid-template-columns:1fr}
+  .story-slide-main,.story-slide-copy{width:100%}
+  .story-slide-visual{min-height:290px}
+}
+@media(max-width:640px){
+  .story-slider-main{min-height:auto}
+  .story-slide{padding:12px;gap:12px}
+  .story-slide-visual{min-height:236px}
+  .story-slide-copy h4{font-size:1.12rem}
+  .dialogue-card{
+    grid-template-columns:58px 1fr;
+    gap:12px;
+    padding:14px !important;
+  }
+  .dialogue-avatar{
+    width:48px; height:48px; border-radius:15px;
+  }
+  .story-slider-bottom{
+    flex-direction:column;
+    align-items:flex-start;
+  }
+}
+
+
+/* ===== HOME DASHBOARD SERAGAM TBC PREMIUM ===== */
+.home-character-strip{grid-template-columns:repeat(4,1fr)!important;gap:8px!important;text-align:center;margin-top:6px}
+.home-character-strip .character img{width:100%;height:112px;object-fit:contain;border-radius:14px;background:linear-gradient(180deg,#fafbff,#f3f7ff);display:block}
+.home-character-strip .character b{display:block;margin-top:8px;font-size:1rem}
+.home-character-strip .character span{font-size:.88rem;line-height:1.28;display:block;color:#172244}
+.home-support-grid{display:grid;grid-template-columns:.9fr 1fr;gap:14px;align-items:center}
+.home-quote-box{background:#fff;border:1px solid #eadfff;border-radius:18px;padding:14px;line-height:1.55;color:#202d4a}
+.home-commit-list{display:grid;gap:10px;margin-top:8px;color:#16223e}
+.home-commit-list div{display:flex;gap:10px;align-items:flex-start}
+#moodMeter.ring{width:130px;height:130px;border-radius:50%;margin:18px auto 12px;display:grid;place-items:center;background:conic-gradient(#6732c9 0deg,#eef0f4 0deg);font-size:1.7rem;font-weight:1000;color:#0f2246;text-align:center}
+#moodMeter.ring small{display:block;font-size:.84rem;color:#667085;margin-top:2px}
+body.dark .home-quote-box{background:#172642!important;color:#f8fbff!important;border-color:rgba(255,255,255,.20)!important}
+body.dark .home-commit-list, body.dark .home-commit-list div{color:#eef5ff!important}
+body.dark .home-character-strip .character span{color:#eef5ff!important}
+body.dark #moodMeter.ring{background:conic-gradient(#8b5cf6 0deg,#24324c 0deg)!important;color:#f8fbff!important}
+body.dark #moodMeter.ring small{color:#d6deef!important}
+@media(max-width:950px){
+  .home-character-strip{grid-template-columns:repeat(2,1fr)!important}
+  .home-support-grid{grid-template-columns:1fr}
+}
+@media(max-width:640px){
+  .scene-controls{flex-wrap:wrap;justify-content:flex-start}
+  .scene-controls .primary-start{width:100%;justify-content:center}
+  .feature-grid{grid-template-columns:repeat(2,1fr)}
+  .home-character-strip .character img{height:102px}
+}
+@media(max-width:500px){
+  .feature-grid{grid-template-columns:1fr}
+}
+
+
+/* ===== CODEX PREMIUM PROFESSIONAL POLISH ===== */
+:root{
+  --radius-sm:12px;
+  --radius-md:18px;
+  --radius-lg:24px;
+  --focus-ring:0 0 0 4px rgba(31,117,214,.18),0 0 0 1px rgba(31,117,214,.72);
+}
+html{scroll-padding-top:96px;}
+body{font-variant-ligatures:common-ligatures;text-rendering:optimizeLegibility;}
+.app{isolation:isolate;}
+.app-progress{position:fixed;left:0;top:0;height:4px;width:0;background:linear-gradient(90deg,#25a55f,#1f75d6,#e84f91);z-index:200;box-shadow:0 4px 14px rgba(31,117,214,.28);}
+.hero h1{letter-spacing:0 !important;}
+.card,.panel,.feature-card,.scene-carousel,.main-tabs,.mobile-bottom{transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease,background-color .18s ease;}
+.card:hover,.feature-card:hover,.panel:hover{box-shadow:0 18px 42px rgba(9,25,58,.13);border-color:#d9e2f2;}
+button,.btn,.choice,.tab,.round,.mood,.full-btn,.primary-start{touch-action:manipulation;transition:transform .16s ease,box-shadow .16s ease,background-color .16s ease,border-color .16s ease,color .16s ease;}
+button:hover,.btn:hover,.choice:hover,.round:hover,.mood:hover,.full-btn:hover,.primary-start:hover{transform:translateY(-1px);}
+button:active,.btn:active,.choice:active,.round:active,.mood:active,.full-btn:active,.primary-start:active{transform:translateY(0) scale(.99);}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:none;box-shadow:var(--focus-ring) !important;}
+button:disabled{cursor:not-allowed;opacity:.48;transform:none !important;}
+.tab.active,.mobile-bottom button.active{box-shadow:inset 0 0 0 1px rgba(103,50,201,.18),0 10px 22px rgba(103,50,201,.10);}
+.scene-dot,.dot{border:1px solid rgba(103,50,201,.18);}
+.scene-dot.active,.dot.active{box-shadow:0 0 0 5px rgba(103,50,201,.12);}
+.summary,.result-box,textarea{word-break:break-word;overflow-wrap:anywhere;}
+.panel h2,.scene-title,.feature-title,.card-label{text-wrap:balance;}
+.character img,.scene-preview img,.scene-cast img,.scene-stage img,.support-img{border:1px solid rgba(226,232,240,.9);}
+.safe-card{box-shadow:inset 0 1px 0 rgba(255,255,255,.72);}
+.premium-toast{position:fixed;left:50%;bottom:104px;transform:translate(-50%,18px);opacity:0;pointer-events:none;z-index:220;background:#102044;color:#fff;border:1px solid rgba(255,255,255,.16);border-radius:16px;padding:12px 16px;box-shadow:0 18px 46px rgba(6,21,54,.24);font-weight:850;max-width:min(520px,calc(100% - 28px));text-align:center;transition:opacity .18s ease,transform .18s ease;}
+.premium-toast.show{opacity:1;transform:translate(-50%,0);}
+body.dark .app-progress{background:linear-gradient(90deg,#34d399,#60a5fa,#f472b6);}
+body.dark .card:hover,body.dark .feature-card:hover,body.dark .panel:hover{border-color:rgba(255,255,255,.28);box-shadow:0 18px 42px rgba(0,0,0,.28);}
+body.dark .premium-toast{background:#f8fbff;color:#102044;border-color:rgba(255,255,255,.24);}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001ms !important;animation-iteration-count:1 !important;scroll-behavior:auto !important;transition-duration:.001ms !important;}}
+@media print{body{background:#fff !important;color:#111827 !important}.top,.main-tabs,.mobile-bottom,.hero,.bottom,.app-progress,.premium-toast,.scene-nav,.scene-dots,.top-actions{display:none !important}.app{max-width:none;box-shadow:none;border-radius:0}.section{display:block !important;padding:0 !important}.section:not(#ringkasan){display:none !important}.panel,.summary{box-shadow:none !important;border:1px solid #d0d5dd !important;color:#111827 !important}.summary{min-height:auto;white-space:pre-wrap}.panel h2{font-size:22pt}}
+/* ===== DARK MODE CONTRAST HOTFIX ===== */
+body.dark .choice:not(.selected),
+body.dark .btn:not(.primary),
+body.dark .full-btn,
+body.dark .round{
+  background:linear-gradient(180deg,#24385f,#1a2b49) !important;
+  color:#f8fbff !important;
+  border-color:rgba(203,213,225,.28) !important;
+  text-shadow:none !important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 8px 18px rgba(0,0,0,.18) !important;
+}
+body.dark .choice:not(.selected):hover,
+body.dark .btn:not(.primary):hover,
+body.dark .full-btn:hover,
+body.dark .round:hover{
+  background:linear-gradient(180deg,#2d4470,#203357) !important;
+  border-color:rgba(216,226,242,.42) !important;
+}
+body.dark .choice.selected,
+body.dark .btn.primary{
+  background:linear-gradient(135deg,#8b5cf6,#5b35c8) !important;
+  color:#ffffff !important;
+  border-color:rgba(255,255,255,.18) !important;
+  text-shadow:0 1px 2px rgba(0,0,0,.24) !important;
+}
+body.dark .choice *,
+body.dark .btn *,
+body.dark .full-btn *,
+body.dark .round *{
+  color:inherit !important;
+}</style>
+<style id="sakti-home-return-style">
+.sakti-home-return{position:fixed;right:18px;bottom:18px;z-index:2147483000;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:11px 16px;border-radius:8px;background:#153f84;color:#fff!important;text-decoration:none!important;font-family:Arial,Helvetica,sans-serif;font-size:14px;font-weight:900;line-height:1;box-shadow:0 16px 34px rgba(21,63,132,.24);border:1px solid rgba(255,255,255,.28)}
+.sakti-home-return:hover,.sakti-home-return:focus-visible{transform:translateY(-2px);outline:3px solid rgba(39,100,216,.28);outline-offset:3px}
+@media(max-width:640px){.sakti-home-return{left:10px;right:10px;bottom:10px;width:auto;min-height:48px;border-radius:8px}.sakti-home-return span{white-space:nowrap}}
+@media print{.sakti-home-return{display:none!important}}
+</style>
+<link href="sakti_assets/premium.css" rel="stylesheet"/>
+<style>
+    .mobile-bottom {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+<a aria-label="Kembali ke Katalog" class="sakti-home-return" href="index.html#katalog"><span>Kembali ke Katalog</span></a>
+<div class="app">
+<header class="top">
+<div class="brand"><div class="brand-mark"><img alt="Logo SAKTI" src="bullying_assets/asset-002-d1d00421fc3c.png"/></div><div class="brand-title"><b>SAKTI</b><span>Sadari · Aktif · Kritis<br/>Terbuka · Imersif</span></div></div>
+<div class="topic"><span class="pill">Bullying</span><div class="txt"><b>Sastra (Drama)</b><span>Literasi Kesehatan Mental Remaja</span></div></div>
+<div class="top-actions"><button class="icon-btn" id="themeBtn" title="Mode malam" type="button">☾</button><button class="mode-btn" id="readingBtn" type="button">📖 Mode Baca</button><button class="icon-btn menu-btn" id="menuBtn" type="button">☰</button></div>
+</header>
+<nav aria-label="Menu lengkap SAKTI" class="mobile-menu-panel" id="mobileMenuPanel">
+<button data-to="home" type="button">🏠 Awal Materi</button>
+<button data-to="petunjuk" type="button">❔ Petunjuk</button>
+<button data-to="tokoh" type="button">👥 Tokoh</button>
+<button data-to="adegan" type="button">🎬 Adegan</button>
+<button data-to="sadar" type="button">💡 Sadari</button>
+<button data-to="aktif" type="button">🏃 Aktif</button>
+<button data-to="kritis" type="button">🔍 Kritis</button>
+<button data-to="terbuka" type="button">💬 Terbuka</button>
+<button data-to="imersif" type="button">🎭 Imersif</button>
+<button data-to="aman" type="button">🛟 Cek Aman</button>
+<button data-to="dukungan" type="button">🤝 Dukungan</button>
+<button data-to="aksi" type="button">✅ Aksi</button>
+<button data-to="ringkasan" type="button">📖 Ringkasan</button>
+</nav>
+<main id="mainContent">
+<section class="section active" id="home">
+<div class="hero">
+<div class="note-pin">“Berani bicara bukan berarti lemah. Kamu berhak merasa aman.”</div>
+<div class="hero-content">
+<h1>Memutus Rantai Besi di Leherku</h1>
+<p>Drama tentang Adit yang berjuang menemukan suaranya di tengah perundungan yang menyakitkan, gejala depresi remaja, dukungan orang terdekat, dan keberanian meminta pertolongan.</p>
+<button class="primary-start" data-to="petunjuk" type="button"><span class="play">▶</span> Mulai Perjalanan</button>
+</div>
+</div>
+<nav class="main-tabs" id="topNav">
+<button class="tab active" data-to="home" type="button"><span class="ico">🏠</span><span>Awal Materi</span></button>
+<button class="tab" data-to="petunjuk" type="button"><span class="ico">❔</span><span>Petunjuk</span></button>
+<button class="tab" data-to="sadar" type="button"><span class="ico">💡</span><span>Sadari</span></button>
+<button class="tab" data-to="aktif" type="button"><span class="ico">🏃</span><span>Aktif</span></button>
+<button class="tab" data-to="kritis" type="button"><span class="ico">🔍</span><span>Kritis</span></button>
+<button class="tab" data-to="terbuka" type="button"><span class="ico">💬</span><span>Terbuka</span></button>
+<button class="tab" data-to="imersif" type="button"><span class="ico">🎭</span><span>Imersif</span></button>
+<button class="tab" data-to="aksi" type="button"><span class="ico">✅</span><span>Aksi</span></button>
+<button class="tab" data-to="ringkasan" type="button"><span class="ico">📖</span><span>Ringkasan</span></button>
+</nav>
+<div class="grid-dashboard">
+<article class="card">
+<div class="card-head"><span class="card-label">Tokoh Cerita</span></div>
+<p>Kenali tokoh dalam drama</p>
+<div class="character-strip home-character-strip">
+<div class="character"><img alt="Adit" src="bullying_assets/Tokoh%20Adit.png"/><b>Adit</b><span>Remaja korban bullying</span></div>
+<div class="character"><img alt="Reza" loading="lazy" src="bullying_assets/Tokoh%20Reza.png"/><b>Reza</b><span>Sahabat suportif</span></div>
+<div class="character"><img alt="Ibu" loading="lazy" src="bullying_assets/Tokoh%20Ibu.png"/><b>Ibu</b><span>Ibu Adit yang belajar hadir</span></div>
+</div>
+<button class="full-btn" data-to="tokoh" type="button">👥 Lihat Semua Tokoh ›</button>
+</article>
+<article class="card">
+<div class="card-head"><span class="card-label">Adegan Cerita</span><span class="card-count" id="homeSceneCount">1 / 5</span></div>
+<p>Slide adegan drama</p>
+<div class="scene-preview">
+<img alt="Adegan 1" id="homePreviewImg" loading="lazy" src="bullying_assets/Adegan%201.png"/>
+<div class="scene-copy">
+<b id="homePreviewLabel">Adegan 1</b>
+<h2 id="homePreviewTitle">Malam di Kamar Adit</h2>
+<p id="homePreviewDesc">Adit sulit fokus, nilai turun, dan merasa kata-kata ejekan terus berputar di kepalanya.</p>
+</div>
+</div>
+<div class="scene-controls">
+<button class="round" id="homePrevScene" type="button">‹</button>
+<div class="dots" id="homePreviewDots">
+<span class="dot active"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span>
+</div>
+<button class="round" id="homeNextScene" type="button">›</button>
+<button class="primary-start" data-to="adegan" style="padding:12px 18px;font-size:.94rem" type="button">Lihat Adegan ▶</button>
+</div>
+</article>
+</div>
+<div class="feature-grid">
+<article class="feature-card">
+<div class="feature-title green-head"><span class="circle">✓</span><span>Cek Aman<br/>Emosi</span></div>
+<p style="text-align:center">Pantau kondisi perasaan hari ini</p>
+<div class="ring" id="moodMeter">0/5<small>skor aman</small></div>
+<p style="text-align:center;color:#667085">Cek cepat untuk mengetahui<br/>seberapa aman kondisi emosimu</p>
+<div class="mood-scale">
+<button class="mood" data-mood="1" type="button">😞</button>
+<button class="mood" data-mood="2" type="button">😟</button>
+<button class="mood" data-mood="3" type="button">😐</button>
+<button class="mood" data-mood="4" type="button">🙂</button>
+<button class="mood" data-mood="5" type="button">😊</button>
+</div>
+<button class="light-btn" data-to="aman" style="margin-top:14px;border-color:#ccecd6;background:#f3fbf5;color:#087334" type="button">🛟 Cek Aman ›</button>
+</article>
+<article class="feature-card">
+<div class="feature-title orange-head"><span class="circle">🤝</span><span>Peta<br/>Dukungan</span></div>
+<p style="text-align:center">Tentukan orang dan tempat aman</p>
+<div class="support-row">👤 Orang aman: sahabat, keluarga, guru BK</div>
+<div class="support-row">🏫 Tempat aman: ruang BK, rumah, perpustakaan</div>
+<div class="support-row">💬 Kalimat bantuan: “Aku butuh ditemani.”</div>
+<button class="light-btn" data-to="dukungan" style="margin-top:14px;border-color:#ffe0a6;background:#fff7e3;color:#9a5700" type="button">🤝 Kelola Dukungan ›</button>
+</article>
+<article class="feature-card">
+<div class="feature-title red-head"><span class="circle">❤</span><span>Catatan<br/>Pemicu</span></div>
+<p style="text-align:center">Catat situasi yang membuat tertekan</p>
+<label class="trigger-row"><input class="triggerCheck" type="checkbox" value="Diejek secara langsung"/> Diejek langsung</label>
+<label class="trigger-row"><input class="triggerCheck" type="checkbox" value="Dikucilkan"/> Dikucilkan</label>
+<label class="trigger-row"><input class="triggerCheck" type="checkbox" value="Komentar di media sosial"/> Komentar media sosial</label>
+<label class="trigger-row"><input class="triggerCheck" type="checkbox" value="Ancaman atau intimidasi"/> Ancaman atau intimidasi</label>
+<button class="light-btn" data-to="aksi" style="margin-top:14px;border-color:#ffcfd4;background:#fff1f3;color:#b31425" type="button">🖊 Catat Sekarang ›</button>
+</article>
+<article class="feature-card">
+<div class="feature-title blue-head"><span class="circle">👥</span><span>Edukasi<br/>Stop Bullying</span></div>
+<p style="text-align:center">Dukung korban, hentikan perundungan</p>
+<div class="stigma-row">💧 Bullying bukan bercanda jika melukai</div>
+<div class="stigma-row">💧 Korban tidak salah karena terluka</div>
+<div class="stigma-row">💧 Saksi bisa menolong dengan aman</div>
+<div class="stigma-row">💧 Mencari bantuan adalah keberanian</div>
+<button class="light-btn" data-to="kritis" style="margin-top:14px;border-color:#cfe3ff;background:#eef5ff;color:#0f52a7" type="button">📖 Baca Selengkapnya ›</button>
+</article>
+</div>
+<div class="lower-grid">
+<article class="card home-support-card">
+<div class="feature-title" style="background:#f4edff;color:#3d2480;margin-bottom:8px"><span class="circle" style="background:#6732c9">👥</span><span>Dukungan Orang Terdekat</span></div>
+<p>Orang terdekat berperan penting untuk membuat remaja merasa aman.</p>
+<div class="home-support-grid">
+<div class="home-quote-box">“Kamu tidak harus menjelaskan semuanya hari ini. Aku akan menemanimu pelan-pelan.”</div>
+<img alt="Dukungan orang terdekat" class="support-img" loading="lazy" src="bullying_assets/Adegan%204.png"/>
+</div>
+<button class="full-btn" data-to="dukungan" style="margin-top:16px" type="button">Kelola Dukungan ›</button>
+</article>
+<article class="card home-commit-card" style="padding-bottom:112px">
+<div class="feature-title" style="background:#eef8f5;color:#0f7b63;margin-bottom:8px"><span class="circle" style="background:#0f9d84">🛡</span><span>Komitmen Saya</span></div>
+<p>Komitmen untuk menjaga diri, berani bercerita, dan mencari bantuan saat perlu.</p>
+<div class="home-commit-list">
+<div>✔ Saya berkomitmen jujur pada perasaanku</div>
+<div>✔ Saya akan mencari satu orang aman untuk diajak bicara</div>
+<div>✔ Saya akan menyimpan bukti bila mengalami bullying digital</div>
+<div>✔ Saya akan meminta bantuan jika kondisi terasa berat</div>
+</div>
+<button class="light-btn" data-to="aksi" style="margin-top:16px;border-color:#bfeadf;background:#edf9f6;color:#0f7b63" type="button">✍ Buat Komitmen ›</button>
+<div class="signature"><span>Tanda Simbolik</span><b>Adit</b><span>Versi Premium SAKTI</span></div>
+</article>
+</div>
+</section>
+<section class="section" id="petunjuk">
+<article class="panel">
+<div class="banner"><div class="bleft"><div class="badge">1</div><div><b>Petunjuk</b><br/><span>Orientasi sebelum membaca</span></div></div><span class="chip">Mulai</span></div>
+<h2>Petunjuk Penggunaan Media</h2>
+<div class="grid2">
+<div class="box">
+<h3>SAKTI Interaktif · Bullying &amp; Depresi pada Remaja</h3>
+<p><b>Aplikasi Literasi Kesehatan Interaktif</b></p>
+<p>Halo! Ini adalah media interaktif berbasis drama yang dirancang khusus untukmu. Silakan baca dan ikuti setiap petunjuk hingga selesai.</p>
+<ul>
+<li><b>“Memutus Rantai Besi di Leherku”</b> adalah kisah tentang Adit yang berjuang menemukan suaranya di tengah perundungan yang menyakitkan.</li>
+<li>Kamu akan menemukan informasi penting tentang dampak bullying dan cara mencari dukungan yang relevan denganmu.</li>
+<li>Ikuti setiap tahap dengan tenang. Tidak ada yang menghakimimu di sini.</li>
+</ul>
+<p>Selamat membaca dan semoga bermanfaat!</p>
+</div>
+<div class="warning-box">
+<h3>Pembuka</h3>
+<p><b>Assalamu’alaikum warahmatullahi wabarakatuh!</b> Salam sehat untukmu. Semoga kamu selalu dalam keadaan baik-baik saja. Kalau hari ini terasa berat, kamu tidak sendirian, dan kamu sudah melakukan sesuatu yang berani dengan membuka halaman ini.</p>
+<p><b>Sebelum membaca:</b> Drama ini membahas perasaan sedih yang berat dan pengalaman dirundung. Jika kamu merasa tidak baik-baik saja saat atau setelah membaca, jangan tahan sendiri. Ceritakan kepada guru BK, orang tua, atau teman yang kamu percaya.</p>
+<p><b>Butuh bicara sekarang?</b> Hubungi Into The Light Indonesia: <b>119 ext 8</b>.</p>
+</div>
+</div>
+<div class="bottom"><button class="btn" data-to="home" type="button">Kembali</button><button class="btn primary" data-to="tokoh" type="button">Lanjut ke Tokoh</button></div>
+</article>
+</section>
+<section class="section" id="tokoh">
+<article class="panel">
+<div class="banner"><div class="bleft"><div class="badge">2</div><div><b>Tokoh Cerita</b><br/><span>Tokoh animasi dalam drama</span></div></div><span class="chip">Drama</span></div>
+<h2>Tokoh Cerita</h2>
+<p>Tokoh animasi disesuaikan dengan naskah drama utama: Adit, Reza, dan Ibu. Guru BK tetap hadir sebagai rujukan bantuan pada bagian dukungan, tetapi tidak ditempatkan sebagai tokoh dialog utama karena tidak muncul dalam percakapan naskah.</p>
+<div class="character-strip" style="grid-template-columns:repeat(3,1fr);gap:16px;margin-top:20px">
+<div class="character card"><img alt="Adit" loading="lazy" src="bullying_assets/Tokoh%20Adit.png"/><b>Adit</b><span>Remaja yang mengalami perundungan, merasa tertekan, lalu belajar membuka suara.</span></div>
+<div class="character card"><img alt="Reza" loading="lazy" src="bullying_assets/Tokoh%20Reza.png"/><b>Reza</b><span>Sahabat yang hadir tanpa menghakimi dan membantu Adit menyalurkan emosi dengan lebih aman.</span></div>
+<div class="character card"><img alt="Ibu" loading="lazy" src="bullying_assets/Tokoh%20Ibu.png"/><b>Ibu</b><span>Ibu Adit yang menyadari pentingnya mendengar dan menjadi pelindung emosional bagi anaknya.</span></div>
+</div>
+<div class="box mint" style="margin-top:16px">
+<b>Catatan dukungan:</b> Guru BK, orang tua, teman tepercaya, dan layanan kesehatan jiwa tetap menjadi bagian penting dari peta bantuan, meskipun tidak semuanya menjadi tokoh dialog utama.
+  </div>
+<div class="bottom"><button class="btn" data-to="petunjuk" type="button">Kembali</button><button class="btn primary" data-to="adegan" type="button">Lanjut ke Adegan</button></div>
+</article>
+</section>
+<section class="section" id="adegan"><article class="panel"><div class="banner"><div class="bleft"><div class="badge">3</div><div><b>Adegan Cerita</b><br/><span>Slide adegan drama</span></div></div><span class="chip">Visual naratif</span></div><h2>Slide Adegan Cerita</h2><div class="scene-carousel"><div class="scene-stage" id="sceneStage"></div><div class="scene-nav"><div class="scene-btns"><button class="btn" id="prevScene" type="button">‹ Sebelumnya</button><button class="btn primary" id="nextScene" type="button">Berikutnya ›</button></div><div class="scene-progress"><span id="sceneBar"></span></div><div class="scene-count" id="sceneCount">Adegan 1 / 5</div></div><div class="scene-dots" id="sceneDots"></div></div><div class="bottom"><button class="btn" data-to="tokoh" type="button">Kembali</button><button class="btn primary" data-to="sadar" type="button">Lanjut ke Sadari</button></div></article></section>
+<section class="section" id="sadar">
+<article class="panel">
+<div class="banner"><div class="bleft"><div class="badge">4</div><div><b>Sadari</b><br/><span>Pernyataan niat</span></div></div><span class="chip">Niat</span></div>
+<h2>S — Sadari — Pernyataan Niat</h2>
+<p>Pada tahap ini, kamu diajak untuk menyadari bahwa membaca informasi ini adalah bentuk kepedulianmu terhadap dirimu sendiri. Silakan ucapkan pernyataan niat berikut dengan tenang.</p>
+<div class="grid2">
+<div class="box amber"><p>♥ Saya membaca ini dengan niat memahami bahwa apa yang saya rasakan itu nyata, penting, dan layak untuk didengar.</p><div class="choices" data-choice="sadar1"><button class="choice" type="button">SETUJU !</button><button class="choice" type="button">SIAP !</button><button class="choice" type="button">OKE !</button><button class="choice" type="button">BISMILLAH</button></div></div>
+<div class="box mint"><p>♥ Saya percaya bahwa saya berhak mendapatkan rasa aman, didengar, dan didukung, tidak peduli apa yang terjadi di sekolah atau di rumah.</p><div class="choices" data-choice="sadar2"><button class="choice" type="button">SETUJU !</button><button class="choice" type="button">SIAP !</button><button class="choice" type="button">OKE !</button><button class="choice" type="button">BISMILLAH</button></div></div>
+</div>
+<div class="story">
+<div class="title"><h3>Kenali Sejak Awal: Perasaanmu Bukan Kelemahan</h3><span class="chip">Awal drama</span></div>
+<div class="story-slider auto-story-slider" data-interval="4200" data-slider="sadar-dialog">
+<div class="story-slider-main">
+<div class="story-slide active" data-index="0">
+<div class="story-slide-visual">
+<img alt="Adit Sendiri di Kamar" loading="lazy" src="bullying_assets/Adegan%201.png"/>
+<div class="story-slide-overlay">
+<div class="story-slide-caption">
+<b>Adit Sendiri di Kamar</b>
+<span>Malam yang berat, pikiran yang berisik.</span>
+</div>
+<div class="story-avatar-stack"><div class="story-avatar"><img alt="Adit" loading="lazy" src="bullying_assets/Tokoh%20Adit.png"/></div></div>
+</div>
+</div>
+<div class="story-slide-copy">
+<span class="story-slide-tag">Monolog Batin</span>
+<h4>Adit Sendiri di Kamar</h4>
+<p>Visual pembuka menegaskan bahwa Adit sedang kewalahan dan kesepian setelah mengalami perundungan.</p>
+</div>
+</div>
+<div class="story-slide" data-index="1">
+<div class="story-slide-visual">
+<img alt="Luka yang Tak Terlihat" loading="lazy" src="bullying_assets/Adegan%201.png"/>
+<div class="story-slide-overlay">
+<div class="story-slide-caption">
+<b>Luka yang Tak Terlihat</b>
+<span>Beban emosional sering tak tampak dari luar.</span>
+</div>
+<div class="story-avatar-stack"><div class="story-avatar"><img alt="Adit" loading="lazy" src="bullying_assets/Tokoh%20Adit.png"/></div></div>
+</div>
+</div>
+<div class="story-slide-copy">
+<span class="story-slide-tag">Narasi</span>
+<h4>Luka yang Tak Terlihat</h4>
+<p>Bagian ini menguatkan narasi tentang sulit fokus, rasa hambar, dan dorongan untuk menarik diri.</p>
+</div>
+</div>
+<div class="story-slide" data-index="2">
+<div class="story-slide-visual">
+<img alt="Ibu Mengetuk Pintu" loading="lazy" src="bullying_assets/Adegan%201.png"/>
+<div class="story-slide-overlay">
+<div class="story-slide-caption">
+<b>Ibu Mengetuk Pintu</b>
+<span>Ada jarak yang belum terjembatani.</span>
+</div>
+<div class="story-avatar-stack"><div class="story-avatar"><img alt="Adit" loading="lazy" src="bullying_assets/Tokoh%20Adit.png"/></div><div class="story-avatar"><img alt="Ibu" loading="lazy" src="bullying_assets/Tokoh%20Ibu.png"/></div></div>
+</div>
+</div>
+<div class="story-slide-copy">
+<span class="story-slide-tag">Tegangan Sunyi</span>
+<h4>Ibu Mengetuk Pintu</h4>
+<p>Dialog singkat dengan Ibu menggambarkan bahwa orang terdekat belum selalu memahami luka yang sedang dipikul anak.</p>
+</div>
+</div>
+</div>
+<div class="story-progress"><div class="story-progress-bar"></div></div>
+<div class="story-slider-bottom">
+<div class="story-slider-controls">
+<button aria-label="Slide Sadari sebelumnya" class="story-slider-btn prev" type="button">‹</button>
+<div class="story-slider-dots"><button aria-label="Tampilkan slide Sadari 1" aria-pressed="true" class="story-slider-dot active" data-target="0" type="button"></button><button aria-label="Tampilkan slide Sadari 2" aria-pressed="false" class="story-slider-dot" data-target="1" type="button"></button><button aria-label="Tampilkan slide Sadari 3" aria-pressed="false" class="story-slider-dot" data-target="2" type="button"></button></div>
+<button aria-label="Slide Sadari berikutnya" class="story-slider-btn next" type="button">›</button>
+</div>
+<div class="story-slider-status">Slide visual otomatis · Sadari</div>
+</div>
+</div>
+<p>Mungkin kamu pernah merasakan hal yang sama seperti Adit: kata-kata yang terus berputar di kepala dan tidak bisa berhenti. Kamu tidak sendirian dalam perasaan itu.</p>
+<div class="story-visual reveal-scene">
+<div class="story-visual-card">
+<img alt="Malam di Kamar Adit" loading="lazy" src="bullying_assets/Adegan%201.png"/>
+<div class="story-visual-overlay">
+<b>Malam di Kamar Adit</b>
+<span>Gambar animasi ini menampilkan Adit yang sedang sendiri, sulit fokus, dan memikul beban batin setelah mengalami perundungan.</span>
+</div>
+</div>
+<div class="story-visual-side">
+<span class="scene-badge"><span class="dot"></span>Adegan Awal</span>
+<h4>Visual Adegan</h4>
+<p>Gambar animasi ini menampilkan Adit yang sedang sendiri, sulit fokus, dan memikul beban batin setelah mengalami perundungan.</p>
+<div class="scene-mini-points"><div>Adit berada di kamar dengan suasana redup dan perasaan yang berat.</div><div>Adegan menekankan bahwa luka emosional sering tidak langsung terlihat.</div><div>Bagian ini selaras dengan monolog Adit pada tahap Sadari.</div></div>
+</div>
+</div>
+<div class="drama-block">
+<div class="stage-note reveal">(Waktu sudah cukup malam. Adit duduk di kamarnya yang diterangi cahaya redup. Ia menatap satu per satu buku sekolah yang berantakan di meja belajarnya.)</div>
+<div class="dialogue-card reveal" data-speaker="Adit"><div class="dialogue-avatar"><img alt="Adit" loading="lazy" src="bullying_assets/Tokoh%20Adit.png"/></div><div class="dialogue-content"><div class="dialogue-emo">🫧 Suara hati</div><b>Adit:</b>(Bicara pada diri sendiri)<br/>Kenapa akhir-akhir ini sangat sulit fokus? Padahal tugas ini hanya satu paragraf. Kenapa di kepalaku hanya ada kata-kata yang keluar dari mereka di koridor tadi? “Anak aneh,” “Si paling pendiam,” “Adit si paling tidak berguna.” Kata-kata itu terus menghantam kepalaku. Apa yang salah denganku?</div></div>
+<div class="stage-note reveal">(Adit menutup bukunya dengan pelan. Ia menyentuh lengannya yang masih terasa nyeri karena perlakuan kasar di sekolah tadi. Dadanya terasa berat, bukan hanya karena lelah, tapi karena beban yang tidak tahu harus ia taruh di mana.)</div>
+<div class="dialogue-card reveal" data-speaker="Adit"><div class="dialogue-avatar"><img alt="Adit" loading="lazy" src="bullying_assets/Tokoh%20Adit.png"/></div><div class="dialogue-content"><div class="dialogue-emo">🫧 Suara hati</div><b>Adit:</b>Untuk apa aku di sini? Akhir-akhir ini nilai-nilaiku bahkan turun drastis. Aku bahkan tidak punya tenaga untuk peduli lagi. Rasanya semuanya hambar. Tidak ada yang menarik, tidak ada yang membuatku ingin bangun besok pagi.</div></div>
+<div class="stage-note reveal">(Ia menatap langit-langit kamarnya dalam gelap. Di kepalanya hanya ada satu pertanyaan yang berulang: apakah ada yang peduli kalau besok ia tidak muncul?)</div>
+<div class="dialogue-card reveal" data-speaker="Adit"><div class="dialogue-avatar"><img alt="Adit" loading="lazy" src="bullying_assets/Tokoh%20Adit.png"/></div><div class="dialogue-content"><div class="dialogue-emo">🫧 Suara hati</div><b>Adit:</b>Mungkin kalau aku tidak ada di dunia ini, dunia Ibu akan lebih tenang. Tidak ada anak yang mengecewakan seperti aku.</div></div>
+<div class="stage-note reveal">(Tiba-tiba terdengar suara ketukan pintu dari luar.)</div>
+<div class="dialogue-card reveal" data-speaker="Ibu"><div class="dialogue-avatar"><img alt="Ibu" loading="lazy" src="bullying_assets/Tokoh%20Ibu.png"/></div><div class="dialogue-content"><div class="dialogue-emo">💞 Dukungan keluarga</div><b>Ibu:</b>Adit? Belum tidur, Nak? Matikan lampunya ya, sudah jam sepuluh malam. Jangan lupa besok bangun pagi supaya tidak telat ke sekolah lagi.</div></div>
+<div class="dialogue-card reveal" data-speaker="Adit"><div class="dialogue-avatar"><img alt="Adit" loading="lazy" src="bullying_assets/Tokoh%20Adit.png"/></div><div class="dialogue-content"><div class="dialogue-emo">🫧 Suara hati</div><b>Adit:</b>(Tersentak)<br/>Iya, Bu. Ini mau tidur.</div></div>
+<div class="dialogue-card reveal" data-speaker="Ibu"><div class="dialogue-avatar"><img alt="Ibu" loading="lazy" src="bullying_assets/Tokoh%20Ibu.png"/></div><div class="dialogue-content"><div class="dialogue-emo">💞 Dukungan keluarga</div><b>Ibu:</b>Ya sudah, tidur yang nyenyak. Ibu masih banyak kerjaan di ruang tamu. Selamat malam, Adit.</div></div>
+<div class="stage-note reveal">(Langkah kaki Ibu menjauh. Adit tidak menjawab. Ia mematikan lampu meja, membiarkan dirinya ditelan kegelapan total.)</div>
+<div class="dialogue-card reveal" data-speaker="Adit"><div class="dialogue-avatar"><img alt="Adit" loading="lazy" src="bullying_assets/Tokoh%20Adit.png"/></div><div class="dialogue-content"><div class="dialogue-emo">🫧 Suara hati</div><b>Adit:</b>(Berbisik dalam gelap)<br/>Selamat malam, Bu. Andai Ibu tahu, tidur nyenyak adalah hal yang paling sulit kulakukan sekarang.</div></div>
+</div>
+<p>Kata-kata yang merendahkan bisa meninggalkan luka yang tidak terlihat. Rasa hambar, sulit fokus, dan perasaan tidak ingin ada, itu bukan kelemahan. Itu adalah tanda bahwa kamu membutuhkan dukungan, dan kamu berhak mendapatkannya.</p>
+</div>
+<div class="bottom"><button class="btn" data-to="adegan" type="button">Kembali</button><button class="btn primary" data-to="aktif" type="button">Lanjut ke Aktif</button></div>
+</article>
+</section>
+<section class="section" id="aktif">
+<article class="panel">
+<div class="banner"><div class="bleft"><div class="badge">5</div><div><b>Aktif</b><br/><span>Membaca teks utama</span></div></div><span class="chip">Informasi</span></div>
+<h2>A — Aktif — Membaca Teks Utama</h2>
+<p>Pada tahap ini, kamu diajak menyerap informasi penting. Bacalah dengan tenang. Semua ini untuk membantumu lebih memahami apa yang sedang kamu alami.</p>
+<div class="grid2">
+<div class="box blue"><h3>Apa yang Kamu Rasakan Itu Nyata</h3><p>Bullying adalah tindakan agresif yang dilakukan berulang. Bisa berupa kata-kata, pengucilan sosial, atau kekerasan fisik. Dampaknya pada kesehatan mental sangat nyata. Yang mungkin kamu rasakan, seperti sulit fokus, menarik diri, dan merasa hambar, bukan lebay dan bukan lemah. Itu adalah respons nyata tubuh dan pikiranmu terhadap situasi yang menyakitkan.</p></div>
+<div class="box amber"><h3>Perhatikan Dukungan Reza</h3><p>Reza tidak mencoba “memperbaiki” Adit dengan kata-kata. Ia hadir dan mengajak Adit bergerak. Terkadang, itulah yang paling dibutuhkan.</p></div>
+</div>
+<div class="story">
+<div class="title"><h3>Taman Kecil di Sore Hari</h3><span class="chip">Cerita berlanjut</span></div>
+<div class="story-slider auto-story-slider" data-interval="4200" data-slider="aktif-dialog">
+<div class="story-slider-main">
+<div class="story-slide active" data-index="0">
+<div class="story-slide-visual">
+<img alt="Adit Melempar Tas" loading="lazy" src="bullying_assets/Adegan%202.png"/>
+<div class="story-slide-overlay">
+<div class="story-slide-caption">
+<b>Adit Melempar Tas</b>
+<span>Marah dan frustrasi mencari jalan keluar.</span>
+</div>
+<div class="story-avatar-stack"><div class="story-avatar"><img alt="Adit" loading="lazy" src="bullying_assets/Tokoh%20Adit.png"/></div></div>
+</div>
+</div>
+<div class="story-slide-copy">
+<span class="story-slide-tag">Emosi Meledak</span>
+<h4>Adit Melempar Tas</h4>
+<p>Adegan awal di taman kecil menunjukkan ledakan emosi yang muncul setelah tekanan berulang.</p>
+</div>
+</div>
+<div class="story-slide" data-index="1">
+<div class="story-slide-visual">
+<img alt="Reza Datang Membawa Bola" loading="lazy" src="bullying_assets/Adegan%202.png"/>
+<div class="story-slide-overlay">
+<div class="story-slide-caption">
+<b>Reza Datang Membawa Bola</b>
+<span>Reza hadir tanpa menghakimi.</span>
+</div>
+<div class="story-avatar-stack"><div class="story-avatar"><img alt="Reza" loading="lazy" src="bullying_assets/Tokoh%20Reza.png"/></div><div class="story-avatar"><img alt="Adit" loading="lazy" src="bullying_assets/Tokoh%20Adit.png"/></div></div>
+</div>
+</div>
+<div class="story-slide-copy">
+<span class="story-slide-tag">Dukungan Teman</span>
+<h4>Reza Datang Membawa Bola</h4>
+<p>Reza tidak memberi ceramah panjang. Ia hadir, mendekat, dan menawarkan gerak sebagai jalan aman menyalurkan emosi.</p>
+</div>
+</div>
+<div class="story-slide" data-index="2">
+<div class="story-slide-visual">
+<img alt="Bermain Basket Sejenak" loading="lazy" src="bullying_assets/Adegan%202.png"/>
+<div class="story-slide-overlay">
+<div class="story-slide-caption">
+<b>Bermain Basket Sejenak</b>
+<span>Gerak kecil bisa membantu meredakan beban.</span>
+</div>
+<div class="story-avatar-stack"><div class="story-avatar"><img alt="Adit" loading="lazy" src="bullying_assets/Tokoh%20Adit.png"/></div><div class="story-avatar"><img alt="Reza" loading="lazy" src="bullying_assets/Tokoh%20Reza.png"/></div></div>
+</div>
+</div>
+<div class="story-slide-copy">
+<span class="story-slide-tag">Regulasi Emosi</span>
+<h4>Bermain Basket Sejenak</h4>
+<p>Aktivitas fisik ringan digambarkan sebagai bentuk pertolongan awal yang realistis dan empatik.</p>
+</div>
+</div>
+<div class="story-slide" data-index="3">
+<div class="story-slide-visual">
+<img alt="Kalimat Hangat Reza" loading="lazy" src="bullying_assets/Adegan%202.png"/>
+<div class="story-slide-overlay">
+<div class="story-slide-caption">
+<b>Kalimat Hangat Reza</b>
+<span>“Aku ada di sini untuk memutus rantai kesepianmu.”</span>
+</div>
+<div class="story-avatar-stack"><div class="story-avatar"><img alt="Reza" loading="lazy" src="bullying_assets/Tokoh%20Reza.png"/></div></div>
+</div>
+</div>
+<div class="story-slide-copy">
+<span class="story-slide-tag">Harapan</span>
+<h4>Kalimat Hangat Reza</h4>
+<p>Dialog Reza menjadi inti pesan tahap Aktif, bahwa dukungan teman itu nyata.</p>
+</div>
+</div>
+</div>
+<div class="story-progress"><div class="story-progress-bar"></div></div>
+<div class="story-slider-bottom">
+<div class="story-slider-controls">
+<button aria-label="Slide Aktif sebelumnya" class="story-slider-btn prev" type="button">‹</button>
+<div class="story-slider-dots"><button aria-label="Tampilkan slide Aktif 1" aria-pressed="true" class="story-slider-dot active" data-target="0" type="button"></button><button aria-label="Tampilkan slide Aktif 2" aria-pressed="false" class="story-slider-dot" data-target="1" type="button"></button><button aria-label="Tampilkan slide Aktif 3" aria-pressed="false" class="story-slider-dot" data-target="2" type="button"></button><button aria-label="Tampilkan slide Aktif 4" aria-pressed="false" class="story-slider-dot" data-target="3" type="button"></button></div>
+<button aria-label="Slide Aktif berikutnya" class="story-slider-btn next" type="button">›</button>
+</div>
+<div class="story-slider-status">Slide visual otomatis · Aktif</div>
+</div>
+</div>
+<div class="story-visual reveal-scene">
+<div class="story-visual-card">
+<img alt="Taman Kecil di Sore Hari" loading="lazy" src="bullying_assets/Adegan%202.png"/>
+<div class="story-visual-overlay">
+<b>Taman Kecil di Sore Hari</b>
+<span>Gambar animasi ini memunculkan momen ketika Reza hadir, membawa bola basket, dan membantu Adit menyalurkan emosinya dengan cara yang lebih aman.</span>
+</div>
+</div>
+<div class="story-visual-side">
+<span class="scene-badge"><span class="dot"></span>Cerita Berlanjut</span>
+<h4>Visual Adegan</h4>
+<p>Gambar animasi ini memunculkan momen ketika Reza hadir, membawa bola basket, dan membantu Adit menyalurkan emosinya dengan cara yang lebih aman.</p>
+<div class="scene-mini-points"><div>Reza tidak menghakimi, tetapi hadir dan mengajak Adit bergerak.</div><div>Aktivitas fisik ringan digambarkan sebagai bentuk dukungan yang nyata.</div><div>Visual ini selaras dengan dialog Reza dan Adit di taman.</div></div>
+</div>
+</div>
+<div class="drama-block">
+<div class="stage-note reveal">(Latar: Sebuah taman kecil yang sepi di sore hari. Adit duduk di bangku taman dengan wajah yang sangat marah dan frustrasi. Ia baru saja melempar tas sekolahnya ke tanah. Reza datang mendekat sambil membawa bola basket.)</div>
+<div class="dialogue-card reveal" data-speaker="Reza"><div class="dialogue-avatar"><img alt="Reza" loading="lazy" src="bullying_assets/Tokoh%20Reza.png"/></div><div class="dialogue-content"><div class="dialogue-emo">🤝 Dukungan teman</div><b>Reza:</b>Oit, Dit! Kenapa tasmu yang malang itu jadi sasaran? Ayo bangun, jangan cuma duduk merenung begitu.</div></div>
+<div class="dialogue-card reveal" data-speaker="Adit"><div class="dialogue-avatar"><img alt="Adit" loading="lazy" src="bullying_assets/Tokoh%20Adit.png"/></div><div class="dialogue-content"><div class="dialogue-emo">🫧 Suara hati</div><b>Adit:</b>(Membentak)<br/>Pergi saja, Rez! Kamu tidak tahu rasanya jadi aku! Semua orang di sekolah mengejekku, dan di rumah pun aku seperti bayangan! Aku benci semuanya!</div></div>
+<div class="dialogue-card reveal" data-speaker="Reza"><div class="dialogue-avatar"><img alt="Reza" loading="lazy" src="bullying_assets/Tokoh%20Reza.png"/></div><div class="dialogue-content"><div class="dialogue-emo">🤝 Dukungan teman</div><b>Reza:</b>(Tetap tenang, melemparkan bola basket ke arah Adit)<br/>Aku memang tidak tahu semuanya, tapi aku tahu kamu butuh ini. Tangkap! Kita main satu lawan satu. Keluarkan semua marahmu lewat bola itu, bukan lewat tasmu atau dirimu sendiri.</div></div>
+<div class="stage-note reveal">(Adit awalnya ragu, namun akhirnya ia berdiri dan mulai mendribel bola dengan kasar. Mereka bermain basket sejenak. Napas Adit mulai terengah, wajahnya yang tegang perlahan sedikit lebih rileks karena aktivitas fisik tersebut.)</div>
+<div class="dialogue-card reveal" data-speaker="Adit"><div class="dialogue-avatar"><img alt="Adit" loading="lazy" src="bullying_assets/Tokoh%20Adit.png"/></div><div class="dialogue-content"><div class="dialogue-emo">🫧 Suara hati</div><b>Adit:</b>(Sambil mengatur napas)<br/>Kenapa kamu masih mau berteman denganku, Rez? Aku ini cuma anak aneh yang hampir memilih menyerah.</div></div>
+<div class="dialogue-card reveal" data-speaker="Reza"><div class="dialogue-avatar"><img alt="Reza" loading="lazy" src="bullying_assets/Tokoh%20Reza.png"/></div><div class="dialogue-content"><div class="dialogue-emo">🤝 Dukungan teman</div><b>Reza:</b>(Tersenyum hangat)<br/>Karena kamu temanku, Dit. Dan olahraga ini... ini caraku menjagamu. Dukungan teman itu nyata, dan aku ada di sini untuk memutus rantai kesepianmu itu.</div></div>
+</div>
+</div>
+<div class="box">
+<h3>Tanda-tanda yang Perlu Kamu Kenali dalam Dirimu</h3>
+<ul>
+<li>Sulit berkonsentrasi dan nilai turun secara tiba-tiba.</li>
+<li>Menarik diri dari teman, keluarga, dan hal-hal yang dulu kamu sukai.</li>
+<li>Mudah marah atau meledak secara emosional.</li>
+<li>Merasa hambar: tidak ada yang terasa menyenangkan.</li>
+<li>Sulit tidur atau terlalu banyak tidur.</li>
+<li>Pikiran bahwa kamu tidak diinginkan atau tidak layak ada.</li>
+</ul>
+<p><b>Jika kamu mengalami pikiran ingin menyakiti diri sendiri atau tidak ingin ada:</b> ceritakan kepada satu orang yang kamu percaya sekarang, tidak perlu menunggu sampai siap. Hubungi <b>119 ext 8</b> jika kamu butuh bicara dengan seseorang saat ini.</p>
+<p><b>Catatan:</b> Informasi ini tidak menggantikan konsultasi dengan psikolog atau konselor. Jika kamu membutuhkan bantuan lebih lanjut, hubungi guru BK atau layanan kesehatan jiwa terdekat.</p>
+</div>
+<div class="reflect"><label><b>Menurut saya, bagian penting dari cerita Memutus Rantai Besi di Leherku adalah…</b></label><textarea aria-label="Kolom isian refleksi aktifPentingReflection" data-save="aktifPentingReflection"></textarea></div>
+<div class="bottom"><button class="btn" data-to="sadar" type="button">Kembali</button><button class="btn primary" data-to="kritis" type="button">Lanjut ke Kritis</button></div>
+</article>
+</section>
+<section class="section" id="kritis">
+<article class="panel">
+<div class="banner"><div class="bleft"><div class="badge">6</div><div><b>Kritis</b><br/><span>Refleksi diri</span></div></div><span class="chip">Refleksi</span></div>
+<h2>K — Kritis — Refleksi Diri</h2>
+<p>Saatnya kamu merefleksikan apa yang baru saja kamu baca dan mengaitkannya dengan pengalamanmu sendiri. Perhatikan momen ketika Adit akhirnya berkata, “Adit dirundung di sekolah, Bu.” Tiga kata yang paling sulit diucapkan, tapi mengubah segalanya.</p>
+<div class="story">
+<div class="title"><h3>Malam Hari di Ruang Tamu</h3><span class="chip">Titik balik</span></div>
+<div class="story-slider auto-story-slider" data-interval="4200" data-slider="kritis-dialog">
+<div class="story-slider-main">
+<div class="story-slide active" data-index="0">
+<div class="story-slide-visual">
+<img alt="Ibu Menunggu di Ruang Tamu" loading="lazy" src="bullying_assets/Adegan%203.png"/>
+<div class="story-slide-overlay">
+<div class="story-slide-caption">
+<b>Ibu Menunggu di Ruang Tamu</b>
+<span>Ada momen ketika seseorang mulai benar-benar hadir.</span>
+</div>
+<div class="story-avatar-stack"><div class="story-avatar"><img alt="Ibu" loading="lazy" src="bullying_assets/Tokoh%20Ibu.png"/></div></div>
+</div>
+</div>
+<div class="story-slide-copy">
+<span class="story-slide-tag">Ruang Aman</span>
+<h4>Ibu Menunggu di Ruang Tamu</h4>
+<p>Adegan ini membuka ruang percakapan yang sebelumnya tertutup antara Adit dan Ibu.</p>
+</div>
+</div>
+<div class="story-slide" data-index="1">
+<div class="story-slide-visual">
+<img alt="Adit Mengaku Dirundung" loading="lazy" src="bullying_assets/Adegan%203.png"/>
+<div class="story-slide-overlay">
+<div class="story-slide-caption">
+<b>Adit Mengaku Dirundung</b>
+<span>Tiga kata yang sulit, tetapi mengubah segalanya.</span>
+</div>
+<div class="story-avatar-stack"><div class="story-avatar"><img alt="Adit" loading="lazy" src="bullying_assets/Tokoh%20Adit.png"/></div><div class="story-avatar"><img alt="Ibu" loading="lazy" src="bullying_assets/Tokoh%20Ibu.png"/></div></div>
+</div>
+</div>
+<div class="story-slide-copy">
+<span class="story-slide-tag">Keberanian Bicara</span>
+<h4>Adit Mengaku Dirundung</h4>
+<p>Momen pengakuan Adit menjadi inti refleksi diri dan titik balik dalam drama.</p>
+</div>
+</div>
+<div class="story-slide" data-index="2">
+<div class="story-slide-visual">
+<img alt="Pelukan yang Menenangkan" loading="lazy" src="bullying_assets/Adegan%203.png"/>
+<div class="story-slide-overlay">
+<div class="story-slide-caption">
+<b>Pelukan yang Menenangkan</b>
+<span>Dukungan keluarga adalah faktor pelindung.</span>
+</div>
+<div class="story-avatar-stack"><div class="story-avatar"><img alt="Ibu" loading="lazy" src="bullying_assets/Tokoh%20Ibu.png"/></div><div class="story-avatar"><img alt="Adit" loading="lazy" src="bullying_assets/Tokoh%20Adit.png"/></div></div>
+</div>
+</div>
+<div class="story-slide-copy">
+<span class="story-slide-tag">Koneksi Emosional</span>
+<h4>Pelukan yang Menenangkan</h4>
+<p>Ibu mulai hadir lebih emosional dan Adit merasa sedikit lebih terhubung kembali.</p>
+</div>
+</div>
+</div>
+<div class="story-progress"><div class="story-progress-bar"></div></div>
+<div class="story-slider-bottom">
+<div class="story-slider-controls">
+<button aria-label="Slide Kritis sebelumnya" class="story-slider-btn prev" type="button">‹</button>
+<div class="story-slider-dots"><button aria-label="Tampilkan slide Kritis 1" aria-pressed="true" class="story-slider-dot active" data-target="0" type="button"></button><button aria-label="Tampilkan slide Kritis 2" aria-pressed="false" class="story-slider-dot" data-target="1" type="button"></button><button aria-label="Tampilkan slide Kritis 3" aria-pressed="false" class="story-slider-dot" data-target="2" type="button"></button></div>
+<button aria-label="Slide Kritis berikutnya" class="story-slider-btn next" type="button">›</button>
+</div>
+<div class="story-slider-status">Slide visual otomatis · Kritis</div>
+</div>
+</div>
+<div class="story-visual reveal-scene">
+<div class="story-visual-card">
+<img alt="Malam Hari di Ruang Tamu" loading="lazy" src="bullying_assets/Adegan%203.png"/>
+<div class="story-visual-overlay">
+<b>Malam Hari di Ruang Tamu</b>
+<span>Gambar animasi ini menampilkan momen ketika Adit mulai terbuka kepada Ibu dan akhirnya mengatakan bahwa ia dirundung di sekolah.</span>
+</div>
+</div>
+<div class="story-visual-side">
+<span class="scene-badge"><span class="dot"></span>Titik Balik</span>
+<h4>Visual Adegan</h4>
+<p>Gambar animasi ini menampilkan momen ketika Adit mulai terbuka kepada Ibu dan akhirnya mengatakan bahwa ia dirundung di sekolah.</p>
+<div class="scene-mini-points"><div>Ibu hadir lebih emosional dan mulai benar-benar mendengarkan.</div><div>Adegan ini menjadi titik balik dalam drama.</div><div>Visual selaras dengan pengakuan Adit kepada Ibu.</div></div>
+</div>
+</div>
+<div class="drama-block">
+<div class="stage-note reveal">(Malam harinya, di ruang tamu rumah Adit. Ibu sedang duduk menanti. Adit masuk dengan pakaian yang kotor karena keringat. Ibu tampak khawatir dan kali ini ia tidak memegang ponselnya.)</div>
+<div class="dialogue-card reveal" data-speaker="Ibu"><div class="dialogue-avatar"><img alt="Ibu" loading="lazy" src="bullying_assets/Tokoh%20Ibu.png"/></div><div class="dialogue-content"><div class="dialogue-emo">💞 Dukungan keluarga</div><b>Ibu:</b>Adit... Ibu tadi melihatmu di taman bersama Reza. Maafkan Ibu ya, Nak. Selama ini Ibu hanya memintamu belajar dan tidur tanpa pernah bertanya apa yang sedang kamu pikul di sekolah.</div></div>
+<div class="dialogue-card reveal" data-speaker="Adit"><div class="dialogue-avatar"><img alt="Adit" loading="lazy" src="bullying_assets/Tokoh%20Adit.png"/></div><div class="dialogue-content"><div class="dialogue-emo">🫧 Suara hati</div><b>Adit:</b>(Suaranya bergetar)<br/>Adit cuma mau Ibu dengar... Adit dirundung di sekolah, Bu. Rasanya sakit sekali sampai Adit tidak tahu harus mengadu pada siapa.</div></div>
+<div class="dialogue-card reveal" data-speaker="Ibu"><div class="dialogue-avatar"><img alt="Ibu" loading="lazy" src="bullying_assets/Tokoh%20Ibu.png"/></div><div class="dialogue-content"><div class="dialogue-emo">💞 Dukungan keluarga</div><b>Ibu:</b>(Memeluk Adit erat)<br/>Ibu janji, mulai sekarang Ibu akan lebih banyak mendengarkan. Kita akan menghadapi ini bersama. Kamu tidak akan sendirian lagi di rumah ini.</div></div>
+<div class="stage-note reveal">(Ibu menyadari bahwa kehadirannya secara emosional merupakan faktor pelindung terkuat bagi keselamatan jiwa anaknya. Adit akhirnya merasa “terhubung” kembali, baik dengan temannya maupun keluarganya, dan memutus rantai depresi yang sempat menjeratnya.)</div>
+<div class="dialogue-card reveal" data-speaker="Adit"><div class="dialogue-avatar"><img alt="Adit" loading="lazy" src="bullying_assets/Tokoh%20Adit.png"/></div><div class="dialogue-content"><div class="dialogue-emo">🫧 Suara hati</div><b>Adit:</b>(Berbisik pelan)<br/>Terima kasih, Bu. Terima kasih sudah kembali.</div></div>
+</div>
+</div>
+<div class="reflect">
+<h3>Tabel Refleksi</h3>
+<p>Silakan isi refleksi berikut berdasarkan pengalaman dan perasaanmu sendiri.</p>
+<div id="qCounter"></div>
+<p><b id="qText"></b></p>
+<textarea aria-label="Tuliskan refleksi Anda di sini" id="qAnswer" placeholder="Tuliskan refleksi Anda di sini..."></textarea>
+<div class="bottom"><button class="btn" id="prevQ" type="button">Sebelumnya</button><button class="btn primary" id="nextQ" type="button">Simpan &amp; Lanjut</button></div>
+</div>
+<div class="bottom"><button class="btn" data-to="aktif" type="button">Kembali</button><button class="btn primary" data-to="terbuka" type="button">Lanjut ke Terbuka</button></div>
+</article>
+</section>
+<section class="section" id="terbuka">
+<article class="panel">
+<div class="banner"><div class="bleft"><div class="badge">7</div><div><b>Terbuka</b><br/><span>Pernyataan keterbukaan</span></div></div><span class="chip">Penerimaan</span></div>
+<h2>T — Terbuka — Pernyataan Keterbukaan</h2>
+<p>Pada tahap ini, kamu diajak untuk menerima dengan terbuka bahwa mencari bantuan adalah tanda keberanian dan bukan kelemahan.</p>
+<div class="grid2">
+<div class="box mint"><p>♥ Saya ingin memahami bahwa apa yang saya rasakan itu valid, dan saya berhak untuk bercerita dan mendapatkan dukungan.</p><div class="choices" data-choice="terbuka1"><button class="choice" type="button">SETUJU !</button><button class="choice" type="button">SIAP !</button><button class="choice" type="button">OKE !</button><button class="choice" type="button">BISMILLAH</button></div></div>
+<div class="box amber"><p>♥ Dengan membuka diri kepada satu orang yang saya percaya, saya sedang memilih diri saya sendiri dan itu adalah keberanian.</p><div class="choices" data-choice="terbuka2"><button class="choice" type="button">SETUJU !</button><button class="choice" type="button">SIAP !</button><button class="choice" type="button">OKE !</button><button class="choice" type="button">BISMILLAH</button></div></div>
+</div>
+<div class="story">
+<div class="title"><h3>Kalimat Reza yang Perlu Diingat</h3><span class="chip">Dukungan</span></div>
+<div class="story-slider auto-story-slider" data-interval="4200" data-slider="terbuka-dialog">
+<div class="story-slider-main">
+<div class="story-slide active" data-index="0">
+<div class="story-slide-visual">
+<img alt="Mengingat Kata-kata Reza" loading="lazy" src="bullying_assets/Adegan%204.png"/>
+<div class="story-slide-overlay">
+<div class="story-slide-caption">
+<b>Mengingat Kata-kata Reza</b>
+<span>Dukungan teman dapat menjadi jembatan menuju keberanian.</span>
+</div>
+<div class="story-avatar-stack"><div class="story-avatar"><img alt="Reza" loading="lazy" src="bullying_assets/Tokoh%20Reza.png"/></div><div class="story-avatar"><img alt="Adit" loading="lazy" src="bullying_assets/Tokoh%20Adit.png"/></div></div>
+</div>
+</div>
+<div class="story-slide-copy">
+<span class="story-slide-tag">Kalimat Kunci</span>
+<h4>Mengingat Kata-kata Reza</h4>
+<p>Tahap ini menekankan bahwa membuka diri bukan kelemahan, melainkan langkah yang penuh keberanian.</p>
+</div>
+</div>
+<div class="story-slide" data-index="1">
+<div class="story-slide-visual">
+<img alt="Memilih Tidak Sendiri" loading="lazy" src="bullying_assets/Adegan%204.png"/>
+<div class="story-slide-overlay">
+<div class="story-slide-caption">
+<b>Memilih Tidak Sendiri</b>
+<span>Membuka diri berarti memilih diri sendiri.</span>
+</div>
+<div class="story-avatar-stack"><div class="story-avatar"><img alt="Adit" loading="lazy" src="bullying_assets/Tokoh%20Adit.png"/></div><div class="story-avatar"><img alt="Reza" loading="lazy" src="bullying_assets/Tokoh%20Reza.png"/></div><div class="story-avatar"><img alt="Ibu" loading="lazy" src="bullying_assets/Tokoh%20Ibu.png"/></div></div>
+</div>
+</div>
+<div class="story-slide-copy">
+<span class="story-slide-tag">Penerimaan</span>
+<h4>Memilih Tidak Sendiri</h4>
+<p>Visual ini membantu pembaca meresapi bahwa dukungan dapat ditemukan ketika seseorang mulai bercerita.</p>
+</div>
+</div>
+</div>
+<div class="story-progress"><div class="story-progress-bar"></div></div>
+<div class="story-slider-bottom">
+<div class="story-slider-controls">
+<button aria-label="Slide Terbuka sebelumnya" class="story-slider-btn prev" type="button">‹</button>
+<div class="story-slider-dots"><button aria-label="Tampilkan slide Terbuka 1" aria-pressed="true" class="story-slider-dot active" data-target="0" type="button"></button><button aria-label="Tampilkan slide Terbuka 2" aria-pressed="false" class="story-slider-dot" data-target="1" type="button"></button></div>
+<button aria-label="Slide Terbuka berikutnya" class="story-slider-btn next" type="button">›</button>
+</div>
+<div class="story-slider-status">Slide visual otomatis · Terbuka</div>
+</div>
+</div>
+<p>Ingat kalimat Reza ini. Mungkin ada seseorang di sekitarmu yang sedang mengatakan hal yang sama, atau mungkin, kamu bisa menjadi Reza bagi seseorang.</p>
+<div class="story-visual reveal-scene">
+<div class="story-visual-card">
+<img alt="Belajar Membuka Diri" loading="lazy" src="bullying_assets/Adegan%204.png"/>
+<div class="story-visual-overlay">
+<b>Belajar Membuka Diri</b>
+<span>Gambar animasi ini menekankan bahwa dukungan dari orang terdekat membantu Adit merasa lebih terhubung dan lebih aman untuk bercerita.</span>
+</div>
+</div>
+<div class="story-visual-side">
+<span class="scene-badge"><span class="dot"></span>Dukungan</span>
+<h4>Visual Adegan</h4>
+<p>Gambar animasi ini menekankan bahwa dukungan dari orang terdekat membantu Adit merasa lebih terhubung dan lebih aman untuk bercerita.</p>
+<div class="scene-mini-points"><div>Terbuka berarti berani mencari dukungan.</div><div>Dukungan teman dan keluarga tidak menghakimi.</div><div>Visual ini menguatkan pesan tahap Terbuka.</div></div>
+</div>
+</div>
+<div class="dialogue-card reveal"><b>Reza:</b> (Tersenyum hangat)<br/>Karena kamu temanku, Dit. Dan olahraga ini... ini caraku menjagamu. Dukungan teman itu nyata, dan aku ada di sini untuk memutus rantai kesepianmu itu.</div>
+</div>
+<div class="reflect"><label><b>Orang aman yang bisa saya hubungi adalah…</b></label><textarea aria-label="Tuliskan nama atau perannya, misalnya ibu, ayah, guru BK, wali kelas, sahabat" data-save="openReflection" placeholder="Tuliskan nama atau perannya, misalnya ibu, ayah, guru BK, wali kelas, sahabat..."></textarea></div>
+<div class="bottom"><button class="btn" data-to="kritis" type="button">Kembali</button><button class="btn primary" data-to="imersif" type="button">Lanjut ke Imersif</button></div>
+</article>
+</section>
+<section class="section" id="imersif">
+<article class="panel">
+<div class="banner"><div class="bleft"><div class="badge">8</div><div><b>Imersif</b><br/><span>Penghayatan</span></div></div><span class="chip">Penghayatan</span></div>
+<h2>I — Imersif — Penghayatan</h2>
+<p>Pada tahap terakhir ini, kamu diajak untuk meresapi bahwa cerita Adit bisa menjadi cermin perjalananmu sendiri menuju koneksi yang kamu butuhkan.</p>
+<div class="grid3">
+<div class="box"><p>♥ Setiap informasi yang saya baca membuat saya lebih memahami diri saya sendiri.</p><div class="choices" data-choice="imersif1"><button class="choice" type="button">SETUJU !</button><button class="choice" type="button">SIAP !</button><button class="choice" type="button">OKE !</button><button class="choice" type="button">BISMILLAH</button></div></div>
+<div class="box mint"><p>♥ Saya mengizinkan diri saya untuk percaya bahwa ada orang yang peduli dan saya layak menerimanya.</p><div class="choices" data-choice="imersif2"><button class="choice" type="button">SETUJU !</button><button class="choice" type="button">SIAP !</button><button class="choice" type="button">OKE !</button><button class="choice" type="button">BISMILLAH</button></div></div>
+<div class="box amber"><p>♥ Pengetahuan ini adalah anugerah, dan saya siap mengambil satu langkah kecil hari ini untuk diri saya sendiri.</p><div class="choices" data-choice="imersif3"><button class="choice" type="button">SETUJU !</button><button class="choice" type="button">SIAP !</button><button class="choice" type="button">OKE !</button><button class="choice" type="button">BISMILLAH</button></div></div>
+</div>
+<div class="story">
+<div class="title"><h3>Inilah Akhir Kisah Adit</h3><span class="chip">Penutup drama</span></div>
+<div class="story-slider auto-story-slider" data-interval="4200" data-slider="imersif-dialog">
+<div class="story-slider-main">
+<div class="story-slide active" data-index="0">
+<div class="story-slide-visual">
+<img alt="Ibu Memeluk Adit" loading="lazy" src="bullying_assets/Adegan%205.png"/>
+<div class="story-slide-overlay">
+<div class="story-slide-caption">
+<b>Ibu Memeluk Adit</b>
+<span>Satu pelukan dapat mengubah makna pulang.</span>
+</div>
+<div class="story-avatar-stack"><div class="story-avatar"><img alt="Ibu" loading="lazy" src="bullying_assets/Tokoh%20Ibu.png"/></div><div class="story-avatar"><img alt="Adit" loading="lazy" src="bullying_assets/Tokoh%20Adit.png"/></div></div>
+</div>
+</div>
+<div class="story-slide-copy">
+<span class="story-slide-tag">Pemulihan</span>
+<h4>Ibu Memeluk Adit</h4>
+<p>Visual penutup ini mengajak pembaca menghayati pemulihan sebagai proses yang dimulai dari koneksi.</p>
+</div>
+</div>
+<div class="story-slide" data-index="1">
+<div class="story-slide-visual">
+<img alt="Terhubung Kembali" loading="lazy" src="bullying_assets/Adegan%205.png"/>
+<div class="story-slide-overlay">
+<div class="story-slide-caption">
+<b>Terhubung Kembali</b>
+<span>Lampu perlahan padam, harapan tetap menyala.</span>
+</div>
+<div class="story-avatar-stack"><div class="story-avatar"><img alt="Adit" loading="lazy" src="bullying_assets/Tokoh%20Adit.png"/></div><div class="story-avatar"><img alt="Ibu" loading="lazy" src="bullying_assets/Tokoh%20Ibu.png"/></div></div>
+</div>
+</div>
+<div class="story-slide-copy">
+<span class="story-slide-tag">Akhir Drama</span>
+<h4>Terhubung Kembali</h4>
+<p>Bagian akhir menegaskan bahwa satu kalimat berani bisa menjadi awal perjalanan yang lebih aman.</p>
+</div>
+</div>
+</div>
+<div class="story-progress"><div class="story-progress-bar"></div></div>
+<div class="story-slider-bottom">
+<div class="story-slider-controls">
+<button aria-label="Slide Imersif sebelumnya" class="story-slider-btn prev" type="button">‹</button>
+<div class="story-slider-dots"><button aria-label="Tampilkan slide Imersif 1" aria-pressed="true" class="story-slider-dot active" data-target="0" type="button"></button><button aria-label="Tampilkan slide Imersif 2" aria-pressed="false" class="story-slider-dot" data-target="1" type="button"></button></div>
+<button aria-label="Slide Imersif berikutnya" class="story-slider-btn next" type="button">›</button>
+</div>
+<div class="story-slider-status">Slide visual otomatis · Imersif</div>
+</div>
+</div>
+<p>Inilah akhir kisah Adit, sebuah pengingat bahwa terhubung kembali dimulai dari satu kalimat yang berani.</p>
+<div class="story-visual reveal-scene">
+<div class="story-visual-card">
+<img alt="Adit dan Ibu Terhubung Kembali" loading="lazy" src="bullying_assets/Adegan%205.png"/>
+<div class="story-visual-overlay">
+<b>Adit dan Ibu Terhubung Kembali</b>
+<span>Gambar animasi penutup ini membantu pembaca menghayati bahwa satu kalimat berani dapat membuka jalan pulang menuju dukungan dan pemulihan.</span>
+</div>
+</div>
+<div class="story-visual-side">
+<span class="scene-badge"><span class="dot"></span>Penutup Drama</span>
+<h4>Visual Adegan</h4>
+<p>Gambar animasi penutup ini membantu pembaca menghayati bahwa satu kalimat berani dapat membuka jalan pulang menuju dukungan dan pemulihan.</p>
+<div class="scene-mini-points"><div>Ibu memeluk Adit dan berjanji akan lebih mendengarkan.</div><div>Adit mulai merasa tidak sendirian lagi.</div><div>Visual ini selaras dengan penutup drama dan lampu perlahan padam.</div></div>
+</div>
+</div>
+<div class="dialogue-card reveal" data-speaker="Ibu"><div class="dialogue-avatar"><img alt="Ibu" loading="lazy" src="bullying_assets/Tokoh%20Ibu.png"/></div><div class="dialogue-content"><div class="dialogue-emo">💞 Dukungan keluarga</div><b>Ibu:</b>(Memeluk Adit erat)<br/>Ibu janji, mulai sekarang Ibu akan lebih banyak mendengarkan. Kita akan menghadapi ini bersama. Kamu tidak akan sendirian lagi di rumah ini.</div></div>
+<div class="stage-note reveal">(Ibu menyadari bahwa kehadirannya secara emosional merupakan faktor pelindung terkuat bagi keselamatan jiwa anaknya. Adit akhirnya merasa “terhubung” kembali, baik dengan temannya maupun keluarganya, dan memutus rantai depresi yang sempat menjeratnya.)</div>
+<div class="dialogue-card reveal" data-speaker="Adit"><div class="dialogue-avatar"><img alt="Adit" loading="lazy" src="bullying_assets/Tokoh%20Adit.png"/></div><div class="dialogue-content"><div class="dialogue-emo">🫧 Suara hati</div><b>Adit:</b>(Berbisik pelan)<br/>Terima kasih, Bu. Terima kasih sudah kembali.</div></div>
+<div class="stage-note reveal">LAMPU PERLAHAN PADAM.</div>
+</div>
+<div class="reflect"><label><b>Ternyata hal penting yang saya pahami dari kisah Adit adalah…</b></label><textarea aria-label="Kolom isian refleksi meaningReflection" data-save="meaningReflection"></textarea></div>
+<div class="bottom"><button class="btn" data-to="terbuka" type="button">Kembali</button><button class="btn primary" data-to="aman" type="button">Lanjut ke Cek Aman</button></div>
+</article>
+</section>
+<section class="section" id="aman"><article class="panel"><div class="banner"><div class="bleft"><div class="badge">9</div><div><b>Cek Aman</b><br/><span>Pemeriksaan kondisi emosional</span></div></div><span class="chip">Keselamatan</span></div><h2>Cek Aman Emosi</h2><div class="safe-card"><p><b>Pilih tanda yang sedang kamu alami.</b></p><label><input class="safeCheck" type="checkbox" value="Saya merasa sangat sedih atau kosong"/> Saya merasa sangat sedih atau kosong</label><label><input class="safeCheck" type="checkbox" value="Saya takut masuk sekolah atau bertemu orang tertentu"/> Saya takut masuk sekolah atau bertemu orang tertentu</label><label><input class="safeCheck" type="checkbox" value="Saya sulit tidur, makan, atau fokus"/> Saya sulit tidur, makan, atau fokus</label><label><input class="safeCheck" type="checkbox" value="Saya punya pikiran menyakiti diri atau merasa tidak aman"/> Saya punya pikiran menyakiti diri atau merasa tidak aman</label><div class="sakti-other-emotion"><label><input class="safeCheck" id="safeOther" type="checkbox" value="Lainnya"/> Lainnya</label><input aria-label="Tuliskan emosi atau kondisi lainnya" data-save="safeOtherText" id="safeOtherText" placeholder="Tuliskan emosi atau kondisi lain yang belum tersedia..." type="text"/></div><button class="btn primary" id="checkSafe" type="button">Lihat Saran Aman</button><div class="result-box" id="safeResult">Isi cek aman untuk melihat saran.</div></div><div class="bottom"><button class="btn" data-to="imersif" type="button">Kembali</button><button class="btn primary" data-to="dukungan" type="button">Lanjut ke Peta Dukungan</button></div></article></section>
+<section class="section" id="dukungan"><article class="panel"><div class="banner"><div class="bleft"><div class="badge">10</div><div><b>Peta Dukungan</b><br/><span>Orang dan tempat aman</span></div></div><span class="chip">Dukungan</span></div><h2>Peta Dukungan Pribadi</h2><div class="grid2"><div class="reflect"><label><b>Orang aman yang bisa saya hubungi</b></label><textarea aria-label="Kolom isian refleksi supportPeople" data-save="supportPeople"></textarea></div><div class="reflect"><label><b>Tempat aman yang bisa saya datangi</b></label><textarea aria-label="Kolom isian refleksi safePlace" data-save="safePlace"></textarea></div><div class="reflect"><label><b>Kalimat bantuan yang bisa saya ucapkan</b></label><textarea aria-label="Contoh: Aku sedang tidak aman. Bisa temani aku?" data-save="helpSentence" placeholder="Contoh: Aku sedang tidak aman. Bisa temani aku?"></textarea></div><div class="reflect"><label><b>Hal yang menenangkan saya</b></label><textarea aria-label="Kolom isian refleksi calmAction" data-save="calmAction"></textarea></div></div><div class="bottom"><button class="btn" data-to="aman" type="button">Kembali</button><button class="btn primary" data-to="aksi" type="button">Lanjut ke Aksi</button></div></article></section>
+<section class="section" id="aksi">
+<article class="panel">
+<div class="banner"><div class="bleft"><div class="badge">11</div><div><b>Aksi</b><br/><span>Langkah nyata hari ini</span></div></div><span class="chip">Tindak lanjut</span></div>
+<h2>Langkah yang Bisa Kamu Mulai Hari Ini</h2>
+<div class="actions" id="actionGrid">
+<label class="action"><input type="checkbox" value="Ceritakan kepada satu orang yang dipercaya hari ini."/><span>Ceritakan kepada satu orang yang kamu percaya hari ini. Tidak perlu cerita semuanya, mulai dari sedikit saja.</span></label>
+<label class="action"><input type="checkbox" value="Jika ada pikiran ingin menyakiti diri, hubungi 119 ext 8 sekarang."/><span>Jika kamu punya pikiran ingin menyakiti diri sendiri, hubungi <b>119 ext 8</b> sekarang. Kamu tidak harus menanggungnya sendirian.</span></label>
+<label class="action"><input type="checkbox" value="Melakukan satu aktivitas fisik ringan hari ini."/><span>Coba lakukan satu aktivitas fisik ringan hari ini, misalnya berjalan, stretching, atau apa pun yang membuatmu bergerak.</span></label>
+<label class="action"><input type="checkbox" value="Menemui guru BK atau layanan dukungan di sekolah."/><span>Jika ada guru BK di sekolahmu, pertimbangkan untuk menemuinya. Itu langkah yang berani, bukan memalukan.</span></label>
+</div>
+<div class="grid2" style="margin-top:18px">
+<div class="reflect"><label><b>Satu langkah kecil yang siap aku ambil hari ini untuk diriku sendiri adalah…</b></label><textarea aria-label="Kolom isian refleksi final1" data-save="final1"></textarea></div>
+<div class="reflect"><label><b>Satu orang yang ingin aku ceritakan tentang perasaanku adalah…</b></label><textarea aria-label="Kolom isian refleksi final2" data-save="final2"></textarea></div>
+</div>
+<div class="grid2" style="margin-top:18px">
+<div class="box mint"><p>♥ Setelah membaca kisah Adit, saya merasa lebih dipahami dan lebih berani untuk mengambil satu langkah kecil hari ini.</p><div class="choices" data-choice="akhir1"><button class="choice" type="button">SETUJU !</button><button class="choice" type="button">SIAP !</button><button class="choice" type="button">OKE !</button><button class="choice" type="button">BISMILLAH</button></div></div>
+<div class="box amber"><p>♥ Saya merasa lebih sadar bahwa saya tidak sendirian, dan bahwa mencari bantuan adalah tanda keberanian yang sesungguhnya.</p><div class="choices" data-choice="akhir2"><button class="choice" type="button">SETUJU !</button><button class="choice" type="button">SIAP !</button><button class="choice" type="button">OKE !</button><button class="choice" type="button">BISMILLAH</button></div></div>
+</div>
+<div class="bottom"><button class="btn" data-to="dukungan" type="button">Kembali</button><button class="btn primary" data-to="ringkasan" type="button">Lihat Ringkasan</button></div>
+</article>
+</section>
+<section class="section" id="ringkasan">
+<article class="panel">
+<div class="banner"><div class="bleft"><div class="badge">12</div><div><b>Ringkasan</b><br/><span>Catatan akhir pengguna</span></div></div><span class="chip">Penutup</span></div>
+<h2>Ringkasan Catatan Saya</h2>
+<div class="summary" id="summaryBox"></div>
+<div class="box mint">
+<h3>Informasi &amp; Bantuan</h3>
+<p>Jika kamu memerlukan bantuan, silakan hubungi:</p>
+<ul>
+<li><b>WhatsApp:</b> +62 821-1999-1197</li>
+<li><b>Layanan Kesehatan Jiwa:</b> 119 ext 8 (Into The Light Indonesia)</li>
+</ul>
+<p>🌱 Terima kasih. Kamu sudah berani membaca sampai di sini. Itu bukan hal kecil. 🌿</p>
+</div>
+<div class="box">
+<h3>Daftar Referensi</h3>
+<ol class="reference-list">
+<li>Menken, M. S., et al. (2022). <i>Peer victimization (bullying) on mental health, behavioral problems, cognition, and academic performance in preadolescent children</i>. Frontiers in Psychology, 13, 925727. https://doi.org/10.3389/fpsyg.2022.925727</li>
+<li>Guo, Y., Tan, X., &amp; Zhu, Q. (2022). <i>Chains of tragedy: The impact of bullying victimization on mental health through mediating role of aggressive behavior and perceived social support</i>. Frontiers in Psychology, 13, 988003. https://doi.org/10.3389/fpsyg.2022.988003</li>
+<li>Pastor, Y., et al. (2025). <i>School, family, and peer connectedness as protective factors for depression and suicide risk in Spanish adolescents</i>. Frontiers in Psychology, 16, 1547759. https://doi.org/10.3389/fpsyg.2025.1547759</li>
+<li>Li, L., Ren, K., &amp; Fan, B. (2024). <i>The effects of physical exercise, parent-child interaction and peer relationship on adolescent depression</i>. PLoS ONE, 19(12), e0313489. https://doi.org/10.1371/journal.pone.0313489</li>
+<li>Glickman, E. A., et al. (2021). <i>Childhood emotional neglect and adolescent depression: Assessing the protective role of peer social support</i>. Frontiers in Psychiatry, 12, 681176. https://doi.org/10.3389/fpsyt.2021.681176</li>
+</ol>
+</div>
+<div class="bottom"><button class="btn" data-to="aksi" type="button">Kembali ke Aksi</button><button class="btn primary" id="copySummary" type="button">Salin Ringkasan</button><button class="btn primary" id="printSummary" type="button">Cetak / Simpan PDF</button><button class="btn" id="reset" type="button">Reset Jawaban</button></div>
+</article>
+</section>
+</main>
+<nav aria-label="Navigasi cepat" class="mobile-bottom"><button data-to="home" type="button"><span>🏠</span><span>Awal Materi</span></button><button data-to="tokoh" type="button"><span>👥</span><span>Tokoh</span></button><button data-to="adegan" type="button"><span>🎬</span><span>Adegan</span></button><button class="center" data-to="aman" type="button"><span>❤</span><span>Aman</span></button><button data-to="ringkasan" type="button"><span>📖</span><span>Ringkasan</span></button></nav>
+</div>
+<script>
+const PREFIX="saktiBullyingPremium_";
+const secs=["home","petunjuk","tokoh","adegan","sadar","aktif","kritis","terbuka","imersif","aman","dukungan","aksi","ringkasan"];
+let qi=0,sceneIndex=0;
+const questions=["Bagian dari kisah Adit yang paling aku kenali dalam diriku sendiri adalah…","Perasaan yang muncul saat aku membaca bagian ini adalah…","Satu hal yang ingin aku coba lakukan setelah membaca ini adalah…"];
+const $=id=>document.getElementById(id);
+function save(k,v){try{localStorage.setItem(PREFIX+k,v)}catch(e){}}
+function load(k){try{return localStorage.getItem(PREFIX+k)||""}catch(e){return""}}
+function show(id){secs.forEach(s=>{const el=$(s);if(el)el.classList.toggle("active",s===id)});document.querySelectorAll("[data-to]").forEach(b=>b.classList.toggle("active",b.dataset.to===id));if($("topNav"))$("topNav").classList.remove("open");if($("mobileMenuPanel"))$("mobileMenuPanel").classList.remove("open");if(id==="adegan")renderScene();if(id==="ringkasan")summary();const activeSection=$(id);if(activeSection){revealDialogues(activeSection);initStorySliders();}window.scrollTo({top:0,behavior:"smooth"})}
+document.querySelectorAll("[data-to]").forEach(el=>el.addEventListener("click",()=>show(el.dataset.to)));
+const sceneSlides=[
+{title:"Adegan 1 · Malam di Kamar Adit",sub:"Adit sulit fokus, nilai turun, dan merasa kata-kata ejekan terus berputar di kepalanya.",tag:"Sadari",img:"bullying_assets/Adegan%201.png",cast:["Adit"],text:"Adit duduk di kamar yang diterangi cahaya redup. Buku-buku sekolah berantakan di meja. Ia tidak bisa fokus karena kata-kata ejekan dari koridor sekolah terus menghantam kepalanya.",note:"Adegan ini menggambarkan rasa hambar, sulit fokus, dan pikiran bahwa diri tidak berharga sebagai tanda bahwa Adit membutuhkan dukungan."},
+{title:"Adegan 2 · Taman Kecil dan Bola Basket",sub:"Reza hadir saat Adit marah dan frustrasi, lalu mengajak Adit bergerak.",tag:"Aktif",img:"bullying_assets/Adegan%202.png",cast:["Adit","Reza"],text:"Adit melempar tas sekolahnya ke tanah. Reza datang membawa bola basket. Ia tidak menggurui Adit, tetapi mengajaknya bergerak agar kemarahan tidak diarahkan pada tas atau diri sendiri.",note:"Adegan ini menegaskan bahwa dukungan teman bisa hadir melalui tindakan sederhana, bukan ceramah panjang."},
+{title:"Adegan 3 · Ruang Tamu dan Pengakuan Adit",sub:"Adit akhirnya mengatakan kepada Ibu bahwa ia dirundung di sekolah.",tag:"Kritis",img:"bullying_assets/Adegan%203.png",cast:["Adit","Ibu"],text:"Di ruang tamu, Ibu menanti Adit dan meminta maaf karena selama ini belum bertanya apa yang sedang ia pikul. Adit akhirnya berkata bahwa ia dirundung di sekolah.",note:"Adegan ini menjadi titik balik karena Adit mulai membuka suara dan Ibu hadir sebagai pelindung emosional."},
+{title:"Adegan 4 · Dukungan yang Memutus Kesepian",sub:"Adit mulai terhubung kembali dengan Reza dan keluarganya.",tag:"Terbuka",img:"bullying_assets/Adegan%204.png",cast:["Adit","Reza","Ibu"],text:"Adit menyadari bahwa ia tidak harus menanggung semuanya sendirian. Dukungan Reza dan Ibu membuatnya mulai merasa terhubung kembali.",note:"Adegan ini menekankan bahwa mencari bantuan adalah keberanian, bukan kelemahan."},
+{title:"Adegan 5 · Lampu Perlahan Padam",sub:"Akhir kisah Adit menjadi pengingat bahwa satu kalimat berani dapat membuka jalan pulang.",tag:"Imersif",img:"bullying_assets/Adegan%205.png",cast:["Adit","Ibu"],text:"Ibu memeluk Adit dan berjanji akan lebih banyak mendengarkan. Adit berbisik, “Terima kasih, Bu. Terima kasih sudah kembali.” Lampu perlahan padam.",note:"Adegan penutup menegaskan bahwa pemulihan dimulai dari koneksi, keberanian bicara, dan dukungan yang nyata."}
+];
+function syncHomePreview(){
+  const s=sceneSlides[sceneIndex];
+  if($("homePreviewImg"))$("homePreviewImg").src=s.img;
+  if($("homePreviewImg"))$("homePreviewImg").alt=s.title;
+  if($("homePreviewLabel"))$("homePreviewLabel").textContent=`Adegan ${sceneIndex+1}`;
+  if($("homePreviewTitle"))$("homePreviewTitle").textContent=s.title.replace(/^Adegan\s*\d+\s*·\s*/,'');
+  if($("homePreviewDesc"))$("homePreviewDesc").textContent=s.sub;
+  const dots=$("homePreviewDots");
+  if(dots){
+    dots.innerHTML="";
+    sceneSlides.forEach((_,i)=>{
+      const d=document.createElement("span");
+      d.className="dot"+(i===sceneIndex?" active":"");
+      dots.appendChild(d);
+    });
+  }
+}
+function renderScene(){const s=sceneSlides[sceneIndex],stage=$("sceneStage");if(!stage)return;stage.innerHTML=`<div class="scene-top"><div><div class="scene-title">${s.title}</div><div class="scene-sub">${s.sub}</div></div><span class="chip">${s.tag}</span></div><div class="scene-grid"><div><img src="${s.img}" alt="${s.title}" style="width:100%;border-radius:18px;box-shadow:var(--shadow2);height:420px;object-fit:contain;object-position:center center;background:linear-gradient(180deg,#f8fbff,#ffffff);padding:8px" loading="lazy"><div class="scene-note">${s.note}</div></div><div class="scene-text"><p>${s.text}</p><p><b>Tokoh adegan:</b> ${s.cast.join(", ")}</p></div></div>`;$("sceneCount").textContent=`Adegan ${sceneIndex+1} / ${sceneSlides.length}`;if($("homeSceneCount"))$("homeSceneCount").textContent=`${sceneIndex+1} / ${sceneSlides.length}`;if($("sceneBar"))$("sceneBar").style.width=`${((sceneIndex+1)/sceneSlides.length)*100}%`;const dots=$("sceneDots");if(dots){dots.innerHTML="";sceneSlides.forEach((sc,i)=>{let d=document.createElement("button");d.type="button";d.textContent=(i+1)+". "+sc.tag;d.className="scene-chip"+(i===sceneIndex?" active":"");d.addEventListener("click",()=>{sceneIndex=i;renderScene()});dots.appendChild(d)})}syncHomePreview()}
+function nextScene(){sceneIndex=(sceneIndex+1)%sceneSlides.length;renderScene()} function prevScene(){sceneIndex=(sceneIndex-1+sceneSlides.length)%sceneSlides.length;renderScene()}
+function initChoices(){document.querySelectorAll(".choices").forEach(row=>{const key=row.dataset.choice,saved=load(key);row.querySelectorAll(".choice").forEach(btn=>{if(btn.textContent.trim()===saved)btn.classList.add("selected");btn.addEventListener("click",()=>{row.querySelectorAll(".choice").forEach(b=>b.classList.remove("selected"));btn.classList.add("selected");save(key,btn.textContent.trim())})})})}
+function initTexts(){document.querySelectorAll("[data-save]").forEach(el=>{el.value=load(el.dataset.save)||el.value;el.addEventListener("input",()=>save(el.dataset.save,el.value))})}
+function updQ(){if(!$("qCounter"))return;$("qCounter").textContent=`Pertanyaan ${qi+1} dari ${questions.length}`;$("qText").textContent=questions[qi];$("qAnswer").value=load("q"+qi);$("prevQ").disabled=qi===0;$("nextQ").textContent=qi===questions.length-1?"Simpan Jawaban":"Simpan & Lanjut"}
+function nextQ(){save("q"+qi,$("qAnswer").value);if(qi<questions.length-1){qi++;updQ()}} function prevQ(){save("q"+qi,$("qAnswer").value);if(qi>0){qi--;updQ()}}
+function selected(sel){return Array.from(document.querySelectorAll(sel+":checked")).map(x=>x.value)} function getArray(k){try{return JSON.parse(load(k)||"[]")}catch(e){return[]}} function setArray(k,v){save(k,JSON.stringify(v))}
+function initChecks(){[".triggerCheck",".commitCheck","#actionGrid input",".safeCheck"].forEach(sel=>{let key=sel.includes("trigger")?"triggers":sel.includes("commit")?"commits":sel.includes("safe")?"safeSigns":"actions";let arr=getArray(key);document.querySelectorAll(sel).forEach(i=>{i.checked=arr.includes(i.value);i.addEventListener("change",()=>{setArray(key,selected(sel));updateMood()})})})}
+function updateMood(){const mood=Number(load("mood")||0);const signs=selected(".safeCheck").length;const val=Math.max(mood, signs);const deg=Math.round(val/5*360);if($("moodMeter")){$("moodMeter").style.background=`conic-gradient(#6732c9 ${deg}deg,${document.body.classList.contains("dark")?"#24324c":"#eef0f4"} 0deg)`;$("moodMeter").innerHTML=`${val}/5<small>skor aman</small>`}}
+document.querySelectorAll(".mood").forEach(btn=>btn.addEventListener("click",()=>{document.querySelectorAll(".mood").forEach(b=>b.classList.remove("selected"));btn.classList.add("selected");save("mood",btn.dataset.mood);updateMood()}));
+function checkSafe(){const signs=selected(".safeCheck");const result=$("safeResult");if(!result)return;if(signs.some(x=>x.includes("menyakiti diri"))||signs.length>=3){result.className="result-box urgent";result.textContent="Tanda yang dipilih menunjukkan kamu perlu dukungan segera. Hubungi orang dewasa tepercaya, keluarga, guru BK, tenaga kesehatan, atau layanan darurat setempat. Jangan sendirian menghadapi ini.";}else if(signs.length>0){result.className="result-box safe";result.textContent="Terima kasih sudah mengecek kondisi. Pilih satu orang aman untuk diajak bicara hari ini dan hindari situasi yang membuatmu tidak aman.";}else{result.className="result-box";result.textContent="Belum ada tanda yang dipilih. Tetap simpan peta dukungan agar kamu tahu siapa yang bisa dihubungi saat butuh bantuan.";}}
+function summary(){if($("qAnswer"))save("q"+qi,$("qAnswer").value);const qs=questions.map((q,i)=>"• "+q+"\n "+(load("q"+i)||"-")).join("\n\n");$("summaryBox").textContent=["CATATAN REFLEKSI SAKTI BULLYING & DEPRESI REMAJA","","1. Refleksi kritis:",qs,"","2. Orang aman yang bisa saya hubungi:",load("openReflection")||"-","","3. Peta dukungan:","Orang aman: "+(load("supportPeople")||"-"),"Tempat aman: "+(load("safePlace")||"-"),"Kalimat bantuan: "+(load("helpSentence")||"-"),"Hal menenangkan: "+(load("calmAction")||"-"),"","4. Tanda/pemicu yang dicatat:",selected(".triggerCheck").map(x=>"• "+x).join("\n")||"-","","5. Komitmen:",selected(".commitCheck").map(x=>"• "+x).join("\n")||"-","","6. Makna penting dari kisah Adit:",load("meaningReflection")||"-","","7. Satu langkah kecil yang siap aku ambil hari ini:",load("final1")||"-","","8. Satu orang yang ingin aku ceritakan tentang perasaanku:",load("final2")||"-","","9. Rencana aksi:",selected("#actionGrid input").map(x=>"• "+x).join("\n")||"-","","Pernyataan akhir:","Saya berhak aman, didengar, dan mendapat dukungan. Mencari bantuan adalah tanda keberanian yang sesungguhnya."].join("\n")}
+
+
+function initStorySliders(){
+  document.querySelectorAll('.auto-story-slider').forEach(slider=>{
+    if(slider.dataset.ready==="1") return;
+    slider.dataset.ready="1";
+    const slides=[...slider.querySelectorAll('.story-slide')];
+    const dots=[...slider.querySelectorAll('.story-slider-dot')];
+    const bar=slider.querySelector('.story-progress-bar');
+    let idx=0, timer=null, progressTimer=null, pct=0, paused=false;
+    const reduceMotion=window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+    const render=()=>{
+      slides.forEach((s,i)=>s.classList.toggle('active',i===idx));
+      dots.forEach((d,i)=>{d.classList.toggle('active',i===idx);d.setAttribute('aria-pressed',String(i===idx));});
+      if(bar) bar.style.width='0%';
+      pct=0;
+    };
+    const tickProgress=()=>{
+      clearInterval(progressTimer);
+      progressTimer=setInterval(()=>{
+        if(paused) return;
+        pct += 100/42;
+        if(bar) bar.style.width=Math.min(pct,100)+'%';
+      },100);
+    };
+    const go=(n)=>{
+      idx=(n+slides.length)%slides.length;
+      render();
+      tickProgress();
+    };
+    const start=()=>{
+      clearInterval(timer);
+      if(reduceMotion){ if(bar) bar.style.width='0%'; return; }
+      tickProgress();
+      timer=setInterval(()=>{ if(!paused) go(idx+1); }, 4200);
+    };
+    slider.querySelector('.prev')?.addEventListener('click',()=>{go(idx-1); start();});
+    slider.querySelector('.next')?.addEventListener('click',()=>{go(idx+1); start();});
+    dots.forEach((d,i)=>d.addEventListener('click',()=>{go(i); start();}));
+    slider.addEventListener('mouseenter',()=>paused=true);
+    slider.addEventListener('mouseleave',()=>paused=false);
+    slider.addEventListener('focusin',()=>paused=true);
+    slider.addEventListener('focusout',()=>paused=false);
+    slider.addEventListener('touchstart',()=>paused=true,{passive:true});
+    slider.addEventListener('touchend',()=>paused=false,{passive:true});
+    render(); start();
+  });
+}
+function revealDialogues(scope){
+  const nodes=(scope||document).querySelectorAll('.dialogue-card.reveal,.stage-note.reveal');
+  nodes.forEach((node,i)=>{
+    if(node.dataset.revealed==="1") return;
+    node.dataset.revealed="1";
+    setTimeout(()=>node.classList.add('show'), 80*i);
+  });
+}
+
+const revealScenes=()=>{
+  const nodes=document.querySelectorAll('.reveal-scene');
+  if(!nodes.length) return;
+  if(!('IntersectionObserver' in window)){
+    nodes.forEach(n=>n.classList.add('show'));
+    return;
+  }
+  const obs=new IntersectionObserver((entries)=>{
+    entries.forEach(entry=>{
+      if(entry.isIntersecting){
+        entry.target.classList.add('show');
+        obs.unobserve(entry.target);
+      }
+    });
+  },{threshold:.16});
+  nodes.forEach(n=>obs.observe(n));
+};
+
+document.addEventListener("DOMContentLoaded",()=>{if(load("reading")==="1"){document.body.classList.add("reading")}if(load("dark")==="1"){document.body.classList.add("dark");if($("themeBtn"))$("themeBtn").textContent="☀"}initChoices();initTexts();initChecks();renderScene();syncHomePreview();updQ();updateMood();show("home");revealScenes();initStorySliders();revealDialogues(document);if($("nextScene"))$("nextScene").addEventListener("click",nextScene);if($("prevScene"))$("prevScene").addEventListener("click",prevScene);if($("homeNextScene"))$("homeNextScene").addEventListener("click",nextScene);if($("homePrevScene"))$("homePrevScene").addEventListener("click",prevScene);if($("nextQ"))$("nextQ").addEventListener("click",nextQ);if($("prevQ"))$("prevQ").addEventListener("click",prevQ);if($("checkSafe"))$("checkSafe").addEventListener("click",checkSafe);if($("copySummary"))$("copySummary").addEventListener("click",async()=>{summary();try{await navigator.clipboard.writeText($("summaryBox").textContent);alert("Ringkasan berhasil disalin.")}catch(e){alert("Silakan salin ringkasan secara manual.")}});if($("reset"))$("reset").addEventListener("click",()=>{if(confirm("Hapus semua jawaban pada perangkat ini?")){Object.keys(localStorage).filter(k=>k.startsWith(PREFIX)).forEach(k=>localStorage.removeItem(k));location.reload()}});if($("readingBtn")){$("readingBtn").textContent=document.body.classList.contains("reading")?"📖 Mode Normal":"📖 Mode Baca";$("readingBtn").addEventListener("click",()=>{document.body.classList.toggle("reading");save("reading",document.body.classList.contains("reading")?"1":"0");$("readingBtn").textContent=document.body.classList.contains("reading")?"📖 Mode Normal":"📖 Mode Baca"})}
+if($("themeBtn"))$("themeBtn").addEventListener("click",()=>{document.body.classList.toggle("dark");save("dark",document.body.classList.contains("dark")?"1":"0");$("themeBtn").textContent=document.body.classList.contains("dark")?"☀":"☾";updateMood()});
+if($("menuBtn"))$("menuBtn").addEventListener("click",()=>{const menu=$("mobileMenuPanel")||$("topNav"); if(menu) menu.classList.toggle("open")});});
+
+/* ===== CODEX PREMIUM INTERACTION PATCH ===== */
+(function(){
+  const ready=(fn)=>document.readyState==='loading'?document.addEventListener('DOMContentLoaded',fn):fn();
+  const toast=(message)=>{
+    let el=document.getElementById('premiumToast');
+    if(!el){el=document.createElement('div');el.id='premiumToast';el.className='premium-toast';el.setAttribute('role','status');el.setAttribute('aria-live','polite');document.body.appendChild(el);}
+    el.textContent=message;el.classList.add('show');clearTimeout(el._timer);el._timer=setTimeout(()=>el.classList.remove('show'),2600);
+  };
+  const enhanceNavigation=()=>{
+    document.querySelectorAll('button:not([type])').forEach(btn=>btn.type='button');
+    document.querySelectorAll('[data-to]').forEach(btn=>{
+      const target=btn.dataset.to;
+      btn.setAttribute('aria-controls',target);
+      btn.setAttribute('aria-label',btn.textContent.trim()||('Buka '+target));
+    });
+    const originalShow=window.show||show;
+    window.show=function(id){
+      originalShow(id);
+      try{localStorage.setItem(PREFIX+'lastSection',id)}catch(e){}
+      document.querySelectorAll('[data-to]').forEach(btn=>{
+        const active=btn.dataset.to===id;
+        btn.setAttribute('aria-current',active?'page':'false');
+        btn.setAttribute('aria-selected',active?'true':'false');
+      });
+      const section=document.getElementById(id);
+      if(section){section.setAttribute('tabindex','-1');}
+    };
+  };
+  const enhanceProgress=()=>{
+    let bar=document.querySelector('.app-progress');
+    if(!bar){bar=document.createElement('div');bar.className='app-progress';document.body.prepend(bar);}
+    const update=()=>{const max=Math.max(1,document.documentElement.scrollHeight-window.innerHeight);bar.style.width=Math.min(100,Math.max(0,(window.scrollY/max)*100))+'%';};
+    update();window.addEventListener('scroll',update,{passive:true});window.addEventListener('resize',update);
+  };
+  const enhanceLiveRegions=()=>{
+    ['safeResult','summaryBox','moodMeter','sceneCount','homeSceneCount'].forEach(id=>{const el=document.getElementById(id);if(el){el.setAttribute('aria-live','polite');}});
+  };
+  const enhanceKeyboard=()=>{
+    document.addEventListener('keydown',(event)=>{
+      if(event.altKey||event.ctrlKey||event.metaKey||event.target.matches('input,textarea,select'))return;
+      if(event.key==='ArrowRight'&&document.getElementById('adegan')?.classList.contains('active')){event.preventDefault();window.nextScene&&window.nextScene();}
+      if(event.key==='ArrowLeft'&&document.getElementById('adegan')?.classList.contains('active')){event.preventDefault();window.prevScene&&window.prevScene();}
+    });
+  };
+  ready(()=>{
+    enhanceNavigation();
+    enhanceProgress();
+    enhanceLiveRegions();
+    enhanceKeyboard();
+    const preferred=(location.hash||'').replace('#','')||localStorage.getItem(PREFIX+'lastSection');
+    if(preferred&&document.getElementById(preferred)&&preferred!=='home'){setTimeout(()=>window.show(preferred),0);}
+    const copy=document.getElementById('copySummary');
+    if(copy){copy.addEventListener('click',()=>setTimeout(()=>toast('Ringkasan siap digunakan.'),50));}
+    const check=document.getElementById('checkSafe');
+    if(check){check.addEventListener('click',()=>setTimeout(()=>toast('Hasil cek aman diperbarui.'),50));}
+    const print=document.getElementById('printSummary');
+    if(print){print.addEventListener('click',()=>{if(window.summary)window.summary();window.print();});}
+  });
+})();</script>
+<script src="sakti_assets/premium.js"></script>
+</body>
+</html>

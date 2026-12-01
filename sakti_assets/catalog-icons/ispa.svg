@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" role="img" aria-label="Ikon infeksi saluran pernapasan">
+<defs><linearGradient id="bg" x1="18" y1="18" x2="142" y2="142" gradientUnits="userSpaceOnUse"><stop stop-color="#eef5ff"/><stop offset="1" stop-color="#dcfff2"/></linearGradient></defs>
+<rect width="160" height="160" rx="34" fill="url(#bg)"/><circle cx="126" cy="34" r="18" fill="#fff" opacity=".55"/><path d="M80 34v46" stroke="#173f84" stroke-width="9" stroke-linecap="round"/><path d="M77 75C63 53 46 46 35 57c-16 16-11 57 12 69 19 10 29-6 29-31V75Z" fill="#4d8dff"/><path d="M83 75c14-22 31-29 42-18 16 16 11 57-12 69-19 10-29-6-29-31V75Z" fill="#16a6a0"/><path d="m34 42 7-7m-7 0 7 7m76-5 7-7m-7 0 7 7" stroke="#f19a21" stroke-width="6" stroke-linecap="round"/>
+</svg>

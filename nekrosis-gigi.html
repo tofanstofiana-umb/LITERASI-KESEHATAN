@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+
+<html lang="id">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SAKTI Interaktif · Nekrosis Gigi · Infografis Kesehatan</title>
+<meta content="Aplikasi SAKTI Interaktif penyakit Nekrosis Gigi dengan jenis teks infografis kesehatan, gaya premium mengikuti pola aplikasi hipertensi." name="description"/>
+<style>
+:root{--navy:#061536;--green:#0f6b58;--green2:#24a787;--mint:#dff5ee;--teal:#17a67c;--teal2:#8ae0c6;--red:#e43f43;--softred:#fff0ef;--gold:#f4b545;--ink:#0d2631;--muted:#59727b;--card:#ffffff;--bg:#f4fbf8;--line:#dfeee8;--shadow:0 20px 55px rgba(9,25,58,.10);--shadow2:0 10px 28px rgba(9,25,58,.08);--font:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+*{box-sizing:border-box} html{scroll-behavior:smooth} body{margin:0;font-family:var(--font);color:var(--ink);background:linear-gradient(180deg,#ebf8f3 0%,#ffffff 52%,#f6fcfa 100%);min-height:100vh;overflow-x:hidden} img{max-width:100%} button,input,textarea{font-family:inherit} button{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent} :focus-visible{outline:3px solid rgba(244,181,69,.55);outline-offset:3px}
+.app{max-width:1180px;margin:0 auto;background:#fff;border-radius:0 0 34px 34px;box-shadow:0 30px 80px rgba(6,21,54,.12);overflow:hidden;position:relative;min-height:100vh;isolation:isolate} .app::before{content:"";position:absolute;inset:0 0 auto 0;height:220px;background:linear-gradient(180deg,rgba(23,166,124,.06),rgba(255,255,255,0));pointer-events:none;z-index:0}
+.top{background:linear-gradient(135deg,var(--navy),#0a214a 72%,#0a3361);color:#fff;border-radius:0 0 42px 42px;padding:18px 30px;display:flex;align-items:center;justify-content:space-between;gap:18px;position:sticky;top:0;z-index:100;box-shadow:0 18px 40px rgba(6,21,54,.25)}
+.brand{display:flex;align-items:center;gap:16px;min-width:270px} .brand-mark{width:88px;height:70px;flex:0 0 88px;display:flex;align-items:center;justify-content:center;background:transparent;border:none;box-shadow:none;overflow:visible;padding:0} .brand-mark img{width:100%;height:100%;object-fit:contain;display:block;filter:drop-shadow(0 4px 8px rgba(0,0,0,.24)) drop-shadow(0 0 3px rgba(255,255,255,.58))} .brand-title b{display:block;font-size:1.95rem;letter-spacing:.05em;color:#f6a53b;font-family:Georgia,serif;line-height:1;text-shadow:0 2px 8px rgba(0,0,0,.22)} .brand-title span{display:block;font-size:.72rem;color:#fff;font-weight:700;line-height:1.2;margin-top:3px;text-shadow:0 2px 6px rgba(0,0,0,.28)}
+.topic{display:flex;align-items:center;gap:14px;flex:1;justify-content:flex-start} .topic .pill{background:linear-gradient(135deg,#1fb188,#0f6b58);padding:9px 26px;border-radius:999px;font-size:1.45rem;font-weight:900;box-shadow:inset 0 1px 0 rgba(255,255,255,.25)} .topic .txt b{font-size:1.35rem;font-weight:800} .topic .txt span{display:block;font-size:1rem;color:#f2f4ff;margin-top:3px}
+.top-actions{display:flex;align-items:center;gap:12px} .icon-btn,.mode-btn,.theme-btn{border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.08);color:#fff;border-radius:999px;min-height:50px;padding:0 18px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;gap:9px;backdrop-filter:blur(10px)} .icon-btn{width:50px;padding:0} .menu-btn{display:none}
+.hero{position:relative;min-height:430px;background:radial-gradient(circle at 10% 18%,rgba(36,167,135,.18),transparent 24%),radial-gradient(circle at 85% 16%,rgba(244,181,69,.18),transparent 24%),linear-gradient(90deg,#f3fdf9 0%,#effbf7 42%,#e9f7f4 100%);overflow:hidden;padding:42px 40px;border-bottom:1px solid rgba(223,238,232,.85)} .hero.is-hidden{display:none} .hero-image-wrap{height:278px;border-radius:24px;overflow:hidden;border:1px solid #dfeee8;background:linear-gradient(135deg,#fafffd,#ffffff 55%,#eef9f5);box-shadow:inset 0 1px 0 rgba(255,255,255,.7)} .hero-image-wrap img{display:block;width:100%;height:100%;object-fit:cover} .hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:1.05fr .95fr;gap:28px;align-items:center} .eyebrow{display:inline-flex;align-items:center;gap:10px;background:#fff;border:1px solid #dbece5;border-radius:999px;padding:10px 16px;font-weight:800;color:var(--green)} .hero h1{font-size:4.45rem;line-height:.95;margin:18px 0 14px;letter-spacing:-.065em;color:#072b36} .hero h1 span{display:block;color:#0f6b58} .hero p{font-size:1.1rem;line-height:1.72;color:#4f6770;max-width:620px} .hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px} .hero-meta{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px} .hero-meta span{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.92);border:1px solid #dcece6;border-radius:999px;padding:10px 14px;color:#2f5762;font-weight:800;box-shadow:0 10px 24px rgba(9,25,58,.05)} .hero-note{margin-top:16px;padding:14px 16px;border-radius:18px;background:linear-gradient(135deg,#fffdf6,#ffffff);border:1px solid #efe4c7;color:#5c5a47;box-shadow:0 10px 26px rgba(157,118,20,.08)}
+.btn{border:none;border-radius:18px;padding:14px 20px;font-weight:900;font-size:1rem;box-shadow:var(--shadow2);display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:.18s} .btn:hover{transform:translateY(-2px)} .btn.primary{background:linear-gradient(135deg,#17a67c,#0f6b58);color:#fff} .btn.secondary{background:#fff;color:#18304f;border:1px solid #dbe7f1} .btn.green{background:linear-gradient(135deg,#24a787,#0f6b58);color:#fff}
+.hero-card{background:rgba(255,255,255,.9);border:1px solid rgba(255,255,255,.86);border-radius:30px;padding:18px;box-shadow:var(--shadow);position:relative;backdrop-filter:blur(14px)} .hero-card::before{content:"";position:absolute;inset:-1px;border-radius:30px;padding:1px;background:linear-gradient(135deg,rgba(36,167,135,.65),rgba(15,107,88,.55),rgba(228,63,67,.32));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+.nekrosis gigi-visual{height:278px;border-radius:24px;background:linear-gradient(135deg,#fafffd,#ffffff 55%,#eef9f5);border:1px solid #dfeee8;display:grid;place-items:center;overflow:hidden;position:relative;padding:10px} .nekrosis gigi-visual svg{width:100%;height:100%} .stat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px} .stat{background:#fff;border:1px solid #e4f0eb;border-radius:18px;padding:12px 13px} .stat b{display:block;font-size:1.2rem;color:#0f6b58} .stat span{display:block;font-size:.86rem;color:#5d7078;line-height:1.4;margin-top:4px} @keyframes floatUp{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}} @keyframes pulseSoft{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}} @keyframes waveMove{0%{transform:translateX(0)}50%{transform:translateX(10px)}100%{transform:translateX(0)}} .hero-card .bubble-a{animation:floatUp 5s ease-in-out infinite} .hero-card .bubble-b{animation:floatUp 6s ease-in-out infinite .8s} .hero-card .pulse-a{animation:pulseSoft 3.3s ease-in-out infinite} .hero-card .wave-a{animation:waveMove 4.2s ease-in-out infinite}
+.nav-dock{padding:22px 32px;background:rgba(255,255,255,.92);display:grid;grid-template-columns:repeat(7,1fr);gap:12px;border-bottom:1px solid var(--line);position:sticky;top:106px;z-index:70;backdrop-filter:blur(16px)} .nav-dock button{border:1px solid #e2efe9;background:#fff;border-radius:20px;padding:14px 10px;font-weight:900;color:#1f3350;box-shadow:var(--shadow2);transition:.18s;min-height:72px;display:flex;flex-direction:column;align-items:center;justify-content:center} .nav-dock button.active,.nav-dock button:hover{background:linear-gradient(135deg,#17a67c,#0f6b58);color:#fff;transform:translateY(-2px)} .nav-dock small{display:block;margin-top:4px;font-weight:700;color:inherit;opacity:.85}
+.content{padding:30px 32px 42px} .section{display:none;animation:fade .25s ease} .section.active{display:block} @keyframes fade{from{opacity:.3;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.section-head{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:20px} .section-title{display:flex;align-items:center;gap:14px} .letter{width:62px;height:62px;border-radius:22px;display:grid;place-items:center;color:#fff;font-size:2rem;font-weight:1000;background:linear-gradient(135deg,#17a67c,#0f6b58)} .section-title h2{margin:0;font-size:1.9rem;color:#0c3140} .section-title p{margin:4px 0 0;color:#62757d}
+.grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px} .grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px} .card{background:#fff;border:1px solid #e3efe9;border-radius:26px;padding:18px;box-shadow:var(--shadow2);transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease;position:relative;overflow:hidden} .card::before{content:"";position:absolute;left:0;top:0;right:0;height:6px;background:linear-gradient(90deg,#17a67c,#0f6b58,#f4b545,#e43f43);opacity:.88} .card:hover{transform:translateY(-2px);box-shadow:0 18px 44px rgba(9,25,58,.10)} .lead{font-size:1.05rem;line-height:1.74;color:#465f68} .notice{margin-top:14px;padding:14px 16px;border-left:5px solid var(--green2);background:#edf9f4;border:1px solid #cfeee3;border-radius:18px;color:#295261;box-shadow:0 10px 24px rgba(36,167,135,.08)} .mini{background:#fff;border:1px solid #e2efe9;border-radius:20px;padding:14px;transition:transform .18s ease, box-shadow .18s ease, border-color .18s ease;position:relative;overflow:hidden} .mini::before{content:"";position:absolute;inset:0 auto auto 0;width:100%;height:1px;background:linear-gradient(90deg,rgba(23,166,124,.35),rgba(255,255,255,0))} .mini:hover{border-color:rgba(23,166,124,.24)} .premium-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:18px;margin-top:18px} .quick-kpi{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:18px} .kpi{background:linear-gradient(135deg,#ffffff,#f6fbf9);border:1px solid #e3efe9;border-radius:20px;padding:16px;box-shadow:0 12px 28px rgba(9,25,58,.05)} .kpi b{display:block;font-size:1.5rem;color:#0f6b58} .kpi span{display:block;color:#5b717a;line-height:1.45;font-size:.9rem;margin-top:4px} .journey-card{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:18px} .journey-step{padding:14px;border-radius:20px;background:linear-gradient(135deg,#fbfffd,#f1fbf7);border:1px solid #e0efe8;box-shadow:0 10px 24px rgba(9,25,58,.04)} .journey-step b{display:flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:12px;background:linear-gradient(135deg,#17a67c,#0f6b58);color:#fff;font-size:.95rem;margin-bottom:10px} .journey-step h4{margin:0 0 6px;font-size:1rem;color:#0f3452} .journey-step p{margin:0;color:#60737c;line-height:1.55;font-size:.9rem} .strip-note{margin-top:16px;padding:15px 16px;border-radius:18px;border:1px dashed #b7e3d1;background:#f8fdfb;color:#30505b} .checklist-progress{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px;padding:12px 14px;border-radius:18px;background:#f6fbf9;border:1px solid #e2efe8} .progressbar{height:10px;border-radius:999px;background:#e7f1ed;overflow:hidden;flex:1} .progressbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#17a67c,#0f6b58,#f4b545);border-radius:999px;transition:width .2s ease} .progresslabel{font-weight:900;color:#0f6b58;min-width:64px;text-align:right} .mini h3{margin:4px 0 8px;font-size:1.2rem;color:#0f6b58} .mini p,.mini li{margin:0;color:#58727a;line-height:1.6} .tag{display:inline-flex;align-items:center;justify-content:center;min-width:32px;height:32px;padding:0 10px;border-radius:999px;background:#e9f8f2;color:#0f6b58;font-size:.95rem;font-weight:900}
+.infographic-shell{background:linear-gradient(135deg,#0a214a,#0f6b58 58%,#17a67c);border-radius:30px;padding:18px;box-shadow:var(--shadow);margin-top:18px;position:relative;overflow:hidden} .infographic-shell::after{content:"";position:absolute;right:-90px;top:-90px;width:220px;height:220px;border-radius:50%;background:rgba(255,255,255,.08);pointer-events:none} .infographic-note{color:#fff;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:18px;padding:13px 15px;line-height:1.55;margin-bottom:14px} .hotspot-stage{position:relative;max-width:760px;margin:0 auto;border-radius:24px;overflow:hidden;background:#fff;box-shadow:0 24px 60px rgba(0,0,0,.26)} .hotspot-stage img{display:block;width:100%;height:auto;user-select:none;-webkit-user-drag:none} .infographic-scale{transform-origin:top center;transition:transform .2s ease} .zoombar{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:14px}
+.hotspot{position:absolute;border:none;background:transparent;cursor:pointer;min-width:44px;min-height:44px} .hotspot::after{content:"";position:absolute;inset:0;border-radius:18px;border:2px solid rgba(255,255,255,0);transition:.18s} .hotspot:hover::after,.hotspot:focus-visible::after{border-color:rgba(255,255,255,.72);background:rgba(23,166,124,.12)}
+.choice-row{display:flex;gap:10px;flex-wrap:wrap} .choice-row button{border:1px solid #dcece5;background:#fff;border-radius:999px;padding:10px 14px;font-weight:900;color:#1d324d} .choice-row button.selected{background:linear-gradient(135deg,#17a67c,#0f6b58);color:#fff} .quiz-card{border:1px solid #e3efe9;border-radius:22px;padding:16px;margin:13px 0;background:#fff} .quiz-card p{font-weight:800;margin:0 0 10px} .quiz-card label{display:block;margin:8px 0;padding:10px;border-radius:14px;background:#f5fbf8;cursor:pointer;color:#425a64} .quiz-result{display:none;margin-top:14px;background:#ecf9f1;border:1px solid #c9ead9;border-radius:16px;padding:13px 14px;color:#21523e;font-weight:800}
+.checklist{display:grid;gap:10px} .checklist label{display:flex;align-items:flex-start;gap:10px;padding:12px 14px;border-radius:16px;border:1px solid #dbece5;background:#fbfffd;color:#334f58} .checklist input{margin-top:3px} .reflection-table{width:100%;border-collapse:separate;border-spacing:0;overflow:hidden;border-radius:20px;border:1px solid #deece7} .reflection-table th{background:#eaf8f2;color:#0e654f;padding:14px;text-align:left} .reflection-table td{padding:14px;border-top:1px solid #deece7;vertical-align:top;color:#33515b} .reflection-table textarea{width:100%;min-height:90px;border:1px solid #d8e9e3;border-radius:14px;padding:12px;resize:vertical;background:#fff;color:#193549} .summary-box{white-space:pre-wrap;background:#f4fbf8;border:1px dashed #b9dfd0;padding:16px;border-radius:18px;color:#24444c;line-height:1.7}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:16px} .footer{padding:28px 32px 40px;text-align:center;color:#59737b;background:linear-gradient(180deg,#fbfffd,#f5fbf8);border-top:1px solid #e1eee8} .footer .footer-note{max-width:760px;margin:10px auto 0;line-height:1.7;font-size:.95rem}
+.modal{position:fixed;inset:0;background:rgba(4,13,33,.55);display:none;align-items:center;justify-content:center;padding:18px;z-index:140;overscroll-behavior:contain} .modal.show{display:flex} .modal-card{position:relative;width:min(920px,100%);max-height:88vh;overflow:auto;background:#fff;border:1px solid rgba(255,255,255,.86);border-radius:30px;padding:22px;box-shadow:0 42px 100px rgba(0,0,0,.36), inset 0 1px 0 rgba(255,255,255,.50)} .modal-card::before{content:"";position:absolute;inset:0 0 auto 0;height:7px;border-radius:30px 30px 0 0;background:linear-gradient(90deg,#17a67c,#0f6b58,#f4b545,#e43f43)} .close-row{position:sticky;top:-22px;z-index:5;background:linear-gradient(180deg,rgba(255,255,255,.98),rgba(255,255,255,.90));padding-bottom:8px;margin-top:-4px;display:flex;justify-content:flex-end} .close{border:none;background:#112647;color:#fff;border-radius:999px;padding:10px 16px;font-weight:900} .modal-card h3{margin:0 0 10px;color:#0c3140}
+body.dark-mode{--ink:#f4f7ff;--muted:#b9c3d8;--card:#111d3f;--bg:#071126;--line:#26355f;background:linear-gradient(180deg,#050b1d 0%,#071126 52%,#0b1734 100%);color:#f4f7ff} body.dark-mode .app{background:#071126;box-shadow:0 30px 80px rgba(0,0,0,.42)} body.dark-mode .top{background:linear-gradient(135deg,#020817,#061536 72%,#111d3f)} body.dark-mode .hero{background:radial-gradient(circle at 10% 18%,rgba(36,167,135,.16),transparent 24%),radial-gradient(circle at 85% 16%,rgba(244,181,69,.10),transparent 24%),linear-gradient(90deg,#111726 0%,#132338 42%,#0a1831 100%)} body.dark-mode .hero-image-wrap{background:linear-gradient(135deg,#0c1834,#15254a)!important;border-color:#2a3b67!important} body.dark-mode .nav-dock{background:rgba(7,17,38,.88)} body.dark-mode .eyebrow{background:#111d3f;border-color:#33446f;color:#9cf3d2} body.dark-mode .hero h1,body.dark-mode .hero h1 span,body.dark-mode .topic .txt b,body.dark-mode .topic .txt span,body.dark-mode .brand-title span,body.dark-mode .section-title h2,body.dark-mode .mini h3,body.dark-mode .card h3,body.dark-mode .stat b,body.dark-mode .modal-card h3,body.dark-mode .reflection-table th,body.dark-mode .quiz-result{color:#fff!important} body.dark-mode .hero p,body.dark-mode .section-title p,body.dark-mode .lead,body.dark-mode .mini p,body.dark-mode .mini li,body.dark-mode .stat span,body.dark-mode .summary-box,body.dark-mode .checklist label,body.dark-mode .reflection-table td,body.dark-mode .modal-card p,body.dark-mode .modal-card li,body.dark-mode .quiz-card p,body.dark-mode .quiz-card label,body.dark-mode .infographic-note,body.dark-mode .footer,body.dark-mode .notice,body.dark-mode .card p,body.dark-mode .card li{color:#e6ecff!important} body.dark-mode .hero-card,body.dark-mode .card,body.dark-mode .quiz-card,body.dark-mode .modal-card{background:#101b3a!important;border-color:#2a3b67!important} body.dark-mode .card::before{opacity:1} body.dark-mode .kpi,body.dark-mode .journey-step,body.dark-mode .strip-note,body.dark-mode .checklist-progress{background:#0b1732!important;border-color:#26385f!important} body.dark-mode .kpi b,body.dark-mode .progresslabel{color:#9cf3d2!important} body.dark-mode .kpi span,body.dark-mode .journey-step p,body.dark-mode .journey-step h4,body.dark-mode .footer .footer-note{color:#e6ecff!important} body.dark-mode .journey-step b{background:linear-gradient(135deg,#1ec394,#138868)!important} body.dark-mode .progressbar{background:#13284c!important} body.dark-mode .stat,body.dark-mode .mini,body.dark-mode .quiz-card label,body.dark-mode .checklist label,body.dark-mode .reflection-table td,body.dark-mode .summary-box{background:#0b1732!important;border-color:#26385f!important} body.dark-mode .notice{background:#123329!important;border-color:#216450!important;border-left-color:#54d8a9!important} body.dark-mode .summary-box{background:#0a1834!important;border-color:#375085!important} body.dark-mode .footer{background:linear-gradient(180deg,#081329,#071126)!important;border-top-color:#23365f!important;color:#e6ecff!important} body.dark-mode .theme-btn,body.dark-mode .mode-btn,body.dark-mode .icon-btn,body.dark-mode .btn.secondary,body.dark-mode .choice-row button,body.dark-mode .nav-dock button{color:#f4f7ff!important;border-color:rgba(255,255,255,.24)!important} body.dark-mode .nav-dock button{background:#0b1732!important} body.dark-mode .nav-dock button.active{background:linear-gradient(135deg,#17a67c,#0f6b58)!important} body.dark-mode textarea{background:#081329!important;color:#f4f7ff!important;border-color:#33446f!important} body.dark-mode textarea::placeholder{color:#aeb9d2!important} body.dark-mode .quiz-result{background:#143625!important;border:1px solid #2c8450!important} body.dark-mode .reflection-table th{background:#0f2942!important} body.dark-mode .nekrosis gigi-visual{background:linear-gradient(135deg,#0c1834,#15254a)!important;border-color:#2a3b67!important} body.dark-mode .brand-title b{color:#ffb24b!important} body.dark-mode .hero-note{background:#1f2540!important;border-color:#4a4b64!important;color:#f0ebcf!important} body.dark-mode .hero-meta span{background:#112647!important;border-color:#29416d!important;color:#e6ecff!important} body.dark-mode .btn.secondary{background:#112647!important;color:#f4f7ff!important} body.dark-mode .choice-row button:not(.selected){background:#112647!important;color:#f4f7ff!important} body.dark-mode .tag{background:#143454!important;color:#c7f8e8!important} body.dark-mode .stat{background:linear-gradient(180deg,#0b1732,#0f2144)!important} body.dark-mode .nav-dock{border-color:#22345a!important} body.dark-mode .hotspot-stage{background:#09142d!important} body.dark-mode .infographic-shell{background:linear-gradient(135deg,#071126,#0a2344 45%,#0f6b58)!important} body.dark-mode .close{background:#193660!important;color:#fff!important} body.dark-mode .modal{background:rgba(2,8,23,.72)} body.dark-mode .close-row{background:linear-gradient(180deg,rgba(17,29,63,.98),rgba(17,29,63,.90))}
+@media(max-width:900px){.quick-kpi,.journey-card,.premium-grid{grid-template-columns:1fr 1fr} .top{padding:14px 16px;border-radius:0 0 28px 28px;flex-wrap:wrap} .brand{min-width:0} .brand-mark{width:70px;height:56px;flex-basis:70px} .brand-title b{font-size:1.35rem} .topic{order:3;width:100%} .topic .pill{font-size:1.05rem;padding:8px 16px} .topic .txt b{font-size:1rem} .topic .txt span{font-size:.82rem} .mode-btn.print-btn{display:none} .menu-btn{display:flex} .hero{padding:28px 18px} .hero-grid{grid-template-columns:1fr} .nav-dock{grid-template-columns:repeat(3,1fr);padding:16px;gap:10px;top:86px} .grid-2,.grid-3{grid-template-columns:1fr} .content{padding:22px 18px 34px} .section-title h2{font-size:1.55rem} .modal-card{width:min(900px,100%)}}
+@media(max-width:640px){.quick-kpi,.journey-card,.premium-grid{grid-template-columns:1fr!important} .hero-meta{margin-top:14px!important} .hero-meta span{width:100%;justify-content:flex-start;font-size:.86rem;padding:9px 12px} .hero-note{font-size:.9rem;line-height:1.6} body{background:#fff} body.dark-mode{background:#050b1d} .app{width:100%;border-radius:0;box-shadow:none} .top{gap:10px;border-radius:0 0 22px 22px!important} .brand-mark{width:60px!important;height:48px!important;flex-basis:60px!important} .brand-title b{font-size:1.22rem!important} .brand-title span{display:none!important} .topic{gap:8px} .topic .pill{font-size:.95rem!important;padding:7px 13px!important} .topic .txt b{font-size:.92rem!important} .topic .txt span{font-size:.76rem!important;line-height:1.25} .theme-btn{min-height:42px;padding:0 12px;font-size:0} .theme-btn::before{content:"🌙";font-size:1.1rem} .icon-btn{min-height:42px;width:44px} .hero{padding:24px 14px 18px;border-radius:0 0 26px 26px} .eyebrow{font-size:.82rem;padding:8px 11px} .hero h1{font-size:2.65rem!important;letter-spacing:-.055em;margin:14px 0 10px} .hero p{font-size:.96rem!important;line-height:1.62!important} .hero-card{border-radius:24px!important;padding:14px!important} .nekrosis gigi-visual{height:220px!important;border-radius:20px!important} .stat-row{grid-template-columns:1fr!important;gap:8px!important} .stat{display:grid;grid-template-columns:88px 1fr;align-items:center;gap:8px;padding:10px 12px!important} .stat b{font-size:1.08rem!important} .stat span{font-size:.78rem!important} .nav-dock{display:none;position:fixed!important;left:10px;right:10px;top:74px!important;z-index:120;border:1px solid rgba(232,236,245,.95);border-radius:22px;grid-template-columns:1fr 1fr!important;max-height:72vh;overflow:auto;box-shadow:0 24px 70px rgba(6,21,54,.28)} .nav-dock.open{display:grid!important} .nav-dock button{min-height:64px!important} .content{padding:16px 10px 28px!important} .section-head{margin-bottom:14px!important} .section-title{gap:10px!important} .letter{width:48px!important;height:48px!important;border-radius:16px!important;font-size:1.45rem!important} .section-title h2{font-size:1.32rem!important;line-height:1.1} .section-title p{font-size:.84rem} .card,.mini,.quiz-card{border-radius:20px!important;padding:14px!important} .infographic-shell{padding:9px!important;border-radius:20px!important} .infographic-note{font-size:.84rem!important;border-radius:15px!important;padding:11px 12px!important} .hotspot-stage{border-radius:18px!important;overflow:hidden!important} .zoombar .btn,.actions .btn{width:100%;min-height:44px} .modal{padding:8px!important;align-items:end!important} .modal-card{width:100%!important;max-height:88vh!important;border-radius:24px 24px 0 0!important;padding:16px!important;border-width:1px!important} .modal-card h3{font-size:1.22rem!important;line-height:1.25} .modal-card p,.modal-card li{font-size:.94rem!important;line-height:1.62!important} .modal-card .grid-3,.modal-card .grid-2{grid-template-columns:1fr!important} .close{min-height:40px;padding:8px 13px} .reflection-table textarea{min-height:105px}}
+@media(max-width:380px){.hero h1{font-size:2.25rem!important} .topic .txt b{font-size:.84rem!important} .topic .txt span{font-size:.7rem!important} .nav-dock{grid-template-columns:1fr!important}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media print{.top,.nav-dock,.hero-actions,.actions,.modal,.zoombar{display:none!important} .app{box-shadow:none} .section{display:block!important;page-break-inside:avoid} .hero{min-height:auto} .content{padding:0} .card{box-shadow:none}}
+
+/* ===== NEKROSIS GIGI TEMPLATE ALIGNMENT PATCH ===== */
+.hero-note .audit, .strip-note .audit{display:none}
+.hotspot-stage{max-width:920px!important;overflow:auto!important;-webkit-overflow-scrolling:touch!important}
+.infographic-scale{transform-origin:top left!important;min-width:760px}
+.hotspot-stage img[alt="Infografis Nekrosis Gigi"]{width:100%!important;height:auto!important;object-fit:contain!important;filter:contrast(1.03) saturate(1.03)!important}
+body.dark-mode .quiz-card label{background:#17264a!important;color:#f4f7ff!important;border:1px solid #334d7c!important}
+body.dark-mode .quiz-card label *{color:#f4f7ff!important}
+body.dark-mode .reflection-table textarea, body.dark-mode textarea{background:#081329!important;color:#fff!important;border-color:#3a4f7c!important}
+body.dark-mode .summary-box, body.dark-mode .summary-box *{color:#e6eeff!important}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+@media(max-width:760px){.infographic-scale{min-width:760px}.hotspot-stage{max-width:100%!important}.actions .btn{width:100%}}
+
+
+/* Nekrosis Gigi premium precision upgrade */
+.skip-link{position:fixed;top:10px;left:10px;z-index:999;transform:translateY(-140%);background:#fff;color:#102344;border:2px solid #2dd4bf;border-radius:999px;padding:10px 14px;font-weight:900;box-shadow:0 16px 36px rgba(2,8,23,.22)}
+.skip-link:focus{transform:translateY(0)}
+.sr-only{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
+.top{display:grid!important;grid-template-columns:minmax(276px,.84fr) minmax(0,1.25fr) auto;align-items:center;gap:28px;min-height:92px;padding:14px 28px!important;background:radial-gradient(circle at 14% 0%,rgba(255,255,255,.18),transparent 30%),linear-gradient(135deg,#08213e 0%,#0f6b58 52%,#061536 100%)!important;border-bottom:1px solid rgba(255,255,255,.18);box-shadow:0 22px 60px rgba(5,18,48,.22);overflow:hidden}
+.top::before{content:"";position:absolute;inset:0 auto 0 0;width:5px;background:linear-gradient(180deg,#f4b545,#2dd4bf,#17a67c)}
+.brand{min-width:0;display:grid!important;grid-template-columns:66px minmax(0,1fr);align-items:center;gap:14px!important}
+.brand-mark{width:66px!important;height:66px!important;border-radius:18px!important;padding:5px;background:linear-gradient(145deg,rgba(255,255,255,.22),rgba(255,255,255,.06));border:1px solid rgba(255,255,255,.26);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 14px 34px rgba(0,0,0,.18)}
+.brand-mark img{width:100%;height:100%;object-fit:contain;display:block}
+.brand-title{min-width:0}
+.brand-title b{display:block;color:#ffd27d!important;font-family:Georgia,"Times New Roman",serif;font-size:1.12rem!important;line-height:1.05;letter-spacing:0!important}
+.brand-title span{display:block!important;color:rgba(245,249,255,.9)!important;font-size:.72rem!important;line-height:1.32;font-weight:800;max-width:250px}
+.topic{position:relative;display:grid!important;grid-template-columns:188px minmax(0,1fr);align-items:center;gap:22px;min-width:0;justify-self:stretch}
+.topic::before{content:"";position:absolute;left:-14px;top:12px;bottom:12px;width:1px;background:linear-gradient(180deg,transparent,rgba(255,255,255,.34),transparent)}
+.topic .pill{height:46px;min-width:188px;border-radius:999px!important;display:inline-flex;align-items:center;justify-content:center;background:linear-gradient(180deg,#a7f3d0 0%,#17a67c 100%)!important;color:#062d2b!important;font-size:.98rem!important;font-weight:950;box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 14px 30px rgba(23,166,124,.24)}
+.topic .txt{min-width:0;display:flex;flex-direction:column;gap:5px}
+.topic .txt b{color:#fff!important;font-size:1.18rem!important;line-height:1.12;font-weight:950;text-wrap:balance}
+.topic .txt span{color:rgba(230,255,247,.9)!important;font-size:.84rem!important;line-height:1.35;font-weight:800}
+.top-actions{display:flex;align-items:center;justify-content:flex-end;gap:10px;min-width:max-content}
+.icon-btn,.mode-btn,.theme-btn{min-height:44px!important;border-radius:999px!important;border:1px solid rgba(255,255,255,.28)!important;background:rgba(255,255,255,.10)!important;color:#fff!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.18);white-space:nowrap}
+.mode-btn.print-btn,.theme-btn{padding-inline:16px!important;font-size:.82rem!important}
+.icon-btn{width:44px!important;padding:0!important}
+/* Nekrosis desktop nav alignment */
+.nav-dock{grid-template-columns:repeat(8,minmax(0,1fr))!important;border:1px solid rgba(15,35,73,.08);box-shadow:0 18px 46px rgba(8,24,56,.10);backdrop-filter:blur(14px)}
+.nav-dock button{min-height:48px;border-radius:14px!important}
+.nav-dock button[aria-current="page"]{outline:2px solid rgba(45,212,191,.34);outline-offset:2px}
+.hero{background:radial-gradient(circle at 8% 12%,rgba(45,212,191,.16),transparent 24%),radial-gradient(circle at 85% 10%,rgba(244,181,69,.18),transparent 26%),linear-gradient(90deg,#f7fffb 0%,#f3fbff 52%,#fff8e8 100%)!important}
+.hero-card,.card{border-radius:20px!important;box-shadow:0 18px 52px rgba(30,43,74,.10)!important}
+.progress-box{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px;padding:12px 14px;border-radius:18px;background:#f6fbf9;border:1px solid #e2efe8}
+.btn,.choice-row button,.hotspot,.close{transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
+.btn:hover,.choice-row button:hover,.hotspot:hover{transform:translateY(-1px)}
+button:focus-visible,a:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid rgba(45,212,191,.55)!important;outline-offset:3px}
+.choice-row button[aria-pressed="true"]{background:linear-gradient(135deg,#17a67c,#0f6b58)!important;color:#fff!important;border-color:transparent!important}
+.privacy-note{margin:0 0 14px;padding:13px 15px;border-radius:16px;border:1px solid rgba(45,212,191,.28);background:linear-gradient(135deg,rgba(45,212,191,.10),rgba(36,104,215,.06));color:#22334f;font-size:.92rem;line-height:1.55}
+.reference-list{display:grid;gap:9px;margin-top:12px}
+.reference-list a{color:#0b6a58;font-weight:900;text-decoration:none;border-bottom:1px solid rgba(11,106,88,.25)}
+.reference-list a:hover{border-bottom-color:currentColor}
+body.modal-open{overflow:hidden}
+.modal-card{outline:none}
+.modal-card h3#modalTitle{font-size:1.45rem;line-height:1.18;margin-right:74px}
+body.dark-mode .privacy-note{background:#0b1732!important;border-color:#2a6c88!important;color:#e6ecff!important}
+body.dark-mode .reference-list a{color:#9cf3d2}
+@media(max-width:900px){
+  .top{grid-template-columns:1fr auto;gap:14px;min-height:86px;padding:12px 16px!important}
+  .topic{grid-column:1 / -1;grid-template-columns:170px minmax(0,1fr);gap:14px;padding-top:2px}
+  .topic::before{display:none}
+  .topic .pill{min-width:170px;height:42px;font-size:.9rem!important}
+  .topic .txt b{font-size:1rem!important}
+  .topic .txt span{font-size:.76rem!important}
+  .brand{grid-template-columns:58px minmax(0,1fr)}
+  .brand-mark{width:58px!important;height:58px!important;border-radius:16px!important}
+  .brand-title b{font-size:1.02rem!important}
+  .brand-title span{font-size:.69rem!important}
+  .top-actions{grid-column:2;grid-row:1}
+}
+@media(max-width:560px){
+  .top{grid-template-columns:1fr auto;padding:11px 12px!important}
+  .brand{grid-template-columns:52px minmax(0,1fr);gap:10px!important}
+  .brand-mark{width:52px!important;height:52px!important}
+  .topic{grid-template-columns:1fr;gap:8px}
+  .topic .pill{width:max-content;min-width:154px;height:40px}
+  .top-actions .theme-btn{display:none}
+}
+</style>
+<style id="sakti-home-return-style">
+.sakti-home-return{position:fixed;right:18px;bottom:18px;z-index:2147483000;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:11px 16px;border-radius:8px;background:#153f84;color:#fff!important;text-decoration:none!important;font-family:Arial,Helvetica,sans-serif;font-size:14px;font-weight:900;line-height:1;box-shadow:0 16px 34px rgba(21,63,132,.24);border:1px solid rgba(255,255,255,.28)}
+.sakti-home-return:hover,.sakti-home-return:focus-visible{transform:translateY(-2px);outline:3px solid rgba(39,100,216,.28);outline-offset:3px}
+@media(max-width:640px){.sakti-home-return{left:10px;right:10px;bottom:10px;width:auto;min-height:48px;border-radius:8px}.sakti-home-return span{white-space:nowrap}}
+@media print{.sakti-home-return{display:none!important}}
+</style>
+<link href="sakti_assets/premium.css" rel="stylesheet"/>
+</head>
+<body>
+<a aria-label="Kembali ke Katalog" class="sakti-home-return" href="index.html#katalog"><span>Kembali ke Katalog</span></a>
+<a class="skip-link" href="#mainContent">Lewati ke konten utama</a>
+<div aria-live="polite" class="sr-only" id="appStatus"></div>
+<div class="app">
+<header class="top">
+<div class="brand">
+<div class="brand-mark"><img alt="Logo SAKTI" src="nekrosis_gigi_assets/asset-001-sakti-logo.png"/></div>
+<div class="brand-title"><b>SAKTI</b><span>Platform Literasi Kesehatan Interaktif</span></div>
+</div>
+<div class="topic">
+<div class="pill">Nekrosis Gigi</div>
+<div class="txt"><b>Modul Edukasi Dental</b><span>Nekrosis pulpa, tanda bahaya, dan rencana kontrol gigi.</span></div>
+</div>
+<div class="top-actions">
+<button aria-label="Aktifkan mode gelap" aria-pressed="false" class="theme-btn" id="darkBtn" type="button">Mode Gelap</button>
+<button aria-label="Cetak atau simpan modul sebagai PDF" class="mode-btn print-btn" id="printBtn" type="button">Cetak</button>
+<button aria-controls="navDock" aria-expanded="false" aria-label="Buka navigasi modul" class="icon-btn menu-btn" id="menuBtn" type="button">☰</button>
+</div>
+</header>
+<section class="hero" id="heroSection">
+<div class="hero-grid">
+<div>
+<span class="eyebrow">🖼️ Jenis Teks · Infografis</span>
+<h1>Nekrosis Gigi <span>Kenali, Cegah, dan Rawat Sejak Dini</span></h1>
+<p>Media SAKTI ini dibuat dengan struktur khusus infografis kesehatan. Fokusnya adalah membantu pembaca memahami penyebab nekrosis gigi, proses kerusakan pulpa, tanda bahaya, pencegahan, pilihan perawatan, dan tindakan awal yang perlu direncanakan secara lebih sadar.</p>
+<div class="hero-actions"><button class="btn primary" data-target="infografis" type="button">Mulai dari Infografis</button><button class="btn secondary" data-target="sadari" type="button">Masuk SAKTI</button></div>
+<div class="hero-meta"><span>🦷 Fokus utama: pulpa gigi</span><span>⚠️ Kunci kewaspadaan: nyeri, bengkak, warna gelap</span><span>🩺 Langkah awal: kontrol dokter gigi</span></div>
+<div class="hero-note"><b>Pesan utama:</b> Nekrosis gigi kadang tidak terasa sakit. Karena itu, pemeriksaan rutin, perawatan karies sejak dini, dan kewaspadaan terhadap perubahan warna atau bengkak sangat penting.</div>
+</div>
+<div class="hero-card">
+<div class="hero-image-wrap">
+<img alt="Ilustrasi edukasi nekrosis gigi" src="nekrosis_gigi_assets/nekrosis-gigi-hero-edukasi.webp"/>
+</div>
+<div class="hero-stats">
+<div><b>5,02%</b><span>nekrosis pulpa pada 11.615 gigi dalam data infografis.</span></div>
+<div><b>3,63%</b><span>periapical pathosis setelah restorasi tidak langsung.</span></div>
+<div><b>6 bulan</b><span>kontrol rutin membantu deteksi dini.</span></div>
+</div>
+</div>
+</div>
+</section>
+<nav aria-label="Navigasi utama aplikasi" class="nav-dock" id="navDock">
+<button class="active" data-target="awal materi" type="button">🏠 Awal Materi<small>Ringkasan</small></button>
+<button data-target="infografis" type="button">🖼️ Infografis<small>Hotspot</small></button>
+<button data-target="sadari" type="button">S · Sadari<small>Niat baca</small></button>
+<button data-target="aktif" type="button">A · Aktif<small>Poin kunci</small></button>
+<button data-target="kritis" type="button">K · Kritis<small>Kuis &amp; risiko</small></button>
+<button data-target="terbuka" type="button">T · Terbuka<small>Pencegahan</small></button>
+<button data-target="imersif" type="button">I · Imersif<small>Penghayatan</small></button>
+<button data-target="aksi" type="button">✓ Aksi<small>Rencana</small></button>
+<button data-target="ringkasan" type="button">📝 Ringkasan<small>Catatan</small></button>
+</nav>
+<main class="content" id="mainContent" tabindex="-1">
+<section class="section active" id="beranda">
+<div class="section-head"><div class="section-title"><div class="letter">N</div><div><h2>Dashboard Infografis Nekrosis Gigi</h2><p>Memahami isi infografis secara cepat, visual, dan interaktif.</p></div></div></div>
+<div class="premium-grid">
+<article class="card">
+<p class="lead">Aplikasi ini menggunakan <b>jenis teks infografis kesehatan</b>. Informasi utama disajikan melalui visual, hotspot, kuis, refleksi SAKTI, pelacak tindakan, serta ringkasan pribadi. Fokusnya ialah membantu pembaca bergerak dari <b>mengenali risiko nekrosis gigi</b> menuju <b>mengambil langkah pencegahan dan perawatan yang tepat</b>.</p>
+<div class="notice"><b>Pesan utama:</b> Nekrosis gigi terjadi ketika jaringan hidup di dalam gigi atau pulpa mati. Kondisi ini dapat dipicu oleh karies, trauma, infeksi bakteri, tambalan lama yang bocor atau retak, dan penyakit gusi. Kadang tidak terasa sakit, sehingga kontrol rutin sangat penting.</div>
+<div class="hero-actions"><button class="btn primary" data-target="infografis" type="button">Lihat Infografis Interaktif</button><button class="btn secondary" data-target="kritis" type="button">Coba Kuis</button></div>
+<div class="strip-note"><b>Catatan penting:</b> Informasi dalam aplikasi ini bersifat edukatif dan tidak menggantikan pemeriksaan atau konsultasi dengan dokter gigi.</div>
+</article>
+<article class="card">
+<h3 style="margin-top:6px">Peta Cepat Isi Infografis</h3>
+<div class="grid-2" style="margin-top:12px">
+<div class="mini"><span class="tag">1</span><h3>Penyebab</h3><p>Gigi berlubang, trauma, infeksi bakteri, tambalan lama, dan penyakit gusi.</p></div>
+<div class="mini"><span class="tag">2</span><h3>Tahapan</h3><p>Bakteri masuk, infeksi menyebar, pulpa meradang, pulpa mati, lalu infeksi dapat meluas.</p></div>
+<div class="mini"><span class="tag">3</span><h3>Bahaya</h3><p>Nyeri spontan, bengkak, bau mulut, demam, dan gigi berubah warna gelap.</p></div>
+<div class="mini"><span class="tag">4</span><h3>Pencegahan</h3><p>Sikat gigi, flossing, diet sehat, kontrol rutin, dan penggunaan fluoride.</p></div>
+</div>
+</article>
+</div>
+</section>
+<section class="section" id="infografis">
+<div class="section-head"><div class="section-title"><div class="letter">🖼️</div><div><h2>Infografis Interaktif</h2><p>Klik area pada infografis untuk membuka penjelasan.</p></div></div></div>
+<article class="card">
+<p class="lead">Infografis di bawah menjadi sumber visual utama aplikasi. Area klik dibuat transparan agar tampilan tetap bersih, tetapi setiap bagian tetap interaktif dan dapat dibaca melalui pop-up.</p>
+<div class="infographic-shell">
+<div class="infographic-note">Klik bagian: <b>apa itu nekrosis gigi</b>, <b>penyebab</b>, <b>tahapan kerusakan</b>, <b>tanda bahaya</b>, <b>pencegahan &amp; perawatan</b>, <b>pendukung alami</b>, atau <b>rangkuman</b>.</div>
+<div class="hotspot-stage">
+<div class="infographic-scale" id="scaleWrap"><img alt="Infografis Nekrosis Gigi" loading="lazy" src="nekrosis_gigi_assets/nekrosis-gigi-infografis-poster.webp"/>
+<button aria-label="Apa itu Nekrosis Gigi" class="hotspot" data-hotspot="judul" style="left:9%;top:12%;width:82%;height:9%" type="button"></button>
+<button aria-label="Penyebab Nekrosis" class="hotspot" data-hotspot="penyebab" style="left:3%;top:21%;width:92%;height:15%" type="button"></button>
+<button aria-label="Tahapan Kerusakan" class="hotspot" data-hotspot="proses" style="left:3%;top:37%;width:92%;height:17%" type="button"></button>
+<button aria-label="Tanda Bahaya" class="hotspot" data-hotspot="bahaya" style="left:3%;top:55%;width:92%;height:10%" type="button"></button>
+<button aria-label="Pencegahan dan Perawatan" class="hotspot" data-hotspot="pencegahan" style="left:3%;top:65%;width:92%;height:18%" type="button"></button>
+<button aria-label="Pendukung Alami" class="hotspot" data-hotspot="alami" style="left:3%;top:83%;width:92%;height:7%" type="button"></button>
+<button aria-label="Rangkuman" class="hotspot" data-hotspot="rangkuman" style="left:3%;top:90%;width:92%;height:7%" type="button"></button>
+</div>
+</div>
+<div class="zoombar"><button class="btn secondary" id="zoomOut" type="button">− Perkecil</button><button class="btn primary" id="zoomReset" type="button">Reset</button><button class="btn secondary" id="zoomIn" type="button">+ Perbesar</button></div>
+</div>
+<div class="actions"><button class="btn secondary" data-target="awal materi" type="button">← Kembali ke Awal Materi</button><button class="btn primary" data-target="sadari" type="button">Lanjut ke Sadari →</button></div>
+</article>
+</section>
+<section class="section" id="sadari">
+<div class="section-head"><div class="section-title"><div class="letter">S</div><div><h2>Sadari</h2><p>Membaca infografis dengan kesadaran menjaga gigi dari kerusakan pulpa.</p></div></div></div>
+<article class="card">
+<p class="lead">Sadari bahwa nekrosis gigi dapat berkembang dari masalah yang tampak sederhana, seperti gigi berlubang, tambalan lama yang retak, atau trauma gigi. Tidak semua nekrosis langsung menimbulkan rasa sakit. Karena itu, memahami tanda awal dan melakukan kontrol rutin menjadi bagian penting dari perlindungan gigi.</p>
+<div class="notice"><b>Pernyataan niat:</b> Saya membaca infografis ini untuk memahami bagaimana nekrosis gigi terjadi, mengenali tanda bahayanya, dan memperbaiki kebiasaan yang dapat menjaga kesehatan gigi serta mulut saya.</div>
+<div class="choice-row" data-choice="niat"><button type="button">SETUJU</button><button type="button">SIAP</button><button type="button">OKE</button><button type="button">BISMILLAH</button></div>
+<div class="actions"><button class="btn secondary" data-target="infografis" type="button">← Kembali ke Infografis</button><button class="btn primary" data-target="aktif" type="button">Lanjut ke Aktif</button></div>
+</article>
+</section>
+<section class="section" id="aktif">
+<div class="section-head"><div class="section-title"><div class="letter">A</div><div><h2>Aktif</h2><p>Mengurai poin utama infografis secara aktif.</p></div></div></div>
+<div class="grid-3">
+<div class="mini"><span class="tag">1</span><h3>Apa Itu Nekrosis?</h3><p>Nekrosis gigi adalah kondisi ketika pulpa, jaringan hidup yang berisi saraf dan pembuluh darah, mengalami kematian.</p></div>
+<div class="mini"><span class="tag">2</span><h3>Penyebab</h3><p>Gigi berlubang, trauma gigi, infeksi bakteri, tambalan lama yang bocor atau retak, dan penyakit gusi.</p></div>
+<div class="mini"><span class="tag">3</span><h3>Risiko Tambahan</h3><p>Jarang sikat gigi, konsumsi gula berlebih, kurang kontrol dokter gigi, diabetes, dan gangguan imun.</p></div>
+<div class="mini"><span class="tag">4</span><h3>Proses Kerusakan</h3><p>Bakteri masuk, infeksi menembus dentin, pulpa meradang, pulpa mati, lalu infeksi dapat menyebar.</p></div>
+<div class="mini"><span class="tag">5</span><h3>Tanda Bahaya</h3><p>Nyeri spontan, bengkak, bau mulut, demam, dan perubahan warna gigi menjadi gelap.</p></div>
+<div class="mini"><span class="tag">6</span><h3>Perawatan</h3><p>Perawatan saluran akar, terapi regeneratif, atau pencabutan gigi bila kerusakan sudah sangat parah.</p></div>
+</div>
+<table class="reflection-table">
+<tr><th>Ketika Saya Baca</th><th>Apa Kata Saya</th></tr>
+<tr><td>Menurutmu penyebab utama nekrosis gigi yang sering terjadi adalah...</td><td><textarea aria-label="Tuliskan jawaban Anda" data-save="r6" placeholder="Tuliskan jawaban Anda..."></textarea></td></tr>
+</table>
+<div class="actions"><button class="btn secondary" data-target="sadari" type="button">← Kembali ke Sadari</button><button class="btn primary" data-target="kritis" type="button">Lanjut ke Kritis</button></div>
+</section>
+<section class="section" id="kritis">
+<div class="section-head"><div class="section-title"><div class="letter">K</div><div><h2>Kritis</h2><p>Menguji pemahaman tentang risiko, tanda bahaya, dan tindakan tepat.</p></div></div></div>
+<article class="card">
+<div class="quiz-card"><p>1. Pernyataan mana yang paling tepat?</p><label><input name="q1" type="radio" value="1"/> Nekrosis gigi bisa tidak terasa sakit, sehingga kontrol rutin penting.</label><label><input name="q1" type="radio" value="0"/> Nekrosis gigi selalu terasa sakit sejak awal.</label><label><input name="q1" type="radio" value="0"/> Nekrosis hanya terjadi pada orang yang tidak pernah menyikat gigi.</label></div>
+<div class="quiz-card"><p>2. Manakah yang termasuk pilihan perawatan medis sesuai infografis?</p><label><input name="q2" type="radio" value="1"/> Perawatan saluran akar, terapi regeneratif, dan pencabutan gigi.</label><label><input name="q2" type="radio" value="0"/> Hanya kumur garam dan istirahat cukup.</label><label><input name="q2" type="radio" value="0"/> Hanya obat herbal tanpa pemeriksaan.</label></div>
+<div class="quiz-card"><p>3. Pernyataan tentang pendukung alami yang benar adalah...</p><label><input name="q3" type="radio" value="1"/> Pendukung alami hanya membantu meredakan nyeri sementara dan bukan penyembuh utama.</label><label><input name="q3" type="radio" value="0"/> Pendukung alami dapat menyembuhkan nekrosis total tanpa dokter gigi.</label><label><input name="q3" type="radio" value="0"/> Cengkeh dan madu selalu lebih efektif daripada saluran akar.</label></div>
+<button class="btn primary" id="checkQuiz" type="button">Periksa Jawaban</button><div class="quiz-result" id="quizResult"></div>
+<div class="actions"><button class="btn secondary" data-target="aktif" type="button">← Kembali ke Aktif</button><button class="btn primary" data-target="terbuka" type="button">Lanjut ke Terbuka</button></div>
+</article>
+</section>
+<section class="section" id="terbuka">
+<div class="section-head"><div class="section-title"><div class="letter">T</div><div><h2>Terbuka</h2><p>Mengaitkan isi infografis dengan kebiasaan diri sendiri.</p></div></div></div>
+<article class="card">
+<p class="lead">Tahap ini mengajak pembaca terbuka terhadap kebiasaan sehari-hari yang mungkin meningkatkan risiko kerusakan gigi, misalnya menunda kontrol, mengabaikan lubang kecil, atau menganggap perubahan warna gigi sebagai hal biasa.</p>
+<table class="reflection-table">
+<tr><th>No.</th><th>Ketika Saya Baca</th><th>Apa Kata Saya</th></tr>
+<tr><td>1</td><td>Kebiasaan kecil yang mungkin meningkatkan risiko kerusakan gigi saya adalah...</td><td><textarea aria-label="Kolom isian refleksi r1" data-save="r1"></textarea></td></tr>
+<tr><td>2</td><td>Tanda bahaya yang paling perlu saya waspadai mulai hari ini adalah...</td><td><textarea aria-label="Kolom isian refleksi r2" data-save="r2"></textarea></td></tr>
+<tr><td>3</td><td>Satu langkah sederhana yang bisa saya mulai untuk menjaga gigi tetap sehat adalah...</td><td><textarea aria-label="Kolom isian refleksi r3" data-save="r3"></textarea></td></tr>
+</table>
+<div class="notice"><b>Pernyataan keterbukaan:</b> Saya terbuka untuk memperbaiki kebiasaan yang berisiko dan bersedia mencari bantuan dokter gigi bila muncul tanda bahaya.</div>
+<div class="choice-row" data-choice="terbuka"><button type="button">SETUJU</button><button type="button">SIAP</button><button type="button">OKE</button><button type="button">BISMILLAH</button></div>
+<div class="actions"><button class="btn secondary" data-target="kritis" type="button">← Kembali ke Kritis</button><button class="btn primary" data-target="imersif" type="button">Lanjut ke Imersif</button></div>
+</article>
+</section>
+<section class="section" id="imersif">
+<div class="section-head"><div class="section-title"><div class="letter">I</div><div><h2>Imersif</h2><p>Menghayati makna menjaga gigi tetap hidup dan sehat dalam jangka panjang.</p></div></div></div>
+<article class="card">
+<p class="lead">Tahap <b>Imersif</b> mengajak Anda meresapi bahwa mencegah nekrosis gigi berarti menjaga gigi tetap hidup, bukan hanya menghindari rasa sakit. Kontrol rutin dan respons cepat terhadap tanda bahaya adalah bentuk nyata dari kepedulian terhadap diri sendiri.</p>
+<div class="notice"><b>Pernyataan penghayatan:</b> Saya menyadari bahwa gigi yang sehat adalah bagian dari tubuh yang perlu saya rawat sepenuh hati, dan saya siap lebih peka terhadap tanda bahaya sekecil apa pun.</div>
+<div class="choice-row" data-choice="imersif"><button type="button">SETUJU</button><button type="button">SIAP</button><button type="button">OKE</button><button type="button">BISMILLAH</button></div>
+<table class="reflection-table">
+<tr><th>Ketika Saya Baca</th><th>Apa Kata Saya</th></tr>
+<tr><td>Makna penting yang saya bawa pulang dari infografis nekrosis gigi ini adalah...</td><td><textarea aria-label="Tuliskan refleksi Anda" data-save="r7" placeholder="Tuliskan refleksi Anda..."></textarea></td></tr>
+</table>
+<div class="actions"><button class="btn secondary" data-target="terbuka" type="button">← Kembali ke Terbuka</button><button class="btn primary" data-target="aksi" type="button">Lanjut ke Aksi</button></div>
+</article>
+</section>
+<section class="section" id="aksi">
+<div class="section-head"><div class="section-title"><div class="letter">✓</div><div><h2>Aksi</h2><p>Merencanakan tindakan sederhana yang dapat dimulai hari ini.</p></div></div></div>
+<div class="grid-2">
+<article class="card">
+<h3>Pelacak Tindakan Pencegahan</h3>
+<div class="checklist" id="checklist">
+<label><input type="checkbox" value="Menyikat gigi dua kali sehari dengan lebih konsisten."/> Menyikat gigi dua kali sehari dengan lebih konsisten.</label>
+<label><input type="checkbox" value="Membersihkan sela gigi dengan flossing."/> Membersihkan sela gigi dengan flossing.</label>
+<label><input type="checkbox" value="Mengurangi konsumsi gula berlebih."/> Mengurangi konsumsi gula berlebih.</label>
+<label><input type="checkbox" value="Menjadwalkan kontrol dokter gigi setiap enam bulan."/> Menjadwalkan kontrol dokter gigi setiap enam bulan.</label>
+<label><input type="checkbox" value="Segera berkonsultasi bila muncul nyeri, bengkak, atau perubahan warna gigi."/> Segera berkonsultasi bila muncul nyeri, bengkak, atau perubahan warna gigi.</label>
+</div>
+<div class="progress-box"><span>Progres</span><div aria-label="Progres tindakan pencegahan nekrosis gigi" aria-valuemax="5" aria-valuemin="0" aria-valuenow="0" class="progressbar" role="progressbar"><i id="progressFill"></i></div><span class="progresslabel" id="progressLabel">0/5</span></div>
+</article>
+<article class="card">
+<h3>Rencana Aksi Singkat</h3>
+<p class="lead">Tuliskan dua tindakan paling realistis yang dapat Anda mulai.</p>
+<textarea aria-label="Tindakan pertama" data-save="r4" placeholder="Tindakan pertama..."></textarea>
+<textarea aria-label="Tindakan kedua" data-save="r5" placeholder="Tindakan kedua..." style="margin-top:12px"></textarea>
+<div class="notice"><b>Ingat:</b> langkah kecil yang dilakukan konsisten lebih baik daripada rencana besar yang terus tertunda.</div>
+</article>
+</div>
+<div class="actions"><button class="btn secondary" data-target="terbuka" type="button">← Kembali ke Terbuka</button><button class="btn primary" data-target="ringkasan" type="button">Lanjut ke Ringkasan</button></div>
+</section>
+<section class="section" id="ringkasan">
+<div class="section-head"><div class="section-title"><div class="letter">📝</div><div><h2>Ringkasan Saya</h2><p>Catatan akhir dari proses membaca infografis nekrosis gigi.</p></div></div></div>
+<article class="card">
+<div class="privacy-note"><b>Privasi:</b> catatan disimpan di perangkat/browser ini saja melalui localStorage. Hindari menulis data medis yang sangat sensitif bila perangkat dipakai bersama.</div><div class="summary-box" id="summaryBox">Ringkasan akan muncul otomatis saat halaman ini dibuka.</div>
+<div class="actions"><button class="btn primary" id="copySummary" type="button">Salin Ringkasan</button><button class="btn secondary" id="downloadSummary" type="button">Unduh TXT</button><button class="btn secondary" data-target="awal materi" type="button">Kembali ke Awal Materi</button></div>
+<div class="strip-note">Informasi ini bersifat edukatif. Pemeriksaan, diagnosis, dan tindakan medis tetap perlu dilakukan oleh dokter gigi.</div>
+</article>
+</section>
+</main>
+<footer class="footer"><b>SAKTI Interaktif</b> · Nekrosis Gigi · Jenis Teks Infografis<div class="footer-note">
+</div></footer>
+</div>
+<div aria-describedby="modalDesc" aria-labelledby="modalTitle" aria-modal="true" class="modal" id="modal" role="dialog"><div class="modal-card" tabindex="-1"><div class="close-row"><button aria-label="Tutup panel informasi" class="close" id="closeModal" type="button">Tutup</button></div><h3 id="modalTitle"></h3><div id="modalBody"></div></div></div>
+<script>
+const modalData = {
+  judul: ['Apa itu Nekrosis Gigi?', `<p><b>Nekrosis gigi</b> adalah kondisi ketika pulpa, yaitu jaringan hidup berisi saraf dan pembuluh darah di dalam gigi, tidak lagi vital atau mati. Kondisi ini sering berkaitan dengan karies dalam, trauma, retakan gigi, atau infeksi yang mencapai saluran akar.</p><div class="notice"><b>Pesan utama:</b> rasa sakit yang tiba-tiba hilang bukan berarti masalah selesai. Gigi tetap perlu diperiksa karena infeksi dapat berlanjut di sekitar akar.</div>`],
+  penyebab: ['Penyebab Nekrosis', `<div class="grid-2"><div class="mini"><h3>Karies Dalam</h3><p>Lubang gigi yang dibiarkan dapat menjadi jalur bakteri menuju dentin dan pulpa.</p></div><div class="mini"><h3>Trauma atau Retak</h3><p>Benturan, gigi patah, atau retakan halus dapat mengganggu suplai darah pulpa.</p></div><div class="mini"><h3>Infeksi Bakteri</h3><p>Infeksi yang mencapai pulpa dapat memicu peradangan berat dan kematian jaringan.</p></div><div class="mini"><h3>Restorasi Bermasalah</h3><p>Tambalan atau mahkota yang bocor dapat membuka celah bagi bakteri.</p></div><div class="mini"><h3>Penyakit Gusi</h3><p>Infeksi jaringan penyangga gigi dapat memperburuk kondisi sekitar akar.</p></div></div><div class="notice">Faktor risiko tambahan: kebersihan mulut kurang baik, konsumsi gula berlebih, mulut kering, jarang kontrol dokter gigi, diabetes, dan gangguan imun.</div>`],
+  proses: ['Tahapan Kerusakan', `<div class="grid-2"><div class="mini"><span class="tag">1</span><h3>Bakteri Masuk</h3><p>Lewat karies, retakan, atau tepi restorasi yang bocor.</p></div><div class="mini"><span class="tag">2</span><h3>Dentin Terdampak</h3><p>Kerusakan bergerak makin dekat ke ruang pulpa.</p></div><div class="mini"><span class="tag">3</span><h3>Pulpa Meradang</h3><p>Nyeri berdenyut atau sensitif dapat muncul saat tekanan di dalam gigi meningkat.</p></div><div class="mini"><span class="tag">4</span><h3>Pulpa Nekrosis</h3><p>Jaringan pulpa mati; nyeri bisa berkurang meskipun infeksi masih ada.</p></div><div class="mini"><span class="tag">5</span><h3>Infeksi Meluas</h3><p>Dapat berkembang menjadi abses, pembengkakan, atau kelainan di sekitar ujung akar.</p></div></div><div class="notice">Penilaian pasti memerlukan pemeriksaan dokter gigi, uji vitalitas, dan bila perlu foto radiografi.</div>`],
+  bahaya: ['Tanda Bahaya', `<div class="grid-2"><div class="mini"><h3>Nyeri Berdenyut</h3><p>Nyeri spontan, mengganggu tidur, atau makin berat saat menggigit.</p></div><div class="mini"><h3>Bengkak Gusi atau Wajah</h3><p>Bengkak, benjolan bernanah, atau rasa penuh di sekitar gigi.</p></div><div class="mini"><h3>Demam atau Tidak Enak Badan</h3><p>Dapat menandakan infeksi tidak lagi lokal.</p></div><div class="mini"><h3>Gigi Menggelap</h3><p>Perubahan warna abu-abu/cokelat setelah trauma atau karies dalam perlu diperiksa.</p></div><div class="mini"><h3>Sulit Menelan atau Bernapas</h3><p>Ini kondisi gawat darurat dan perlu pertolongan medis segera.</p></div></div><div class="notice"><b>Catatan:</b> abses gigi yang tidak ditangani dapat menimbulkan komplikasi serius. Jangan menunda pemeriksaan bila ada bengkak, demam, atau nyeri berat.</div>`],
+  pencegahan: ['Pencegahan & Perawatan', `<h3>Cara Mencegah Nekrosis Gigi</h3><div class="grid-3"><div class="mini"><h3>Sikat Gigi Berfluoride</h3><p>Minimal dua kali sehari, terutama sebelum tidur.</p></div><div class="mini"><h3>Bersihkan Sela Gigi</h3><p>Gunakan benang gigi atau alat interdental sesuai anjuran.</p></div><div class="mini"><h3>Batasi Gula</h3><p>Kurangi frekuensi makanan/minuman manis yang memicu karies.</p></div><div class="mini"><h3>Kontrol Berkala</h3><p>Periksa gigi secara rutin, dan lebih cepat bila ada lubang, nyeri, atau trauma.</p></div><div class="mini"><h3>Perbaiki Tambalan Bocor</h3><p>Restorasi retak atau longgar perlu ditangani sebelum infeksi masuk lebih dalam.</p></div></div><h3 style="margin-top:16px">Pilihan Perawatan Medis</h3><div class="grid-3"><div class="mini"><h3>Perawatan Saluran Akar</h3><p>Pulpa terinfeksi/nekrosis dibersihkan, saluran akar diisi, lalu gigi ditutup kembali.</p></div><div class="mini"><h3>Drainase Abses</h3><p>Bila ada abses, dokter gigi dapat mengeluarkan nanah dan mengendalikan infeksi.</p></div><div class="mini"><h3>Pencabutan</h3><p>Dilakukan bila gigi tidak dapat dipertahankan atau kerusakan terlalu luas.</p></div></div>`],
+  alami: ['Pendukung Sementara', `<div class="grid-3"><div class="mini"><h3>Kompres Dingin</h3><p>Dapat membantu rasa tidak nyaman pada bengkak ringan sambil menunggu pemeriksaan.</p></div><div class="mini"><h3>Berkumur Air Garam</h3><p>Dapat membantu membersihkan rongga mulut, tetapi tidak menyembuhkan pulpa nekrosis.</p></div><div class="mini"><h3>Obat Pereda Nyeri</h3><p>Gunakan sesuai aturan pakai dan hindari menempelkan obat langsung pada gusi.</p></div><div class="mini"><h3>Hindari Mengunyah di Sisi Nyeri</h3><p>Mengurangi tekanan sementara pada gigi bermasalah.</p></div></div><div class="notice"><b>Penting:</b> cengkeh, bawang putih, madu, atau bahan rumahan tidak dapat menghidupkan kembali pulpa mati dan tidak menggantikan perawatan dokter gigi.</div>`],
+  rangkuman: ['Rangkuman & Sumber', `<div class="grid-2"><div class="mini"><h3>Tanpa gejala bukan berarti aman</h3><p>Pulpa yang sudah mati bisa tidak nyeri, tetapi infeksi dapat tetap berlangsung.</p></div><div class="mini"><h3>Deteksi dini menjaga gigi</h3><p>Karies dan retakan yang ditangani awal lebih mudah dipertahankan.</p></div><div class="mini"><h3>Tanda bahaya perlu cepat</h3><p>Bengkak, demam, sulit menelan/bernapas, atau nyeri berat perlu penanganan segera.</p></div><div class="mini"><h3>Kebiasaan harian tetap fondasi</h3><p>Sikat gigi berfluoride, batasi gula, bersihkan sela gigi, dan kontrol berkala.</p></div></div><div class="reference-list"><a href="https://www.aae.org/patients/root-canal-treatment/what-is-a-root-canal/root-canal-explained/" target="_blank" rel="noopener">American Association of Endodontists - Root canal explained</a><a href="https://www.mayoclinic.org/diseases-conditions/tooth-abscess/symptoms-causes/syc-20350901" target="_blank" rel="noopener">Mayo Clinic - Tooth abscess symptoms and causes</a><a href="https://keslan.kemkes.go.id/view_artikel/2116/pengaruh-perilaku-pemeliharaan-gigi-dan-mulut-pada-karies" target="_blank" rel="noopener">Kemenkes - Perilaku pemeliharaan gigi dan mulut</a></div>`]
+};
+
+let zoom = 1;
+let lastFocus = null;
+const modal = document.getElementById('modal');
+const modalTitle = document.getElementById('modalTitle');
+const modalBody = document.getElementById('modalBody');
+const navDock = document.getElementById('navDock');
+const hero = document.getElementById('heroSection');
+const scaleWrap = document.getElementById('scaleWrap');
+const menuBtn = document.getElementById('menuBtn');
+const darkBtn = document.getElementById('darkBtn');
+const modalCard = modal?.querySelector('.modal-card');
+
+function save(k, v){ try{ localStorage.setItem('sakti_nekrosis_gigi_infografis_' + k, v); }catch(e){} }
+function load(k){ try{ return localStorage.getItem('sakti_nekrosis_gigi_infografis_' + k) || ''; }catch(e){ return ''; } }
+function setStatus(message){ const el = document.getElementById('appStatus'); if(el) el.textContent = message; }
+
+function show(id, options = {}){
+  const target = document.getElementById(id);
+  if(!target || !target.classList.contains('section')) return;
+  document.querySelectorAll('.section').forEach(section => {
+    const active = section.id === id;
+    section.classList.toggle('active', active);
+    section.setAttribute('aria-hidden', active ? 'false' : 'true');
+  });
+  document.querySelectorAll('[data-target]').forEach(button => {
+    const active = button.dataset.target === id;
+    button.classList.toggle('active', active);
+    if(button.closest('#navDock')){
+      if(active) button.setAttribute('aria-current', 'page');
+      else button.removeAttribute('aria-current');
+    }
+  });
+  hero?.classList.toggle('is-hidden', id !== 'beranda');
+  navDock?.classList.remove('open');
+  menuBtn?.setAttribute('aria-expanded', 'false');
+  if(id === 'ringkasan') makeSummaryText();
+  save('lastSection', id);
+  if(options.hash !== false && location.hash.slice(1) !== id){
+    history.replaceState(null, '', '#' + id);
+  }
+  setStatus('Membuka bagian ' + (target.querySelector('h2')?.textContent || id) + '.');
+  window.scrollTo({ top: 0, behavior: options.instant ? 'auto' : 'smooth' });
+}
+
+function openModal(key){
+  const item = modalData[key];
+  if(!item || !modal || !modalTitle || !modalBody) return;
+  lastFocus = document.activeElement;
+  modalTitle.textContent = item[0];
+  modalBody.innerHTML = '<div id="modalDesc">' + item[1] + '</div>';
+  modal.classList.add('show');
+  document.body.classList.add('modal-open');
+  requestAnimationFrame(() => (document.getElementById('closeModal') || modalCard)?.focus({ preventScroll: true }));
+}
+
+function closeModal(){
+  if(!modal) return;
+  modal.classList.remove('show');
+  document.body.classList.remove('modal-open');
+  if(lastFocus && typeof lastFocus.focus === 'function') lastFocus.focus();
+}
+
+function applyZoom(){
+  if(scaleWrap) scaleWrap.style.transform = 'scale(' + zoom + ')';
+}
+
+function updateProgress(){
+  const items = [...document.querySelectorAll('#checklist input')];
+  const done = items.filter(item => item.checked).length;
+  const total = items.length || 1;
+  const fill = document.getElementById('progressFill');
+  const label = document.getElementById('progressLabel');
+  const bar = document.querySelector('.progressbar');
+  if(fill) fill.style.width = ((done / total) * 100) + '%';
+  if(label) label.textContent = done + '/' + total;
+  if(bar){
+    bar.setAttribute('aria-valuenow', String(done));
+    bar.setAttribute('aria-valuemax', String(total));
+  }
+  save('checks', JSON.stringify(items.map(item => item.checked)));
+}
+
+function selectChoice(button, persist = true){
+  const row = button.closest('.choice-row');
+  if(!row) return;
+  row.querySelectorAll('button').forEach(item => {
+    item.classList.toggle('selected', item === button);
+    item.setAttribute('aria-pressed', item === button ? 'true' : 'false');
+  });
+  if(persist) save(row.dataset.choice, button.textContent.trim());
+}
+
+function makeSummaryText(){
+  const r = n => (document.querySelector('[data-save="r' + n + '"]')?.value || load('r' + n) || '-').trim() || '-';
+  const niat = document.querySelector('[data-choice="niat"] button.selected')?.textContent || load('niat') || '-';
+  const terbuka = document.querySelector('[data-choice="terbuka"] button.selected')?.textContent || load('terbuka') || '-';
+  const imersif = document.querySelector('[data-choice="imersif"] button.selected')?.textContent || load('imersif') || '-';
+  const checks = [...document.querySelectorAll('#checklist input:checked')].map(item => '- ' + item.value);
+  const text = `RINGKASAN SAKTI - NEKROSIS GIGI
+
+Jenis teks: Infografis Kesehatan
+Fokus: mengenali nekrosis pulpa, tanda bahaya, pencegahan, dan rencana kontrol gigi.
+
+1. Menurut saya, penyebab utama nekrosis gigi
+${r(6)}
+
+2. Informasi paling penting
+${r(1)}
+
+3. Tanda bahaya yang paling perlu saya ingat
+${r(2)}
+
+4. Langkah kecil yang bisa saya mulai
+${r(3)}
+
+5. Makna penting yang saya bawa pulang
+${r(7)}
+
+6. Pernyataan niat, keterbukaan, dan penghayatan
+- Niat baca: ${niat}
+- Keterbukaan: ${terbuka}
+- Penghayatan: ${imersif}
+
+7. Rencana aksi
+${checks.length ? checks.join('\n') : '- Belum ada tindakan yang dipilih.'}
+- Tindakan pertama: ${r(4)}
+- Tindakan kedua: ${r(5)}
+
+Catatan
+Nekrosis gigi tidak dapat dipastikan hanya dari gejala. Bila ada nyeri berat, bengkak, demam, perubahan warna gigi, atau riwayat trauma, segera periksa ke dokter gigi.`;
+  const box = document.getElementById('summaryBox');
+  if(box) box.textContent = text;
+  return text;
+}
+
+document.addEventListener('keydown', event => {
+  if(event.key === 'Escape' && modal?.classList.contains('show')) closeModal();
+  if(event.key === 'Tab' && modal?.classList.contains('show')){
+    const focusable = [...modal.querySelectorAll('button,[href],input,textarea,select,[tabindex]:not([tabindex="-1"])')].filter(item => !item.disabled);
+    if(!focusable.length) return;
+    const first = focusable[0];
+    const last = focusable[focusable.length - 1];
+    if(event.shiftKey && document.activeElement === first){ event.preventDefault(); last.focus(); }
+    else if(!event.shiftKey && document.activeElement === last){ event.preventDefault(); first.focus(); }
+  }
+});
+
+document.addEventListener('DOMContentLoaded', () => {
+  document.querySelectorAll('button').forEach(button => {
+    if(!button.hasAttribute('type')) button.setAttribute('type', 'button');
+  });
+  document.querySelectorAll('[data-target]').forEach(button => button.addEventListener('click', () => show(button.dataset.target)));
+
+  menuBtn?.addEventListener('click', () => {
+    const open = !navDock.classList.contains('open');
+    navDock.classList.toggle('open', open);
+    menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+
+  darkBtn?.addEventListener('click', () => {
+    const dark = !document.body.classList.contains('dark-mode');
+    document.body.classList.toggle('dark-mode', dark);
+    darkBtn.setAttribute('aria-pressed', dark ? 'true' : 'false');
+    darkBtn.setAttribute('aria-label', dark ? 'Nonaktifkan mode gelap' : 'Aktifkan mode gelap');
+    save('dark', dark ? '1' : '0');
+  });
+  if(load('dark') === '1'){
+    document.body.classList.add('dark-mode');
+    darkBtn?.setAttribute('aria-pressed', 'true');
+    darkBtn?.setAttribute('aria-label', 'Nonaktifkan mode gelap');
+  }
+
+  document.getElementById('printBtn')?.addEventListener('click', () => window.print());
+  document.querySelectorAll('textarea[data-save]').forEach(textarea => {
+    textarea.value = load(textarea.dataset.save);
+    textarea.addEventListener('input', () => save(textarea.dataset.save, textarea.value));
+  });
+
+  document.querySelectorAll('.choice-row').forEach(row => {
+    const saved = load(row.dataset.choice);
+    row.querySelectorAll('button').forEach(button => {
+      button.setAttribute('aria-pressed', 'false');
+      if(saved && button.textContent.trim() === saved) selectChoice(button, false);
+      button.addEventListener('click', () => selectChoice(button));
+    });
+  });
+
+  document.querySelectorAll('[data-hotspot]').forEach(hotspot => hotspot.addEventListener('click', () => openModal(hotspot.dataset.hotspot)));
+  document.getElementById('closeModal')?.addEventListener('click', closeModal);
+  modal?.addEventListener('click', event => { if(event.target === modal) closeModal(); });
+  document.getElementById('zoomIn')?.addEventListener('click', () => { zoom = Math.min(1.75, +(zoom + .1).toFixed(2)); applyZoom(); });
+  document.getElementById('zoomOut')?.addEventListener('click', () => { zoom = Math.max(.75, +(zoom - .1).toFixed(2)); applyZoom(); });
+  document.getElementById('zoomReset')?.addEventListener('click', () => { zoom = 1; applyZoom(); });
+
+  const savedChecks = (() => { try{ return JSON.parse(load('checks') || '[]'); }catch(e){ return []; } })();
+  document.querySelectorAll('#checklist input').forEach((item, index) => {
+    if(typeof savedChecks[index] === 'boolean') item.checked = savedChecks[index];
+    item.addEventListener('change', updateProgress);
+  });
+  updateProgress();
+
+  document.getElementById('checkQuiz')?.addEventListener('click', () => {
+    let score = 0;
+    ['q1','q2','q3'].forEach(name => {
+      const chosen = document.querySelector('input[name="' + name + '"]:checked');
+      if(chosen && chosen.value === '1') score++;
+    });
+    const result = document.getElementById('quizResult');
+    if(result){
+      result.style.display = 'block';
+      result.setAttribute('aria-live', 'polite');
+      result.textContent = 'Skor Anda: ' + score + '/3. ' + (score === 3 ? 'Pemahaman sangat baik.' : 'Coba baca ulang bagian tanda bahaya, perawatan medis, dan pendukung sementara.');
+    }
+  });
+
+  document.getElementById('makeSummary')?.addEventListener('click', () => { makeSummaryText(); show('ringkasan'); });
+  document.getElementById('copySummary')?.addEventListener('click', async event => {
+    try{
+      await navigator.clipboard.writeText(makeSummaryText());
+      event.currentTarget.textContent = 'Tersalin';
+      setTimeout(() => { event.currentTarget.textContent = 'Salin Ringkasan'; }, 1200);
+    }catch(e){
+      alert('Ringkasan belum dapat disalin.');
+    }
+  });
+  document.getElementById('downloadSummary')?.addEventListener('click', () => {
+    const blob = new Blob([makeSummaryText()], { type: 'text/plain;charset=utf-8' });
+    const link = document.createElement('a');
+    link.href = URL.createObjectURL(blob);
+    link.download = 'ringkasan-sakti-nekrosis-gigi.txt';
+    link.click();
+    URL.revokeObjectURL(link.href);
+  });
+
+  const initial = location.hash.slice(1) || load('lastSection') || 'beranda';
+  show(document.getElementById(initial)?.classList.contains('section') ? initial : 'beranda', { hash: Boolean(location.hash), instant: true });
+  window.addEventListener('hashchange', () => {
+    const id = location.hash.slice(1);
+    if(id) show(id, { hash: false });
+  });
+});
+</script>
+<script src="sakti_assets/premium.js"></script>
+</body>
+</html>

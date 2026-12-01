@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+
+<html lang="id">
+<head>
+<meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>SAKTI · Maloklusi · Infografis Edukasi Kesehatan</title>
+<style>
+:root{--navy:#06164a;--ink:#08184f;--purple:#7b6ee6;--purple2:#5f51c8;--gold:#f2a31f;--red:#e84d57;--line:#dcd6ff;--shadow:0 22px 52px rgba(44,34,118,.13);--shadow2:0 10px 28px rgba(44,34,118,.10);--font:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+*{box-sizing:border-box}html,body{max-width:100%;overflow-x:hidden}body{margin:0;font-family:var(--font);color:var(--ink);background:radial-gradient(900px 420px at -10% 0%,rgba(123,110,230,.16),transparent 60%),linear-gradient(180deg,#f8f7ff,#f1effb);-webkit-text-size-adjust:100%}button,textarea{font-family:inherit}button,.btn,.nav-chip,.choice,.step,.mini-card,.hotspot,.action-item{touch-action:manipulation;-webkit-tap-highlight-color:transparent;min-height:44px}.app{max-width:1240px;margin:auto;padding:0 18px 38px}
+.top{position:sticky;top:0;z-index:80;display:grid;grid-template-columns:auto auto minmax(260px,1fr) auto;align-items:center;gap:16px;min-height:88px;padding:12px 22px;margin:0 -18px 18px;background:linear-gradient(180deg,#06164a,#071e63);border-radius:0 0 34px 34px;box-shadow:0 18px 40px rgba(3,14,52,.2)}.brand{display:flex;align-items:center;gap:14px;min-width:300px}.logo{width:86px;height:58px;display:flex;align-items:center;justify-content:center}.logo img{width:86px;height:58px;object-fit:contain;filter:drop-shadow(0 8px 15px rgba(0,0,0,.22))}.logo-fallback{color:#f6a53b;font:900 26px Georgia}.brand-title b{display:block;color:#f6a53b;font:900 1.95rem/1 Georgia;letter-spacing:.04em}.brand-title span{display:block;color:#eef3ff;font-size:.76rem;font-weight:800;margin-top:4px}.pill{white-space:nowrap;color:#fff;font-weight:950;font-size:1.08rem;padding:11px 28px;border-radius:999px;background:linear-gradient(135deg,#8878f0,#5e50c8);box-shadow:0 12px 24px rgba(95,81,200,.28)}.topic b{display:block;color:#fff;font-size:1.08rem}.topic span{display:block;color:#eaf2ff;font-size:.78rem;margin-top:3px}.actions{display:flex;gap:10px}.icon{border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.08);color:#fff;border-radius:999px;padding:10px 16px;font-weight:900;cursor:pointer}
+.navdock{max-width:1180px;margin:14px auto 20px;padding:14px 16px;background:rgba(255,255,255,.82);backdrop-filter:blur(12px);border:1px solid rgba(225,234,248,.88);border-radius:24px;box-shadow:var(--shadow2)}.nav{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}.nav-chip{border:1px solid #d9d4ff;border-radius:999px;padding:10px 16px;background:#fbfbff;color:#302b84;font-weight:900;cursor:pointer}.nav-chip.active{background:linear-gradient(135deg,#8b7af3,#6555d1);color:#fff;border-color:transparent}.progress{display:flex;align-items:center;gap:10px;margin-bottom:20px}.track{height:7px;background:#e3defa;border-radius:999px;overflow:hidden;flex:1}.fill{height:100%;width:0;background:linear-gradient(90deg,#7b6ee6,#f2a31f,#e84d57);transition:.3s}.label{min-width:46px;text-align:right;color:#455d81;font-weight:900;font-size:.82rem}
+.section{display:none;animation:fade .25s}.section.active{display:block}@keyframes fade{from{opacity:.1;transform:translateY(8px)}to{opacity:1;transform:none}}
+.hero{display:grid;grid-template-columns:.98fr 1.02fr;gap:0;border-radius:30px;overflow:hidden;box-shadow:var(--shadow);margin-bottom:16px}.panel{background:#fff;border:1px solid var(--line)}.hero-main{min-height:520px;padding:42px 40px;display:flex;flex-direction:column;justify-content:center;background:linear-gradient(180deg,#f4edff 0 53%,#eef1ff 53%);border:0}.hero-side{min-height:520px;padding:24px;display:grid;grid-template-rows:1fr auto;gap:14px;background:linear-gradient(180deg,#f4edff 0 53%,#eef1ff 53%);border:0}.eyebrow,.section-kicker{display:inline-flex;padding:8px 13px;border-radius:999px;background:#f1eeff;color:#5044bd;border:1px solid #d8d2ff;font-weight:950;font-size:.86rem;margin-bottom:10px}h1,h2,h3{margin:0;color:var(--ink)}h1{display:flex;flex-direction:column;gap:2px;font-size:clamp(3rem,5vw,4.7rem);line-height:.98;letter-spacing:-.052em;margin:0 0 22px}h2{font-size:clamp(1.6rem,3vw,2.45rem);line-height:1.12;margin-bottom:12px}p,li{line-height:1.72;color:#29496e;font-weight:640}.hero-main p{font-size:1.08rem;max-width:38ch}
+.btn{border:0;border-radius:16px;padding:12px 18px;font-weight:1000;cursor:pointer}.primary{background:linear-gradient(135deg,#7b6ee6,#5e50c8);color:#fff}.secondary{background:linear-gradient(135deg,#f2a31f,#ec8f17);color:#17224a}.ghost{background:#fff;color:#5e50c8;border:1px solid #d7ccff}.cta,.bottom{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.visual{position:relative;min-height:330px;border-radius:26px;overflow:hidden;background:linear-gradient(180deg,#8676ea 0%,#b6aef7 58%,#f7f5ff 58%);border:1px solid #ded8ff;box-shadow:0 18px 42px rgba(44,34,118,.14)}.visual:before{content:"";position:absolute;width:170px;height:170px;right:-32px;top:-38px;border-radius:50%;background:rgba(255,255,255,.14)}.jaw{position:absolute;inset:24px;display:grid;place-items:center}.jaw-card{position:relative;width:min(430px,88%);height:250px;border-radius:32px;background:rgba(255,255,255,.94);box-shadow:0 18px 42px rgba(44,34,118,.16);border:1px solid #fff}.row{display:flex;gap:3px;justify-content:center;position:absolute;left:28px;right:28px}.upper{top:58px;transform:translateX(-10px)}.lower{bottom:58px;transform:translateX(14px)}.tooth{width:28px;height:38px;background:#fff;border:2px solid #d8d0ff;border-radius:11px 11px 16px 16px;box-shadow:inset 0 -5px 0 rgba(123,110,230,.08);animation:tf 3s ease-in-out infinite}.tooth:nth-child(3n){transform:translateY(-6px)}.brace{position:absolute;left:52px;right:52px;height:4px;border-radius:999px;background:linear-gradient(90deg,#7b6ee6,#f2a31f)}.brace.u{top:80px;transform:rotate(-3deg)}.brace.l{bottom:80px;transform:rotate(4deg)}@keyframes tf{50%{translate:0 -2px}}
+.hero-figure{position:absolute;inset:22px;display:grid;place-items:center}.hero-figure-card{width:min(500px,96%);background:rgba(255,255,255,.94);border:1px solid rgba(255,255,255,.95);border-radius:30px;padding:18px;box-shadow:0 18px 42px rgba(44,34,118,.16)}.hero-figure-card img{display:block;width:100%;height:auto;border-radius:22px;object-fit:contain}.hero-figure-note{display:flex;justify-content:center;margin-top:12px}.hero-figure-note span{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:#fff7e8;border:1px solid #edcc88;color:#5a4a13;font-size:.82rem;font-weight:900;letter-spacing:.01em;box-shadow:0 10px 22px rgba(242,163,31,.12)}.caption{background:rgba(255,255,255,.92);border:1px solid #fff;border-radius:24px;padding:16px 18px;box-shadow:0 14px 34px rgba(44,34,118,.1)}.caption b{display:block;background:#fff7e8;border:1px solid #edcc88;border-radius:18px;color:#071955;padding:11px 14px;line-height:1.35;margin-bottom:10px}.caption span{color:#304a6f;font-weight:680;line-height:1.62}
+.stats,.journey{display:grid;gap:14px;margin:0 0 22px;grid-template-columns:repeat(8,minmax(110px,1fr));margin-top:22px}.stats{grid-template-columns:repeat(3,1fr)}.stat,.step,.card,.mini-card,.action,.summary{background:#fff;border:1px solid #e0dcff;border-radius:20px;padding:16px;box-shadow:var(--shadow2)}.stat b{color:#302b84;font-size:1.18rem}.stat span,.mini-card span{color:#37577a;font-weight:680;line-height:1.55}.step{text-align:center;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-height:106px;padding:16px 12px}.step.active{background:linear-gradient(160deg,#f4efff,#fff);border-color:#cfc6ff;box-shadow:0 14px 32px rgba(123,110,230,.16)}.num{width:38px;height:38px;border-radius:14px;background:linear-gradient(135deg,#8878f0,#6555d1);color:#fff;margin:0 auto 8px;display:grid;place-items:center;font-weight:1000;font-size:1rem;letter-spacing:.01em;box-shadow:0 8px 18px rgba(101,85,209,.24)}.step b{display:block;color:#1f2f69;font-size:1.02rem;line-height:1.15;font-weight:900;letter-spacing:.01em}.step span{font-size:.84rem;color:#425d86;font-weight:760;line-height:1.2;opacity:1}
+.content{background:radial-gradient(520px 220px at 100% 0%,rgba(123,110,230,.08),transparent 66%),linear-gradient(180deg,#fff,#fbfdff);border:1px solid #dcd6ff;border-radius:28px;padding:30px;margin-bottom:18px;box-shadow:var(--shadow)}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.zone{display:grid;grid-template-columns:minmax(300px,520px) 1fr;gap:22px;align-items:start}.poster{position:relative;width:100%;max-width:520px;margin:auto;padding:10px;border-radius:26px;background:#fff;border:1px solid #dcd6ff;box-shadow:var(--shadow)}.poster img{display:block;width:100%;height:auto;border-radius:18px;object-fit:contain}.hotspot{position:absolute;z-index:5;background:transparent;border:2px solid transparent;border-radius:12px;cursor:pointer}.hotspot.show,.hotspot:hover,.hotspot:focus-visible{background:rgba(123,110,230,.1);border-color:#fff;box-shadow:0 0 0 3px rgba(123,110,230,.22)}.h1{left:5.2%;top:15.1%;width:89.6%;height:4.4%}.h2{left:5%;top:22.4%;width:90%;height:8.4%}.h3{left:5%;top:33.5%;width:90%;height:6.7%}.h4{left:5%;top:41.2%;width:90%;height:12%}.h5{left:5%;top:57.1%;width:90%;height:8.8%}.h6{left:5%;top:69.2%;width:90%;height:10.1%}.h7{left:5%;top:82%;width:90%;height:6%}.h8{left:5%;top:88%;width:90%;height:4.7%}.list{display:grid;gap:12px}.mini-card{cursor:pointer;text-align:left;position:relative;overflow:hidden}.mini-card:before{content:"";position:absolute;inset:0 0 auto 0;height:4px;background:linear-gradient(90deg,#7b6ee6,#f2a31f,#e84d57)}.mini-card b{display:block;color:#302b84;margin-bottom:4px}.tools{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.choice-row{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0 18px}.choice{border:1px solid #d4def0;border-radius:999px;padding:10px 14px;background:#fff;color:#302b84;font-weight:1000;cursor:pointer}.choice.selected{background:#7b6ee6;color:#fff;border-color:#7b6ee6}.quiz{background:#fff;border:1px solid #e0dcff;border-radius:22px;padding:18px;box-shadow:var(--shadow2);margin:12px 0}.quiz label{display:block;margin:8px 0;padding:10px 12px;background:#f9f8ff;border:1px solid #e3dfff;border-radius:14px;color:#273f70;font-weight:700;cursor:pointer}textarea{width:100%;min-height:118px;border:2px solid #d5deee;border-radius:16px;padding:12px;color:#06154d;background:#fff;line-height:1.55;resize:vertical}.action{display:flex;gap:12px;align-items:flex-start;cursor:pointer;margin-bottom:12px}.summary{white-space:pre-wrap;min-height:160px;color:#15336a;font-weight:650;line-height:1.7}.modal-bg{position:fixed;inset:0;background:rgba(3,14,52,.66);display:none;align-items:center;justify-content:center;z-index:120;padding:20px}.modal-bg.open{display:flex}.modal{width:min(820px,100%);max-height:90vh;overflow:auto;background:#fff;border-radius:28px;padding:26px;box-shadow:0 28px 82px rgba(0,0,0,.32);position:relative}.close{position:absolute;right:16px;top:14px;width:42px;height:42px;border-radius:999px;border:0;background:#f3f6ff;color:#302b84;font-weight:1000;cursor:pointer;font-size:1.25rem}.stage{display:inline-flex;background:#f1eeff;color:#5044bd;border-radius:999px;padding:7px 12px;font-weight:950;margin-bottom:10px}.poster-full{width:100%;border-radius:18px}.footer{text-align:center;color:#5b728f;font-size:.88rem;margin-top:22px;padding:18px}
+body.dark{background:radial-gradient(900px 420px at -10% 0%,rgba(123,110,230,.09),transparent 60%),linear-gradient(180deg,#071228,#0d1933);color:#f3f7ff}body.dark .top{background:linear-gradient(180deg,#07153d,#092652)}body.dark .navdock,body.dark .content,body.dark .panel,body.dark .card,body.dark .mini-card,body.dark .stat,body.dark .step,body.dark .action,body.dark .summary,body.dark .modal,body.dark .quiz,body.dark .poster{background:linear-gradient(180deg,#142446,#0f1d39);border-color:#2f4a7f;color:#eef4ff;box-shadow:0 14px 30px rgba(0,0,0,.26)}body.dark p,body.dark li,body.dark span,body.dark label,body.dark textarea,body.dark .mini-card span,body.dark .stat span,body.dark .summary,body.dark .caption span{color:#dfe8ff;opacity:1}body.dark h1,body.dark h2,body.dark h3,body.dark b,body.dark strong,body.dark .mini-card b,body.dark .stat b,body.dark .caption b{color:#fff}body.dark .hero-main,body.dark .hero-side{background:linear-gradient(180deg,#172a4f 0 54%,#12213f 54%)}body.dark .caption{background:rgba(9,20,52,.9);border-color:rgba(135,165,230,.22)}body.dark .caption b{background:#1d2b54;border-color:#344d87}body.dark .eyebrow,body.dark .section-kicker,body.dark .stage{background:#1b2f59;border-color:#4867a8;color:#fff}body.dark .nav-chip,body.dark .icon,body.dark .choice,body.dark .ghost{background:#182b53;color:#f4f8ff;border-color:#395789}body.dark textarea{background:#0b1730;color:#fff;border-color:#3c578a}body.dark .quiz label{background:#0f1d39;border-color:#2f4a7f;color:#dfe8ff}body.dark .progress .track{background:#22365f}
+@media(max-width:960px){.top{grid-template-columns:1fr auto}.brand{min-width:0}.pill,.topic{grid-column:1/-1}.hero,.zone,.grid2{grid-template-columns:1fr}.journey{grid-template-columns:repeat(3,1fr)}.grid3{grid-template-columns:1fr}}
+@media(max-width:640px){.app{padding:0 10px 28px}.top{margin:0 -10px 14px;padding:12px 14px;gap:10px;border-radius:0 0 24px 24px}.logo,.logo img{width:64px;height:44px}.brand-title b{font-size:1.28rem}.brand-title span{font-size:.6rem}.actions{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;width:100%}.navdock{margin:10px 0 16px;padding:10px 12px;border-radius:20px;overflow:hidden}.nav{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto}.nav-chip{flex:0 0 auto;white-space:nowrap}.hero-main,.hero-side,.content{padding:20px;border-radius:22px}.hero{border-radius:22px}h1{font-size:clamp(2.25rem,10.5vw,3.15rem);line-height:1}.hero-side{min-height:auto}.visual{min-height:300px}.jaw-card{height:214px;width:94%}.tooth{width:20px;height:31px}.brace{left:42px;right:42px}.stats{grid-template-columns:1fr}.journey{grid-template-columns:1fr 1fr}.poster{max-width:100%;padding:8px;border-radius:20px}.poster img{border-radius:14px}.cta,.bottom,.tools{display:grid;grid-template-columns:1fr}.btn{width:100%}.modal-bg.open{align-items:flex-end;padding:0}.modal{border-radius:24px 24px 0 0;max-height:88vh;padding:20px}}
+
+/* ===== FINAL OPERATIONAL CHECK LOCK ===== */
+html,body{max-width:100%!important;overflow-x:hidden!important}
+.section.active{display:block!important}
+.section:not(.active){display:none!important}
+.modal-bg.open{display:flex!important}
+img,svg,video{max-width:100%!important}
+button,.btn,.nav-chip,.choice,.step,.mini-card,.hotspot,.action,.icon,.close{min-height:44px!important}
+button:focus-visible,.btn:focus-visible,.nav-chip:focus-visible,.choice:focus-visible,.step:focus-visible,.mini-card:focus-visible,.hotspot:focus-visible,.action:focus-visible,.icon:focus-visible,.close:focus-visible,textarea:focus-visible{outline:3px solid rgba(242,163,31,.65)!important;outline-offset:3px!important}
+@media(max-width:640px){
+  .app,.hero,.content,.poster,.navdock,.stats,.journey{max-width:100%!important}
+  .modal{width:100%!important}
+}
+body.dark button:focus-visible,body.dark textarea:focus-visible{outline-color:rgba(255,216,150,.82)!important}
+
+
+/* ===== DARK MODE FIXED AND LOCKED ===== */
+body.dark,
+body.dark-mode{
+  background:
+    radial-gradient(900px 420px at -10% 0%,rgba(123,110,230,.10),transparent 60%),
+    radial-gradient(760px 360px at 108% 5%,rgba(242,163,31,.08),transparent 60%),
+    linear-gradient(180deg,#071228 0%,#0d1933 100%)!important;
+  color:#f3f7ff!important;
+}
+body.dark .top,
+body.dark-mode .top{
+  background:linear-gradient(180deg,#06113a 0%,#071f4f 100%)!important;
+}
+body.dark .navdock,
+body.dark .content,
+body.dark .panel,
+body.dark .card,
+body.dark .mini-card,
+body.dark .stat,
+body.dark .step,
+body.dark .action,
+body.dark .summary,
+body.dark .modal,
+body.dark .quiz,
+body.dark .poster,
+body.dark-mode .navdock,
+body.dark-mode .content,
+body.dark-mode .panel,
+body.dark-mode .card,
+body.dark-mode .mini-card,
+body.dark-mode .stat,
+body.dark-mode .step,
+body.dark-mode .action,
+body.dark-mode .summary,
+body.dark-mode .modal,
+body.dark-mode .quiz,
+body.dark-mode .poster{
+  background:linear-gradient(180deg,#142446 0%,#0f1d39 100%)!important;
+  border-color:#2f4a7f!important;
+  color:#eef4ff!important;
+  box-shadow:0 14px 30px rgba(0,0,0,.26)!important;
+}
+body.dark .hero-main,
+body.dark .hero-side,
+body.dark-mode .hero-main,
+body.dark-mode .hero-side{
+  background:linear-gradient(180deg,#172a4f 0%,#172a4f 54%,#12213f 54%,#12213f 100%)!important;
+}
+body.dark .visual,
+body.dark-mode .visual{
+  background:linear-gradient(180deg,#182c67 0%,#293b83 58%,#101d39 58%,#101d39 100%)!important;
+  border-color:#344d87!important;
+}
+body.dark .hero-figure-card,
+body.dark-mode .hero-figure-card{
+  background:rgba(8,19,53,.92)!important;
+  border-color:#314b82!important;
+}
+body.dark .caption,
+body.dark-mode .caption{
+  background:rgba(9,20,52,.92)!important;
+  border-color:#314b82!important;
+}
+body.dark .caption b,
+body.dark-mode .caption b{
+  background:#1d2b54!important;
+  border-color:#344d87!important;
+  color:#ffffff!important;
+}
+body.dark p,
+body.dark li,
+body.dark span,
+body.dark label,
+body.dark textarea,
+body.dark .mini-card span,
+body.dark .stat span,
+body.dark .summary,
+body.dark .caption span,
+body.dark .section-kicker,
+body.dark .eyebrow,
+body.dark-mode p,
+body.dark-mode li,
+body.dark-mode span,
+body.dark-mode label,
+body.dark-mode textarea,
+body.dark-mode .mini-card span,
+body.dark-mode .stat span,
+body.dark-mode .summary,
+body.dark-mode .caption span,
+body.dark-mode .section-kicker,
+body.dark-mode .eyebrow{
+  color:#dfe8ff!important;
+  opacity:1!important;
+}
+body.dark h1,
+body.dark h2,
+body.dark h3,
+body.dark h4,
+body.dark b,
+body.dark strong,
+body.dark .mini-card b,
+body.dark .stat b,
+body.dark .step b,
+body.dark-mode h1,
+body.dark-mode h2,
+body.dark-mode h3,
+body.dark-mode h4,
+body.dark-mode b,
+body.dark-mode strong,
+body.dark-mode .mini-card b,
+body.dark-mode .stat b,
+body.dark-mode .step b{
+  color:#ffffff!important;
+}
+body.dark .eyebrow,
+body.dark .section-kicker,
+body.dark .stage,
+body.dark-mode .eyebrow,
+body.dark-mode .section-kicker,
+body.dark-mode .stage{
+  background:#1b2f59!important;
+  border-color:#4867a8!important;
+  color:#ffffff!important;
+}
+body.dark .nav-chip,
+body.dark .icon,
+body.dark .choice,
+body.dark .ghost,
+body.dark-mode .nav-chip,
+body.dark-mode .icon,
+body.dark-mode .choice,
+body.dark-mode .ghost{
+  background:#182b53!important;
+  color:#f4f8ff!important;
+  border-color:#395789!important;
+}
+body.dark .nav-chip.active,
+body.dark .choice.selected,
+body.dark .primary,
+body.dark-mode .nav-chip.active,
+body.dark-mode .choice.selected,
+body.dark-mode .primary{
+  background:linear-gradient(135deg,#8b7af3,#6555d1)!important;
+  color:#ffffff!important;
+  border-color:transparent!important;
+}
+body.dark .secondary,
+body.dark-mode .secondary{
+  background:linear-gradient(135deg,#f2a31f,#ec8f17)!important;
+  color:#17224a!important;
+}
+body.dark textarea,
+body.dark-mode textarea{
+  background:#0b1730!important;
+  color:#ffffff!important;
+  border-color:#3c578a!important;
+}
+body.dark textarea::placeholder,
+body.dark-mode textarea::placeholder{
+  color:#adc2e8!important;
+}
+body.dark .quiz label,
+body.dark-mode .quiz label{
+  background:#0f1d39!important;
+  border-color:#2f4a7f!important;
+  color:#dfe8ff!important;
+}
+body.dark .track,
+body.dark-mode .track{
+  background:#22365f!important;
+}
+body.dark .label,
+body.dark-mode .label{
+  color:#dfe8ff!important;
+}
+body.dark .footer,
+body.dark-mode .footer{
+  color:#dfe8ff!important;
+  border-top:1px solid rgba(138,167,219,.18)!important;
+}
+body.dark .modal-bg,
+body.dark-mode .modal-bg{
+  background:rgba(0,0,0,.72)!important;
+}
+body.dark .close,
+body.dark-mode .close{
+  background:#f4f7ff!important;
+  color:#112c63!important;
+}
+body.dark .hotspot.show,
+body.dark .hotspot:hover,
+body.dark .hotspot:focus-visible,
+body.dark-mode .hotspot.show,
+body.dark-mode .hotspot:hover,
+body.dark-mode .hotspot:focus-visible{
+  background:rgba(139,122,243,.18)!important;
+  border-color:#ffffff!important;
+}
+
+
+@media (max-width:980px){.journey{grid-template-columns:repeat(4,1fr)}.step{min-height:98px;padding:14px 10px}.step b{font-size:.96rem}.step span{font-size:.8rem}.num{width:36px;height:36px;font-size:.96rem}}
+@media (max-width:640px){.journey{grid-template-columns:repeat(2,1fr);gap:12px}.step{min-height:92px;padding:12px 8px}.step b{font-size:.92rem}.step span{font-size:.78rem}.num{width:34px;height:34px;font-size:.92rem}}
+body.dark .num,body.dark-mode .num{background:linear-gradient(135deg,#9f91ff,#7462f2)!important;color:#fff!important;box-shadow:0 10px 20px rgba(116,98,242,.28)!important}body.dark .step b,body.dark-mode .step b{color:#ffffff!important}body.dark .step span,body.dark-mode .step span{color:#dfe8ff!important;opacity:1!important}body.dark .step,body.dark-mode .step{background:linear-gradient(180deg,#142446 0%,#0f1d39 100%)!important;border-color:#2f4a7f!important}body.dark .step.active,body.dark-mode .step.active{background:linear-gradient(180deg,#22386a 0%,#17294f 100%)!important;border-color:#5879bb!important}
+
+
+/* ===== CODEX MALOKLUSI PREMIUM POLISH ===== */
+:root{
+  --ortho-blue:#0a65c7;
+  --ortho-teal:#16b8b3;
+  --ortho-mint:#dffaf5;
+  --ortho-amber:#f6a31a;
+  --ortho-coral:#ef5b66;
+}
+body{
+  background:
+    radial-gradient(760px 360px at 0% 8%,rgba(22,184,179,.16),transparent 62%),
+    radial-gradient(820px 420px at 100% 0%,rgba(246,163,26,.12),transparent 60%),
+    linear-gradient(180deg,#f7fbff 0%,#f3f7ff 48%,#fbf8ff 100%)!important;
+}
+.app{max-width:1280px!important;}
+.top{
+  min-height:82px!important;
+  background:
+    linear-gradient(135deg,rgba(5,28,82,.98),rgba(8,79,148,.96) 52%,rgba(11,117,147,.96))!important;
+  border:1px solid rgba(255,255,255,.10);
+  box-shadow:0 18px 42px rgba(8,39,91,.24)!important;
+}
+.brand-title b{color:#ffd075!important;letter-spacing:.02em!important;}
+.pill{
+  background:linear-gradient(135deg,var(--ortho-teal),var(--ortho-blue))!important;
+  box-shadow:0 14px 26px rgba(10,101,199,.24)!important;
+}
+.icon{
+  background:rgba(255,255,255,.13)!important;
+  border-color:rgba(255,255,255,.24)!important;
+}
+.navdock{
+  position:sticky;
+  top:94px;
+  z-index:65;
+  background:rgba(255,255,255,.88)!important;
+  border-color:rgba(178,210,242,.92)!important;
+  box-shadow:0 18px 44px rgba(20,60,120,.13)!important;
+}
+.nav-chip{
+  border-color:#cfdef2!important;
+  color:#0a3572!important;
+}
+.nav-chip.active{
+  background:linear-gradient(135deg,var(--ortho-blue),var(--ortho-teal))!important;
+  color:#fff!important;
+}
+.fill{background:linear-gradient(90deg,var(--ortho-blue),var(--ortho-teal),var(--ortho-amber),var(--ortho-coral))!important;}
+.hero{
+  gap:18px!important;
+  overflow:visible!important;
+  box-shadow:none!important;
+}
+.hero-main,.hero-side{
+  border-radius:30px!important;
+  border:1px solid rgba(195,215,240,.94)!important;
+  background:
+    radial-gradient(circle at 15% 12%,rgba(255,255,255,.96),transparent 30%),
+    linear-gradient(180deg,#ffffff 0%,#f0f8ff 100%)!important;
+  box-shadow:0 24px 58px rgba(17,57,117,.12)!important;
+}
+.hero-main{min-height:560px!important;}
+.hero-side{min-height:560px!important;}
+.eyebrow,.section-kicker{
+  background:#e9fbf8!important;
+  border-color:#b9eee6!important;
+  color:#05645f!important;
+}
+h1{color:#06164a!important;}
+.stats{
+  gap:12px!important;
+}
+.stat{
+  border-color:#d7e8f7!important;
+  background:linear-gradient(180deg,#fff,#f7fbff)!important;
+}
+.stat b{color:#0a65c7!important;}
+.btn{
+  transition:transform .18s ease,box-shadow .18s ease,filter .18s ease;
+}
+.btn:hover{transform:translateY(-2px);filter:saturate(1.06);}
+.primary{background:linear-gradient(135deg,var(--ortho-blue),var(--ortho-teal))!important;color:#fff!important;}
+.secondary{background:linear-gradient(135deg,var(--ortho-amber),#ffcf73)!important;color:#1d2440!important;}
+.ghost{border-color:#cbdcf4!important;color:#0a3572!important;}
+.visual{
+  min-height:360px!important;
+  background:
+    radial-gradient(circle at 28% 20%,rgba(255,255,255,.65),transparent 20%),
+    linear-gradient(180deg,#dff8ff 0%,#edf4ff 54%,#fff7e8 54%,#fffdf8 100%)!important;
+  border-color:#c8e3f4!important;
+}
+.jaw-card{
+  border:1px solid rgba(255,255,255,.95)!important;
+  box-shadow:0 24px 52px rgba(8,65,127,.16)!important;
+}
+.tooth{
+  border-color:#b9d8f2!important;
+}
+.brace{
+  background:linear-gradient(90deg,var(--ortho-blue),var(--ortho-teal),var(--ortho-amber))!important;
+}
+.caption{
+  border-color:#d4e5f6!important;
+  box-shadow:0 16px 36px rgba(17,57,117,.10)!important;
+}
+.journey{
+  grid-template-columns:repeat(4,minmax(150px,1fr))!important;
+}
+.step{
+  border-color:#d7e8f7!important;
+  background:linear-gradient(180deg,#fff,#f7fbff)!important;
+  transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease;
+}
+.step:hover,.step:focus-visible{
+  transform:translateY(-2px);
+  border-color:#8bd9d2!important;
+}
+.step.active{
+  background:linear-gradient(180deg,#eafffb,#fff)!important;
+  border-color:#7adbd2!important;
+}
+.num{
+  background:linear-gradient(135deg,var(--ortho-blue),var(--ortho-teal))!important;
+}
+.content{
+  border-color:#d1e3f5!important;
+  background:
+    radial-gradient(520px 220px at 100% 0%,rgba(22,184,179,.10),transparent 66%),
+    linear-gradient(180deg,#fff,#f7fbff)!important;
+  box-shadow:0 22px 52px rgba(17,57,117,.11)!important;
+}
+.zone{
+  grid-template-columns:minmax(360px,680px) 1fr!important;
+}
+.poster{
+  max-width:680px!important;
+  padding:12px!important;
+  border-color:#c5def4!important;
+  background:linear-gradient(180deg,#ffffff,#f6fbff)!important;
+  box-shadow:0 24px 54px rgba(17,57,117,.16)!important;
+}
+.poster img,.poster-full{
+  border-radius:20px!important;
+  background:#fff;
+}
+.poster::after{
+  content:"Klik area poster atau kartu di kanan";
+  position:absolute;
+  left:20px;
+  bottom:20px;
+  z-index:6;
+  max-width:calc(100% - 40px);
+  padding:8px 12px;
+  border-radius:999px;
+  background:rgba(255,255,255,.90);
+  border:1px solid rgba(185,216,242,.78);
+  color:#0a3572;
+  font-size:.78rem;
+  font-weight:950;
+  box-shadow:0 10px 24px rgba(17,57,117,.12);
+  pointer-events:none;
+}
+.hotspot{
+  border-radius:16px!important;
+}
+.hotspot.show,.hotspot:hover,.hotspot:focus-visible{
+  background:rgba(22,184,179,.16)!important;
+  border-color:rgba(255,255,255,.92)!important;
+  box-shadow:0 0 0 4px rgba(22,184,179,.22),inset 0 0 0 1px rgba(10,101,199,.28)!important;
+}
+.mini-card{
+  border-color:#d7e8f7!important;
+  background:linear-gradient(180deg,#fff,#f9fcff)!important;
+  transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease;
+}
+.mini-card:hover,.mini-card:focus-visible,.mini-card.is-active{
+  transform:translateY(-2px);
+  border-color:#8bd9d2!important;
+  box-shadow:0 16px 32px rgba(17,57,117,.13)!important;
+}
+.mini-card:before{background:linear-gradient(90deg,var(--ortho-blue),var(--ortho-teal),var(--ortho-amber))!important;}
+.mini-card b{color:#0a3572!important;}
+.choice.selected{
+  background:linear-gradient(135deg,var(--ortho-blue),var(--ortho-teal))!important;
+  border-color:transparent!important;
+}
+textarea{
+  border-color:#cadcf1!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.75);
+}
+.summary{
+  border-color:#d1e3f5!important;
+  background:linear-gradient(180deg,#fff,#f8fcff)!important;
+}
+.modal{
+  border:1px solid rgba(255,255,255,.76);
+}
+.toast{
+  position:fixed;
+  left:50%;
+  bottom:24px;
+  z-index:160;
+  transform:translate(-50%,18px);
+  opacity:0;
+  pointer-events:none;
+  padding:12px 16px;
+  border-radius:999px;
+  background:#06164a;
+  color:#fff;
+  font-weight:900;
+  box-shadow:0 18px 44px rgba(3,14,52,.24);
+  transition:opacity .18s ease,transform .18s ease;
+}
+.toast.show{opacity:1;transform:translate(-50%,0);}
+body.reading .content,
+body.reading .hero-main{
+  font-size:1.08rem;
+  line-height:1.78;
+}
+body.dark,body.dark-mode{
+  background:
+    radial-gradient(760px 360px at 0% 8%,rgba(22,184,179,.10),transparent 62%),
+    radial-gradient(820px 420px at 100% 0%,rgba(246,163,26,.08),transparent 60%),
+    linear-gradient(180deg,#071228,#0d1933)!important;
+}
+body.dark .navdock,body.dark-mode .navdock{
+  background:rgba(14,29,57,.92)!important;
+}
+body.dark .hero-main,body.dark .hero-side,
+body.dark-mode .hero-main,body.dark-mode .hero-side,
+body.dark .content,body.dark-mode .content,
+body.dark .stat,body.dark-mode .stat,
+body.dark .step,body.dark-mode .step,
+body.dark .mini-card,body.dark-mode .mini-card,
+body.dark .summary,body.dark-mode .summary{
+  background:linear-gradient(180deg,#142446,#0f1d39)!important;
+  border-color:#2f4a7f!important;
+  color:#eef4ff!important;
+}
+body.dark h1,body.dark h2,body.dark h3,
+body.dark-mode h1,body.dark-mode h2,body.dark-mode h3,
+body.dark .mini-card b,body.dark-mode .mini-card b{
+  color:#fff!important;
+}
+body.dark p,body.dark li,body.dark span,
+body.dark-mode p,body.dark-mode li,body.dark-mode span{
+  color:#dfe8ff;
+}
+body.dark .poster,body.dark-mode .poster{
+  background:#0f1d39!important;
+  border-color:#35558c!important;
+}
+body.dark .poster::after,body.dark-mode .poster::after{
+  background:rgba(12,26,54,.90);
+  color:#f2f7ff;
+  border-color:rgba(124,162,226,.32);
+}
+@media(max-width:1050px){
+  .navdock{top:88px;}
+  .zone{grid-template-columns:1fr!important;}
+  .journey{grid-template-columns:repeat(2,1fr)!important;}
+  .poster{max-width:760px!important;}
+}
+@media(max-width:640px){
+  .navdock{position:relative;top:auto;}
+  .journey{grid-template-columns:1fr 1fr!important;}
+  .hero-main,.hero-side{min-height:auto!important;}
+  .poster::after{position:static;display:inline-flex;margin-top:10px;}
+}
+@media print{
+  .top,.navdock,.progress,.footer,.actions,.cta,.bottom,.tools,.toast{display:none!important;}
+  .section{display:block!important;}
+  .content,.hero-main,.hero-side,.poster,.card,.mini-card{box-shadow:none!important;border:1px solid #ddd!important;}
+}
+
+</style>
+<style id="sakti-home-return-style">
+.sakti-home-return{position:fixed;right:18px;bottom:18px;z-index:2147483000;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:11px 16px;border-radius:8px;background:#153f84;color:#fff!important;text-decoration:none!important;font-family:Arial,Helvetica,sans-serif;font-size:14px;font-weight:900;line-height:1;box-shadow:0 16px 34px rgba(21,63,132,.24);border:1px solid rgba(255,255,255,.28)}
+.sakti-home-return:hover,.sakti-home-return:focus-visible{transform:translateY(-2px);outline:3px solid rgba(39,100,216,.28);outline-offset:3px}
+@media(max-width:640px){.sakti-home-return{left:10px;right:10px;bottom:10px;width:auto;min-height:48px;border-radius:8px}.sakti-home-return span{white-space:nowrap}}
+@media print{.sakti-home-return{display:none!important}}
+</style>
+<link href="sakti_assets/premium.css" rel="stylesheet"/>
+</head>
+<body>
+<a aria-label="Kembali ke Katalog" class="sakti-home-return" href="index.html#katalog"><span>Kembali ke Katalog</span></a>
+<div class="app">
+<header class="top">
+<div class="brand"><div class="logo"><img alt="Logo SAKTI" src="maloklusi_assets/maloklusi-asset-001-d3c75e2e2c.png"/></div><div class="brand-title"><b>SAKTI</b><span>Platform Literasi Kesehatan Interaktif</span></div></div>
+<div class="pill">Maloklusi</div>
+<div class="topic"><b>Infografis Edukasi Kesehatan Ortodonti</b><span>Kenali ketidakselarasan gigi dan rahang sejak dini.</span></div>
+<div class="actions"><button class="icon" id="readingMode" type="button">A+ Mode Baca</button><button class="icon" id="darkMode" type="button">🌙 Dark</button></div>
+</header>
+<div class="navdock"><nav class="nav"><button class="nav-chip active" data-target="home" type="button">🏠 Awal Materi</button><button class="nav-chip" data-target="petunjuk" type="button">📌 Petunjuk</button><button class="nav-chip" data-target="infografis" type="button">🦷 Infografis</button><button class="nav-chip" data-target="sadar" type="button">S Sadari</button><button class="nav-chip" data-target="aktif" type="button">A Aktif</button><button class="nav-chip" data-target="kritis" type="button">K Kritis</button><button class="nav-chip" data-target="terbuka" type="button">T Terbuka</button><button class="nav-chip" data-target="imersif" type="button">I Imersif</button><button class="nav-chip" data-target="aksi" type="button">✓ Aksi</button><button class="nav-chip" data-target="ringkasan" type="button">📝 Ringkasan</button></nav></div>
+<div class="progress"><div class="track"><div class="fill" id="progressFill"></div></div><div class="label" id="progressLabel">0%</div></div>
+<main>
+<section class="section active" id="home">
+<div class="hero"><div class="panel hero-main"><span class="eyebrow">SAKTI Interaktif · Jenis Teks Infografis</span><h1><span>Maloklusi:</span><span>Kenali Gigi</span><span>dan Rahang</span></h1><p>Aplikasi ini membantu pembaca memahami penyebab, jenis, dampak, pencegahan, serta langkah perawatan maloklusi melalui infografis interaktif dan refleksi SAKTI.</p><div class="cta"><button class="btn primary" data-target="infografis" type="button">Lihat Infografis</button><button class="btn secondary" data-target="petunjuk" type="button">Petunjuk Penggunaan</button><button class="btn ghost" id="resetAll" type="button">Reset Jawaban</button></div></div><div class="panel hero-side"><div class="visual"><div class="hero-figure"><div class="hero-figure-card"><img alt="Ilustrasi infografis maloklusi dengan gigi yang lebih realistis" src="maloklusi_assets/maloklusi-asset-002-d814455d29.webp"/><div class="hero-figure-note"><span>Ilustrasi susunan gigi dan arah ketidaksejajaran</span></div></div></div></div><div class="caption"><b>Ketidaksejajaran gigi dapat berdampak pada fungsi, estetika, dan psikososial.</b><span>Kenali tanda sejak dini agar pemeriksaan dan perawatan ortodonti dapat dilakukan lebih tepat.</span></div></div></div>
+<div class="stats"><div class="stat"><b>54,83%</b><span>Prevalensi global gigi susun anak.</span></div><div class="stat"><b>7 tahun</b><span>Usia awal konsultasi ortodontis pertama.</span></div><div class="stat"><b>DAI &amp; IOTN</b><span>Indeks standar kebutuhan perawatan.</span></div></div>
+<div class="journey"><button class="step active" data-target="home" type="button"><span class="num">🏠</span><b>Awal Materi</b><span>Mulai</span></button><button class="step" data-target="infografis" type="button"><span class="num">1</span><b>Infografis</b><span>Baca visual</span></button><button class="step" data-target="sadar" type="button"><span class="num">S</span><b>Sadari</b><span>Niat</span></button><button class="step" data-target="aktif" type="button"><span class="num">A</span><b>Aktif</b><span>Pahami</span></button><button class="step" data-target="kritis" type="button"><span class="num">K</span><b>Kritis</b><span>Uji paham</span></button><button class="step" data-target="terbuka" type="button"><span class="num">T</span><b>Terbuka</b><span>Terima</span></button><button class="step" data-target="imersif" type="button"><span class="num">I</span><b>Imersif</b><span>Hayati</span></button><button class="step" data-target="aksi" type="button"><span class="num">✓</span><b>Aksi</b><span>Rencana</span></button></div>
+</section>
+<section class="section" id="petunjuk"><div class="content"><span class="section-kicker">Petunjuk</span><h2>Cara Menggunakan Aplikasi</h2><div class="grid3"><div class="card"><h3>1. Baca visual</h3><p>Buka infografis, klik area informasi atau kartu di samping poster untuk memperbesar bacaan.</p></div><div class="card"><h3>2. Ikuti SAKTI</h3><p>Gunakan tahap Sadari, Aktif, Kritis, Terbuka, Imersif, dan Aksi secara berurutan.</p></div><div class="card"><h3>3. Simpan refleksi</h3><p>Jawaban tersimpan di browser dan dapat diringkas pada halaman Ringkasan.</p></div></div><div class="bottom"><button class="btn primary" data-target="infografis" type="button">Mulai dari Infografis</button></div></div></section>
+<section class="section" id="infografis"><div class="content"><span class="section-kicker">Infografis Interaktif</span><h2>Maloklusi</h2><p>Poster ditampilkan utuh dan tidak dipotong. Klik area pada infografis atau pilih kartu informasi di kanan.</p><div class="zone"><div class="poster" id="posterFrame"><img alt="Infografis Maloklusi" loading="lazy" src="maloklusi_assets/maloklusi-asset-003-2579ffc645.png"/><button aria-label="Apa Itu Maloklusi?" class="hotspot h1" data-hotspot="h1" type="button"></button>
+<button aria-label="Faktor Penyebab" class="hotspot h2" data-hotspot="h2" type="button"></button>
+<button aria-label="Jenis Maloklusi" class="hotspot h3" data-hotspot="h3" type="button"></button>
+<button aria-label="Bagaimana Maloklusi Berkembang?" class="hotspot h4" data-hotspot="h4" type="button"></button>
+<button aria-label="Dampak dan Tanda Bahaya" class="hotspot h5" data-hotspot="h5" type="button"></button>
+<button aria-label="Pencegahan dan Perawatan" class="hotspot h6" data-hotspot="h6" type="button"></button>
+<button aria-label="Fakta Epidemiologi Global" class="hotspot h7" data-hotspot="h7" type="button"></button>
+<button aria-label="Tips Konsultasi" class="hotspot h8" data-hotspot="h8" type="button"></button></div><div><div class="tools"><button class="btn primary" id="openFullPoster" type="button">Perbesar Poster</button><button class="btn ghost" id="toggleHotspots" type="button">Tampilkan Area Interaktif</button></div><div class="list"><button class="mini-card" data-hotspot="h1" type="button"><b>Apa Itu Maloklusi?</b><span>Maloklusi adalah kelainan posisi gigi atau ketidaksesuaian hubungan antar lengkung gigi, termasuk mismatch struktur...</span></button>
+<button class="mini-card" data-hotspot="h2" type="button"><b>Faktor Penyebab</b><span>Faktor penyebab meliputi faktor genetik, kebiasaan oral buruk, karies dan trauma gigi, pola makan dan diet, bernapa...</span></button>
+<button class="mini-card" data-hotspot="h3" type="button"><b>Jenis Maloklusi</b><span>Kelas I atau neutroklusi adalah oklusi molar normal dengan gigi berjejal. Kelas II atau distoklusi menunjukkan raha...</span></button>
+<button class="mini-card" data-hotspot="h4" type="button"><b>Bagaimana Maloklusi Berkembang?</b><span>Perkembangan dimulai dari faktor awal seperti genetik atau kebiasaan buruk, pertumbuhan rahang tidak seimbang, posi...</span></button>
+<button class="mini-card" data-hotspot="h5" type="button"><b>Dampak dan Tanda Bahaya</b><span>Dampak meliputi gangguan pengunyahan, gangguan bicara, risiko trauma gigi, kecemasan dan depresi, penurunan kualita...</span></button>
+<button class="mini-card" data-hotspot="h6" type="button"><b>Pencegahan dan Perawatan</b><span>Perawatan meliputi deteksi dini, menghentikan kebiasaan buruk, latihan myofungsional, diet padat dan bergizi, kawat...</span></button>
+<button class="mini-card" data-hotspot="h7" type="button"><b>Fakta Epidemiologi Global</b><span>Fakta infografis menunjukkan prevalensi global gigi susun anak 54,83%, overjet meningkat tipe paling umum 25,18%, p...</span></button>
+<button class="mini-card" data-hotspot="h8" type="button"><b>Tips Konsultasi</b><span>Konsultasi ortodontis pertama sebaiknya dilakukan saat anak berusia 7 tahun. Perawatan interceptif sejak gigi campu...</span></button></div></div></div><div class="bottom"><button class="btn primary" data-target="sadar" type="button">Lanjut ke Sadari</button></div></div></section>
+<section class="section" id="sadar"><div class="content"><span class="section-kicker">S · Sadari</span><h2>Membangun Kesadaran Awal</h2><div class="card"><h3>Pernyataan Niat</h3><p>Saya membaca infografis ini untuk memahami maloklusi secara benar, mengenali tanda awal, dan lebih siap melakukan konsultasi atau perawatan jika diperlukan.</p><div class="choice-row" data-group="sadar1"><button class="choice" type="button">SETUJU</button><button class="choice" type="button">SIAP</button><button class="choice" type="button">OKE</button><button class="choice" type="button">BISMILLAH</button></div></div><div class="bottom"><button class="btn primary" data-target="aktif" type="button">Lanjut ke Aktif</button></div></div></section>
+<section class="section" id="aktif"><div class="content"><span class="section-kicker">A · Aktif</span><h2>Membaca Informasi Utama</h2><div class="grid2"><div class="card"><h3>Pengertian</h3><p>Maloklusi adalah kelainan posisi gigi atau ketidaksesuaian hubungan antar lengkung gigi, rahang, dan jaringan lunak di sekitarnya.</p></div><div class="card"><h3>Penyebab</h3><p>Penyebab dapat berupa faktor genetik, kebiasaan oral buruk, karies, trauma gigi, pola makan, bernapas lewat mulut, serta celah bibir dan langit-langit.</p></div><div class="card"><h3>Jenis</h3><p>Jenis maloklusi meliputi Kelas I, Kelas II, dan Kelas III.</p></div><div class="card"><h3>Dampak</h3><p>Dampak dapat meliputi gangguan pengunyahan, bicara, risiko trauma gigi, kecemasan, depresi, penurunan kualitas hidup, serta stigma sosial.</p></div></div><div style="margin-top:14px"><h3>Menurutmu penyebab maloklusi yang sering terjadi adalah…</h3><textarea aria-label="Tuliskan jawaban Anda" data-save="aktifPenyebab" placeholder="Tuliskan jawaban Anda..."></textarea></div><div class="bottom"><button class="btn primary" data-target="kritis" type="button">Lanjut ke Kritis</button></div></div></section>
+<section class="section" id="kritis"><div class="content"><span class="section-kicker">K · Kritis</span><h2>Uji Pemahaman</h2><div class="quiz" data-answer="b"><h3>1. Maloklusi berkaitan dengan...</h3><label><input name="q1" type="radio" value="a"/> hanya warna gigi</label><label><input name="q1" type="radio" value="b"/> posisi gigi, hubungan rahang, fungsi, estetika, dan psikososial</label><label><input name="q1" type="radio" value="c"/> hanya kebersihan mulut</label></div><div class="quiz" data-answer="a"><h3>2. Konsultasi ortodontis pertama sebaiknya dilakukan...</h3><label><input name="q2" type="radio" value="a"/> sekitar usia 7 tahun</label><label><input name="q2" type="radio" value="b"/> hanya setelah dewasa</label><label><input name="q2" type="radio" value="c"/> hanya jika gigi tanggal semua</label></div><div class="quiz" data-answer="c"><h3>3. Perawatan yang disebutkan adalah...</h3><label><input name="q3" type="radio" value="a"/> mengabaikan kebiasaan buruk</label><label><input name="q3" type="radio" value="b"/> menghindari dokter gigi</label><label><input name="q3" type="radio" value="c"/> deteksi dini, kawat gigi, aligner, atau latihan myofungsional sesuai kebutuhan</label></div><div class="bottom"><button class="btn primary" id="checkQuiz" type="button">Periksa Jawaban</button><button class="btn ghost" data-target="terbuka" type="button">Lanjut ke Terbuka</button></div><div class="card" id="quizResult" style="margin-top:14px;display:none"></div></div></section>
+<section class="section" id="terbuka"><div class="content"><span class="section-kicker">T · Terbuka</span><h2>Mitos dan Fakta</h2><div class="grid2"><div class="card"><h3>Mitos</h3><p>Maloklusi cukup ditunggu sampai dewasa karena akan membaik sendiri.</p></div><div class="card"><h3>Fakta</h3><p>Deteksi dini penting karena fase pertumbuhan anak dapat menjadi peluang intervensi yang lebih tepat.</p></div><div class="card"><h3>Mitos</h3><p>Kawat gigi hanya urusan penampilan.</p></div><div class="card"><h3>Fakta</h3><p>Perawatan ortodonti berkaitan dengan fungsi, bicara, trauma, kebersihan, dan kualitas hidup.</p></div></div><div class="choice-row" data-group="terbuka1"><button class="choice" type="button">SETUJU</button><button class="choice" type="button">SIAP</button><button class="choice" type="button">PAHAM</button></div><div class="bottom"><button class="btn primary" data-target="imersif" type="button">Lanjut ke Imersif</button></div></div></section>
+<section class="section" id="imersif"><div class="content"><span class="section-kicker">I · Imersif</span><h2>Refleksi Personal</h2><div class="grid2"><div><h3>Tanda atau faktor risiko apa yang paling perlu saya perhatikan?</h3><textarea aria-label="Tuliskan refleksi Anda" data-save="refleksi1" placeholder="Tuliskan refleksi Anda..."></textarea></div><div><h3>Langkah realistis apa yang dapat saya lakukan?</h3><textarea aria-label="Tuliskan refleksi Anda" data-save="refleksi2" placeholder="Tuliskan refleksi Anda..."></textarea></div></div><div class="bottom"><button class="btn primary" data-target="aksi" type="button">Lanjut ke Aksi</button></div></div></section>
+<section class="section" id="aksi"><div class="content"><span class="section-kicker">Aksi</span><h2>Rencana Aksi Kecil</h2><label class="action"><input data-action="Mengamati susunan gigi dan rahang anak atau diri sendiri." type="checkbox"/><span>Mengamati susunan gigi dan rahang anak atau diri sendiri.</span></label><label class="action"><input data-action="Mengurangi kebiasaan buruk seperti mengisap jari, menggigit bibir, atau bernapas melalui mulut." type="checkbox"/><span>Mengurangi kebiasaan buruk seperti mengisap jari, menggigit bibir, atau bernapas melalui mulut.</span></label><label class="action"><input data-action="Menjadwalkan konsultasi dokter gigi atau ortodontis jika ada tanda maloklusi." type="checkbox"/><span>Menjadwalkan konsultasi dokter gigi atau ortodontis jika ada tanda maloklusi.</span></label><label class="action"><input data-action="Mendiskusikan hasil infografis ini dengan keluarga." type="checkbox"/><span>Mendiskusikan hasil infografis ini dengan keluarga.</span></label><div class="bottom"><button class="btn primary" data-target="ringkasan" type="button">Buat Ringkasan</button></div></div></section>
+<section class="section" id="ringkasan"><div class="content"><span class="section-kicker">Ringkasan</span><h2>Ringkasan Refleksi SAKTI</h2><p>Ringkasan dibuat dari pilihan, refleksi, dan rencana aksi Anda.</p><div class="summary" id="summaryBox">Ringkasan akan muncul di sini.</div><div class="bottom"><button class="btn primary" id="copySummary" type="button">Salin Ringkasan</button><button class="btn ghost" id="resetAll2" type="button">Reset Jawaban</button></div></div></section>
+</main>
+<footer class="footer">SAKTI Interaktif · Maloklusi · Jenis Teks Infografis Edukasi Kesehatan Ortodonti</footer>
+</div>
+<div class="modal-bg" id="modalBackdrop"><div class="modal"><button class="close" id="modalClose" type="button">×</button><span class="stage" id="modalStage">Infografis</span><h3 id="modalTitle">Judul</h3><div id="modalBody"></div></div></div>
+<script>
+const sections=["home","petunjuk","infografis","sadar","aktif","kritis","terbuka","imersif","aksi","ringkasan"];
+const progressMap={home:0,petunjuk:10,infografis:22,sadar:34,aktif:46,kritis:58,terbuka:70,imersif:82,aksi:94,ringkasan:100};
+const hotspotData={"h1": {"stage": "Pengertian", "title": "Apa Itu Maloklusi?", "body": "Maloklusi adalah kelainan posisi gigi atau ketidaksesuaian hubungan antar lengkung gigi, termasuk mismatch struktur rahang, gigi, dan jaringan lunak di sekitarnya. WHO mengklasifikasikannya sebagai handicapping dentofacial anomaly dengan dampak pada fungsi orofasial, estetik, dan psikososial."}, "h2": {"stage": "Faktor Risiko", "title": "Faktor Penyebab", "body": "Faktor penyebab meliputi faktor genetik, kebiasaan oral buruk, karies dan trauma gigi, pola makan dan diet, bernapas lewat mulut, serta celah bibir dan langit-langit."}, "h3": {"stage": "Jenis", "title": "Jenis Maloklusi", "body": "Kelas I atau neutroklusi adalah oklusi molar normal dengan gigi berjejal. Kelas II atau distoklusi menunjukkan rahang bawah mundur atau overjet. Kelas III atau mesioklusi menunjukkan rahang bawah maju atau underbite."}, "h4": {"stage": "Tahapan", "title": "Bagaimana Maloklusi Berkembang?", "body": "Perkembangan dimulai dari faktor awal seperti genetik atau kebiasaan buruk, pertumbuhan rahang tidak seimbang, posisi gigi menyimpang, lalu muncul gangguan fungsi dan estetik."}, "h5": {"stage": "Bahaya", "title": "Dampak dan Tanda Bahaya", "body": "Dampak meliputi gangguan pengunyahan, gangguan bicara, risiko trauma gigi, kecemasan dan depresi, penurunan kualitas hidup, serta bullying dan stigma sosial."}, "h6": {"stage": "Perawatan", "title": "Pencegahan dan Perawatan", "body": "Perawatan meliputi deteksi dini, menghentikan kebiasaan buruk, latihan myofungsional, diet padat dan bergizi, kawat gigi, aligner transparan, bedah ortognatik, dan dukungan psikologis."}, "h7": {"stage": "Fakta", "title": "Fakta Epidemiologi Global", "body": "Fakta infografis menunjukkan prevalensi global gigi susun anak 54,83%, overjet meningkat tipe paling umum 25,18%, peningkatan self-esteem pasca perawatan 37,5%, dan studi maloklusi risiko bias moderat 81,81%."}, "h8": {"stage": "Konsultasi", "title": "Tips Konsultasi", "body": "Konsultasi ortodontis pertama sebaiknya dilakukan saat anak berusia 7 tahun. Perawatan interceptif sejak gigi campuran usia 6 sampai 12 tahun dapat memanfaatkan potensi pertumbuhan maksimal."}};
+function save(k,v){localStorage.setItem("saktiMaloklusi_"+k,v)} function load(k){return localStorage.getItem("saktiMaloklusi_"+k)||""}
+function showSection(id){sections.forEach(s=>{const el=document.getElementById(s);if(el)el.classList.toggle("active",s===id)});document.querySelectorAll("[data-target]").forEach(b=>b.classList.toggle("active",b.dataset.target===id));document.querySelectorAll(".step[data-target]").forEach(b=>b.classList.toggle("active",b.dataset.target===id));const p=progressMap[id]??0;document.getElementById("progressFill").style.width=p+"%";document.getElementById("progressLabel").textContent=p+"%";window.scrollTo({top:0,behavior:"smooth"});if(id==="ringkasan")buildSummary()}
+document.querySelectorAll("[data-target]").forEach(b=>b.addEventListener("click",()=>showSection(b.dataset.target)));
+const darkBtn=document.getElementById("darkMode");
+function applyDarkMode(on){
+  document.body.classList.toggle("dark",on);
+  document.body.classList.toggle("dark-mode",on);
+  if(darkBtn) darkBtn.textContent=on?"☀️ Light":"🌙 Dark";
+  save("dark",on?"1":"0");
+}
+if(darkBtn) darkBtn.addEventListener("click",()=>applyDarkMode(!document.body.classList.contains("dark-mode")&&!document.body.classList.contains("dark")));
+applyDarkMode(load("dark")==="1");
+document.getElementById("readingMode").addEventListener("click",()=>{document.body.classList.toggle("reading");document.body.style.fontSize=document.body.classList.contains("reading")?"18px":"";save("reading",document.body.classList.contains("reading")?"1":"0")});if(load("reading")==="1"){document.body.classList.add("reading");document.body.style.fontSize="18px"}
+function openModal(stage,title,body){document.getElementById("modalStage").textContent=stage;document.getElementById("modalTitle").textContent=title;document.getElementById("modalBody").innerHTML="<p>"+body+"</p>";document.getElementById("modalBackdrop").classList.add("open")}
+function closeModal(){document.getElementById("modalBackdrop").classList.remove("open")}
+document.querySelectorAll("[data-hotspot]").forEach(el=>el.addEventListener("click",()=>{const h=hotspotData[el.dataset.hotspot];if(h)openModal(h.stage,h.title,h.body)}));
+document.getElementById("modalClose").addEventListener("click",closeModal);document.getElementById("modalBackdrop").addEventListener("click",e=>{if(e.target.id==="modalBackdrop")closeModal()});document.addEventListener("keydown",e=>{if(e.key==="Escape")closeModal()});
+document.getElementById("toggleHotspots").addEventListener("click",()=>document.querySelectorAll(".hotspot").forEach(h=>h.classList.toggle("show")));
+document.getElementById("openFullPoster").addEventListener("click",()=>{const poster=document.querySelector("#posterFrame img");document.getElementById("modalStage").textContent="Poster Penuh";document.getElementById("modalTitle").textContent="Infografis Maloklusi Ukuran Penuh";document.getElementById("modalBody").innerHTML=`<img class="poster-full" src="${poster.src}" alt="Infografis Maloklusi ukuran penuh" loading="lazy"><p>Poster ditampilkan utuh agar tidak terpotong dan lebih mudah dibaca, terutama melalui HP.</p>`;document.getElementById("modalBackdrop").classList.add("open")});
+document.querySelectorAll(".choice-row").forEach(row=>{const g=row.dataset.group;row.querySelectorAll(".choice").forEach(ch=>{const key=g+"_"+ch.textContent.trim();if(load(key)==="1")ch.classList.add("selected");ch.addEventListener("click",()=>{ch.classList.toggle("selected");save(key,ch.classList.contains("selected")?"1":"0")})})});
+document.querySelectorAll("textarea[data-save]").forEach(t=>{t.value=load(t.dataset.save);t.addEventListener("input",()=>save(t.dataset.save,t.value))});document.querySelectorAll("input[data-action]").forEach((cb,i)=>{cb.checked=load("act_"+i)==="1";cb.addEventListener("change",()=>save("act_"+i,cb.checked?"1":"0"))});
+document.getElementById("checkQuiz").addEventListener("click",()=>{let score=0,total=0;document.querySelectorAll(".quiz").forEach(card=>{total++;const c=card.querySelector("input:checked");if(c&&c.value===card.dataset.answer)score++});const box=document.getElementById("quizResult");box.style.display="block";box.innerHTML=`<h3>Hasil: ${score}/${total}</h3><p>${score===total?"Sangat baik. Anda sudah memahami isi utama infografis.":"Silakan baca kembali infografis, terutama bagian pengertian, tips konsultasi, dan pilihan perawatan."}</p>`});
+function selectedChoices(){const arr=[];document.querySelectorAll(".choice.selected").forEach(ch=>{const g=ch.closest(".choice-row")?.dataset.group||"";arr.push(g+": "+ch.textContent.trim())});return arr}
+function buildSummary(){const refs=[["Refleksi 1",load("refleksi1")],["Refleksi 2",load("refleksi2")]].filter(x=>x[1].trim());const penyebab=load("aktifPenyebab");const acts=[];document.querySelectorAll("input[data-action]").forEach(cb=>{if(cb.checked)acts.push(cb.dataset.action)});let text="RINGKASAN SAKTI · MALOKLUSI\n\n";text+="Menurutku penyebab maloklusi yang sering terjadi:\n"+(penyebab.trim()?penyebab:"Belum diisi.")+"\n\n";text+="Pilihan afirmasi:\n"+(selectedChoices().length?selectedChoices().join("\n"):"Belum ada pilihan afirmasi.")+"\n\n";text+="Refleksi pribadi:\n"+(refs.length?refs.map(x=>"• "+x[0]+": "+x[1]).join("\n"):"Belum ada refleksi tertulis.")+"\n\n";text+="Rencana aksi:\n"+(acts.length?acts.map(a=>"• "+a).join("\n"):"Belum ada rencana aksi yang dipilih.")+"\n\n";text+="Catatan: konsultasikan kondisi gigi dan rahang kepada dokter gigi atau ortodontis.";document.getElementById("summaryBox").textContent=text}
+document.getElementById("copySummary").addEventListener("click",async()=>{buildSummary();try{await navigator.clipboard.writeText(document.getElementById("summaryBox").textContent);alert("Ringkasan berhasil disalin.")}catch(e){alert("Ringkasan sudah dibuat. Silakan salin manual.")}});
+function resetAll(){if(!confirm("Hapus semua jawaban dan pilihan pada aplikasi ini?"))return;Object.keys(localStorage).filter(k=>k.startsWith("saktiMaloklusi_")).forEach(k=>localStorage.removeItem(k));location.reload()}document.getElementById("resetAll").addEventListener("click",resetAll);document.getElementById("resetAll2").addEventListener("click",resetAll);showSection("home");
+
+
+/* ===== CODEX MALOKLUSI PREMIUM INTERACTION ===== */
+(function(){
+  const ready=(fn)=>document.readyState==="loading"?document.addEventListener("DOMContentLoaded",fn):fn();
+  ready(()=>{
+    document.body.dataset.codexPremium="maloklusi";
+    const toast=document.createElement("div");
+    toast.className="toast";
+    toast.setAttribute("role","status");
+    toast.setAttribute("aria-live","polite");
+    document.body.appendChild(toast);
+    let toastTimer=0;
+    window.codexToast=(message)=>{
+      window.clearTimeout(toastTimer);
+      toast.textContent=message;
+      toast.classList.add("show");
+      toastTimer=window.setTimeout(()=>toast.classList.remove("show"),1900);
+    };
+
+    const setActiveHotspot=(key)=>{
+      if(!key) return;
+      document.querySelectorAll(".mini-card").forEach(card=>card.classList.toggle("is-active",card.dataset.hotspot===key));
+      document.querySelectorAll(".hotspot").forEach(hot=>hot.classList.toggle("show",hot.dataset.hotspot===key));
+    };
+    document.querySelectorAll("[data-hotspot]").forEach(el=>{
+      el.addEventListener("click",()=>setActiveHotspot(el.dataset.hotspot));
+      el.addEventListener("focus",()=>setActiveHotspot(el.dataset.hotspot));
+    });
+    const poster=document.querySelector(".poster");
+    if(poster){
+      poster.addEventListener("mouseleave",()=>document.querySelectorAll(".hotspot").forEach(hot=>hot.classList.remove("show")));
+    }
+    const copy=document.getElementById("copySummary");
+    if(copy){
+      copy.addEventListener("click",()=>window.setTimeout(()=>window.codexToast&&window.codexToast("Ringkasan siap disalin."),80));
+    }
+    const quiz=document.getElementById("checkQuiz");
+    if(quiz){
+      quiz.addEventListener("click",()=>window.setTimeout(()=>window.codexToast&&window.codexToast("Hasil kuis diperbarui."),80));
+    }
+    const resetButtons=document.querySelectorAll("#resetAll,#resetAll2");
+    resetButtons.forEach(btn=>btn.addEventListener("click",()=>window.setTimeout(()=>window.codexToast&&window.codexToast("Jawaban direset."),120)));
+  });
+})();
+
+</script>
+<script src="sakti_assets/premium.js"></script>
+</body>
+</html>

@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+
+<html lang="id">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SAKTI HIV/AIDS · Drama Premium</title>
+<meta content="Aplikasi SAKTI HIV/AIDS berbasis naskah drama Pulih Perlahan dengan dashboard premium, tokoh animasi, slide adegan, tes HIV, ARV, pencegahan, dukungan psikososial, dan bahasa nonstigmatis." name="description"/>
+<style>
+:root{
+  --navy:#061536;--navy2:#0b1f4a;--purple:#6732c9;--purple2:#8b5cf6;--rose:#e05286;--pink:#fff3f8;--green:#27ae60;--teal:#12998f;--blue:#1f75d6;--orange:#f7a22a;--red:#ef4c61;--ink:#0c1737;--muted:#667085;--line:#e8ecf5;--shadow:0 20px 55px rgba(9,25,58,.12);--shadow2:0 10px 28px rgba(9,25,58,.10);--font:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:var(--font);color:var(--ink);background:linear-gradient(180deg,#eef5ff 0%,#ffffff 52%,#f6f8ff 100%);min-height:100vh;overflow-x:hidden}button,input,textarea{font-family:inherit}button{cursor:pointer}
+.app{max-width:1180px;margin:0 auto;background:#fff;border-radius:0 0 34px 34px;box-shadow:0 30px 80px rgba(6,21,54,.14);overflow:hidden;position:relative;min-height:100vh}
+.top{background:linear-gradient(135deg,var(--navy),#071b45 70%,#0b1c48);color:#fff;border-radius:0 0 42px 42px;padding:18px 30px;display:flex;align-items:center;justify-content:space-between;gap:18px;position:sticky;top:0;z-index:80;box-shadow:0 18px 40px rgba(6,21,54,.25)}
+.brand{display:flex;align-items:center;gap:14px;min-width:282px}.brand-mark{width:88px;height:70px;flex:0 0 88px;display:flex;align-items:center;justify-content:center;overflow:visible}.brand-mark img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 4px 8px rgba(0,0,0,.24)) drop-shadow(0 0 3px rgba(255,255,255,.58))}
+.brand-title b{display:block;font-size:1.95rem;letter-spacing:.05em;color:#f6a53b;font-family:Georgia,serif;line-height:1;text-shadow:0 2px 8px rgba(0,0,0,.22)}.brand-title span{display:block;font-size:.86rem;color:#fff;font-weight:800;line-height:1.24;margin-top:3px;text-shadow:0 2px 6px rgba(0,0,0,.28)}
+.topic{display:flex;align-items:center;gap:14px;flex:1;justify-content:flex-start}.topic .pill{background:linear-gradient(135deg,#9158ff,#5a32bf);padding:9px 26px;border-radius:999px;font-size:1.35rem;font-weight:900;box-shadow:inset 0 1px 0 rgba(255,255,255,.25)}.topic .txt b{font-size:1.25rem;font-weight:850}.topic .txt span{display:block;font-size:1rem;color:#f2f4ff;margin-top:3px}
+.top-actions{display:flex;align-items:center;gap:12px}.icon-btn,.mode-btn{border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.06);color:#fff;border-radius:999px;min-height:52px;padding:0 18px;font-weight:850;display:flex;align-items:center;gap:10px;backdrop-filter:blur(10px)}.icon-btn{width:54px;justify-content:center;padding:0;font-size:1.3rem}.menu-btn{display:none}
+.hero{position:relative;min-height:405px;background:linear-gradient(90deg,#fff4fb 0%,#fff1f8 42%,#e9f1ff 100%);overflow:hidden}.hero::after{content:"";position:absolute;right:0;top:0;bottom:0;width:64%;background:url("hiv_assets/Adegan%202.png") center right/contain no-repeat;z-index:0}.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(255,246,252,.98) 0%,rgba(255,246,252,.88) 36%,rgba(255,246,252,.28) 60%,rgba(255,255,255,0) 100%);z-index:1}
+.hero-content{position:relative;z-index:2;padding:52px 56px;max-width:625px}.hero h1{font-size:clamp(2.5rem,5.2vw,4.15rem);line-height:1.08;margin:0 0 22px;font-weight:1000;letter-spacing:-.04em;color:#111c3d;text-shadow:0 2px 0 rgba(255,255,255,.6)}.hero p{font-size:1.22rem;line-height:1.62;margin:0 0 28px;color:#102044;max-width:540px}
+.primary-start{border:none;border-radius:18px;background:linear-gradient(135deg,#7c48e8,#4f2eb8);color:#fff;padding:17px 26px;font-size:1.08rem;font-weight:900;box-shadow:0 14px 28px rgba(103,50,201,.32);display:inline-flex;align-items:center;gap:12px}.play{width:28px;height:28px;border-radius:50%;background:#fff;color:#6732c9;display:grid;place-items:center;font-weight:1000}
+.note-pin{position:absolute;right:34px;top:28px;z-index:3;background:#fff1b8;border-radius:8px;box-shadow:0 18px 28px rgba(6,21,54,.18);padding:20px 22px;max-width:240px;transform:rotate(4deg);font-family:Georgia,serif;font-size:1.02rem;line-height:1.45;text-align:center}.note-pin::before{content:"";position:absolute;right:28px;top:-18px;width:26px;height:26px;border-radius:50%;background:#5b42d6;box-shadow:0 5px 0 #31247c}
+.main-tabs{margin:-42px 18px 16px;position:relative;z-index:5;background:#fff;border:1px solid var(--line);border-radius:24px;padding:16px 12px;display:grid;grid-template-columns:repeat(9,1fr);gap:4px;box-shadow:var(--shadow)}.tab{border:none;background:#fff;color:#09183b;border-radius:18px;padding:8px 4px 10px;font-weight:850;display:flex;flex-direction:column;gap:5px;align-items:center;justify-content:center;min-height:76px;transition:.18s}.tab:hover,.tab.active{background:#f6f2ff;transform:translateY(-2px)}.tab .ico{font-size:2rem;line-height:1}.tab span{font-size:.88rem}
+.grid-dashboard{padding:0 18px 22px;display:grid;grid-template-columns:1.05fr .95fr;gap:16px}.card{background:#fff;border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow2);padding:18px;overflow:hidden;position:relative}.card-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}.card-label{display:inline-flex;align-items:center;gap:8px;background:#f1eaff;color:#3b197c;border-radius:10px;padding:8px 14px;font-weight:1000;text-transform:uppercase;letter-spacing:.02em}.card-count{background:#f3edff;color:#3d2480;border-radius:999px;padding:7px 12px;font-weight:900}
+.character-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;text-align:center;margin-top:8px}.home-character-strip{grid-template-columns:repeat(3,1fr)!important}.character img{width:100%;height:130px;object-fit:contain;object-position:center top;background:linear-gradient(180deg,#f8fbff,#fff);border-radius:16px;display:block;padding:4px}.character b{display:block;margin-top:8px;font-size:1rem}.character span{font-size:.86rem;line-height:1.3;display:block;color:#172244}
+.full-btn,.light-btn{width:100%;border:1px solid #ded3ff;background:#faf8ff;color:#341575;border-radius:14px;padding:12px 14px;font-weight:900;margin-top:14px;display:flex;justify-content:center;gap:10px;align-items:center}
+.scene-preview{display:grid;grid-template-columns:1.3fr .75fr;gap:16px;align-items:center}.scene-preview img{width:100%;height:250px;object-fit:contain;object-position:center center;background:linear-gradient(180deg,#f8fbff,#ffffff);padding:6px;border-radius:16px;display:block;box-shadow:0 12px 24px rgba(6,21,54,.16)}.scene-copy b{font-size:1.15rem;color:#2d197b}.scene-copy h3{margin:8px 0 8px;color:#0a1840;font-size:1.35rem}.scene-copy p{line-height:1.55;color:#29324f}
+.scene-controls{display:flex;align-items:center;justify-content:space-between;margin-top:12px;gap:12px}.round{width:42px;height:42px;border-radius:50%;border:none;background:#f1edff;color:#3e1d87;font-size:1.2rem;font-weight:900}.dots{display:flex;gap:8px}.dot{width:10px;height:10px;border-radius:50%;background:#d7d5df}.dot.active{background:#5f3bc6}
+.feature-grid{padding:0 18px 18px;display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.feature-card{background:#fff;border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow2);padding:18px;min-height:278px}.feature-title{display:flex;gap:12px;align-items:center;border-radius:18px;padding:12px;margin-bottom:16px;font-weight:1000;text-transform:uppercase;line-height:1.25}.feature-title .circle{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:1.25rem}
+.green-head{background:#e9faee;color:#087334}.green-head .circle{background:#2dbd60}.orange-head{background:#fff4d8;color:#9a5700}.orange-head .circle{background:#f6a11a}.red-head{background:#ffebee;color:#b31425}.red-head .circle{background:#e64052}.blue-head{background:#eaf3ff;color:#0f52a7}.blue-head .circle{background:#1f75d6}
+.mini-row,.stigma-row,.support-row{background:#f8fbff;border:1px solid #dfecff;border-radius:13px;padding:10px;margin-bottom:8px;display:flex;gap:10px;align-items:flex-start;font-size:.93rem;line-height:1.45}.stigma-row{background:#f5f9ff}.mini-row input,.commit-list input,.action input,.safe-card input{accent-color:#6732c9}
+.ring{width:130px;height:130px;border-radius:50%;margin:18px auto 12px;display:grid;place-items:center;background:conic-gradient(#6732c9 0deg,#eef0f4 0deg);font-size:1.7rem;font-weight:1000;color:#0f2246;text-align:center}.ring small{display:block;font-size:.84rem;color:#667085;margin-top:2px}
+.lower-grid{padding:0 18px 90px;display:grid;grid-template-columns:1fr 1.12fr;gap:16px}.support-img{width:100%;max-height:190px;object-fit:contain;background:#f8fbff;border-radius:16px;margin-top:5px;padding:6px}.commit-list{display:grid;gap:9px;margin-top:8px}.commit-list label{display:flex;gap:10px;align-items:center;color:#16223e}.signature{position:absolute;right:22px;bottom:18px;width:160px;border:1px solid var(--line);border-radius:16px;padding:14px;background:#fff;text-align:center;color:#667085}.signature b{display:block;font-family:cursive;font-size:2rem;color:#6732c9;margin:8px 0}
+.section{display:none;padding:24px 18px 96px;animation:fade .25s ease}.section.active{display:block}@keyframes fade{from{opacity:.25;transform:translateY(8px)}to{opacity:1;transform:none}}.panel{background:#fff;border:1px solid var(--line);border-radius:26px;box-shadow:var(--shadow2);padding:24px;margin-bottom:16px}.panel h2{font-size:2rem;margin:0 0 12px;color:#102044}
+.banner{display:flex;justify-content:space-between;align-items:center;gap:12px;background:#f5f8ff;border:1px solid var(--line);border-radius:20px;padding:13px 15px;margin-bottom:18px}.badge{width:46px;height:46px;border-radius:15px;background:linear-gradient(135deg,#6732c9,#8b5cf6);color:#fff;display:grid;place-items:center;font-weight:1000}.bleft{display:flex;align-items:center;gap:12px}.chip{background:#f3edff;color:#3d2480;border-radius:999px;padding:7px 12px;font-weight:900}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.box,.story,.reflect{background:#fbfcff;border:1px solid var(--line);border-radius:20px;padding:16px;line-height:1.72}.amber{background:#fffaf0}.mint{background:#f1fff8}.blue{background:#eff6ff}.story{border-left:6px solid #6732c9;background:#fffdf8;margin-top:16px}.title{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
+.choices{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.choice{border:1px solid #ddd4ff;background:#fff;border-radius:999px;padding:9px 12px;font-weight:900;color:#341575}.choice.selected{background:#6732c9;color:#fff}textarea{width:100%;min-height:130px;border:1px solid var(--line);border-radius:16px;padding:14px;font-size:1rem;line-height:1.6;resize:vertical;background:#fff}textarea:focus{outline:none;border-color:#8b5cf6;box-shadow:0 0 0 4px rgba(139,92,246,.12)}
+.actions{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.action{display:flex;gap:10px;border:1px solid var(--line);border-radius:18px;padding:12px;background:#fff;line-height:1.55}.summary{white-space:pre-wrap;background:#f8fbff;border:1px solid var(--line);border-radius:18px;padding:18px;line-height:1.7;min-height:220px}.bottom{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.btn{border:none;border-radius:15px;padding:13px 17px;font-weight:1000;background:#f2f5ff;color:#102044}.btn.primary{background:linear-gradient(135deg,#6732c9,#8b5cf6);color:#fff}.btn.green{background:#edfdf3;color:#087334;border:1px solid #ccecd6}
+.scene-carousel{background:#fff;border:1px solid var(--line);border-radius:24px;padding:16px;box-shadow:var(--shadow2)}.scene-stage{min-height:410px}.scene-top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap;margin-bottom:14px}.scene-title{font-size:1.45rem;font-weight:1000;color:#341575}.scene-sub{margin-top:4px;color:#667085;font-weight:800}.scene-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.scene-grid img{width:100%;height:420px;object-fit:contain;background:linear-gradient(180deg,#f8fbff,#fff);border-radius:18px;padding:8px;box-shadow:var(--shadow2)}.scene-text{background:#fffdf8;border-left:6px solid #6732c9;border-radius:20px;padding:16px;line-height:1.75}.scene-note{background:#f2fff7;border:1px dashed #bfe6cc;border-radius:16px;padding:12px;margin-top:12px}.scene-nav{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:14px}.scene-progress{height:10px;border-radius:999px;background:#ece9f4;flex:1;overflow:hidden}.scene-progress span{height:100%;display:block;background:linear-gradient(90deg,#6732c9,#2dbd60)}.scene-dots{display:flex;gap:8px;margin-top:12px}.scene-dot{width:11px;height:11px;border-radius:50%;border:none;background:#d9d4e8}.scene-dot.active{background:#6732c9}
+.dialogue-cast{display:flex;gap:12px;justify-content:center;margin-bottom:14px}.dialogue-cast img{width:64px;height:64px;border-radius:50%;object-fit:cover;object-position:center 18%;border:3px solid transparent;opacity:.4;transition:.2s}.dialogue-cast img.active{opacity:1;border-color:#6732c9;transform:scale(1.08)}
+.dialogue-scenelist{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}.dialogue-scenelist button,.dialogue-scenelist a{border:2px solid #ded3ff;border-radius:999px;padding:8px 14px;background:#fff;color:#341575;font-weight:900;text-decoration:none;display:inline-block}.script-act{padding:18px 0;border-bottom:1px solid var(--line)}.script-act:first-child{padding-top:0}.script-act:last-child{border-bottom:none;padding-bottom:0}.script-act img{width:100%;max-height:380px;object-fit:contain;background:linear-gradient(180deg,#f8fbff,#ffffff);border-radius:18px;padding:6px;margin-bottom:14px;box-shadow:var(--shadow2)}.dialogue-scenelist button.active{background:linear-gradient(135deg,#6732c9,#8b5cf6);color:#fff;border-color:transparent}
+.stage-note{background:#fffdf8;border:1px solid #f0dfb7;border-left:6px solid #f7a22a;border-radius:18px;padding:14px 16px;line-height:1.72;font-style:italic;margin:10px 0}.dialogue-card{background:linear-gradient(180deg,#fff,#fcfdff);border:1px solid var(--line);border-radius:20px;padding:16px;margin:10px 0;line-height:1.72;box-shadow:0 12px 28px rgba(12,24,54,.07);display:grid;grid-template-columns:70px 1fr;gap:14px}.dialogue-avatar{width:58px;height:58px;border-radius:18px;overflow:hidden;background:#f2edff;box-shadow:0 10px 22px rgba(53,34,117,.12)}.dialogue-avatar img{width:100%;height:100%;object-fit:cover}.dialogue-content b{display:block;color:#341575;margin-bottom:5px}.dialogue-emo{display:inline-flex;align-items:center;border-radius:999px;background:#f5f0ff;color:#5330b8;padding:6px 10px;font-size:.82rem;font-weight:800;margin:0 0 8px}
+.story-slider{position:relative;margin:18px 0 20px;border:1px solid rgba(134,101,255,.18);border-radius:26px;overflow:hidden;background:linear-gradient(135deg,#ffffff,#f6f8ff 55%,#fbf7ff);box-shadow:0 22px 46px rgba(28,36,86,.13)}.story-slide{display:none;grid-template-columns:minmax(280px,1.1fr) minmax(250px,.9fr);gap:18px;padding:18px;align-items:stretch}.story-slide.active{display:grid;animation:fade .45s ease both}.story-slide-visual{position:relative;border-radius:22px;overflow:hidden;background:#edf2ff;min-height:300px}.story-slide-visual img{width:100%;height:100%;object-fit:cover;display:block}.story-slide-copy{display:flex;flex-direction:column;justify-content:center;gap:12px}.story-slide-copy h4{margin:0;font-size:1.3rem;color:#122148}.story-slide-copy p{margin:0;color:#334562;line-height:1.72}.story-slide-tag{align-self:flex-start;border-radius:999px;padding:8px 14px;font-weight:900;background:linear-gradient(135deg,#6f43dd,#9d69ff);color:#fff}.story-progress{height:5px;background:#ece9f8}.story-progress-bar{width:0%;height:100%;background:linear-gradient(90deg,#7d4cff,#2bc7ff);transition:width .3s linear}.story-slider-bottom{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px 16px}.story-slider-btn{border:none;width:40px;height:40px;border-radius:50%;background:#f1edff;color:#44238d;font-size:1.15rem;font-weight:900}.story-slider-controls{display:flex;gap:8px;align-items:center}.story-slider-dots{display:flex;gap:7px;flex-wrap:wrap}.story-slider-dot{width:10px;height:10px;border-radius:50%;background:#d8d6e2;border:none}.story-slider-dot.active{background:#6b3ed8}.story-slider-status{font-weight:800;color:#3b2b72;font-size:.93rem}
+.safe-card{border:1px solid #ffcdd6;background:#fff7f8;border-radius:18px;padding:14px;margin:10px 0}.safe-card label{display:flex;gap:10px;margin:8px 0;align-items:flex-start}.result-box{border-radius:18px;padding:14px;margin-top:12px;background:#f8fbff;border:1px solid #dfecff;white-space:pre-wrap}.result-box.urgent{background:#fff1f3;border-color:#ef94a4;color:#8a1430}.result-box.safe{background:#f1fff8;border-color:#b8e6c8;color:#0b6b3a}
+.mobile-bottom{position:fixed;left:50%;transform:translateX(-50%);bottom:16px;width:min(980px,calc(100% - 34px));background:rgba(255,255,255,.96);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:30px;padding:9px;display:grid;grid-template-columns:repeat(5,1fr);gap:6px;box-shadow:0 24px 55px rgba(9,25,58,.18);z-index:100}.mobile-bottom button{border:none;border-radius:20px;background:#fff;color:#30384b;min-height:58px;font-weight:900;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}.mobile-bottom button.active{background:#f4edff;color:#6732c9}.mobile-bottom .center{background:linear-gradient(135deg,#6732c9,#8b5cf6);color:#fff;transform:translateY(-12px);border-radius:50%;width:74px;height:74px;margin:auto;box-shadow:0 18px 28px rgba(103,50,201,.32)}
+body.reading{font-size:18px}body.reading p,body.reading li,body.reading .box,body.reading .story,body.reading .reflect,body.reading .summary,body.reading .scene-text,body.reading textarea{line-height:1.9!important}
+body.dark{--ink:#f7fbff;--muted:#d3def0;--line:rgba(255,255,255,.18);background:#071126;color:#f7fbff}body.dark .app{background:#071126!important}body.dark .top{background:linear-gradient(135deg,#09162f,#12254c 72%,#14285a)!important}body.dark .hero{background:linear-gradient(90deg,#0d1936,#101f43 44%,#132754)!important}body.dark .hero::before{background:linear-gradient(90deg,rgba(9,22,47,.97) 0%,rgba(9,22,47,.90) 34%,rgba(9,22,47,.58) 56%,rgba(9,22,47,.15) 78%,rgba(9,22,47,0) 100%)!important}body.dark .hero h1,body.dark .hero p{color:#f7fbff!important;text-shadow:none!important}body.dark .card,body.dark .feature-card,body.dark .panel,body.dark .scene-carousel,body.dark .box,body.dark .story,body.dark .reflect,body.dark .summary,body.dark .main-tabs,body.dark .mobile-bottom,body.dark .dialogue-card,body.dark .story-slider{background:#111c35!important;color:#f7fbff!important;border-color:rgba(255,255,255,.18)!important}body.dark .card *,body.dark .feature-card *,body.dark .panel *,body.dark .box *,body.dark .story *,body.dark .reflect *,body.dark .summary *,body.dark .dialogue-card *{color:inherit}body.dark .tab,body.dark .mobile-bottom button,body.dark .btn:not(.primary),body.dark textarea,body.dark .mini-row,body.dark .support-row,body.dark .stigma-row,body.dark .action,body.dark .result-box,body.dark .safe-card{background:#172642!important;color:#f7fbff!important;border-color:rgba(255,255,255,.18)!important}body.dark .tab.active,body.dark .mobile-bottom button.active,body.dark .mobile-bottom .center,body.dark .chip,body.dark .card-label,body.dark .card-count{background:#2b2160!important;color:#fff!important}body.dark .green-head{background:linear-gradient(135deg,#0d7d3c,#1fb05a)!important;color:#fff!important}body.dark .orange-head{background:linear-gradient(135deg,#9c5c00,#f4a61d)!important;color:#fff!important}body.dark .red-head{background:linear-gradient(135deg,#9a1738,#ef4765)!important;color:#fff!important}body.dark .blue-head{background:linear-gradient(135deg,#1256a4,#2f7be9)!important;color:#fff!important}body.dark .ring{background:conic-gradient(#8b5cf6 0deg,#24324c 0deg)!important;color:#f8fbff!important}body.dark textarea::placeholder{color:#9fb2d0!important}body.dark .signature{background:#fff!important;color:#273043!important}body.dark .signature *{color:#273043!important}body.dark .signature b{color:#6732c9!important}body.dark .stage-note{background:#2d2616!important;color:#fff4d8!important;border-color:#7b5b18!important}body.dark .scene-note{background:#163728!important;color:#e8fff1!important;border-color:#4fa574!important}body.dark .scene-grid img,body.dark .scene-preview img,body.dark .character img,body.dark .support-img{background:#172642!important}body.dark .story-slide-copy h4,body.dark .story-slide-copy p,body.dark .story-slider-status{color:#f7fbff!important}
+@media(max-width:950px){.top{border-radius:0 0 30px 30px;align-items:center!important;flex-wrap:wrap;padding:16px 18px!important}.topic{display:none!important}.top-actions .mode-btn{display:inline-flex!important;min-height:46px!important;padding:0 14px!important;font-size:.92rem!important}.menu-btn{display:flex!important}.main-tabs{display:none}.main-tabs.open{display:grid!important;grid-template-columns:repeat(3,1fr)!important;margin:12px!important}.grid-dashboard,.lower-grid,.scene-grid,.grid2{grid-template-columns:1fr!important}.feature-grid{grid-template-columns:repeat(2,1fr)!important}.hero{min-height:650px!important}.hero::after{width:100%!important;height:44%!important;top:auto!important;bottom:0!important;background-size:contain!important;background-position:center bottom!important}.hero-content{padding:38px 24px 300px!important;max-width:100%!important}.scene-preview{grid-template-columns:1fr!important}.story-slide{grid-template-columns:1fr}}
+@media(max-width:640px){.app{border-radius:0!important}.top{padding:14px!important}.brand{width:100%!important}.brand-title b{font-size:1.45rem!important}.brand-title span{font-size:.72rem!important}.top-actions{width:100%;display:grid!important;grid-template-columns:52px 1fr 52px;gap:8px!important}.icon-btn,.mode-btn{min-height:46px!important}.mode-btn{justify-content:center!important;width:100%!important;font-size:.9rem!important}.main-tabs.open{grid-template-columns:repeat(2,1fr)!important;margin:10px!important}.hero{min-height:690px!important}.hero-content{padding:30px 18px 300px!important}.hero h1{font-size:2.18rem!important;line-height:1.08!important}.feature-grid,.character-strip,.actions,.grid3{grid-template-columns:1fr!important}.grid-dashboard,.feature-grid,.lower-grid{padding-left:12px!important;padding-right:12px!important}.card,.feature-card,.panel{padding:15px!important;border-radius:20px!important}.scene-grid img{height:280px!important}.scene-nav,.scene-btns,.scene-controls,.bottom{display:flex!important;flex-wrap:wrap!important;gap:10px!important}.scene-nav .btn,.scene-btns .btn,.bottom .btn,.full-btn,.btn.primary,.primary-start{width:100%!important;justify-content:center!important}.mobile-bottom{width:calc(100% - 14px)!important;bottom:7px!important;border-radius:24px!important;padding:7px!important;gap:4px!important}.mobile-bottom button{min-height:54px!important;font-size:.64rem!important;padding:4px 2px!important}.mobile-bottom .center{width:66px!important;height:66px!important;transform:translateY(-10px)!important}.section{padding:18px 12px 98px!important}}
+
+/* ===== HERO NOTE POSITION FIX: tidak menutupi kepala tokoh ===== */
+.note-pin{
+  top:auto !important;
+  right:auto !important;
+  left:56px !important;
+  bottom:26px !important;
+  z-index:4 !important;
+  max-width:360px !important;
+  transform:rotate(-1.5deg) !important;
+  padding:14px 18px !important;
+  font-size:.98rem !important;
+  text-align:left !important;
+  border-radius:14px !important;
+}
+.note-pin::before{
+  right:auto !important;
+  left:24px !important;
+  top:-14px !important;
+  width:22px !important;
+  height:22px !important;
+}
+.hero-content{
+  padding-bottom:112px !important;
+}
+@media(max-width:950px){
+  .note-pin{
+    display:none !important;
+  }
+  .hero-content{
+    padding-bottom:300px !important;
+  }
+}
+@media(max-width:640px){
+  .hero-content{
+    padding-bottom:300px !important;
+  }
+}
+body.dark .note-pin{
+  background:#fff1b8 !important;
+  color:#18213b !important;
+}
+
+
+/* ===== HERO MESSAGE FINAL FIX: tanpa sticky note yang terpotong ===== */
+.note-pin{
+  display:none !important;
+}
+.hero-message{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  max-width:520px;
+  margin:0 0 18px;
+  padding:12px 16px;
+  border-radius:999px;
+  background:rgba(255,255,255,.76);
+  border:1px solid rgba(103,50,201,.18);
+  color:#351d79;
+  font-weight:900;
+  line-height:1.35;
+  box-shadow:0 10px 26px rgba(103,50,201,.12);
+  backdrop-filter:blur(8px);
+}
+.hero-content{
+  padding-bottom:52px !important;
+}
+@media(max-width:950px){
+  .hero-message{
+    border-radius:18px;
+    max-width:100%;
+  }
+  .hero-content{
+    padding-bottom:300px !important;
+  }
+}
+@media(max-width:640px){
+  .hero-message{
+    font-size:.92rem;
+    padding:11px 13px;
+  }
+  .hero-content{
+    padding-bottom:300px !important;
+  }
+}
+body.dark .hero-message{
+  background:rgba(23,38,66,.82) !important;
+  color:#f8fbff !important;
+  border-color:rgba(255,255,255,.18) !important;
+  box-shadow:0 10px 26px rgba(0,0,0,.22) !important;
+}
+
+</style>
+<style id="sakti-home-return-style">
+.sakti-home-return{position:fixed;right:18px;bottom:18px;z-index:2147483000;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:11px 16px;border-radius:8px;background:#153f84;color:#fff!important;text-decoration:none!important;font-family:Arial,Helvetica,sans-serif;font-size:14px;font-weight:900;line-height:1;box-shadow:0 16px 34px rgba(21,63,132,.24);border:1px solid rgba(255,255,255,.28)}
+.sakti-home-return:hover,.sakti-home-return:focus-visible{transform:translateY(-2px);outline:3px solid rgba(39,100,216,.28);outline-offset:3px}
+@media(max-width:640px){.sakti-home-return{left:10px;right:10px;bottom:10px;width:auto;min-height:48px;border-radius:8px}.sakti-home-return span{white-space:nowrap}}
+@media print{.sakti-home-return{display:none!important}}
+</style>
+<link href="sakti_assets/premium.css" rel="stylesheet"/>
+<style>
+    .mobile-bottom {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+<a aria-label="Kembali ke Katalog" class="sakti-home-return" href="index.html#katalog"><span>Kembali ke Katalog</span></a>
+<div class="app">
+<header class="top">
+<div class="brand"><div class="brand-mark"><img alt="Logo SAKTI" src="hiv_assets/asset-001-3e75db2045.png"/></div><div class="brand-title"><b>SAKTI</b><span>Sadari · Aktif · Kritis<br/>Terbuka · Imersif</span></div></div>
+<div class="topic"><span class="pill">HIV/AIDS</span><div class="txt"><b>Sastra (Drama)</b><span>Literasi Kesehatan Interaktif</span></div></div>
+<div class="top-actions"><button class="icon-btn" id="themeBtn" title="Mode malam" type="button">☾</button><button class="mode-btn" id="readingBtn" type="button">📖 Mode Baca</button><button class="icon-btn menu-btn" id="menuBtn" type="button">☰</button></div>
+</header>
+<main id="mainContent">
+<section class="section active" id="home">
+<div class="hero">
+<div class="hero-content">
+<h1>Pulih Perlahan</h1>
+<p>Drama tentang Raka yang belajar bahwa HIV dapat dikelola, ARV memberi harapan, tes HIV bersifat rahasia, dan dukungan psikososial membuat perjalanan terasa lebih manusiawi.</p>
+<div class="hero-message">💜 Pulih perlahan bukan berarti sendirian. Anda berhak didampingi.</div>
+<button class="primary-start" data-to="petunjuk" type="button"><span class="play">▶</span> Mulai Perjalanan</button>
+</div>
+</div>
+<nav class="main-tabs" id="topNav">
+<button class="tab active" data-to="home" type="button"><span class="ico">🏠</span><span>Awal Materi</span></button>
+<button class="tab" data-to="petunjuk" type="button"><span class="ico">❔</span><span>Petunjuk</span></button>
+<button class="tab" data-to="sadari" type="button"><span class="ico">💡</span><span>Sadari</span></button>
+<button class="tab" data-to="aktif" type="button"><span class="ico">🏃</span><span>Aktif</span></button>
+<button class="tab" data-to="kritis" type="button"><span class="ico">🔍</span><span>Kritis</span></button>
+<button class="tab" data-to="terbuka" type="button"><span class="ico">💬</span><span>Terbuka</span></button>
+<button class="tab" data-to="imersif" type="button"><span class="ico">🎭</span><span>Imersif</span></button>
+<button class="tab" data-to="aksi" type="button"><span class="ico">✅</span><span>Aksi</span></button>
+<button class="tab" data-to="ringkasan" type="button"><span class="ico">📖</span><span>Ringkasan</span></button>
+</nav>
+<div class="grid-dashboard">
+<article class="card">
+<div class="card-head"><span class="card-label">Tokoh Cerita</span></div>
+<p>Kenali tokoh dalam drama</p>
+<div class="character-strip home-character-strip">
+<div class="character"><img alt="Raka" src="hiv_assets/Tokoh%20Raka.png"/><b>Raka</b><span>Tokoh utama yang belajar menerima diagnosis HIV</span></div>
+<div class="character"><img alt="Sinta" loading="lazy" src="hiv_assets/Tokoh%20Sinta.png"/><b>Sinta</b><span>Konselor pendamping yang tidak menghakimi</span></div>
+<div class="character"><img alt="Ibu Raka" loading="lazy" src="hiv_assets/Tokoh%20Ibu%20Raka.png"/><b>Ibu Raka</b><span>Ruang aman dan dukungan keluarga</span></div>
+</div>
+<button class="full-btn" data-to="tokoh" type="button">👥 Lihat Semua Tokoh ›</button>
+</article>
+<article class="card">
+<div class="card-head"><span class="card-label">Adegan Cerita</span><span class="card-count" id="homeSceneCount">1 / 5</span></div>
+<p>Slide adegan drama</p>
+<div class="scene-preview">
+<img alt="Adegan 1" id="homePreviewImg" loading="lazy" src="hiv_assets/Adegan%201.png"/>
+<div class="scene-copy">
+<b id="homePreviewLabel">Adegan 1</b>
+<h2 id="homePreviewTitle">Amplop Putih</h2>
+<p id="homePreviewDesc">Raka duduk di parkiran klinik dan merasa hidupnya runtuh.</p>
+</div>
+</div>
+<div class="scene-controls">
+<button class="round" id="homePrevScene" type="button">‹</button>
+<div class="dots" id="homePreviewDots"><span class="dot active"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+<button class="round" id="homeNextScene" type="button">›</button>
+<button class="primary-start" data-to="adegan" style="padding:12px 18px;font-size:.94rem" type="button">Lihat Adegan ▶</button>
+</div>
+</article>
+</div>
+<div class="feature-grid">
+<article class="feature-card"><div class="feature-title green-head"><span class="circle">✓</span><span>Pelacak<br/>ARV</span></div><p style="text-align:center">Pantau kepatuhan minum ARV</p><div class="ring" id="arvRing">0/30<small>hari</small></div><p style="text-align:center;color:#667085">Satu pil, satu langkah menuju hidup yang lebih stabil</p><button class="light-btn" data-to="aksi" type="button">📅 Tandai ARV ›</button></article>
+<article class="feature-card"><div class="feature-title orange-head"><span class="circle">🧪</span><span>Tes HIV<br/>Rahasia</span></div><p style="text-align:center">Tes bukan penghakiman moral</p><div class="support-row">1. Datang ke layanan VCT/tes HIV</div><div class="support-row">2. Konseling singkat dan persetujuan</div><div class="support-row">3. Hasil disampaikan secara rahasia</div><button class="light-btn" data-to="kritis" type="button">Pelajari Tes ›</button></article>
+<article class="feature-card"><div class="feature-title red-head"><span class="circle">❤</span><span>Dukungan<br/>Psikososial</span></div><p style="text-align:center">Catat rasa berat yang perlu didampingi</p><label class="mini-row"><input class="supportCheck" type="checkbox" value="Rasa malu atau takut diketahui orang lain"/> Rasa malu/takut diketahui orang lain</label><label class="mini-row"><input class="supportCheck" type="checkbox" value="Cemas menjalani pengobatan"/> Cemas menjalani pengobatan</label><label class="mini-row"><input class="supportCheck" type="checkbox" value="Membutuhkan pendamping untuk layanan kesehatan"/> Butuh pendamping layanan</label><button class="light-btn" data-to="dukungan" type="button">🧭 Peta Dukungan ›</button></article>
+<article class="feature-card"><div class="feature-title blue-head"><span class="circle">🛡</span><span>Bahasa<br/>Nonstigmatis</span></div><p style="text-align:center">Dukung, jangan menghakimi</p><div class="stigma-row">💧 Katakan “orang dengan HIV”, bukan label yang merendahkan</div><div class="stigma-row">💧 Tes HIV adalah langkah kesehatan</div><div class="stigma-row">💧 HIV tidak menular lewat pelukan atau makan bersama</div><button class="light-btn" data-to="kritis" type="button">Stop Stigma ›</button></article>
+</div>
+<div class="lower-grid">
+<article class="card">
+<div class="feature-title" style="background:#f4edff;color:#3d2480;margin-bottom:8px"><span class="circle" style="background:#6732c9">👥</span><span>Dukungan Orang Terdekat</span></div>
+<p>Pemulihan tidak hanya bertumpu pada obat, tetapi juga pada penerimaan dan pendampingan yang aman.</p>
+<div style="display:grid;grid-template-columns:.9fr 1fr;gap:14px;align-items:center">
+<div style="background:#fff;border:1px solid #eadfff;border-radius:18px;padding:14px;line-height:1.55">“Saya di sini bukan untuk menilai. Anda berhak didampingi.”</div>
+<img alt="Dukungan konseling" class="support-img" loading="lazy" src="hiv_assets/Adegan%205.png"/>
+</div>
+<button class="full-btn" data-to="dukungan" type="button">Kelola Dukungan →</button>
+</article>
+<article class="card" style="min-height:245px;padding-bottom:112px">
+<div class="feature-title" style="background:#ebfffb;color:#0b756b;margin-bottom:8px"><span class="circle" style="background:#12998f">🛡</span><span>Komitmen Saya</span></div>
+<p>Komitmen untuk menjalani pengobatan, menjaga diri, dan mencari pendampingan saat perlu.</p>
+<div class="commit-list"><label><input class="commitCheck" type="checkbox" value="Saya akan minum ARV sesuai anjuran"/> Saya akan minum ARV sesuai anjuran</label><label><input class="commitCheck" type="checkbox" value="Saya akan mengakses layanan kesehatan yang aman"/> Saya akan mengakses layanan kesehatan yang aman</label><label><input class="commitCheck" type="checkbox" value="Saya berhak didampingi tanpa dihakimi"/> Saya berhak didampingi tanpa dihakimi</label></div>
+<button class="btn green" data-to="aksi" style="margin-top:12px" type="button">✎ Buat Komitmen →</button>
+<div class="signature">Tanda Simbolik<b>Raka</b>Hari ini</div>
+</article>
+</div>
+</section>
+<section class="section" id="petunjuk"><article class="panel"><div class="banner"><div class="bleft"><div class="badge">1</div><div><b>Petunjuk</b><br/><span>Orientasi sebelum membaca</span></div></div><span class="chip">Mulai</span></div><h2>Petunjuk Penggunaan Media</h2><div class="grid2"><div class="box"><h3>SAKTI Interaktif · HIV/AIDS</h3><p>Ini adalah media interaktif berbasis naskah drama yang dirancang untuk menemani pengguna memahami HIV/AIDS secara benar, lembut, dan manusiawi melalui kisah <b>“Pulih Perlahan”</b>.</p><ul><li>Bacalah setiap tahap seperti menelusuri drama digital.</li><li>Ikuti alur Sadari, Aktif, Kritis, Terbuka, dan Imersif.</li><li>Tidak ada yang menghakimi Anda di sini.</li></ul></div><div class="box amber"><h3>Pembuka</h3><p>Assalamualaikum warahmatullahi wabarakatuh. Salam sehat untuk Anda. Media ini hadir untuk menemani, bukan untuk menilai.</p><p><b>Catatan:</b> Informasi dalam aplikasi ini bersifat edukatif dan tidak menggantikan saran dokter, konselor, atau petugas kesehatan.</p></div></div><div class="bottom"><button class="btn" data-to="home" type="button">Kembali</button><button class="btn primary" data-to="tokoh" type="button">Lanjut ke Tokoh</button></div></article></section>
+<section class="section" id="tokoh"><article class="panel"><div class="banner"><div class="bleft"><div class="badge">2</div><div><b>Tokoh Cerita</b><br/><span>Tokoh animasi dalam drama</span></div></div><span class="chip">Drama</span></div><h2>Tokoh Cerita</h2><p>Tokoh animasi disesuaikan dengan naskah drama utama agar pembaca lebih mudah mengikuti konflik batin, dukungan konseling, dan penerimaan keluarga.</p><div class="character-strip" style="grid-template-columns:repeat(3,1fr);gap:16px;margin-top:20px"><div class="character card"><img alt="Raka" loading="lazy" src="hiv_assets/Tokoh%20Raka.png"/><b>Raka</b><span>Tokoh utama yang menerima hasil HIV positif dan belajar bahwa hidupnya tetap berharga.</span></div><div class="character card"><img alt="Sinta" loading="lazy" src="hiv_assets/Tokoh%20Sinta.png"/><b>Sinta</b><span>Konselor pendamping yang memberi informasi tentang ARV, tes, stigma, dan dukungan psikososial.</span></div><div class="character card"><img alt="Ibu Raka" loading="lazy" src="hiv_assets/Tokoh%20Ibu%20Raka.png"/><b>Ibu Raka</b><span>Keluarga yang menjadi ruang aman dan menegaskan bahwa Raka tidak perlu menanggung semuanya sendiri.</span></div></div><div class="bottom"><button class="btn" data-to="petunjuk" type="button">Kembali</button><button class="btn primary" data-to="adegan" type="button">Lanjut ke Adegan</button></div></article></section>
+<section class="section" id="adegan"><article class="panel"><div class="banner"><div class="bleft"><div class="badge">3</div><div><b>Adegan Cerita</b><br/><span>Naskah drama lengkap</span></div></div><span class="chip">Visual naratif</span></div><h2>Pulih Perlahan — Naskah Drama</h2><div class="scene-carousel"><div class="dialogue-cast" id="dialogueCast"></div><div class="dialogue-scenelist" id="sceneList2"></div><div id="scriptContainer2"></div></div><div class="bottom"><button class="btn" data-to="tokoh" type="button">Kembali</button><button class="btn primary" data-to="sadari" type="button">Lanjut ke Sadari</button></div></article></section>
+<section class="section" id="sadari"><article class="panel"><div class="banner"><div class="bleft"><div class="badge">4</div><div><b>Sadari</b><br/><span>Pernyataan niat</span></div></div><span class="chip">Niat</span></div><h2>S — Sadari — Pernyataan Niat</h2><p>Pada tahap ini, Anda diajak menyadari bahwa membaca informasi ini adalah bentuk keberanian dan kepedulian terhadap diri sendiri.</p><div class="grid2"><div class="box amber"><p>♥ Saya membaca informasi ini dengan niat memahami perjalanan saya lebih dalam agar saya bisa menjalaninya dengan lebih yakin dan tidak lagi sendirian.</p><div class="choices" data-choice="sadari1"><button class="choice" type="button">Setuju!</button><button class="choice" type="button">Siap!</button><button class="choice" type="button">Oke!</button><button class="choice" type="button">Bismillah</button></div></div><div class="box mint"><p>♥ Saya percaya bahwa saya berhak didampingi, berhak pulih, dan berhak untuk tetap tinggal di dunia ini.</p><div class="choices" data-choice="sadari2"><button class="choice" type="button">Setuju!</button><button class="choice" type="button">Siap!</button><button class="choice" type="button">Oke!</button><button class="choice" type="button">Bismillah</button></div></div></div><div class="stage-note">Naskah lengkap adegan ini dapat dibaca pada tab Adegan Cerita.</div><div class="bottom"><button class="btn" data-to="adegan" type="button">Kembali</button><button class="btn primary" data-to="aktif" type="button">Lanjut ke Aktif</button></div></article></section>
+<section class="section" id="aktif"><article class="panel"><div class="banner"><div class="bleft"><div class="badge">5</div><div><b>Aktif</b><br/><span>Membaca teks utama</span></div></div><span class="chip">Informasi</span></div><h2>A — Aktif — Membaca Teks Utama</h2><p>Pada tahap ini, Anda diajak menyerap informasi penting sambil mengikuti kelanjutan drama Raka.</p><div class="grid2"><div class="box blue"><h3>HIV Dapat Dikelola</h3><p>HIV dapat dikelola dengan pengobatan ARV. Orang dengan HIV yang menjalani ARV secara rutin dapat hidup panjang, sehat, dan produktif.</p></div><div class="box amber"><h3>Hak Pendampingan</h3><p>Pendampingan medis dan psikososial adalah hak, bukan kemewahan. Rasa takut, malu, atau cemas perlu didengar.</p></div></div><div class="stage-note">Naskah lengkap adegan ini dapat dibaca pada tab Adegan Cerita.</div><div class="box mint"><b>Catatan layanan:</b> Pemeriksaan VCT dan pengobatan tersedia secara rahasia di fasilitas kesehatan yang menyediakan layanan tersebut.</div><div class="reflect"><label><b>Menurut saya, bagian penting dari cerita Pulih Perlahan adalah…</b></label><textarea aria-label="Kolom isian refleksi importantPart" data-save="importantPart"></textarea></div><div class="bottom"><button class="btn" data-to="sadari" type="button">Kembali</button><button class="btn primary" data-to="kritis" type="button">Lanjut ke Kritis</button></div></article></section>
+<section class="section" id="kritis"><article class="panel"><div class="banner"><div class="bleft"><div class="badge">6</div><div><b>Kritis</b><br/><span>Mitos, tes, pencegahan</span></div></div><span class="chip">Literasi</span></div><h2>K — Kritis — Menguji Stigma dan Menjaga Martabat</h2><p>Tahap ini mengajak pengguna meluruskan miskonsepsi, memahami tes HIV, mengenali pencegahan, memilih dukungan psikososial, dan menggunakan bahasa yang tidak melukai.</p><div class="grid2"><div class="box"><h3>Mitos dan Fakta</h3><p><b>Mitos:</b> HIV sama dengan akhir hidup.<br/><b>Fakta:</b> HIV dapat dikelola dengan ARV dan layanan kesehatan berkelanjutan.</p><p><b>Mitos:</b> HIV menular lewat sentuhan biasa.<br/><b>Fakta:</b> HIV tidak menular melalui pelukan, berjabat tangan, makan bersama, atau duduk berdekatan.</p></div><div class="box mint"><h3>Tes HIV</h3><ol><li>Datang ke layanan VCT/tes HIV.</li><li>Menerima konseling singkat.</li><li>Menjalani tes dengan persetujuan.</li><li>Mendapatkan hasil dan pendampingan secara rahasia.</li></ol></div></div>
+<div class="box blue">
+<h3>Pencegahan HIV yang Perlu Dipahami</h3>
+<ul>
+<li>Menggunakan kondom secara benar dan konsisten pada hubungan seksual berisiko.</li>
+<li>Mengakses tes HIV/VCT secara berkala bila memiliki risiko paparan.</li>
+<li>Tidak berbagi jarum suntik atau alat yang berpotensi tercemar darah.</li>
+<li>Berkonsultasi dengan tenaga kesehatan tentang pilihan pencegahan yang sesuai dengan kondisi pribadi.</li>
+</ul>
+</div>
+<div class="story"><div class="title"><h3>Bahasa Nonstigmatis</h3><span class="chip">Anti-stigma</span></div><div class="dialogue-card"><div class="dialogue-avatar"><img alt="Sinta" loading="lazy" src="hiv_assets/Tokoh%20Sinta.png"/></div><div class="dialogue-content"><div class="dialogue-emo">🌿 Edukasi</div><b>Sinta:</b> Gunakan bahasa yang menjaga martabat. Katakan “orang dengan HIV”, bukan sebutan yang merendahkan.</div></div></div><div class="reflect"><h3>Refleksi Kritis</h3><div id="qCounter"></div><p><b id="qText"></b></p><textarea aria-label="Tuliskan refleksi Anda di sini" id="qAnswer" placeholder="Tuliskan refleksi Anda di sini..."></textarea><div class="bottom"><button class="btn" id="prevQ" type="button">Sebelumnya</button><button class="btn primary" id="nextQ" type="button">Simpan &amp; Lanjut</button></div></div><div class="bottom"><button class="btn" data-to="aktif" type="button">Kembali</button><button class="btn primary" data-to="terbuka" type="button">Lanjut ke Terbuka</button></div></article></section>
+<section class="section" id="terbuka"><article class="panel"><div class="banner"><div class="bleft"><div class="badge">7</div><div><b>Terbuka</b><br/><span>Menerima dukungan</span></div></div><span class="chip">Penerimaan</span></div><h2>T — Terbuka — Pernyataan Keterbukaan</h2><p>Pada tahap ini, pengguna diajak menerima bahwa mendampingi diri sendiri adalah bentuk cinta yang penting, dan mencari bantuan bukan tanda kelemahan.</p><div class="grid2"><div class="box mint"><p>♥ Saya ingin memahami bahwa pulih bukan berarti kembali seperti dulu, tetapi belajar menjadi versi diri yang tahu betapa berharganya hidup ini.</p><div class="choices" data-choice="terbuka1"><button class="choice" type="button">Setuju!</button><button class="choice" type="button">Siap!</button><button class="choice" type="button">Oke!</button><button class="choice" type="button">Bismillah</button></div></div><div class="box amber"><p>♥ Dengan terus menjalani perjalanan ini, saya sedang memilih diri saya sendiri, dan itu adalah keberanian.</p><div class="choices" data-choice="terbuka2"><button class="choice" type="button">Setuju!</button><button class="choice" type="button">Siap!</button><button class="choice" type="button">Oke!</button><button class="choice" type="button">Bismillah</button></div></div></div><div class="stage-note">Naskah lengkap adegan ini dapat dibaca pada tab Adegan Cerita.</div><div class="reflect"><label><b>Kalimat dukungan yang ingin saya dengar atau saya katakan kepada diri sendiri hari ini adalah…</b></label><textarea aria-label="Kolom isian refleksi openReflection" data-save="openReflection"></textarea></div><div class="bottom"><button class="btn" data-to="kritis" type="button">Kembali</button><button class="btn primary" data-to="imersif" type="button">Lanjut ke Imersif</button></div></article></section>
+<section class="section" id="imersif"><article class="panel"><div class="banner"><div class="bleft"><div class="badge">8</div><div><b>Imersif</b><br/><span>Penghayatan</span></div></div><span class="chip">Pulih perlahan</span></div><h2>I — Imersif — Penghayatan</h2><p>Pada tahap terakhir ini, Anda diajak meresapi akhir dari drama Raka, bahwa pulih tidak datang sekaligus, tetapi ia datang.</p><div class="grid3"><div class="box"><p>♥ Setiap informasi yang saya baca membawa saya lebih memahami perjalanan saya sendiri.</p><div class="choices" data-choice="imersif1"><button class="choice" type="button">Setuju!</button><button class="choice" type="button">Siap!</button><button class="choice" type="button">Oke!</button><button class="choice" type="button">Bismillah</button></div></div><div class="box mint"><p>♥ Saya mengizinkan diri saya untuk percaya bahwa pulih itu mungkin dan bahwa saya berhak untuk merasakannya.</p><div class="choices" data-choice="imersif2"><button class="choice" type="button">Setuju!</button><button class="choice" type="button">Siap!</button><button class="choice" type="button">Oke!</button><button class="choice" type="button">Bismillah</button></div></div><div class="box amber"><p>♥ Pengetahuan ini adalah anugerah, dan saya siap menghadapi setiap hari dengan lebih yakin.</p><div class="choices" data-choice="imersif3"><button class="choice" type="button">Setuju!</button><button class="choice" type="button">Siap!</button><button class="choice" type="button">Oke!</button><button class="choice" type="button">Bismillah</button></div></div></div><div class="stage-note">Naskah lengkap adegan ini dapat dibaca pada tab Adegan Cerita.</div><div class="reflect"><label><b>Ternyata hal penting yang saya pahami dari drama Raka adalah…</b></label><textarea aria-label="Kolom isian refleksi meaningReflection" data-save="meaningReflection"></textarea></div><div class="bottom"><button class="btn" data-to="terbuka" type="button">Kembali</button><button class="btn primary" data-to="dukungan" type="button">Lanjut ke Dukungan</button></div></article></section>
+<section class="section" id="dukungan"><article class="panel"><div class="banner"><div class="bleft"><div class="badge">9</div><div><b>Peta Dukungan</b><br/><span>Orang, layanan, dan kalimat aman</span></div></div><span class="chip">Dukungan</span></div><h2>Peta Dukungan Pribadi</h2><div class="grid2"><div class="reflect"><label><b>Orang aman yang bisa saya hubungi</b></label><textarea aria-label="Kolom isian refleksi supportPeople" data-save="supportPeople"></textarea></div><div class="reflect"><label><b>Layanan kesehatan atau konseling yang bisa saya akses</b></label><textarea aria-label="Contoh: Puskesmas, RSUD, VCT, konselor pendamping" data-save="safeService" placeholder="Contoh: Puskesmas, RSUD, VCT, konselor pendamping..."></textarea></div><div class="reflect"><label><b>Kalimat bantuan yang bisa saya ucapkan</b></label><textarea aria-label="Contoh: Saya sedang merasa berat. Bisa temani saya ke layanan kesehatan?" data-save="helpSentence" placeholder="Contoh: Saya sedang merasa berat. Bisa temani saya ke layanan kesehatan?"></textarea></div><div class="reflect"><label><b>Hal yang menenangkan saya</b></label><textarea aria-label="Kolom isian refleksi calmAction" data-save="calmAction"></textarea></div></div><div class="bottom"><button class="btn" data-to="imersif" type="button">Kembali</button><button class="btn primary" data-to="aksi" type="button">Lanjut ke Aksi</button></div></article></section>
+<section class="section" id="aksi"><article class="panel"><div class="banner"><div class="bleft"><div class="badge">10</div><div><b>Aksi</b><br/><span>Langkah nyata hari ini</span></div></div><span class="chip">Tindak lanjut</span></div><h2>Langkah yang Bisa Anda Mulai Hari Ini</h2><div class="actions" id="actionGrid"><label class="action"><input type="checkbox" value="Minum ARV hari ini sesuai anjuran."/><span>Minum ARV hari ini sesuai anjuran.</span></label><label class="action"><input type="checkbox" value="Menghubungi konselor atau petugas pendamping jika merasa berat."/><span>Menghubungi konselor atau petugas pendamping jika merasa berat.</span></label><label class="action"><input type="checkbox" value="Mengingat bahwa saya berhak didampingi tanpa dihakimi."/><span>Mengingat bahwa saya berhak didampingi tanpa dihakimi.</span></label><label class="action"><input type="checkbox" value="Mengakses layanan VCT HIV di Puskesmas atau RSUD terdekat."/><span>Mengakses layanan VCT HIV di Puskesmas atau RSUD terdekat.</span></label></div><div class="grid2" style="margin-top:18px"><div class="reflect"><label><b>Langkah kecil yang siap saya lakukan hari ini adalah…</b></label><textarea aria-label="Kolom isian refleksi final1" data-save="final1"></textarea></div><div class="reflect"><label><b>Orang atau layanan yang ingin saya hubungi adalah…</b></label><textarea aria-label="Kolom isian refleksi final2" data-save="final2"></textarea></div></div><div class="grid2" style="margin-top:18px"><div class="card"><h3>Pelacak ARV 30 Hari</h3><p>Tandai hari ketika ARV sudah diminum.</p><div class="ring" id="actionRing">0/30<small>hari</small></div><div id="dayGrid" style="display:grid;grid-template-columns:repeat(6,1fr);gap:7px"></div></div><div class="card"><h3>Catatan Konsultasi</h3><textarea aria-label="Tuliskan hal yang ingin ditanyakan kepada dokter, konselor, atau petugas pendamping" data-save="consultNote" placeholder="Tuliskan hal yang ingin ditanyakan kepada dokter, konselor, atau petugas pendamping..."></textarea><p style="color:#667085">Jangan menghentikan pengobatan tanpa arahan petugas kesehatan.</p></div></div><div class="bottom"><button class="btn" data-to="dukungan" type="button">Kembali</button><button class="btn primary" data-to="ringkasan" type="button">Lihat Ringkasan</button></div></article></section>
+<section class="section" id="ringkasan"><article class="panel"><div class="banner"><div class="bleft"><div class="badge">11</div><div><b>Ringkasan</b><br/><span>Catatan akhir pengguna</span></div></div><span class="chip">Penutup</span></div><h2>Ringkasan Catatan Saya</h2><div class="summary" id="summaryBox"></div><div class="box mint"><h3>Informasi &amp; Bantuan</h3><p>WhatsApp: +62 821-1999-1197. Layanan tes HIV/VCT: Puskesmas atau RSUD terdekat, rahasia dan dapat diakses sesuai prosedur layanan. Pengguna berhak memperoleh informasi yang jelas serta pendampingan psikososial bila dibutuhkan.</p><p><b>Catatan:</b> Konsultasikan informasi kesehatan dengan tenaga kesehatan, terutama terkait ARV, efek samping, tes, pencegahan, dan rencana perawatan pribadi.</p></div><div class="box"><h3>Daftar Referensi</h3><ol><li>Elendu, C., et al. (2024). Global perspectives on the burden of sexually transmitted diseases: A narrative review. <i>Medicine, 103</i>(20), e38199.</li><li>Martin, E. G., et al. (2025). Disease intervention specialist delivered interventions and other partner services for HIV and sexually transmitted infections: A systematic review. <i>American Journal of Preventive Medicine, 68</i>(1), 182–203.</li><li>Dom, N. C., et al. (2025). Mapping the hidden epidemic: A scoping review of sexually transmitted diseases in Southeast Asia. <i>International Journal of STD &amp; AIDS, 36</i>(10), 765–775.</li></ol></div><div class="bottom"><button class="btn" data-to="aksi" type="button">Kembali ke Aksi</button><button class="btn primary" id="copySummary" type="button">Salin Ringkasan</button><button class="btn primary" onclick="window.print()" type="button">Cetak / Simpan PDF</button><button class="btn" id="reset" type="button">Reset Jawaban</button></div>
+<!-- SOURCE_ALIGNMENT_BEGIN -->
+<details class="source-alignment" style="margin-top:20px;border:1px solid rgba(21,63,132,.18);border-radius:12px;background:#f8fbff;padding:0;overflow:hidden;box-shadow:0 12px 30px rgba(15,35,70,.08)">
+<summary style="cursor:pointer;list-style:none;padding:18px 20px;background:linear-gradient(135deg,#e9f6ff,#f4fff8);font-weight:900;color:#153f84;display:flex;align-items:center;justify-content:space-between;gap:12px">
+<span>Naskah Sumber Lengkap - HIV/AIDS</span>
+<span style="font-size:.82rem;color:#37606f;font-weight:800">Sastra - Cerpen</span>
+</summary>
+<div style="padding:18px 20px;color:#1d3444;background:#ffffff">
+<p style="margin:0 0 12px;color:#5b6b78"><b>Sumber:</b> C4_HIV.docx. Bagian ini ditambahkan agar aplikasi setia terhadap cakupan naskah sumber.</p>
+<p style="margin:8px 0;line-height:1.72">SAKTI Interaktif  HIV/AIDS</p>
+<p style="margin:8px 0;line-height:1.72">Aplikasi Literasi Kesehatan Interaktif</p>
+<h3 style="margin:22px 0 8px;color:#153f84;font-size:1.05rem">Petunjuk Penggunaan Media</h3>
+<p style="margin:8px 0;line-height:1.72">Selamat datang! Ini adalah media interaktif berbasis cerpen yang dirancang khusus untuk Anda. Silakan baca dan ikuti setiap petunjuk hingga selesai:</p>
+<p style="margin:8px 0;line-height:1.72">“Pulih Perlahan” adalah sebuah kisah tentang Raka yang belajar bahwa pulih bukan berarti kembali seperti dulu.</p>
+<p style="margin:8px 0;line-height:1.72">Cerita akan dibacakan secara bertahap di setiap bagian, mengikuti alurnya dari awal hingga akhir.</p>
+<p style="margin:8px 0;line-height:1.72">Ikuti setiap tahap dengan tenang. Tidak ada yang menghakimi Anda di sini.</p>
+<p style="margin:8px 0;line-height:1.72">Selamat membaca dan semoga bermanfaat!</p>
+<h3 style="margin:22px 0 8px;color:#153f84;font-size:1.05rem">Pembuka</h3>
+<p style="margin:8px 0;line-height:1.72">Assalamualaikum warahmatullahi wabarakatuh. Salam sehat untuk Anda. Semoga Allah melindungi Anda dan memberi kekuatan di setiap langkah perjalanan Anda. Amin.</p>
+<p style="margin:8px 0;line-height:1.72">Selamat datang di ruang membaca SAKTI. Media ini hadir untuk menemani Anda,  bukan untuk menilai, tapi untuk mendampingi.</p>
+<p style="margin:18px 0 6px;font-weight:900;color:#153f84;letter-spacing:.18em">S</p>
+<p style="margin:8px 0;line-height:1.72">S — Sadari  —  Pernyataan Niat</p>
+<p style="margin:8px 0;line-height:1.72">Pada tahap ini, Anda diajak untuk menyadari bahwa membaca informasi ini adalah bentuk keberanian dan kepedulian Anda terhadap diri sendiri.</p>
+<p style="margin:8px 0;line-height:1.72">Silakan ucapkan pernyataan niat berikut dengan tenang:</p>
+<p style="margin:8px 0;line-height:1.72">♥  Saya membaca informasi ini dengan niat memahami perjalanan saya lebih dalam agar saya bisa menjalaninya dengan lebih yakin dan tidak lagi sendirian.</p>
+<p style="margin:8px 0;line-height:1.72">SETUJU !</p>
+<p style="margin:8px 0;line-height:1.72">SIAP !</p>
+<p style="margin:8px 0;line-height:1.72">OKE !</p>
+<p style="margin:8px 0;line-height:1.72">BISMILLAH</p>
+<p style="margin:8px 0;line-height:1.72">♥  Saya percaya bahwa saya berhak didampingi, berhak pulih, dan berhak untuk tetap tinggal di dunia ini.</p>
+<p style="margin:8px 0;line-height:1.72">SETUJU !</p>
+<p style="margin:8px 0;line-height:1.72">SIAP !</p>
+<p style="margin:8px 0;line-height:1.72">OKE !</p>
+<p style="margin:8px 0;line-height:1.72">BISMILLAH</p>
+<p style="margin:8px 0;line-height:1.72">Kenali Sejak Awal: Rasa Malu Bukan Salah Anda</p>
+<p style="margin:8px 0;line-height:1.72">Mungkin Anda pernah merasakan apa yang dirasakan Raka, ketika anda duduk sendirian dengan berita yang terasa seperti vonis. Kisah ini dimulai dari sana.</p>
+<p style="margin:8px 0;line-height:1.72">Raka tidak pernah menyangka bahwa sebuah amplop putih dari klinik bisa meruntuhkan seluruh dunia yang ia bangun selama dua puluh tiga tahun. Hasil pemeriksaan itu hanya terdiri dari beberapa baris kata, tapi beratnya terasa seperti beton yang dituangkan ke dalam dadanya.</p>
+<p style="margin:8px 0;line-height:1.72">HIV positif. Kalimat itu tertera pada secarik kertas yang ia keluarkan dari sebuah amplop putih.</p>
+<p style="margin:8px 0;line-height:1.72">Ia termangu di parkiran klinik selama satu jam penuh tanpa bergerak, menatap dashboard mobilnya yang mati. Raka mencoba memahami bagaimana sesuatu yang tidak terlihat bisa terasa seperti vonis hukuman mati. Ia pulang tanpa memberitahu siapa pun.</p>
+<p style="margin:8px 0;line-height:1.72">Ini tidak boleh diketahui oleh siapa pun. Batinnya.</p>
+<p style="margin:8px 0;line-height:1.72">Reaksi Raka sangat manusiawi dan mungkin Anda pun pernah merasakannya. Tapi seperti Raka, perjalanan ini bisa berubah arah dan perubahan itu dimulai dari satu kalimat.</p>
+<p style="margin:18px 0 6px;font-weight:900;color:#153f84;letter-spacing:.18em">A</p>
+<p style="margin:8px 0;line-height:1.72">A — Aktif  —  Membaca Teks Utama</p>
+<p style="margin:8px 0;line-height:1.72">Pada tahap ini, Anda diajak menyerap informasi penting sambil mengikuti kelanjutan kisah Raka.</p>
+<h3 style="margin:22px 0 8px;color:#153f84;font-size:1.05rem">Tentang Perjalanan Pemulihan Anda</h3>
+<p style="margin:8px 0;line-height:1.72">HIV dapat dikelola dengan pengobatan ARV (Antiretroviral) yang tersedia di fasilitas kesehatan. Orang dengan HIV yang menjalani ARV secara rutin dapat hidup panjang, sehat, dan produktif. Anda berhak mendapatkan pendampingan, baik itu dari segi medis maupun psikososial. Hal tersebut merupakan bagian dari perawatan yang lengkap.</p>
+<p style="margin:8px 0;line-height:1.72">Mungkin Anda pernah berada di titik seperti Raka, mengurung diri dan merasa tidak ada jalan keluar. Perhatikan apa yang akhirnya mengubah segalanya.</p>
+<p style="margin:8px 0;line-height:1.72">Minggu-minggu berikutnya ia lewati dengan suasana dan perasaan yang berbeda. Raka seolah hidup dalam kegelapan yang sunyi. Raka berhenti menjawab pesan, berhenti keluar rumah, dan mulai tidur lebih dari 12 jam sehari. Bagi Raka, tidur adalah satu-satunya tempat di mana ia tidak harus menjadi dirinya sendiri.</p>
+<p style="margin:8px 0;line-height:1.72">Ia tidak tahu bahwa yang sedang dialaminya bukan sekadar kesedihan biasa. Bahwa depresi, kecemasan, dan rasa takut yang menggulung-gulungnya itu adalah respons nyata yang dialami oleh jutaan orang dengan kondisi serupa, yang diperparah oleh stigma yang bahkan lebih menyakitkan daripada penyakitnya sendiri. Ia hanya tahu bahwa ia malu dan rasa malu itu jauh lebih berat daripada sakit.</p>
+<p style="margin:8px 0;line-height:1.72">Begitulah kehidupan Raka sehari-hari. Ia lebih banyak mengurung diri di kamar: menangis dan tidak berinteraksi dengan siapa pun. Hingga suatu hari, handphonenya terus berdering, tertulis di layar “Sinta”. Ia adalah petugas konseling dari program pendampingan pasien.</p>
+<h3 style="margin:22px 0 8px;color:#153f84;font-size:1.05rem">Yang Mungkin Sedang Anda Rasakan:</h3>
+<p style="margin:8px 0;line-height:1.72">Rasa malu atau takut jika orang lain mengetahui kondisi Anda</p>
+<p style="margin:8px 0;line-height:1.72">Keinginan untuk mengurung diri dan menjauh dari orang-orang terdekat</p>
+<p style="margin:8px 0;line-height:1.72">Perasaan bahwa ini adalah akhir dari segalanya</p>
+<p style="margin:8px 0;line-height:1.72">Rasa lelah yang lebih dari sekadar lelah fisik</p>
+<p style="margin:8px 0;line-height:1.72">Jawaban untuk pertanyaan itu: Ya, Anda bisa hidup normal.</p>
+<p style="margin:8px 0;line-height:1.72">Dengan ARV yang diminum rutin, Anda bisa hidup panjang dan produktif. Pemeriksaan VCT dan pengobatan tersedia GRATIS dan RAHASIA di Puskesmas dan RS pemerintah.</p>
+<p style="margin:8px 0;line-height:1.72">Catatan: Jika ada yang ingin Anda tanyakan tentang pengobatan atau perasaan Anda, jangan ragu menghubungi petugas kesehatan yang mendampingi Anda.</p>
+<p style="margin:18px 0 6px;font-weight:900;color:#153f84;letter-spacing:.18em">K</p>
+<p style="margin:8px 0;line-height:1.72">K — Kritis  —  Refleksi Diri</p>
+<p style="margin:8px 0;line-height:1.72">Saatnya Anda merefleksikan apa yang baru saja Anda baca dan mengaitkannya dengan perjalanan Anda sendiri.</p>
+<p style="margin:8px 0;line-height:1.72">Perhatikan momen ini, moment ketika kalimat sederhana Sinta yang akhirnya membuat Raka menangis untuk pertama kalinya. Apakah ada kalimat seperti ini yang pernah menyentuh Anda?</p>
+<p style="margin:8px 0;line-height:1.72">Sinta tidak mengucapkan basa-basi seperti biasanya.</p>
+<p style="margin:8px 0;line-height:1.72">Ia hanya berkata, “Saya di sini bukan untuk menilai. Bukan pula untuk menghakimi. Saya di sini karena Anda berhak didampingi.”</p>
+<p style="margin:8px 0;line-height:1.72">Kalimat itu sederhana, namun betapa anehnya, kalimat itu dapat membuat Raka menangis untuk pertama kalinya sejak ia menerima amplop putih itu. Tangis kali ini bukanlah tangis yang memalukan, melainkan tangis yang terasa seperti sesuatu yang selama ini terjepit di antara tulang rusuknya yang akhirnya menemukan jalan keluar.</p>
+<p style="margin:8px 0;line-height:1.72">Silakan isi tabel refleksi berikut berdasarkan pengalaman dan perasaan Anda sendiri:</p>
+<p style="margin:7px 0;padding-left:12px;border-left:3px solid rgba(21,63,132,.22)">No.</p>
+<p style="margin:7px 0;padding-left:12px;border-left:3px solid rgba(21,63,132,.22)">KETIKA SAYA BACA</p>
+<p style="margin:7px 0;padding-left:12px;border-left:3px solid rgba(21,63,132,.22)">APA KATA SAYA</p>
+<p style="margin:8px 0;line-height:1.72">1.</p>
+<p style="margin:8px 0;line-height:1.72">Bagian dari kisah Raka yang paling aku kenali dalam perjalananku sendiri adalah…</p>
+<p style="margin:8px 0;line-height:1.72">2.</p>
+<p style="margin:8px 0;line-height:1.72">Perasaan yang muncul saat aku membaca kalimat Sinta adalah…</p>
+<p style="margin:8px 0;line-height:1.72">3.</p>
+<p style="margin:8px 0;line-height:1.72">Makna “pulih” yang ingin aku raih dalam perjalananku sendiri adalah…</p>
+<p style="margin:18px 0 6px;font-weight:900;color:#153f84;letter-spacing:.18em">T</p>
+<p style="margin:8px 0;line-height:1.72">T — Terbuka  —  Pernyataan Keterbukaan</p>
+<p style="margin:8px 0;line-height:1.72">Pada tahap ini, Anda diajak untuk menerima dengan terbuka bahwa mendampingi diri sendiri adalah bentuk cinta yang paling penting.</p>
+<p style="margin:8px 0;line-height:1.72">♥  Saya ingin memahami bahwa pulih bukan berarti kembali seperti dulu, tapi belajar menjadi versi diri saya yang sudah tahu betapa berharganya hidup ini.</p>
+<p style="margin:8px 0;line-height:1.72">SETUJU !</p>
+<p style="margin:8px 0;line-height:1.72">SIAP !</p>
+<p style="margin:8px 0;line-height:1.72">OKE !</p>
+<p style="margin:8px 0;line-height:1.72">BISMILLAH</p>
+<p style="margin:8px 0;line-height:1.72">♥  Dengan terus menjalani perjalanan ini, saya sedang memilih diri saya sendiri dan itu adalah keberanian yang luar biasa.</p>
+<p style="margin:8px 0;line-height:1.72">SETUJU !</p>
+<p style="margin:8px 0;line-height:1.72">SIAP !</p>
+<p style="margin:8px 0;line-height:1.72">OKE !</p>
+<p style="margin:8px 0;line-height:1.72">BISMILLAH</p>
+<p style="margin:8px 0;line-height:1.72">Ingat kalimat Sinta ini. Kalimat yang sederhana, tapi mungkin itulah yang juga ingin Anda dengar hari ini.</p>
+<p style="margin:8px 0;line-height:1.72">Sinta tidak mengucapkan basa-basi seperti biasanya.</p>
+<p style="margin:8px 0;line-height:1.72">Ia hanya berkata, “Saya di sini bukan untuk menilai. Bukan pula untuk menghakimi. Saya di sini karena Anda berhak didampingi.”</p>
+<p style="margin:18px 0 6px;font-weight:900;color:#153f84;letter-spacing:.18em">I</p>
+<p style="margin:8px 0;line-height:1.72">I — Imersif  —  Penghayatan</p>
+<p style="margin:8px 0;line-height:1.72">Pada tahap terakhir ini, Anda diajak meresapi akhir dari kisah Raka, bahwa pulih tidak datang sekaligus, tapi ia datang.</p>
+<p style="margin:8px 0;line-height:1.72">♥  Setiap informasi yang saya baca membawa saya lebih memahami perjalanan saya sendiri.</p>
+<p style="margin:8px 0;line-height:1.72">SETUJU !</p>
+<p style="margin:8px 0;line-height:1.72">SIAP !</p>
+<p style="margin:8px 0;line-height:1.72">OKE !</p>
+<p style="margin:8px 0;line-height:1.72">BISMILLAH</p>
+<p style="margin:8px 0;line-height:1.72">♥  Saya mengizinkan diri saya untuk percaya bahwa pulih itu mungkin dan bahwa saya berhak untuk merasakannya.</p>
+<p style="margin:8px 0;line-height:1.72">SETUJU !</p>
+<p style="margin:8px 0;line-height:1.72">SIAP !</p>
+<p style="margin:8px 0;line-height:1.72">OKE !</p>
+<p style="margin:8px 0;line-height:1.72">BISMILLAH</p>
+<p style="margin:8px 0;line-height:1.72">♥  Pengetahuan ini adalah anugerah, dan saya siap menghadapi setiap hari dengan lebih yakin dan lebih terhubung dengan diri saya sendiri.</p>
+<p style="margin:8px 0;line-height:1.72">SETUJU !</p>
+<p style="margin:8px 0;line-height:1.72">SIAP !</p>
+<p style="margin:8px 0;line-height:1.72">OKE !</p>
+<p style="margin:8px 0;line-height:1.72">BISMILLAH</p>
+<p style="margin:8px 0;line-height:1.72">Inilah akhir dari kisah Raka dan mungkin, gambaran hari yang sedang Anda perjuangkan untuk capai.</p>
+<p style="margin:8px 0;line-height:1.72">Pemulihan Raka tidak datang sekaligus dan tidak datang dalam bentuk yang ia bayangkan. Ia datang dalam bentuk sesi konseling dua minggu sekali, dalam bentuk obat yang harus diminum setiap pagi, dan dalam bentuk Sinta yang selalu mengangkat telepon, bahkan ketika Raka hanya ingin diam bersama seseorang.</p>
+<p style="margin:8px 0;line-height:1.72">Perlahan, Raka belajar bahwa pulih bukan berarti kembali ke masa sebelum amplop putih itu, karena dirinya yang dulu dan dirinya yang sekarang adalah dua orang yang berbeda. Pulih, ia akhirnya mengerti bahwa belajar hidup sebagai orang yang kedua, yang selalu berikhtiar untuk hidupnya.</p>
+<h3 style="margin:22px 0 8px;color:#153f84;font-size:1.05rem">Langkah yang Bisa Anda Mulai Hari Ini:</h3>
+<p style="margin:8px 0;line-height:1.72">Minum ARV Anda hari ini, satu pil, satu langkah</p>
+<p style="margin:8px 0;line-height:1.72">Hubungi konselor atau petugas pendamping Anda jika Anda merasa berat</p>
+<p style="margin:8px 0;line-height:1.72">Ingat kalimat Sinta: Anda berhak didampingi, itu bukan kemewahan, itu hak Anda</p>
+<h3 style="margin:22px 0 8px;color:#153f84;font-size:1.05rem">Penutup</h3>
+<p style="margin:8px 0;line-height:1.72">Anda sudah melangkah jauh. Seperti Raka, Anda adalah orang yang sudah tahu betapa rapuhnya dunia dan tetap memilih untuk tinggal di dalamnya. Itu keberanian.</p>
+<h3 style="margin:22px 0 8px;color:#153f84;font-size:1.05rem">Refleksi Akhir</h3>
+<p style="margin:8px 0;line-height:1.72">Anda telah selesai membaca. Silakan renungkan: “Ternyata hal penting yang saya pahami dari kisah Raka adalah…”</p>
+<p style="margin:7px 0;padding-left:12px;border-left:3px solid rgba(21,63,132,.22)">No.</p>
+<p style="margin:7px 0;padding-left:12px;border-left:3px solid rgba(21,63,132,.22)">KETIKA SAYA BACA</p>
+<p style="margin:7px 0;padding-left:12px;border-left:3px solid rgba(21,63,132,.22)">APA KATA SAYA</p>
+<p style="margin:8px 0;line-height:1.72">1.</p>
+<p style="margin:8px 0;line-height:1.72">Langkah kecil yang siap saya lakukan hari ini dalam perjalanan pemulihan saya adalah…</p>
+<p style="margin:8px 0;line-height:1.72">2.</p>
+<p style="margin:8px 0;line-height:1.72">Orang atau layanan yang ingin saya hubungi untuk mendampingi perjalanan saya adalah…</p>
+<p style="margin:8px 0;line-height:1.72">♥  Setelah membaca kisah Raka, saya merasa lebih kuat dan lebih yakin bahwa pulih itu nyata  dan saya sedang dalam perjalanan ke sana.</p>
+<p style="margin:8px 0;line-height:1.72">SETUJU !</p>
+<p style="margin:8px 0;line-height:1.72">SIAP !</p>
+<p style="margin:8px 0;line-height:1.72">OKE !</p>
+<p style="margin:8px 0;line-height:1.72">BISMILLAH</p>
+<p style="margin:8px 0;line-height:1.72">♥  Saya merasa lebih sadar, lebih berani, dan lebih siap untuk tetap tinggal di dunia ini dan menjalani hidup sepenuhnya.</p>
+<p style="margin:8px 0;line-height:1.72">SETUJU !</p>
+<p style="margin:8px 0;line-height:1.72">SIAP !</p>
+<p style="margin:8px 0;line-height:1.72">OKE !</p>
+<p style="margin:8px 0;line-height:1.72">BISMILLAH</p>
+<p style="margin:8px 0;line-height:1.72">Informasi &amp; Bantuan</p>
+<p style="margin:8px 0;line-height:1.72">WhatsApp: +62 821-1999-1197</p>
+<p style="margin:8px 0;line-height:1.72">Layanan VCT HIV: Puskesmas atau RSUD terdekat (gratis &amp; rahasia)</p>
+<p style="margin:8px 0;line-height:1.72">🌱 Terima kasih. Anda sudah berani membaca sampai di sini — dan itu bukan hal kecil. 🌿</p>
+<h3 style="margin:22px 0 8px;color:#153f84;font-size:1.05rem">Daftar Referensi</h3>
+<p style="margin:8px 0;line-height:1.72">Elendu C, Amaechi DC, Elendu ID, Elendu TC, Amaechi EC, Usoro EU, Chima-Ogbuiyi NL, Arrey Agbor DB, Onwuegbule CJ, Afolayan EF, Balogun BB. Global perspectives on the burden of sexually transmitted diseases: A narrative review. Medicine (Baltimore). 2024 May 17;103(20):e38199. doi: 10.1097/MD.0000000000038199. PMID: 38758874; PMCID: PMC11098264.</p>
+<p style="margin:8px 0;line-height:1.72">Garcia Guerrero S, Lawlor R, Bourke A, Gilmore JP, Kelleher C, Lohan M, O'Connell N, O'Donnell K, Siersbaek R, Villa G, Noone C. Predictors of Recent Incidence Trends in Sexually Transmitted Infections: A Systematic Review Protocol. HRB Open Res. 2026 Jan 8;8:88. doi: 10.12688/hrbopenres.14222.2. PMID: 41626040; PMCID: PMC12859410.</p>
+<p style="margin:8px 0;line-height:1.72">Martin EG, Myderrizi A, Kim H, Schumacher P, Jeong S, Gift TL, Hutchinson AB, Delaney KP, Chesson HW. Disease Intervention Specialist-Delivered Interventions and Other Partner Services for HIV and Sexually Transmitted Infections: A Systematic Review. Am J Prev Med. 2025 Jan;68(1):182-203. doi: 10.1016/j.amepre.2024.08.004. Epub 2024 Aug 12. PMID: 39142501; PMCID: PMC11663095.</p>
+<p style="margin:8px 0;line-height:1.72">Dom NC, Dapari R, Harith Mohamad Syahriman MA, Mohd Sukri AA, Azwa Kamarudin NL, Aqilah Ahmad Bakhtiar NS, Alya Khairi NS, Precha N, Yushdie Wan Yusoff WS. Mapping the hidden epidemic: A scoping review of sexually transmitted diseases in Southeast Asia. Int J STD AIDS. 2025 Sep;36(10):765-775. doi: 10.1177/09564624251349598. Epub 2025 Jun 8. PMID: 40483604.</p>
+<p style="margin:8px 0;line-height:1.72">SAKTI Interaktif — Penyakit Menular Seksual (PMS) &amp; HIV</p>
+</div>
+</details>
+<!-- SOURCE_ALIGNMENT_END -->
+</article></section>
+</main>
+<nav aria-label="Navigasi cepat" class="mobile-bottom"><button data-to="home" type="button"><span>🏠</span><span>Awal Materi</span></button><button data-to="tokoh" type="button"><span>👥</span><span>Tokoh</span></button><button data-to="adegan" type="button"><span>🎬</span><span>Adegan</span></button><button class="center" data-to="aksi" type="button"><span>❤</span><span>Aksi</span></button><button data-to="ringkasan" type="button"><span>📖</span><span>Ringkasan</span></button></nav>
+</div>
+<script>
+const PREFIX="saktiHIVPremium_";
+const secs=["home","petunjuk","tokoh","adegan","sadari","aktif","kritis","terbuka","imersif","dukungan","aksi","ringkasan"];
+let qi=0,sceneIndex=0;
+const questions=["Satu mitos tentang HIV yang paling penting untuk saya luruskan adalah…","Kalimat nonstigmatis yang ingin saya gunakan setelah membaca bagian ini adalah…","Satu dukungan yang paling saya butuhkan agar tetap kuat menjalani perawatan adalah…"];
+const $=id=>document.getElementById(id);
+function save(k,v){try{localStorage.setItem(PREFIX+k,v)}catch(e){}}
+function load(k){try{return localStorage.getItem(PREFIX+k)||""}catch(e){return""}}
+function show(id){secs.forEach(s=>{const el=$(s);if(el)el.classList.toggle("active",s===id)});document.querySelectorAll("[data-to]").forEach(b=>b.classList.toggle("active",b.dataset.to===id));if($("topNav"))$("topNav").classList.remove("open");if(id==="adegan")renderDialogue();if(id==="aksi"){renderDays();syncRings()}if(id==="ringkasan")summary();window.scrollTo({top:0,behavior:"smooth"})}
+document.querySelectorAll("[data-to]").forEach(el=>el.addEventListener("click",()=>show(el.dataset.to)));
+const sceneSlides=[
+{title:"Adegan 1 · Amplop Putih",sub:"Raka menerima hasil pemeriksaan dan merasa seluruh hidupnya runtuh.",tag:"Sadari",img:"hiv_assets/Adegan%201.png",cast:["Raka"],text:"Raka duduk di parkiran klinik dengan amplop putih di tangan. Ia takut, malu, dan belum tahu kepada siapa harus bercerita.",note:"Adegan ini membuka konflik batin Raka dan menegaskan bahwa rasa takut setelah diagnosis perlu didengar."},
+{title:"Adegan 2 · Telepon Konseling",sub:"Sinta hadir sebagai pendamping yang menenangkan.",tag:"Aktif",img:"hiv_assets/Adegan%202.png",cast:["Raka","Sinta"],text:"Ponsel Raka berdering berkali-kali. Sinta mengingatkan bahwa HIV bukan akhir hidup dan Raka berhak mendapat layanan tanpa dihakimi.",note:"Adegan ini menghubungkan informasi HIV, ARV, dan pendampingan dengan alur drama."},
+{title:"Adegan 3 · Literasi Tanpa Stigma",sub:"Raka belajar membedakan mitos, fakta, dan bahasa yang menjaga martabat.",tag:"Kritis",img:"hiv_assets/Adegan%203.png",cast:["Raka","Sinta"],text:"Sinta membantu Raka memahami bahwa tes HIV adalah langkah kesehatan, bukan ukuran moral seseorang.",note:"Adegan ini memperkuat literasi kritis tentang mitos, tes HIV, pencegahan, dan bahasa nonstigmatis."},
+{title:"Adegan 4 · Ibu Mengetuk Pintu",sub:"Dukungan keluarga membuat Raka tidak harus menanggung semuanya sendiri.",tag:"Terbuka",img:"hiv_assets/Adegan%204.png",cast:["Raka","Ibu Raka"],text:"Ibu Raka menyampaikan bahwa tidak ada kabar apa pun yang membuatnya berhenti menjadi ibu. Raka mulai merasakan ruang aman.",note:"Adegan ini menegaskan penerimaan, dukungan psikososial, dan keberanian membuka diri."},
+{title:"Adegan 5 · Pulih Perlahan",sub:"Raka memahami bahwa pulih datang setahap demi setahap.",tag:"Imersif",img:"hiv_assets/Adegan%205.png",cast:["Raka","Sinta"],text:"Di ruang konseling, Raka mulai menerima bahwa pulih bisa berarti belajar hidup sebagai diri baru yang tetap berharga.",note:"Adegan akhir menegaskan ARV, konseling, dan harapan sebagai bagian dari pemulihan."}
+];
+function syncHomePreview(){const s=sceneSlides[sceneIndex];if($("homePreviewImg"))$("homePreviewImg").src=s.img;if($("homePreviewImg"))$("homePreviewImg").alt=s.title;if($("homePreviewLabel"))$("homePreviewLabel").textContent=`Adegan ${sceneIndex+1}`;if($("homePreviewTitle"))$("homePreviewTitle").textContent=s.title.replace(/^Adegan\s*\d+\s*·\s*/,'');if($("homePreviewDesc"))$("homePreviewDesc").textContent=s.sub;const dots=$("homePreviewDots");if(dots){dots.innerHTML="";sceneSlides.forEach((_,i)=>{const d=document.createElement("span");d.className="dot"+(i===sceneIndex?" active":"");dots.appendChild(d)})}if($("homeSceneCount"))$("homeSceneCount").textContent=`${sceneIndex+1} / ${sceneSlides.length}`}
+function nextScene(){sceneIndex=(sceneIndex+1)%sceneSlides.length;syncHomePreview()}function prevScene(){sceneIndex=(sceneIndex-1+sceneSlides.length)%sceneSlides.length;syncHomePreview()}
+const scenes=[
+{stage:"S — Sadari",title:"Kenali Sejak Awal: Rasa Malu Bukan Salah Anda",img:"hiv_assets/Adegan%201.png",caption:"Parkiran sebuah klinik pada sore hari. Raka duduk di dalam mobil yang belum dinyalakan, amplop putih berisi hasil pemeriksaan di tangannya.",takeaway:"Reaksi Raka sangat manusiawi. Perjalanan ini bisa berubah arah, dan perubahan itu dimulai dari satu kalimat.",dialogues:[["narator","Parkiran sebuah klinik pada sore hari. Raka duduk di dalam mobil yang belum dinyalakan. Di tangannya ada amplop putih berisi hasil pemeriksaan."],["raka","HIV positif... Jadi ini benar? Bagaimana mungkin beberapa kata di atas kertas bisa membuat seluruh hidupku terasa runtuh?"],["raka","Ini tidak boleh diketahui siapa pun. Tidak Ibu. Tidak teman-temanku. Tidak siapa pun."]]},
+{stage:"A — Aktif",title:"Kamar Raka dan Sambungan Telepon",img:"hiv_assets/Adegan%202.png",caption:"Kamar Raka. Tirai tertutup. Ponsel menyala berkali-kali di atas meja, tetapi Raka hanya menatap langit-langit kamar.",takeaway:"Pemeriksaan VCT dan pengobatan tersedia secara rahasia di fasilitas kesehatan yang menyediakan layanan tersebut.",dialogues:[["raka","Aku malu. Aku takut. Aku bahkan tidak tahu harus bicara kepada siapa."],["sinta","Raka, HIV bukan akhir hidupmu. Kita pelan-pelan pahami. Yang paling penting, kamu tidak sendirian dan kamu berhak mendapat layanan tanpa dihakimi."]]},
+{stage:"K — Kritis",title:"Menguji Stigma dan Menjaga Martabat",img:"hiv_assets/Adegan%203.png",caption:"Raka mulai mencari tahu, memilah mana yang mitos dan mana yang fakta tentang HIV.",takeaway:"HIV dapat dikelola dengan ARV dan layanan kesehatan berkelanjutan, bukan akhir hidup.",dialogues:[["narator","HIV dapat dikelola dengan ARV, dan HIV tidak menular melalui sentuhan sehari-hari seperti pelukan, berjabat tangan, atau makan bersama."],["narator","Tes HIV dilakukan melalui layanan VCT: datang ke layanan, menerima konseling singkat, menjalani tes dengan persetujuan, lalu mendapatkan hasil dan pendampingan secara rahasia."]]},
+{stage:"T — Terbuka",title:"Ibu Raka Mengetuk Pintu",img:"hiv_assets/Adegan%204.png",caption:"Menerima bahwa mendampingi diri sendiri adalah bentuk cinta, dan mencari bantuan bukan tanda kelemahan.",takeaway:"Penerimaan, dukungan psikososial, dan keberanian membuka diri adalah bagian penting dari pemulihan.",dialogues:[["ibu","Tidak ada kabar apa pun yang bisa membuat Ibu berhenti menjadi Ibu. Kalau kamu sedang takut, kita pelan-pelan."],["raka","Saya takut mengecewakan Ibu."],["ibu","Yang Ibu takutkan adalah kamu menanggung semuanya sendirian. Pulanglah ke Ibu kalau dunia terasa terlalu berat."]]},
+{stage:"I — Imersif",title:"Ruang Konseling Sederhana",img:"hiv_assets/Adegan%205.png",caption:"Pulih tidak datang sekaligus, tetapi ia datang, setahap demi setahap.",takeaway:"ARV, konseling, dan harapan adalah bagian dari pemulihan yang berjalan perlahan namun nyata.",dialogues:[["sinta","Pulih tidak selalu datang sekaligus. Kadang ia datang sebagai satu pil yang diminum, satu sesi konseling yang dihadiri, satu hari yang berhasil dilewati."],["raka","Jadi pulih bukan berarti saya harus kembali seperti sebelum amplop putih itu?"],["sinta","Pulih bisa berarti belajar hidup sebagai diri yang baru, yang lebih mengenal luka, tetapi juga lebih tahu bahwa hidupnya tetap berharga."]]}
+];
+const names={raka:"Raka",sinta:"Sinta",ibu:"Ibu Raka",narator:"Narator"};
+const portraits={raka:"hiv_assets/Tokoh%20Raka.png",sinta:"hiv_assets/Tokoh%20Sinta.png",ibu:"hiv_assets/Tokoh%20Ibu%20Raka.png"};
+function dialogueCast(active){return Object.keys(portraits).map(w=>`<img class="${w===active?'active':''}" src="${portraits[w]}" alt="${names[w]}">`).join('')}
+function renderDialogue(){$("dialogueCast").innerHTML=Object.keys(portraits).map(w=>`<img class="active" src="${portraits[w]}" alt="${names[w]}">`).join('');$("sceneList2").innerHTML=scenes.map((sc,i)=>`<a href="#hiv-act-${i}">${i+1}. ${sc.stage.split(' ')[0]}</a>`).join('');$("scriptContainer2").innerHTML=scenes.map((s,i)=>`<div class="script-act" id="hiv-act-${i}"><div class="scene-top"><div><div class="scene-title">${s.title}</div><div class="scene-sub">${s.caption}</div></div><span class="chip">Adegan ${i+1} / ${scenes.length}</span></div>${s.img?`<img alt="${s.title}" loading="lazy" src="${s.img}">`:''}<div class="scene-text">${s.dialogues.map(d=>`<p><b>${names[d[0]]}:</b> ${d[1]}</p>`).join('')}</div><div class="scene-note"><b>Inti adegan:</b> ${s.takeaway}</div></div>`).join('')}
+function initChoices(){document.querySelectorAll(".choices").forEach(row=>{const key=row.dataset.choice,saved=load(key);row.querySelectorAll(".choice").forEach(btn=>{if(btn.textContent.trim()===saved)btn.classList.add("selected");btn.addEventListener("click",()=>{row.querySelectorAll(".choice").forEach(b=>b.classList.remove("selected"));btn.classList.add("selected");save(key,btn.textContent.trim())})})})}
+function initTexts(){document.querySelectorAll("[data-save]").forEach(el=>{el.value=load(el.dataset.save)||el.value;el.addEventListener("input",()=>save(el.dataset.save,el.value))})}
+function updQ(){if(!$("qCounter"))return;$("qCounter").textContent=`Pertanyaan ${qi+1} dari ${questions.length}`;$("qText").textContent=questions[qi];$("qAnswer").value=load("q"+qi);$("prevQ").disabled=qi===0;$("nextQ").textContent=qi===questions.length-1?"Simpan Jawaban":"Simpan & Lanjut"}
+function nextQ(){save("q"+qi,$("qAnswer").value);if(qi<questions.length-1){qi++;updQ()}}function prevQ(){save("q"+qi,$("qAnswer").value);if(qi>0){qi--;updQ()}}
+function selected(sel){return Array.from(document.querySelectorAll(sel+":checked")).map(x=>x.value)}function getArray(k){try{return JSON.parse(load(k)||"[]")}catch(e){return[]}}function setArray(k,v){save(k,JSON.stringify(v))}
+function initChecks(){[".supportCheck",".commitCheck","#actionGrid input"].forEach(sel=>{let key=sel.includes("support")?"supports":sel.includes("commit")?"commits":"actions";let arr=getArray(key);document.querySelectorAll(sel).forEach(i=>{i.checked=arr.includes(i.value);i.addEventListener("change",()=>{setArray(key,selected(sel));syncRings()})})})}
+function renderDays(){const grid=$("dayGrid");if(!grid)return;let days=getArray("days");grid.innerHTML="";for(let i=1;i<=30;i++){let b=document.createElement("button");b.type="button";b.textContent=i;b.style.cssText="border:1px solid #d9eee5;border-radius:12px;padding:8px 2px;background:"+(days.includes(i)?"#2dbd60":"#fff")+";color:"+(days.includes(i)?"#fff":"#087334")+";font-weight:900";b.addEventListener("click",()=>{days=getArray("days");days=days.includes(i)?days.filter(x=>x!==i):[...days,i].sort((a,b)=>a-b);setArray("days",days);renderDays();syncRings()});grid.appendChild(b)}syncRings()}
+function syncRings(){let count=getArray("days").length,deg=Math.round(count/30*360);["arvRing","actionRing"].forEach(id=>{let el=$(id);if(el){el.style.background=`conic-gradient(#6732c9 ${deg}deg,${document.body.classList.contains("dark")?"#24324c":"#eef0f4"} 0deg)`;el.innerHTML=`${count}/30<small>hari</small>`}})}
+function initStorySliders(){document.querySelectorAll('.auto-story-slider').forEach(slider=>{if(slider.dataset.ready==="1")return;slider.dataset.ready="1";const slides=[...slider.querySelectorAll('.story-slide')];if(!slides.length)return;let idx=0,paused=false;const render=()=>slides.forEach((slide,i)=>{slide.classList.toggle('active',i===idx);slide.setAttribute('aria-hidden',String(i!==idx))});render();if(window.matchMedia?.('(prefers-reduced-motion: reduce)').matches)return;setInterval(()=>{if(paused)return;idx=(idx+1)%slides.length;render()},4200);slider.addEventListener('mouseenter',()=>paused=true);slider.addEventListener('mouseleave',()=>paused=false);slider.addEventListener('focusin',()=>paused=true);slider.addEventListener('focusout',()=>paused=false);slider.addEventListener('touchstart',()=>paused=true,{passive:true});slider.addEventListener('touchend',()=>paused=false,{passive:true})})}
+function summary(){if($("qAnswer"))save("q"+qi,$("qAnswer").value);const qs=questions.map((q,i)=>"• "+q+"\n "+(load("q"+i)||"-")).join("\n\n");$("summaryBox").textContent=["CATATAN REFLEKSI SAKTI HIV/AIDS","","1. Refleksi kritis:",qs,"","2. Kalimat dukungan:",load("openReflection")||"-","","3. Peta dukungan:","Orang aman: "+(load("supportPeople")||"-"),"Layanan: "+(load("safeService")||"-"),"Kalimat bantuan: "+(load("helpSentence")||"-"),"Hal menenangkan: "+(load("calmAction")||"-"),"","4. Dukungan psikososial yang dicatat:",selected(".supportCheck").map(x=>"• "+x).join("\n")||"-","","5. Komitmen:",selected(".commitCheck").map(x=>"• "+x).join("\n")||"-","","6. Kepatuhan ARV:",`${getArray("days").length}/30 hari ditandai.`,"","7. Makna penting dari drama Raka:",load("meaningReflection")||"-","","8. Langkah kecil:",load("final1")||"-","","9. Orang atau layanan yang ingin saya hubungi:",load("final2")||"-","","10. Catatan konsultasi:",load("consultNote")||"-","","Pernyataan akhir:","Saya berhak didampingi tanpa dihakimi. HIV dapat dikelola, dan pulih perlahan adalah perjalanan yang layak diperjuangkan."].join("\n")}
+document.addEventListener("DOMContentLoaded",()=>{initChoices();initTexts();initChecks();renderDialogue();syncHomePreview();updQ();renderDays();initStorySliders();show("home");if($("homeNextScene"))$("homeNextScene").addEventListener("click",nextScene);if($("homePrevScene"))$("homePrevScene").addEventListener("click",prevScene);if($("nextQ"))$("nextQ").addEventListener("click",nextQ);if($("prevQ"))$("prevQ").addEventListener("click",prevQ);if($("copySummary"))$("copySummary").addEventListener("click",async()=>{summary();try{await navigator.clipboard.writeText($("summaryBox").textContent);alert("Ringkasan berhasil disalin.")}catch(e){alert("Silakan salin ringkasan secara manual.")}});if($("reset"))$("reset").addEventListener("click",()=>{if(confirm("Hapus semua jawaban pada perangkat ini?")){Object.keys(localStorage).filter(k=>k.startsWith(PREFIX)).forEach(k=>localStorage.removeItem(k));location.reload()}});if(load("reading")==="1")document.body.classList.add("reading");if(load("dark")==="1"){document.body.classList.add("dark");$("themeBtn").textContent="☀"}if($("readingBtn")){$("readingBtn").textContent=document.body.classList.contains("reading")?"📖 Mode Normal":"📖 Mode Baca";$("readingBtn").addEventListener("click",()=>{document.body.classList.toggle("reading");save("reading",document.body.classList.contains("reading")?"1":"0");$("readingBtn").textContent=document.body.classList.contains("reading")?"📖 Mode Normal":"📖 Mode Baca"})}if($("themeBtn"))$("themeBtn").addEventListener("click",()=>{document.body.classList.toggle("dark");save("dark",document.body.classList.contains("dark")?"1":"0");$("themeBtn").textContent=document.body.classList.contains("dark")?"☀":"☾";syncRings()});if($("menuBtn"))$("menuBtn").addEventListener("click",()=>$("topNav").classList.toggle("open"));});
+</script>
+<script src="sakti_assets/premium.js"></script>
+</body>
+</html>

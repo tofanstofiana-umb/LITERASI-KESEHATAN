@@ -1,0 +1,1615 @@
+﻿<!DOCTYPE html>
+
+<html lang="id">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SAKTI Interaktif · Kusta (Lepra) pada Masyarakat</title>
+<meta content="Aplikasi SAKTI Interaktif Kusta berbasis cerpen edukasi kesehatan: Serpihan Kayu dan Harapan." name="description"/>
+<style>
+:root{
+  --navy:#061536;--navy2:#0b1f4a;--purple:#6732c9;--orange:#f7a22a;--blue:#1f75d6;--cyan:#0ea5e9;--teal:#14b8a6;--green:#21b765;--rose:#ef4c61;--wood:#b56b32;--wood2:#f1b36d;
+  --ink:#0c1737;--muted:#667085;--line:#e8ecf5;--shadow:0 18px 42px rgba(9,25,58,.14);--shadow2:0 10px 28px rgba(9,25,58,.09);
+  --font:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:var(--font);background:radial-gradient(circle at 12% 8%,rgba(247,162,42,.16),transparent 28%),radial-gradient(circle at 86% 14%,rgba(20,184,166,.15),transparent 26%),linear-gradient(180deg,#fff7ed,#fff 48%,#f5f8ff);color:var(--ink);overflow-x:hidden}button,input,textarea{font-family:inherit}button{cursor:pointer}
+body.dark{--ink:#f3f7ff;--muted:#c6cedd;--line:rgba(255,255,255,.12);background:radial-gradient(circle at 15% 10%,rgba(247,162,42,.10),transparent 28%),linear-gradient(180deg,#061022,#09142b 60%,#071126);color:#f3f7ff}body.reading{font-size:18px}
+.app{max-width:1210px;margin:0 auto;background:rgba(255,255,255,.96);min-height:100vh;box-shadow:0 30px 80px rgba(6,21,54,.14);overflow:hidden;border-radius:0 0 34px 34px;position:relative}body.dark .app{background:#071126}
+.top{position:sticky;top:0;z-index:80;background:radial-gradient(circle at 12% 0%,rgba(247,162,42,.18),transparent 28%),linear-gradient(135deg,#061536,#082157 56%,#111a48);color:#fff;border-radius:0 0 38px 38px;padding:18px 32px;display:flex;align-items:center;justify-content:space-between;gap:18px;box-shadow:0 18px 40px rgba(6,21,54,.25)}
+.brand{display:flex;align-items:center;gap:14px;min-width:270px}.brand-mark{width:86px;height:58px;display:grid;place-items:center;overflow:hidden;border-radius:18px}.brand-mark img{width:86px;height:58px;object-fit:contain}.brand-title b{display:block;font-size:2rem;letter-spacing:.05em;color:#f7a22a;font-family:Georgia,serif;line-height:1}.brand-title span{display:block;font-size:.72rem;color:#e9eefc;font-weight:800;margin-top:4px}
+.topic{display:flex;align-items:center;gap:14px;flex:1}.pill{background:linear-gradient(135deg,#b56b32,#f7a22a);border-radius:999px;padding:10px 24px;font-weight:1000;font-size:1.15rem;min-width:160px;text-align:center;box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 14px 24px rgba(181,107,50,.20)}.topic strong{font-size:1.22rem}.topic span{display:block;color:#f2f4ff;font-size:.86rem;font-weight:800;margin-top:3px}
+.top-actions{display:flex;gap:10px}.mode-btn,.menu-btn{border:1px solid rgba(255,255,255,.24);background:rgba(255,255,255,.07);color:#fff;border-radius:999px;min-height:48px;padding:0 16px;font-weight:900;box-shadow:inset 0 1px 0 rgba(255,255,255,.14)}.menu-btn{display:none;width:52px;font-size:1.25rem}
+.hero{position:relative;margin:24px 18px 0;min-height:610px;overflow:hidden;border-radius:34px;border:1px solid rgba(255,255,255,.86);box-shadow:0 30px 80px rgba(9,25,58,.18);display:grid;grid-template-columns:minmax(0,52%) minmax(0,48%);align-items:stretch;background:linear-gradient(100deg,rgba(255,255,255,.96) 0%,rgba(255,255,255,.87) 34%,rgba(255,255,255,.15) 62%,rgba(255,255,255,0) 82%),radial-gradient(circle at 70% 16%,rgba(255,255,255,.86) 0 8%,transparent 9%),radial-gradient(circle at 86% 28%,rgba(247,162,42,.24) 0 12%,transparent 13%),radial-gradient(circle at 92% 24%,rgba(20,184,166,.18) 0 12%,transparent 13%),linear-gradient(135deg,#fff8ed 0%,#fff4e2 38%,#f0e2cc 62%,#c8ddfb 100%)}
+.hero:after{content:"Sastra · Cerpen Edukasi Kesehatan";position:absolute;right:32px;top:24px;background:rgba(255,255,255,.78);backdrop-filter:blur(12px);color:#7a3b05;border:1px solid rgba(255,255,255,.82);border-radius:999px;padding:12px 18px;font-weight:1000;box-shadow:0 18px 34px rgba(9,25,58,.12);z-index:6;font-size:.88rem}
+.hero-copy{position:relative;z-index:5;padding:64px 28px 52px 56px;display:flex;flex-direction:column;justify-content:center}.eyebrow{display:inline-flex;width:max-content;max-width:100%;background:rgba(255,255,255,.86);border:1px solid rgba(181,107,50,.22);color:#8a4b00;border-radius:999px;padding:9px 15px;font-weight:1000;margin-bottom:12px;box-shadow:0 10px 24px rgba(9,25,58,.06)}.hero-kicker{display:inline-flex;width:max-content;max-width:100%;padding:10px 14px;margin:0 0 12px;border-radius:999px;background:rgba(255,255,255,.80);border:1px solid rgba(20,184,166,.18);color:#0d766e;font-weight:900;font-size:.82rem;letter-spacing:.02em;box-shadow:0 10px 22px rgba(9,25,58,.06)}h1{margin:0 0 10px;color:#061536;font-size:clamp(3.25rem,6.2vw,5.75rem);line-height:.96;letter-spacing:-.075em}.hero-copy p{font-size:1.14rem;line-height:1.68;color:#24415f;max-width:650px}
+.hero-chips{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 14px}.hero-chips span{padding:8px 12px;border-radius:999px;background:rgba(255,255,255,.84);border:1px solid rgba(226,232,246,.92);color:#7a3b05;font-weight:850;font-size:.82rem;box-shadow:0 8px 18px rgba(9,25,58,.05)}.hero-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;max-width:680px;margin:10px 0 14px}.hero-stats div{background:rgba(255,255,255,.74);border:1px solid rgba(255,255,255,.86);border-radius:20px;padding:12px 13px;box-shadow:0 12px 26px rgba(9,25,58,.08);backdrop-filter:blur(10px)}.hero-stats b{display:block;font-size:1.28rem;color:#7a3b05;line-height:1.05}.hero-stats span{display:block;margin-top:4px;color:#44546f;font-size:.76rem;line-height:1.35;font-weight:750}.hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.btn{border:0;border-radius:16px;padding:12px 16px;font-weight:1000;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;margin:4px;transition:.18s}.btn:hover{transform:translateY(-2px)}.primary{background:linear-gradient(135deg,#b56b32,#f7a22a);color:#fff;box-shadow:0 14px 26px rgba(181,107,50,.22)}.orange{background:linear-gradient(135deg,#f7a22a,#ffc46a);color:#211000}.secondary{background:#fff;color:#7a3b05;border:1px solid #eed8bc}.greenbtn{background:linear-gradient(135deg,#14b8a6,#21b765);color:#fff}
+.hero-mini-note{margin-top:14px;max-width:620px;padding:14px 16px;border-radius:18px;background:rgba(255,255,255,.72);border:1px solid rgba(226,232,246,.92);color:#44546f;line-height:1.6;box-shadow:0 12px 22px rgba(9,25,58,.05)}.hero-mini-note b{color:#7a3b05}
+.visual-panel,.workshop-visual{position:relative;min-height:610px;overflow:hidden}.workshop-visual{background:radial-gradient(circle at 70% 18%,rgba(255,255,255,.78) 0 8%,transparent 9%),radial-gradient(circle at 80% 36%,rgba(247,162,42,.18),transparent 26%),linear-gradient(180deg,#fff4df 0%,#f8fbff 52%,#e0d0bb 52%,#c4a681 100%)}
+.wood-table{position:absolute;left:8%;right:8%;bottom:12%;height:120px;border-radius:28px;background:linear-gradient(180deg,#d98b45,#9b531f);box-shadow:0 26px 46px rgba(96,49,13,.24);z-index:3}.wood-table:before{content:"";position:absolute;left:22px;right:22px;top:30px;height:5px;border-radius:999px;background:rgba(255,255,255,.23);box-shadow:0 20px rgba(255,255,255,.13),0 40px rgba(255,255,255,.10)}.wood-plank{position:absolute;left:18%;bottom:26%;width:230px;height:42px;border-radius:14px;background:linear-gradient(90deg,#b56b32,#f3b371);box-shadow:0 18px 32px rgba(96,49,13,.22);transform:rotate(-7deg);z-index:4}.chisel{position:absolute;left:42%;bottom:29%;width:150px;height:14px;border-radius:999px;background:#334155;transform:rotate(18deg);z-index:5}.chisel:after{content:"";position:absolute;right:-36px;top:-6px;border-left:42px solid #cbd5e1;border-top:13px solid transparent;border-bottom:13px solid transparent}.hammer{position:absolute;right:18%;bottom:30%;width:130px;height:18px;border-radius:999px;background:#6b3a18;transform:rotate(-24deg);z-index:5}.hammer:before{content:"";position:absolute;left:-38px;top:-14px;width:55px;height:38px;border-radius:10px;background:#475569}.hope-light{position:absolute;right:18%;top:16%;width:150px;height:150px;border-radius:50%;background:radial-gradient(circle,rgba(247,162,42,.56),transparent 68%);filter:blur(1px);z-index:1}
+.character{position:absolute;left:12%;bottom:27%;width:120px;height:210px;z-index:6}.head-c{position:absolute;left:34px;top:0;width:58px;height:58px;border-radius:50%;background:#b77955;box-shadow:inset -8px -8px rgba(0,0,0,.08)}.hair{position:absolute;left:28px;top:-8px;width:68px;height:34px;border-radius:40px 40px 20px 20px;background:#29303b}.body-c{position:absolute;left:23px;top:58px;width:78px;height:98px;border-radius:24px 24px 12px 12px;background:linear-gradient(180deg,#f7a22a,#b56b32)}.arm{position:absolute;top:74px;width:22px;height:84px;border-radius:999px;background:#b77955}.arm.l{left:5px;transform:rotate(24deg)}.arm.r{right:4px;transform:rotate(-22deg)}.leg{position:absolute;top:150px;width:25px;height:60px;border-radius:999px;background:#334155}.leg.l{left:32px}.leg.r{right:33px}.patch{position:absolute;right:8px;top:28px;width:22px;height:14px;border-radius:50%;background:#f6f2dc;border:2px solid rgba(255,255,255,.7)}
+.info-card-hero{position:absolute;right:34px;top:108px;width:312px;padding:22px;border-radius:30px;z-index:12;background:rgba(255,255,255,.86);border:1px solid rgba(255,255,255,.88);box-shadow:0 24px 60px rgba(9,25,58,.16);backdrop-filter:blur(10px);overflow:hidden}.info-card-hero:before{content:"";position:absolute;inset:0 0 auto 0;height:5px;background:linear-gradient(90deg,#21b765,#f7a22a,#ef4c61)}.info-card-hero h3{font-size:1.15rem;margin:0 0 8px;color:#0a1840}.info-number{font-size:3.2rem;font-weight:1000;background:linear-gradient(135deg,#b56b32,#f7a22a);-webkit-background-clip:text;background-clip:text;color:transparent;line-height:1}.info-unit{font-weight:900;color:#667085}.meter{height:18px;border-radius:999px;background:linear-gradient(90deg,#21b765 0 52%,#f7a22a 52% 78%,#ef4c61 78% 100%);margin:16px 0 10px;position:relative;box-shadow:inset 0 1px 2px rgba(0,0,0,.12)}.meter:after{content:"";position:absolute;left:42%;top:50%;transform:translate(-50%,-50%);width:26px;height:26px;border-radius:50%;background:#fff;border:6px solid #21b765;box-shadow:0 8px 18px rgba(33,183,101,.25)}.status-pills{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 10px}.status-pills span{border-radius:999px;padding:6px 10px;font-size:.74rem;font-weight:1000}.ok{background:#e8fff2;color:#0e7a45}.warn{background:#fff4d8;color:#8a4b00}.high{background:#ffe8ec;color:#ad1f34}
+.float-card{position:absolute;z-index:9;width:164px;padding:13px;border-radius:20px;background:rgba(255,255,255,.82);border:1px solid rgba(255,255,255,.88);box-shadow:0 16px 34px rgba(9,25,58,.12);backdrop-filter:blur(10px)}.float-card b{display:block;color:#7a3b05;margin-bottom:4px}.float-card span{color:#52627a;font-size:.78rem;line-height:1.45}.float-a{left:30px;top:110px}.float-b{left:30px;bottom:220px}.feature-bar{position:absolute;left:30px;right:30px;bottom:30px;z-index:10;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.feature-bar div{min-height:104px;padding:14px;border-radius:22px;background:rgba(255,255,255,.78);border:1px solid rgba(255,255,255,.86);box-shadow:0 16px 32px rgba(9,25,58,.10);backdrop-filter:blur(10px)}.feature-bar b{display:block;color:#7a3b05;margin-bottom:4px}.feature-bar span{color:#52627a;font-size:.78rem;line-height:1.45}
+.tabs{display:grid;grid-template-columns:repeat(11,1fr);gap:8px;position:relative;z-index:30;margin:-40px 40px 18px;padding:13px 14px;border-radius:24px;box-shadow:0 22px 52px rgba(9,25,58,.18);border:1px solid rgba(255,255,255,.82);background:rgba(255,255,255,.91);backdrop-filter:blur(10px)}.tab{min-height:72px;border:0;border-radius:18px;background:transparent;color:#06245a;font-weight:1000;display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 6px}.tab .ico{font-size:1.35rem}.tab.active{background:linear-gradient(135deg,#b56b32,#f7a22a);color:#fff;box-shadow:0 12px 22px rgba(181,107,50,.22)}
+.sakti-progress{margin:-2px 40px 18px;background:rgba(255,255,255,.78);border:1px solid rgba(226,232,246,.92);border-radius:24px;padding:12px 14px 18px;display:grid;grid-template-columns:repeat(6,1fr);gap:10px;box-shadow:0 14px 34px rgba(9,25,58,.08);backdrop-filter:blur(10px);overflow:hidden;position:relative}.progress-item{display:flex;align-items:center;justify-content:center;gap:8px;min-height:46px;border-radius:16px;color:#52627a;font-weight:900;background:#f8fbff;border:1px solid #edf2fb;transition:.18s}.progress-item b{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#fff0db;color:#7a3b05}.progress-item.active{background:linear-gradient(135deg,#b56b32,#f7a22a);color:#fff;transform:translateY(-1px);box-shadow:0 12px 24px rgba(181,107,50,.22)}.progress-item.active b{background:rgba(255,255,255,.24);color:#fff}.progress-line{position:absolute;left:18px;right:18px;bottom:8px;height:6px;background:#edf2fb;border-radius:999px;overflow:hidden}.progress-line i{display:block;height:100%;width:16%;border-radius:999px;background:linear-gradient(90deg,#b56b32,#f7a22a,#21b765);transition:.25s}
+.section{display:none;padding:0 40px 28px;animation:fade .25s ease}.section.active{display:block}@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}.card,.panel,.widget,.info-card,.choicebox,.action-item,.story-card,.premium-callout{background:linear-gradient(180deg,#fff,#fbfdff);border:1px solid rgba(226,232,246,.96);border-radius:26px;box-shadow:0 16px 38px rgba(9,25,58,.09);padding:16px;overflow:visible}.head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}.head span{background:linear-gradient(135deg,#fff0db,#e8fff8);color:#7a3b05;border-radius:10px;padding:8px 12px;font-weight:1000;font-size:.82rem;letter-spacing:.02em}.head b{background:#fff3df;color:#8a4b00;border-radius:999px;padding:8px 12px}h2{margin:0 0 12px;color:#0a1840;font-size:clamp(1.55rem,3vw,2.35rem)}h3{margin:0 0 9px;color:#17244a}p,li{line-height:1.72;color:#34405f}.muted,.mini{color:#667085;line-height:1.55}.lead{font-size:1.08rem;color:#3a4c69}
+.dashboard-grid{display:grid;grid-template-columns:1fr .95fr;gap:18px}.widget-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:14px}.widget-title{display:flex;gap:8px;align-items:center;font-weight:1000;font-size:.86rem}.widget-title i{font-style:normal;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#fff0db,#e8fff8)}.ring{margin:12px auto;width:112px;height:112px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(#21b765 0deg,#eaf3f0 0deg);border:9px solid #eef8f3;color:#083b29;box-shadow:0 14px 26px rgba(33,183,101,.14)}.ring strong{font-size:1.2rem}.ring small{margin-top:-32px;color:#667085}.checks{display:grid;gap:8px;font-size:.82rem}.checks label{display:flex;gap:8px;align-items:flex-start;cursor:pointer;border-radius:12px;padding:8px 9px;background:#f8fbff;border:1px solid #edf2fb}.checks label:has(input:checked){background:#f2fff7;border-color:rgba(33,183,101,.36);color:#0d7d4a;font-weight:850}input[type=checkbox]{accent-color:#21b765}
+.visual-mini{position:relative;min-height:260px;border-radius:26px;background:linear-gradient(180deg,#fff4df 0%,#f8fbff 52%,#e0d0bb 52%,#c4a681 100%);overflow:hidden;border:1px solid #dce6f4;box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 16px 34px rgba(9,25,58,.10)}.visual-mini .wood-table{left:7%;right:7%;bottom:8%;height:76px}.visual-mini .character{left:14%;bottom:27%;transform:scale(.64);transform-origin:left bottom}.visual-mini .wood-plank{left:44%;bottom:32%;transform:scale(.76) rotate(-7deg)}
+.insight-strip,.target-grid,.focus-grid{display:grid;gap:14px;margin:14px 0}.insight-strip{grid-template-columns:repeat(3,1fr)}.target-grid{grid-template-columns:repeat(3,1fr)}.focus-grid{grid-template-columns:repeat(5,1fr)}.insight-strip article,.target-grid div,.focus-grid div{border-radius:24px;padding:16px;background:linear-gradient(180deg,#fff,#f8fbff);border:1px solid rgba(226,232,246,.92);box-shadow:0 12px 28px rgba(9,25,58,.08)}.insight-strip b,.target-grid b,.focus-grid b{display:block;color:#7a3b05;margin-bottom:6px}.insight-strip span,.target-grid span,.focus-grid span{color:#52627a;line-height:1.5;font-size:.9rem}
+.story-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:16px 0}.story-card{position:relative;padding:20px 18px 18px;overflow:hidden}.story-card.wide{grid-column:span 2;background:radial-gradient(circle at 92% 10%,rgba(247,162,42,.16),transparent 22%),linear-gradient(180deg,#fff,#fffaf4)}.story-no{position:absolute;right:18px;top:14px;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;color:#7a3b05;background:#fff0db;font-weight:1000}.story-card h3{padding-right:54px;color:#071b45}.story-card img{width:100%;max-height:480px;object-fit:contain;background:#f4f1ea;border-radius:18px;margin-bottom:12px;box-shadow:var(--shadow2)}.story-card p,.story-card li{font-size:1.02rem;line-height:1.82}.quote{border-left:6px solid #f7a22a;background:#fff8ed;padding:14px 16px;border-radius:18px;margin:12px 0;color:#57300c;font-weight:750}.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}.reflect{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.actions-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.action-item{display:flex;gap:10px;align-items:flex-start}.action-item:has(input:checked){border-color:rgba(33,183,101,.45);background:linear-gradient(180deg,#f4fff8,#fff)}.choice-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}.choice{border:2px solid #f1d3a7;border-radius:999px;background:#fff;color:#7a3b05;font-weight:1000;padding:10px 14px}.choice.selected{background:linear-gradient(135deg,#b56b32,#f7a22a);color:#fff;border-color:transparent}textarea{width:100%;min-height:130px;resize:vertical;border:2px solid #deddf2;border-radius:18px;padding:14px;font-size:1rem;line-height:1.6;background:linear-gradient(180deg,#fff,#fbfdff)}.summary{white-space:pre-wrap;background:linear-gradient(180deg,#fff,#fbfaff);border:1px solid var(--line);border-radius:26px;padding:18px;min-height:180px;line-height:1.7}.notice{background:#fff9ed;border-left:6px solid var(--orange);border-radius:22px;padding:14px 16px;color:#4b371b;margin:14px 0}.footer{text-align:center;color:#667085;padding:22px;font-size:.9rem}
+body.not-home .hero{display:none!important}body.not-home .tabs{margin:14px 40px 18px;position:sticky;top:86px;z-index:70}
+body.dark .hero{background:linear-gradient(100deg,rgba(7,17,38,.97) 0%,rgba(7,17,38,.90) 34%,rgba(7,17,38,.22) 62%,rgba(7,17,38,0) 82%),radial-gradient(circle at 70% 16%,rgba(255,255,255,.12) 0 8%,transparent 9%),radial-gradient(circle at 86% 28%,rgba(247,162,42,.14) 0 12%,transparent 13%),linear-gradient(135deg,#10275b,#132950 54%,#10213e)}body.dark .hero:after,body.dark .eyebrow,body.dark .hero-kicker,body.dark .hero-chips span,body.dark .hero-stats div,body.dark .hero-mini-note,body.dark .float-card,body.dark .feature-bar div,body.dark .sakti-progress,body.dark .card,body.dark .panel,body.dark .widget,body.dark .info-card,body.dark .choicebox,body.dark .action-item,body.dark .story-card,body.dark .premium-callout,body.dark .insight-strip article,body.dark .target-grid div,body.dark .focus-grid div{background:#111c35!important;border-color:rgba(255,255,255,.12)!important;color:#f3f7ff!important;box-shadow:0 16px 38px rgba(0,0,0,.20)!important}body.dark .workshop-visual,body.dark .visual-mini{background:radial-gradient(circle at 76% 20%,rgba(255,255,255,.10),transparent 18%),linear-gradient(180deg,#18356f 0 52%,#16274f 52% 100%)}body.dark h1,body.dark h2,body.dark h3,body.dark .story-card h3{color:#f3f7ff}body.dark p,body.dark li,body.dark .mini,body.dark .muted,body.dark .lead,body.dark .story-card p,body.dark .float-card span,body.dark .feature-bar span,body.dark .hero-stats span,body.dark .hero-mini-note,body.dark .insight-strip span,body.dark .target-grid span,body.dark .focus-grid span{color:#d7e0f5!important}body.dark .float-card b,body.dark .feature-bar b,body.dark .hero-stats b,body.dark .hero-mini-note b,body.dark .insight-strip b,body.dark .target-grid b,body.dark .focus-grid b{color:#ffd89b!important}body.dark .tabs{background:rgba(17,28,53,.92);border-color:rgba(255,255,255,.12)}body.dark .tab{color:#dbe4ff}body.dark .tab.active{background:linear-gradient(135deg,#b56b32,#f7a22a);color:#fff}body.dark textarea,body.dark .summary{background:#111c35!important;color:#f3f7ff;border-color:rgba(255,255,255,.14)}body.dark .notice,body.dark .quote{background:#1a2544!important;color:#f3f7ff}body.dark .ring{background:conic-gradient(#21b765 0deg,#1b2d5e 0deg);border-color:#234174;color:#e9f5ff}body.dark .progress-item{background:#0d1b3b;color:#dbe4ff;border-color:rgba(255,255,255,.12)}body.dark .progress-item.active{background:linear-gradient(135deg,#b56b32,#f7a22a);color:#fff}
+
+.character-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:18px}
+.character-portrait-card{border-radius:26px;overflow:hidden;background:linear-gradient(180deg,#fff,#fbfdff);border:1px solid rgba(226,232,246,.94);box-shadow:0 16px 34px rgba(9,25,58,.09)}
+.character-art{height:238px;display:flex;align-items:flex-end;justify-content:center;padding:14px 10px 0;background:radial-gradient(circle at 50% 14%,#fff7ea 0%,#fffaf4 28%,#f7fbff 75%);border-bottom:1px solid rgba(226,232,246,.94)}
+.character-art img{max-height:224px;width:auto;max-width:100%;object-fit:contain;filter:drop-shadow(0 16px 24px rgba(9,25,58,.12))}
+.character-bio{padding:15px 15px 18px;text-align:center}
+.character-bio b{display:block;font-size:1.05rem;color:#071b45;margin-bottom:4px}
+.character-bio span{display:block;color:#5b6d86;line-height:1.56;font-size:.93rem}
+.character-note{margin-top:16px;padding:16px 18px;border-radius:22px;background:linear-gradient(90deg,#fff8ed,#fff,#f6fbff);border:1px solid rgba(226,232,246,.94);color:#5b6d86;line-height:1.7}
+.character-note b{color:#7a3b05}
+.mini-character-row{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px}
+.mini-character-chip{background:linear-gradient(180deg,#fff,#fbfdff);border:1px solid rgba(226,232,246,.94);border-radius:20px;padding:10px;text-align:center;box-shadow:0 10px 24px rgba(9,25,58,.06)}
+.mini-character-chip img{width:100%;height:92px;object-fit:contain;display:block;margin:0 auto 8px;filter:drop-shadow(0 8px 16px rgba(9,25,58,.10))}
+.mini-character-chip b{display:block;font-size:.9rem;color:#071b45}
+.tokoh-spotlight{display:grid;grid-template-columns:1.02fr .98fr;gap:18px;align-items:stretch;margin-top:10px}
+.tokoh-stage{position:relative;overflow:hidden;min-height:320px;border-radius:28px;background:radial-gradient(circle at 68% 18%,rgba(255,255,255,.75) 0 10%,transparent 11%),linear-gradient(180deg,#fff4df 0%,#f8fbff 52%,#e0d0bb 52%,#c4a681 100%);border:1px solid rgba(226,232,246,.94);box-shadow:0 16px 34px rgba(9,25,58,.08)}
+.tokoh-stage .wood-table{left:7%;right:7%;bottom:7%;height:72px}
+.tokoh-stage .wood-plank{left:46%;bottom:26%;transform:rotate(-9deg) scale(.9)}
+.tokoh-stage .character-art-big{position:absolute;left:10%;bottom:9%;width:42%;display:flex;justify-content:center;align-items:flex-end}
+.tokoh-stage .character-art-big img{max-width:100%;max-height:248px;object-fit:contain;filter:drop-shadow(0 20px 24px rgba(9,25,58,.16))}
+.stage-badge{position:absolute;right:18px;top:18px;padding:10px 14px;border-radius:999px;background:rgba(255,255,255,.86);border:1px solid rgba(255,255,255,.92);font-weight:1000;color:#7a3b05;box-shadow:0 10px 24px rgba(9,25,58,.08)}
+.stage-quote{position:absolute;right:18px;bottom:18px;max-width:50%;padding:14px 16px;border-radius:20px;background:rgba(255,255,255,.88);border:1px solid rgba(255,255,255,.94);color:#57300c;line-height:1.6;box-shadow:0 12px 24px rgba(9,25,58,.08)}
+.tokoh-sidecards{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tokoh-sidecards .mini-character-chip img{height:110px}
+body.dark .character-portrait-card,body.dark .character-note,body.dark .mini-character-chip,body.dark .tokoh-stage{background:#111c35!important;border-color:rgba(255,255,255,.12)!important}
+body.dark .character-bio b,body.dark .mini-character-chip b{color:#f3f7ff!important}
+body.dark .character-bio span,body.dark .character-note,body.dark .stage-quote{color:#d7e0f5!important}
+body.dark .stage-badge{background:#142240!important;color:#fff1df!important;border-color:rgba(255,255,255,.10)!important}
+body.dark .stage-quote{background:#142240!important;border-color:rgba(255,255,255,.10)!important}
+
+
+.hero-premium-stage{position:absolute;inset:0;overflow:hidden}
+.hero-lineup{position:absolute;right:2%;bottom:68px;width:70%;max-width:760px;display:flex;justify-content:flex-end;z-index:5;filter:drop-shadow(0 24px 30px rgba(9,25,58,.18))}
+.hero-lineup img{width:100%;height:auto;object-fit:contain}
+.hero-stage-tag{position:absolute;left:26px;top:30px;padding:10px 15px;border-radius:999px;background:rgba(255,255,255,.88);border:1px solid rgba(255,255,255,.94);font-weight:1000;color:#7a3b05;z-index:9;box-shadow:0 10px 24px rgba(9,25,58,.08)}
+.hero-character-pills{position:absolute;left:24px;bottom:142px;display:flex;flex-wrap:wrap;gap:10px;z-index:9;max-width:300px}
+.hero-character-pills span{padding:10px 14px;border-radius:999px;background:rgba(255,255,255,.85);border:1px solid rgba(255,255,255,.94);font-weight:900;color:#071b45;box-shadow:0 8px 18px rgba(9,25,58,.08)}
+.hero-quote-card{position:absolute;left:24px;bottom:60px;max-width:320px;padding:16px 18px;border-radius:22px;background:rgba(255,255,255,.88);border:1px solid rgba(255,255,255,.94);z-index:9;box-shadow:0 16px 34px rgba(9,25,58,.10);color:#5a320d;line-height:1.6}
+.hero-quote-card b{display:block;color:#7a3b05;margin-bottom:5px}
+.character-montage{display:grid;grid-template-columns:1.1fr .9fr;gap:16px;align-items:stretch;margin-top:16px}
+.story-stage-card{position:relative;min-height:320px;overflow:hidden;border-radius:28px;background:radial-gradient(circle at 62% 18%,rgba(255,255,255,.72) 0 10%,transparent 11%),linear-gradient(180deg,#fff4df 0%,#f8fbff 56%,#e0d0bb 56%,#c4a681 100%);border:1px solid rgba(226,232,246,.94);box-shadow:0 18px 36px rgba(9,25,58,.08)}
+.story-stage-card .wood-table{left:8%;right:8%;bottom:8%;height:78px}
+.story-stage-card .wood-plank{left:50%;bottom:28%;width:210px;transform:translateX(-50%) rotate(-8deg)}
+.story-stage-card .stage-family{position:absolute;inset:auto 5% 6% 5%;display:flex;justify-content:center;align-items:flex-end;z-index:5}
+.story-stage-card .stage-family img{width:94%;max-height:270px;object-fit:contain;filter:drop-shadow(0 20px 30px rgba(9,25,58,.16))}
+.story-stage-card .mini-badge{position:absolute;left:18px;top:18px;padding:10px 14px;border-radius:999px;background:rgba(255,255,255,.9);border:1px solid rgba(255,255,255,.95);font-weight:900;color:#7a3b05;box-shadow:0 10px 20px rgba(9,25,58,.08)}
+.story-stage-card .mini-note{position:absolute;right:18px;top:18px;max-width:210px;padding:12px 14px;border-radius:18px;background:rgba(255,255,255,.9);border:1px solid rgba(255,255,255,.95);color:#5a320d;line-height:1.55;box-shadow:0 12px 24px rgba(9,25,58,.08)}
+.story-stage-card .mini-note b{display:block;color:#7a3b05;margin-bottom:4px}
+.char-card-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.char-mini-card{display:flex;align-items:center;gap:12px;padding:12px;border-radius:22px;background:linear-gradient(180deg,#fff,#fbfdff);border:1px solid rgba(226,232,246,.94);box-shadow:0 12px 24px rgba(9,25,58,.07)}
+.char-mini-thumb{width:80px;height:96px;flex:0 0 80px;border-radius:18px;background:radial-gradient(circle at 50% 14%,#fff7ea 0%,#fffaf4 28%,#f7fbff 75%);display:flex;align-items:flex-end;justify-content:center;overflow:hidden}
+.char-mini-thumb img{max-width:100%;max-height:100%;object-fit:contain;filter:drop-shadow(0 8px 16px rgba(9,25,58,.10))}
+.char-mini-info b{display:block;color:#071b45;margin-bottom:4px}
+.char-mini-info span{display:block;color:#5b6d86;font-size:.88rem;line-height:1.5}
+.tokoh-premium-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:18px;margin-top:12px;align-items:start}
+.tokoh-stage-premium{position:relative;min-height:430px;border-radius:32px;overflow:hidden;background:radial-gradient(circle at 72% 18%,rgba(255,255,255,.72) 0 10%,transparent 11%),linear-gradient(180deg,#fff4df 0%,#f8fbff 56%,#e0d0bb 56%,#c4a681 100%);border:1px solid rgba(226,232,246,.94);box-shadow:0 20px 40px rgba(9,25,58,.09)}
+.tokoh-stage-premium .wood-table{left:8%;right:8%;bottom:8%;height:88px}
+.tokoh-stage-premium .group-shot{position:absolute;inset:0;display:block;z-index:5}
+.tokoh-stage-premium .group-shot img{width:100%;height:100%;object-fit:cover;border-radius:32px}
+.stage-heading{position:absolute;left:20px;top:20px;padding:11px 15px;border-radius:999px;background:rgba(255,255,255,.9);border:1px solid rgba(255,255,255,.95);font-weight:1000;color:#7a3b05;box-shadow:0 10px 20px rgba(9,25,58,.08);z-index:8}
+.stage-speech{position:absolute;right:18px;top:18px;max-width:230px;padding:14px 16px;border-radius:20px;background:rgba(255,255,255,.9);border:1px solid rgba(255,255,255,.95);color:#5b3210;line-height:1.6;box-shadow:0 12px 24px rgba(9,25,58,.08);z-index:8}
+.stage-speech b{display:block;color:#7a3b05;margin-bottom:4px}
+.portrait-gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.portrait-card-premium{border-radius:28px;overflow:hidden;background:linear-gradient(180deg,#fff,#fbfdff);border:1px solid rgba(226,232,246,.95);box-shadow:0 16px 34px rgba(9,25,58,.08)}
+.portrait-card-premium .art{height:260px;background:radial-gradient(circle at 50% 14%,#fff7ea 0%,#fffaf4 28%,#f7fbff 75%);display:flex;align-items:flex-end;justify-content:center;padding:12px 10px 0;border-bottom:1px solid rgba(226,232,246,.92)}
+.portrait-card-premium .art img{max-width:100%;max-height:248px;object-fit:contain;filter:drop-shadow(0 16px 22px rgba(9,25,58,.12))}
+.portrait-card-premium .meta{padding:14px 16px 18px;text-align:center}
+.portrait-card-premium .meta b{display:block;color:#071b45;font-size:1.05rem;margin-bottom:5px}
+.portrait-card-premium .meta span{display:block;color:#5b6d86;line-height:1.56;font-size:.91rem}
+.story-gallery{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:16px 0 18px}
+.story-cover{position:relative;border-radius:26px;overflow:hidden;margin:14px auto;box-shadow:var(--shadow);max-width:360px}
+.story-cover img{width:100%;height:auto;display:block}
+.story-cover-caption{position:absolute;left:0;right:0;bottom:0;padding:18px 20px;background:linear-gradient(0deg,rgba(6,21,54,.86) 0%,rgba(6,21,54,.5) 65%,transparent 100%);color:#fff}
+.story-cover-caption b{display:block;font-size:1.2rem;margin-bottom:6px;font-family:Georgia,serif}
+.story-cover-caption span{display:block;color:#e9eefc;line-height:1.5;font-size:.92rem}
+@media(max-width:640px){.story-cover{max-width:280px}.story-cover-caption{padding:14px}.story-cover-caption b{font-size:1.05rem}}
+.story-gallery .gallery-card{border-radius:24px;overflow:hidden;background:linear-gradient(180deg,#fff,#fbfdff);border:1px solid rgba(226,232,246,.94);box-shadow:0 12px 26px rgba(9,25,58,.07)}
+.story-gallery .gallery-card .art{height:148px;background:radial-gradient(circle at 50% 14%,#fff7ea 0%,#fffaf4 28%,#f7fbff 75%);display:flex;align-items:flex-end;justify-content:center;padding:10px 8px 0;border-bottom:1px solid rgba(226,232,246,.9)}
+.story-gallery .gallery-card .art img{max-width:100%;max-height:140px;object-fit:contain}
+.story-gallery .gallery-card .meta{padding:12px;text-align:center}
+.story-gallery .gallery-card .meta b{display:block;color:#071b45;margin-bottom:5px}
+.story-gallery .gallery-card .meta span{display:block;color:#667085;font-size:.84rem;line-height:1.45}
+.phase-visual{display:grid;grid-template-columns:240px 1fr;gap:16px;align-items:center;padding:16px;border-radius:28px;background:linear-gradient(90deg,#fff8ed,#fff,#f7fbff);border:1px solid rgba(226,232,246,.95);box-shadow:0 14px 30px rgba(9,25,58,.07);margin:8px 0 16px}
+.phase-visual .figure{height:220px;border-radius:24px;background:radial-gradient(circle at 50% 14%,#fff7ea 0%,#fffaf4 28%,#f7fbff 75%);display:flex;align-items:flex-end;justify-content:center;padding:10px 10px 0;overflow:hidden}
+.phase-visual .figure img{max-width:100%;max-height:210px;object-fit:contain;filter:drop-shadow(0 16px 20px rgba(9,25,58,.12))}
+.phase-visual .copy b{display:block;font-size:1.08rem;color:#7a3b05;margin-bottom:6px}
+.phase-visual .copy p{margin:0;color:#55657d;line-height:1.7}
+body.dark .hero-stage-tag,body.dark .hero-character-pills span,body.dark .hero-quote-card,body.dark .story-stage-card .mini-badge,body.dark .story-stage-card .mini-note,body.dark .char-mini-card,body.dark .stage-heading,body.dark .stage-speech,body.dark .portrait-card-premium,body.dark .story-gallery .gallery-card,body.dark .phase-visual{background:#111c35!important;border-color:rgba(255,255,255,.12)!important}
+body.dark .hero-quote-card,body.dark .story-stage-card .mini-note,body.dark .char-mini-info span,body.dark .portrait-card-premium .meta span,body.dark .story-gallery .gallery-card .meta span,body.dark .phase-visual .copy p{color:#d5def0!important}
+body.dark .char-mini-info b,body.dark .portrait-card-premium .meta b,body.dark .story-gallery .gallery-card .meta b{color:#f3f7ff!important}
+body.dark .hero-stage-tag,body.dark .story-stage-card .mini-badge,body.dark .stage-heading{color:#fff1df!important}
+body.dark .phase-visual .copy b,body.dark .hero-quote-card b,body.dark .story-stage-card .mini-note b,body.dark .stage-speech b{color:#ffd59a!important}
+body.dark .story-stage-card,body.dark .tokoh-stage-premium,body.dark .char-mini-thumb,body.dark .portrait-card-premium .art,body.dark .story-gallery .gallery-card .art,body.dark .phase-visual .figure{background:linear-gradient(180deg,#10203d 0%,#132950 58%,#233a5f 58%,#233a5f 100%)!important;border-color:rgba(255,255,255,.12)!important}
+
+@media(max-width:1050px){.topic{display:none}.menu-btn{display:block}.hero{grid-template-columns:1fr;min-height:auto}.hero-copy{padding:40px 26px 14px}.visual-panel,.workshop-visual{min-height:500px}.info-card-hero{width:300px;right:36px;top:70px}.float-a{left:34px;top:78px}.float-b{left:34px;bottom:180px}.feature-bar{bottom:24px}.tabs{grid-template-columns:repeat(6,1fr);margin:-22px 18px 16px}.sakti-progress{grid-template-columns:repeat(3,1fr);margin-left:18px;margin-right:18px}.dashboard-grid,.two{grid-template-columns:1fr}.widget-grid,.story-grid{grid-template-columns:repeat(2,1fr)}.story-card.wide{grid-column:span 2}.focus-grid{grid-template-columns:repeat(2,1fr)}.section{padding:0 18px 24px}}
+@media(max-width:720px){.top{padding:12px 14px}.brand{min-width:0}.brand-mark,.brand-mark img{width:74px;height:52px}.brand-title b{font-size:1.55rem}.brand-title span{font-size:.64rem}.top-actions .mode-btn{display:none}.hero{margin:10px 8px 0;min-height:auto;border-radius:24px}.hero:after{display:none}.hero-copy{padding:28px 16px 10px}.hero-copy h1{font-size:2.65rem}.hero-stats,.hero-actions,.insight-strip,.target-grid,.focus-grid,.reflect,.actions-grid,.widget-grid,.story-grid{grid-template-columns:1fr}.visual-panel,.workshop-visual{min-height:430px}.info-card-hero{width:250px;right:14px;top:54px;padding:17px}.info-number{font-size:2.55rem}.float-card{display:none}.feature-bar{left:14px;right:14px;bottom:18px;grid-template-columns:1fr;gap:8px}.feature-bar div{min-height:auto;padding:10px 12px}.feature-bar div:nth-child(2),.feature-bar div:nth-child(3){display:none}.character{left:8%;bottom:26%;transform:scale(.76)}.wood-table{height:92px}.wood-plank{left:45%;bottom:30%;width:150px}.story-card.wide{grid-column:span 1}.tabs{display:none;position:fixed;top:74px;left:10px;right:10px;margin:0;grid-template-columns:repeat(2,1fr);max-height:75vh;overflow:auto;z-index:99}.tabs.open{display:grid}.sakti-progress{grid-template-columns:repeat(2,1fr);margin:8px 10px 16px;padding:10px 10px 16px}.section{padding:0 10px 20px}.btn{width:100%}body{padding-bottom:70px}body.not-home .tabs{display:none;position:fixed;top:74px;left:10px;right:10px;margin:0}body.not-home .tabs.open{display:grid}}
+@media print{.top,.tabs,.sakti-progress,.footer,.choice-row,.btn{display:none!important}.section{display:block!important}body,.app{background:#fff;box-shadow:none}.card,.panel,.widget,.story-card{box-shadow:none;border:1px solid #ddd}}
+
+/* =========================================================
+   FINAL LAYOUT REPAIR — KUSTA PREMIUM VISUAL LOCK
+   Memperbaiki overlap hero, dashboard, tokoh, mobile, dark mode
+   ========================================================= */
+
+/* HERO RIGHT PANEL: hilangkan tabrakan antara kartu utama, tokoh, quote, dan feature bar */
+.hero{
+  min-height:680px!important;
+}
+.visual-panel,
+.workshop-visual{
+  min-height:680px!important;
+  overflow:hidden!important;
+}
+.hero-premium-stage{
+  inset:0!important;
+  overflow:hidden!important;
+}
+
+/* Kartu visual cerita diperkecil dan dipindah agar tidak menutup tokoh */
+.info-card-hero{
+  width:286px!important;
+  right:26px!important;
+  top:96px!important;
+  padding:20px!important;
+  z-index:18!important;
+  border-radius:28px!important;
+}
+.info-card-hero h3{
+  font-size:1.05rem!important;
+  margin-bottom:6px!important;
+}
+.info-number{
+  font-size:2.75rem!important;
+}
+.info-unit{
+  font-size:.86rem!important;
+}
+.info-card-hero .mini{
+  font-size:.86rem!important;
+  line-height:1.55!important;
+}
+
+/* Tokoh keluarga diberi area sendiri di bawah, tidak lagi tertutup kartu utama */
+.hero-lineup{
+  right:0!important;
+  left:auto!important;
+  bottom:118px!important;
+  width:74%!important;
+  max-width:670px!important;
+  z-index:6!important;
+  opacity:.98!important;
+}
+.hero-lineup img{
+  width:100%!important;
+  max-height:330px!important;
+  object-fit:contain!important;
+}
+
+/* Label tokoh dipindah ke bawah kaki, bukan menimpa badan */
+.hero-character-pills{
+  left:50%!important;
+  transform:translateX(-50%)!important;
+  bottom:96px!important;
+  max-width:560px!important;
+  width:88%!important;
+  justify-content:center!important;
+  z-index:10!important;
+}
+.hero-character-pills span{
+  padding:7px 12px!important;
+  font-size:.82rem!important;
+  background:rgba(255,255,255,.90)!important;
+}
+
+/* Quote inti cerita dibuat kecil dan dipindah kiri bawah */
+.hero-quote-card{
+  left:24px!important;
+  bottom:120px!important;
+  max-width:250px!important;
+  padding:12px 14px!important;
+  font-size:.86rem!important;
+  z-index:12!important;
+}
+
+/* Kartu kecil kiri dibuat aman dan tidak menimpa quote */
+.float-a{
+  left:26px!important;
+  top:90px!important;
+  width:166px!important;
+  z-index:12!important;
+}
+.float-b{
+  left:26px!important;
+  top:258px!important;
+  bottom:auto!important;
+  width:166px!important;
+  z-index:12!important;
+}
+.float-card{
+  padding:12px 13px!important;
+}
+
+/* Feature card turun dan tidak menabrak tokoh atau kartu visual */
+.feature-bar{
+  left:26px!important;
+  right:26px!important;
+  bottom:24px!important;
+  z-index:14!important;
+  grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  gap:12px!important;
+}
+.feature-bar div{
+  min-height:94px!important;
+  padding:12px!important;
+}
+.feature-bar b{
+  font-size:.92rem!important;
+}
+.feature-bar span{
+  font-size:.78rem!important;
+}
+
+/* Visual alat kerja diturunkan agar jadi latar, bukan foreground yang mengganggu */
+.hero-premium-stage .wood-table{
+  bottom:62px!important;
+  left:6%!important;
+  right:6%!important;
+  height:96px!important;
+  z-index:3!important;
+}
+.hero-premium-stage .wood-plank,
+.hero-premium-stage .chisel,
+.hero-premium-stage .hammer{
+  opacity:.55!important;
+  z-index:4!important;
+}
+
+/* BERANDA: dashboard cerita dibuat 1 kolom agar tidak memotong teks dan tokoh */
+#beranda .dashboard-grid{
+  grid-template-columns:1fr!important;
+}
+#beranda .character-montage{
+  grid-template-columns:1fr!important;
+}
+#beranda .story-stage-card{
+  min-height:390px!important;
+}
+#beranda .story-stage-card .stage-family{
+  left:4%!important;
+  right:4%!important;
+  bottom:6%!important;
+}
+#beranda .story-stage-card .stage-family img{
+  width:92%!important;
+  max-height:300px!important;
+}
+#beranda .story-stage-card .mini-note{
+  right:18px!important;
+  top:58px!important;
+  max-width:260px!important;
+}
+#beranda .char-card-grid{
+  grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  gap:12px!important;
+}
+#beranda .char-mini-card{
+  flex-direction:column!important;
+  text-align:center!important;
+  min-height:230px!important;
+  justify-content:flex-start!important;
+}
+#beranda .char-mini-thumb{
+  width:100%!important;
+  height:132px!important;
+  flex:0 0 132px!important;
+}
+#beranda .char-mini-info b{
+  font-size:.98rem!important;
+}
+#beranda .char-mini-info span{
+  font-size:.82rem!important;
+  line-height:1.45!important;
+}
+
+/* TOKOH: stage keluarga tidak lagi tertutup kartu pesan utama */
+.tokoh-premium-grid{
+  grid-template-columns:1fr!important;
+}
+.tokoh-stage-premium{
+  min-height:520px!important;
+}
+.tokoh-stage-premium .group-shot{
+  inset:0!important;
+}
+.tokoh-stage-premium .group-shot img{
+  width:100%!important;
+  height:100%!important;
+  object-fit:cover!important;
+}
+.stage-heading{
+  left:20px!important;
+  top:18px!important;
+  z-index:12!important;
+}
+.stage-speech{
+  right:20px!important;
+  top:68px!important;
+  max-width:300px!important;
+  z-index:12!important;
+  font-size:.92rem!important;
+}
+.tokoh-stage-premium .wood-table{
+  bottom:6%!important;
+  left:7%!important;
+  right:7%!important;
+  height:86px!important;
+}
+
+/* Kartu tokoh dibuat lebih rapi dan tidak terlalu tinggi */
+.portrait-gallery{
+  grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  gap:16px!important;
+}
+.portrait-card-premium .art{
+  height:230px!important;
+}
+.portrait-card-premium .art img{
+  max-height:218px!important;
+}
+.portrait-card-premium .meta{
+  padding:13px 14px 16px!important;
+}
+.portrait-card-premium .meta b{
+  font-size:1rem!important;
+}
+.portrait-card-premium .meta span{
+  font-size:.84rem!important;
+  line-height:1.48!important;
+}
+
+/* GALERI CERITA */
+.story-gallery{
+  grid-template-columns:repeat(4,minmax(0,1fr))!important;
+}
+.story-gallery .gallery-card .art{
+  height:156px!important;
+}
+.story-gallery .gallery-card .art img{
+  max-height:148px!important;
+}
+
+/* VISUAL SAKTI PER SECTION */
+.phase-visual{
+  grid-template-columns:220px 1fr!important;
+}
+.phase-visual .figure{
+  height:218px!important;
+}
+.phase-visual .figure img{
+  max-height:210px!important;
+}
+
+/* Dark mode tetap kontras */
+body.dark .info-card-hero,
+body.dark .hero-character-pills span,
+body.dark .hero-quote-card,
+body.dark .float-card,
+body.dark .feature-bar div,
+body.dark .char-mini-card,
+body.dark .portrait-card-premium,
+body.dark .story-stage-card,
+body.dark .tokoh-stage-premium,
+body.dark .stage-speech,
+body.dark .stage-heading{
+  background:#111c35!important;
+  border-color:rgba(255,255,255,.14)!important;
+}
+body.dark .hero-character-pills span,
+body.dark .stage-speech,
+body.dark .hero-quote-card{
+  color:#f3f7ff!important;
+}
+
+/* Tablet */
+@media(max-width:1050px){
+  .hero{
+    min-height:auto!important;
+  }
+  .visual-panel,
+  .workshop-visual{
+    min-height:640px!important;
+  }
+  .info-card-hero{
+    right:24px!important;
+    top:84px!important;
+    width:276px!important;
+  }
+  .hero-lineup{
+    width:78%!important;
+    bottom:120px!important;
+  }
+  .hero-quote-card{
+    bottom:120px!important;
+  }
+  #beranda .char-card-grid,
+  .portrait-gallery,
+  .story-gallery{
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  }
+  .tokoh-stage-premium{
+    min-height:470px!important;
+  }
+}
+
+/* HP: semua elemen berpotensi tabrakan disusun vertikal */
+@media(max-width:720px){
+  .hero{
+    min-height:auto!important;
+  }
+  .visual-panel,
+  .workshop-visual{
+    min-height:auto!important;
+    padding:12px!important;
+  }
+  .hero-premium-stage{
+    position:relative!important;
+    min-height:430px!important;
+    border-radius:22px!important;
+  }
+  .hero-stage-tag{
+    left:12px!important;
+    top:12px!important;
+    font-size:.78rem!important;
+    padding:8px 11px!important;
+  }
+  .info-card-hero{
+    position:relative!important;
+    top:auto!important;
+    right:auto!important;
+    width:auto!important;
+    margin:12px 0!important;
+    z-index:20!important;
+  }
+  .float-card{
+    display:none!important;
+  }
+  .hero-lineup{
+    left:4%!important;
+    right:4%!important;
+    bottom:98px!important;
+    width:auto!important;
+    max-width:none!important;
+  }
+  .hero-lineup img{
+    max-height:230px!important;
+  }
+  .hero-character-pills{
+    left:12px!important;
+    right:12px!important;
+    transform:none!important;
+    bottom:72px!important;
+    width:auto!important;
+    max-width:none!important;
+    gap:6px!important;
+  }
+  .hero-character-pills span{
+    font-size:.72rem!important;
+    padding:6px 9px!important;
+  }
+  .hero-quote-card{
+    left:12px!important;
+    right:12px!important;
+    bottom:12px!important;
+    max-width:none!important;
+    font-size:.78rem!important;
+  }
+  .feature-bar{
+    position:relative!important;
+    left:auto!important;
+    right:auto!important;
+    bottom:auto!important;
+    grid-template-columns:1fr!important;
+    margin:12px 0!important;
+  }
+  .feature-bar div{
+    min-height:auto!important;
+  }
+  #beranda .story-stage-card,
+  .tokoh-stage-premium{
+    min-height:360px!important;
+  }
+  #beranda .story-stage-card .mini-note,
+  .stage-speech{
+    position:static!important;
+    max-width:none!important;
+    margin:12px!important;
+  }
+  #beranda .story-stage-card .stage-family img{
+    max-height:230px!important;
+    width:100%!important;
+  }
+  .tokoh-stage-premium .group-shot img{
+    width:100%!important;
+    height:100%!important;
+    object-fit:cover!important;
+  }
+  #beranda .char-card-grid,
+  .portrait-gallery,
+  .story-gallery{
+    grid-template-columns:1fr!important;
+  }
+  .char-mini-card{
+    min-height:auto!important;
+  }
+  .portrait-card-premium .art{
+    height:220px!important;
+  }
+  .phase-visual{
+    grid-template-columns:1fr!important;
+  }
+  .phase-visual .figure{
+    height:200px!important;
+  }
+}
+
+
+/* =========================================================
+   ABSOLUTE OVERLAP REMOVAL — KUSTA HERO CLEAN REBUILD
+   Rebuild hero kanan tanpa tumpukan absolut.
+   ========================================================= */
+
+/* Panel hero dibuat lebih tinggi dan bersih */
+.hero{
+  min-height:720px!important;
+  align-items:stretch!important;
+}
+
+/* Panel kanan tidak lagi menjadi kanvas absolut yang saling menimpa */
+.visual-panel{
+  min-height:720px!important;
+  overflow:visible!important;
+}
+
+.workshop-visual{
+  min-height:720px!important;
+  height:100%!important;
+  overflow:hidden!important;
+  display:flex!important;
+  flex-direction:column!important;
+  gap:14px!important;
+  padding:22px!important;
+  background:
+    radial-gradient(circle at 76% 12%,rgba(255,255,255,.70) 0 8%,transparent 9%),
+    linear-gradient(180deg,#fff4df 0%,#f8fbff 52%,#e0d0bb 52%,#c4a681 100%)!important;
+}
+
+/* Urutan bersih: visual-card -> panggung tokoh -> fitur */
+.info-card-hero{
+  order:1!important;
+  position:relative!important;
+  top:auto!important;
+  right:auto!important;
+  left:auto!important;
+  width:100%!important;
+  max-width:none!important;
+  min-height:auto!important;
+  margin:0!important;
+  z-index:5!important;
+  padding:18px 20px!important;
+  border-radius:26px!important;
+  display:grid!important;
+  grid-template-columns:1fr auto!important;
+  grid-template-areas:
+    "title number"
+    "meter meter"
+    "pills text"!important;
+  column-gap:18px!important;
+  row-gap:8px!important;
+}
+.info-card-hero h3{
+  grid-area:title!important;
+  align-self:end!important;
+  margin:0!important;
+  font-size:1.12rem!important;
+}
+.info-card-hero > div:first-of-type{
+  grid-area:number!important;
+  align-self:end!important;
+  white-space:nowrap!important;
+}
+.info-number{
+  font-size:2.55rem!important;
+  line-height:1!important;
+}
+.info-unit{
+  font-size:.9rem!important;
+}
+.info-card-hero .meter{
+  grid-area:meter!important;
+  margin:4px 0!important;
+}
+.info-card-hero .status-pills{
+  grid-area:pills!important;
+  margin:0!important;
+  align-self:start!important;
+}
+.info-card-hero .mini{
+  grid-area:text!important;
+  margin:0!important;
+  font-size:.84rem!important;
+  line-height:1.45!important;
+}
+
+/* Panggung tokoh dibuat satu area bersih tanpa kartu menimpa tokoh */
+.hero-premium-stage{
+  order:2!important;
+  position:relative!important;
+  inset:auto!important;
+  flex:1 1 auto!important;
+  min-height:380px!important;
+  overflow:hidden!important;
+  border-radius:28px!important;
+  background:
+    radial-gradient(circle at 70% 10%,rgba(255,255,255,.72) 0 10%,transparent 11%),
+    linear-gradient(180deg,rgba(255,255,255,.48) 0%,rgba(255,255,255,.10) 52%,rgba(130,86,42,.10) 52%,rgba(130,86,42,.22) 100%)!important;
+  border:1px solid rgba(255,255,255,.72)!important;
+}
+
+/* Label atas dibuat kecil dan tidak menumpuk */
+.hero-stage-tag{
+  position:absolute!important;
+  left:16px!important;
+  top:16px!important;
+  z-index:8!important;
+  font-size:.8rem!important;
+  padding:8px 12px!important;
+}
+
+/* Semua kartu kecil yang menyebabkan tabrakan disembunyikan di hero */
+.hero-premium-stage .float-card,
+.hero-premium-stage .hero-quote-card{
+  display:none!important;
+}
+
+/* Gambar keluarga menjadi fokus utama, penuh dan tidak tertutup */
+.hero-lineup{
+  position:absolute!important;
+  left:3%!important;
+  right:3%!important;
+  bottom:54px!important;
+  width:auto!important;
+  max-width:none!important;
+  z-index:6!important;
+  display:flex!important;
+  justify-content:center!important;
+  align-items:flex-end!important;
+}
+.hero-lineup img{
+  width:100%!important;
+  max-width:620px!important;
+  max-height:315px!important;
+  object-fit:contain!important;
+}
+
+/* Nama tokoh menjadi strip bawah, tidak menindih badan */
+.hero-character-pills{
+  position:absolute!important;
+  left:16px!important;
+  right:16px!important;
+  bottom:12px!important;
+  transform:none!important;
+  width:auto!important;
+  max-width:none!important;
+  display:grid!important;
+  grid-template-columns:repeat(4,1fr)!important;
+  gap:8px!important;
+  z-index:9!important;
+}
+.hero-character-pills span{
+  text-align:center!important;
+  padding:8px 6px!important;
+  font-size:.78rem!important;
+  border-radius:999px!important;
+  background:rgba(255,255,255,.92)!important;
+  color:#7a3b05!important;
+}
+
+/* Elemen bengkel cukup menjadi latar tipis */
+.hero-premium-stage .wood-table{
+  position:absolute!important;
+  left:5%!important;
+  right:5%!important;
+  bottom:0!important;
+  height:78px!important;
+  z-index:3!important;
+  opacity:.86!important;
+}
+.hero-premium-stage .wood-plank,
+.hero-premium-stage .chisel,
+.hero-premium-stage .hammer{
+  display:none!important;
+}
+
+/* Feature bar jadi bar normal di bawah, tidak absolut */
+.feature-bar{
+  order:3!important;
+  position:relative!important;
+  left:auto!important;
+  right:auto!important;
+  bottom:auto!important;
+  margin:0!important;
+  display:grid!important;
+  grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  gap:12px!important;
+  z-index:4!important;
+}
+.feature-bar div{
+  min-height:92px!important;
+  padding:13px!important;
+  border-radius:22px!important;
+}
+
+/* Hero kiri juga dibuat tidak terlalu mepet */
+.hero-copy{
+  padding-top:54px!important;
+  padding-bottom:54px!important;
+}
+
+/* Beranda: pastikan kartu karakter tidak berdesakan */
+#beranda .dashboard-grid{
+  grid-template-columns:1fr!important;
+}
+#beranda .character-montage{
+  grid-template-columns:1fr!important;
+}
+#beranda .char-card-grid{
+  grid-template-columns:repeat(4,minmax(0,1fr))!important;
+}
+#beranda .char-mini-card{
+  min-width:0!important;
+  overflow:hidden!important;
+}
+#beranda .char-mini-info span{
+  overflow:visible!important;
+}
+
+/* Tokoh section: pesan tidak boleh menutup keluarga */
+.tokoh-premium-grid{
+  grid-template-columns:1fr!important;
+}
+.tokoh-stage-premium{
+  min-height:560px!important;
+}
+.stage-speech{
+  position:absolute!important;
+  right:22px!important;
+  top:76px!important;
+  max-width:280px!important;
+  z-index:10!important;
+}
+.tokoh-stage-premium .group-shot{
+  inset:0!important;
+}
+.tokoh-stage-premium .group-shot img{
+  width:100%!important;
+  height:100%!important;
+  object-fit:cover!important;
+}
+
+/* Responsif tablet */
+@media(max-width:1050px){
+  .hero{
+    grid-template-columns:1fr!important;
+    min-height:auto!important;
+  }
+  .visual-panel,
+  .workshop-visual{
+    min-height:auto!important;
+  }
+  .hero-premium-stage{
+    min-height:430px!important;
+  }
+  .hero-lineup img{
+    max-height:330px!important;
+  }
+  #beranda .char-card-grid,
+  .portrait-gallery,
+  .story-gallery{
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  }
+}
+
+/* Responsif HP */
+@media(max-width:720px){
+  .workshop-visual{
+    padding:14px!important;
+    gap:12px!important;
+  }
+  .info-card-hero{
+    display:block!important;
+    padding:16px!important;
+  }
+  .info-card-hero h3{
+    margin-bottom:6px!important;
+  }
+  .info-card-hero .meter{
+    margin:12px 0 8px!important;
+  }
+  .info-card-hero .status-pills{
+    margin:8px 0!important;
+  }
+  .hero-premium-stage{
+    min-height:360px!important;
+  }
+  .hero-lineup{
+    left:1%!important;
+    right:1%!important;
+    bottom:58px!important;
+  }
+  .hero-lineup img{
+    max-height:235px!important;
+    width:100%!important;
+  }
+  .hero-character-pills{
+    grid-template-columns:repeat(2,1fr)!important;
+    bottom:10px!important;
+  }
+  .feature-bar{
+    grid-template-columns:1fr!important;
+  }
+  #beranda .char-card-grid,
+  .portrait-gallery,
+  .story-gallery{
+    grid-template-columns:1fr!important;
+  }
+  .tokoh-stage-premium{
+    min-height:420px!important;
+  }
+  .stage-speech{
+    position:static!important;
+    max-width:none!important;
+    margin:58px 12px 8px!important;
+  }
+  .tokoh-stage-premium .group-shot img{
+    width:100%!important;
+    height:100%!important;
+    object-fit:cover!important;
+  }
+}
+
+
+/* =========================================================
+   FINAL HERO-SPACING REPAIR — NO NAV OVERLAP, NO CLIPPED FEATURE CARD
+   ========================================================= */
+
+/* Hero diberi ruang bawah yang jelas agar navigasi tidak menimpa */
+.hero{
+  min-height:760px!important;
+  margin:24px 18px 26px!important;
+  overflow:hidden!important;
+  align-items:stretch!important;
+}
+
+/* Panel kanan disusun sebagai grid tetap: kartu visual, panggung tokoh, fitur */
+.visual-panel,
+.workshop-visual{
+  min-height:760px!important;
+  height:760px!important;
+  overflow:hidden!important;
+}
+
+.workshop-visual{
+  display:grid!important;
+  grid-template-rows:172px minmax(0, 420px) 106px!important;
+  gap:16px!important;
+  padding:22px 22px 24px!important;
+}
+
+/* Kartu visual cerita dibuat kompak dan tidak melebar tidak terkendali */
+.info-card-hero{
+  position:relative!important;
+  inset:auto!important;
+  width:100%!important;
+  height:172px!important;
+  max-width:none!important;
+  margin:0!important;
+  padding:16px 18px!important;
+  display:grid!important;
+  grid-template-columns:130px 1fr!important;
+  grid-template-rows:auto auto 1fr!important;
+  grid-template-areas:
+    "title number"
+    "pills meter"
+    "pills desc"!important;
+  align-items:start!important;
+  column-gap:18px!important;
+  row-gap:8px!important;
+  z-index:4!important;
+  border-radius:26px!important;
+}
+
+.info-card-hero h3{
+  grid-area:title!important;
+  margin:0!important;
+  font-size:1.02rem!important;
+  line-height:1.1!important;
+}
+
+.info-card-hero > div:first-of-type{
+  grid-area:number!important;
+  display:flex!important;
+  align-items:flex-end!important;
+  gap:6px!important;
+  white-space:nowrap!important;
+}
+
+.info-number{
+  font-size:2.9rem!important;
+  line-height:.9!important;
+}
+
+.info-unit{
+  font-size:.82rem!important;
+}
+
+.info-card-hero .meter{
+  grid-area:meter!important;
+  margin:2px 0 0!important;
+  height:14px!important;
+}
+
+.info-card-hero .meter:after{
+  width:22px!important;
+  height:22px!important;
+  border-width:5px!important;
+}
+
+.info-card-hero .status-pills{
+  grid-area:pills!important;
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:flex-start!important;
+  gap:6px!important;
+  margin:0!important;
+}
+
+.info-card-hero .status-pills span{
+  font-size:.68rem!important;
+  padding:5px 9px!important;
+}
+
+.info-card-hero .mini{
+  grid-area:desc!important;
+  margin:0!important;
+  font-size:.80rem!important;
+  line-height:1.4!important;
+  max-width:100%!important;
+}
+
+/* Stage tokoh menjadi area mandiri tanpa terpotong */
+.hero-premium-stage{
+  position:relative!important;
+  inset:auto!important;
+  min-height:0!important;
+  height:420px!important;
+  overflow:hidden!important;
+  border-radius:28px!important;
+  z-index:2!important;
+}
+
+.hero-stage-tag{
+  left:16px!important;
+  top:14px!important;
+  z-index:8!important;
+  font-size:.78rem!important;
+  padding:8px 12px!important;
+}
+
+/* Gambar keluarga ditempatkan lebih tinggi agar nama tokoh dan feature bar aman */
+.hero-lineup{
+  position:absolute!important;
+  left:3%!important;
+  right:3%!important;
+  bottom:70px!important;
+  width:auto!important;
+  max-width:none!important;
+  display:flex!important;
+  justify-content:center!important;
+  align-items:flex-end!important;
+  z-index:5!important;
+}
+
+.hero-lineup img{
+  width:100%!important;
+  max-width:560px!important;
+  max-height:285px!important;
+  object-fit:contain!important;
+}
+
+/* Strip nama tokoh benar-benar berada di bawah gambar, tidak masuk ke feature card */
+.hero-character-pills{
+  position:absolute!important;
+  left:18px!important;
+  right:18px!important;
+  bottom:18px!important;
+  display:grid!important;
+  grid-template-columns:repeat(4,1fr)!important;
+  gap:8px!important;
+  transform:none!important;
+  width:auto!important;
+  max-width:none!important;
+  z-index:7!important;
+}
+
+.hero-character-pills span{
+  font-size:.74rem!important;
+  padding:7px 6px!important;
+  line-height:1.1!important;
+}
+
+/* Meja jadi latar, bukan pengganggu */
+.hero-premium-stage .wood-table{
+  left:6%!important;
+  right:6%!important;
+  bottom:0!important;
+  height:76px!important;
+  z-index:2!important;
+}
+
+/* Feature card tidak lagi absolute dan tidak lagi masuk ke nav */
+.feature-bar{
+  position:relative!important;
+  left:auto!important;
+  right:auto!important;
+  bottom:auto!important;
+  margin:0!important;
+  display:grid!important;
+  grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  gap:12px!important;
+  height:106px!important;
+  z-index:3!important;
+}
+
+.feature-bar div{
+  min-height:0!important;
+  height:106px!important;
+  padding:12px!important;
+  border-radius:22px!important;
+  overflow:hidden!important;
+}
+
+.feature-bar b{
+  font-size:.88rem!important;
+  margin-bottom:4px!important;
+}
+
+.feature-bar span{
+  font-size:.74rem!important;
+  line-height:1.35!important;
+}
+
+/* Navigasi utama tidak boleh memakai margin negatif lagi */
+.tabs{
+  margin:0 40px 18px!important;
+  position:relative!important;
+  z-index:30!important;
+}
+
+/* Progress bar turun normal */
+.sakti-progress{
+  margin:0 40px 18px!important;
+}
+
+/* Ketika bukan beranda, tab boleh sticky tetapi tetap tidak menimpa konten */
+body.not-home .tabs{
+  margin:14px 40px 18px!important;
+  top:96px!important;
+}
+
+/* Hero kiri dibuat lebih proporsional dengan tinggi kanan */
+.hero-copy{
+  padding-top:48px!important;
+  padding-bottom:48px!important;
+}
+
+/* Dashboard beranda dikunci agar teks kartu tokoh tidak terpotong */
+#beranda .char-card-grid{
+  grid-template-columns:repeat(4,minmax(0,1fr))!important;
+}
+
+#beranda .char-mini-card{
+  min-height:240px!important;
+  overflow:visible!important;
+}
+
+#beranda .char-mini-info span{
+  display:block!important;
+  overflow:visible!important;
+}
+
+/* Section tokoh tetap rapi */
+.tokoh-stage-premium{
+  min-height:540px!important;
+}
+
+.tokoh-stage-premium .group-shot img{
+  width:100%!important;
+  height:100%!important;
+  object-fit:cover!important;
+}
+
+/* Tablet */
+@media(max-width:1050px){
+  .hero{
+    grid-template-columns:1fr!important;
+    min-height:auto!important;
+    margin:18px 14px 22px!important;
+  }
+  .visual-panel,
+  .workshop-visual{
+    height:auto!important;
+    min-height:auto!important;
+  }
+  .workshop-visual{
+    grid-template-rows:auto 430px auto!important;
+  }
+  .info-card-hero{
+    height:auto!important;
+    min-height:160px!important;
+  }
+  .feature-bar{
+    height:auto!important;
+  }
+  .feature-bar div{
+    height:auto!important;
+    min-height:92px!important;
+  }
+  .tabs{
+    margin:0 18px 16px!important;
+  }
+  .sakti-progress{
+    margin:0 18px 18px!important;
+  }
+  #beranda .char-card-grid,
+  .portrait-gallery,
+  .story-gallery{
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  }
+}
+
+/* HP */
+@media(max-width:720px){
+  .hero{
+    margin:10px 8px 18px!important;
+  }
+  .workshop-visual{
+    display:grid!important;
+    grid-template-rows:auto 350px auto!important;
+    padding:12px!important;
+    gap:12px!important;
+  }
+  .info-card-hero{
+    display:block!important;
+    height:auto!important;
+    min-height:auto!important;
+    padding:15px!important;
+  }
+  .info-card-hero .status-pills{
+    flex-direction:row!important;
+    margin:8px 0!important;
+  }
+  .info-card-hero .meter{
+    margin:12px 0!important;
+  }
+  .hero-premium-stage{
+    height:350px!important;
+  }
+  .hero-lineup{
+    left:1%!important;
+    right:1%!important;
+    bottom:64px!important;
+  }
+  .hero-lineup img{
+    max-height:220px!important;
+  }
+  .hero-character-pills{
+    grid-template-columns:repeat(2,1fr)!important;
+    bottom:10px!important;
+    left:12px!important;
+    right:12px!important;
+  }
+  .feature-bar{
+    grid-template-columns:1fr!important;
+    height:auto!important;
+  }
+  .feature-bar div{
+    height:auto!important;
+    min-height:auto!important;
+  }
+  .tabs{
+    margin:0 8px 12px!important;
+  }
+  .sakti-progress{
+    margin:0 8px 14px!important;
+  }
+  #beranda .char-card-grid,
+  .portrait-gallery,
+  .story-gallery{
+    grid-template-columns:1fr!important;
+  }
+}
+
+
+/* Kusta premium precision upgrade */
+.skip-link{position:fixed;top:10px;left:10px;z-index:999;transform:translateY(-140%);background:#fff;color:#102344;border:2px solid #2dd4bf;border-radius:999px;padding:10px 14px;font-weight:900;box-shadow:0 16px 36px rgba(2,8,23,.22)}
+.skip-link:focus{transform:translateY(0)}
+.sr-only{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
+.top{display:grid!important;grid-template-columns:minmax(276px,.84fr) minmax(0,1.25fr) auto;align-items:center;gap:28px;min-height:92px;padding:14px 28px!important;background:radial-gradient(circle at 14% 0%,rgba(255,255,255,.18),transparent 30%),linear-gradient(135deg,#08213e 0%,#0f6b58 52%,#061536 100%)!important;border-bottom:1px solid rgba(255,255,255,.18);box-shadow:0 22px 60px rgba(5,18,48,.22);overflow:hidden}
+.top::before{content:"";position:absolute;inset:0 auto 0 0;width:5px;background:linear-gradient(180deg,#f7a22a,#2dd4bf,#14b8a6)}
+.brand{min-width:0;display:grid!important;grid-template-columns:66px minmax(0,1fr);align-items:center;gap:14px!important}
+.brand-mark{width:66px!important;height:66px!important;border-radius:18px!important;padding:5px;background:linear-gradient(145deg,rgba(255,255,255,.22),rgba(255,255,255,.06));border:1px solid rgba(255,255,255,.26);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 14px 34px rgba(0,0,0,.18)}
+.brand-mark img{width:100%!important;height:100%!important;object-fit:contain;display:block}
+.brand-title b{display:block;color:#ffd27d!important;font-family:Georgia,"Times New Roman",serif;font-size:1.12rem!important;line-height:1.05;letter-spacing:0!important}
+.brand-title span{display:block!important;color:rgba(245,249,255,.9)!important;font-size:.72rem!important;line-height:1.32;font-weight:800;max-width:250px}
+.topic{position:relative;display:grid!important;grid-template-columns:132px minmax(0,1fr);align-items:center;gap:22px;min-width:0;justify-self:stretch}
+.topic::before{content:"";position:absolute;left:-14px;top:12px;bottom:12px;width:1px;background:linear-gradient(180deg,transparent,rgba(255,255,255,.34),transparent)}
+.topic .pill{height:46px;min-width:132px;border-radius:999px!important;display:inline-flex;align-items:center;justify-content:center;background:linear-gradient(180deg,#fed7aa 0%,#f7a22a 100%)!important;color:#17324f!important;font-size:1rem!important;font-weight:950;box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 14px 30px rgba(247,162,42,.24)}
+.topic strong{display:block;color:#fff!important;font-size:1.18rem!important;line-height:1.12;font-weight:950;text-wrap:balance}
+.topic span{display:block;color:rgba(230,255,247,.9)!important;font-size:.84rem!important;line-height:1.35;font-weight:800}
+.top-actions{display:flex;align-items:center;justify-content:flex-end;gap:10px;min-width:max-content}
+.mode-btn,.menu-btn{min-height:44px!important;border-radius:999px!important;border:1px solid rgba(255,255,255,.28)!important;background:rgba(255,255,255,.10)!important;color:#fff!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.18);white-space:nowrap;padding-inline:16px!important;font-size:.82rem!important}
+.menu-btn{width:44px!important;padding:0!important}
+.tabs{grid-template-columns:repeat(11,minmax(0,1fr))!important;border:1px solid rgba(15,35,73,.08);box-shadow:0 18px 46px rgba(8,24,56,.10);backdrop-filter:blur(14px)}
+.tab{min-height:56px!important;border-radius:14px!important}
+.tab[aria-current="page"]{outline:2px solid rgba(45,212,191,.34);outline-offset:2px}
+.hero{background:radial-gradient(circle at 8% 12%,rgba(45,212,191,.14),transparent 24%),radial-gradient(circle at 85% 10%,rgba(247,162,42,.18),transparent 26%),linear-gradient(100deg,#fffaf2 0%,#f7fffb 52%,#eaf5ff 100%)!important}
+.card,.panel,.widget,.story-card{border-radius:20px!important;box-shadow:0 18px 52px rgba(30,43,74,.10)!important}
+.privacy-note{margin:0 0 14px;padding:13px 15px;border-radius:16px;border:1px solid rgba(45,212,191,.28);background:linear-gradient(135deg,rgba(45,212,191,.10),rgba(36,104,215,.06));color:#22334f;font-size:.92rem;line-height:1.55}
+.source-links,.panel ol a{color:#0b6a58;font-weight:900;text-decoration:none;border-bottom:1px solid rgba(11,106,88,.25)}
+.panel ol a:hover{border-bottom-color:currentColor}
+button:focus-visible,a:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid rgba(45,212,191,.55)!important;outline-offset:3px}
+.choice[aria-pressed="true"]{background:linear-gradient(135deg,#b56b32,#f7a22a)!important;color:#fff!important;border-color:transparent!important}
+body.dark .privacy-note{background:#0b1732!important;border-color:#2a6c88!important;color:#e6ecff!important}
+body.dark .panel ol a{color:#9cf3d2}
+@media(max-width:1050px){
+  .top{grid-template-columns:1fr auto;gap:14px;min-height:86px;padding:12px 16px!important}
+  .topic{display:grid!important;grid-column:1 / -1;grid-template-columns:116px minmax(0,1fr);gap:14px;padding-top:2px}
+  .topic::before{display:none}
+  .topic .pill{min-width:116px;height:42px;font-size:.94rem!important}
+  .topic strong{font-size:1rem!important}
+  .topic span{font-size:.76rem!important}
+  .brand{grid-template-columns:58px minmax(0,1fr)}
+  .brand-mark{width:58px!important;height:58px!important;border-radius:16px!important}
+  .brand-title b{font-size:1.02rem!important}
+  .brand-title span{font-size:.69rem!important}
+  .top-actions{grid-column:2;grid-row:1}
+}
+@media(max-width:720px){
+  .topic{grid-template-columns:1fr;gap:8px}
+  .topic .pill{width:max-content;min-width:104px;height:40px}
+}
+</style>
+<style id="sakti-home-return-style">
+.sakti-home-return{position:fixed;right:18px;bottom:18px;z-index:2147483000;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:11px 16px;border-radius:8px;background:#153f84;color:#fff!important;text-decoration:none!important;font-family:Arial,Helvetica,sans-serif;font-size:14px;font-weight:900;line-height:1;box-shadow:0 16px 34px rgba(21,63,132,.24);border:1px solid rgba(255,255,255,.28)}
+.sakti-home-return:hover,.sakti-home-return:focus-visible{transform:translateY(-2px);outline:3px solid rgba(39,100,216,.28);outline-offset:3px}
+@media(max-width:640px){.sakti-home-return{left:10px;right:10px;bottom:10px;width:auto;min-height:48px;border-radius:8px}.sakti-home-return span{white-space:nowrap}}
+@media print{.sakti-home-return{display:none!important}}
+</style>
+<link href="sakti_assets/premium.css" rel="stylesheet"/>
+</head>
+<body>
+<a aria-label="Kembali ke Katalog" class="sakti-home-return" href="index.html#katalog"><span>Kembali ke Katalog</span></a>
+<a class="skip-link" href="#mainContent">Lewati ke konten utama</a>
+<div aria-live="polite" class="sr-only" id="appStatus"></div>
+<div class="app">
+<header class="top">
+<div class="brand"><div class="brand-mark"><img alt="Logo SAKTI" src="kusta_assets/asset-001-sakti-logo.png"/></div><div class="brand-title"><b>SAKTI</b><span>Platform Literasi Kesehatan Interaktif</span></div></div>
+<div class="topic"><div class="pill">Kusta</div><div><strong>Modul Edukasi Naratif</strong><span>MDT, deteksi dini, dukungan keluarga, dan anti-stigma.</span></div></div>
+<div class="top-actions"><button aria-label="Aktifkan mode baca" aria-pressed="false" class="mode-btn" id="readBtn" type="button">A+ Mode Baca</button><button aria-label="Aktifkan mode gelap" aria-pressed="false" class="mode-btn" id="darkBtn" type="button">Mode Gelap</button><button aria-controls="tabs" aria-expanded="false" aria-label="Buka navigasi modul" class="menu-btn" id="menuBtn" type="button">☰</button></div>
+</header>
+<section class="hero">
+<div class="hero-copy">
+<span class="eyebrow">SAKTI Interaktif · Kusta (Lepra) pada Masyarakat</span>
+<div class="hero-kicker">Cerpen Edukasi · Tokoh Cerita · Refleksi SAKTI</div>
+<h1>Serpihan Kayu dan Harapan</h1>
+<p>Kisah Pak Darwis, seorang tukang kayu yang belajar kembali percaya pada pengobatan, keluarga, dan dirinya sendiri setelah didiagnosis kusta.</p>
+<div class="hero-chips"><span>Pak Darwis</span><span>MDT gratis</span><span>Stigma</span><span>Dukungan keluarga</span><span>Pemulihan</span></div>
+<div class="hero-stats"><div><b>PB 6 bulan</b><span>durasi pengobatan kusta tipe PB</span></div><div><b>MB 12 bulan</b><span>durasi pengobatan kusta tipe MB</span></div><div><b>MDT</b><span>tersedia gratis di Puskesmas</span></div></div>
+<div class="hero-actions"><button class="btn primary" data-nav="cerita" type="button">Mulai Membaca Cerita</button><button class="btn orange" data-nav="tokoh" type="button">Lihat Tokoh Cerita</button><button class="btn secondary" data-nav="petunjuk" type="button">Petunjuk</button></div>
+<div class="hero-mini-note"><b>Fokus hero:</b> memahami kusta secara benar, menolak stigma, dan menguatkan keberanian untuk menjalani pengobatan.</div>
+</div>
+<div class="visual-panel">
+<div class="workshop-visual">
+<div class="hero-premium-stage">
+<div class="hero-stage-tag">Visual Tokoh Khas Kusta</div>
+<div class="float-card float-a"><b>Bercak Mati Rasa</b><span>Tanda khas kusta yang perlu segera ditangani.</span></div>
+<div class="float-card float-b"><b>MDT</b><span>Pengobatan tersedia gratis di Puskesmas.</span></div>
+<div class="wood-table"></div><div class="wood-plank"></div><div class="chisel"></div><div class="hammer"></div>
+<div class="hero-lineup"><img alt="Keluarga Pak Darwis" data-img="family" src=""/></div>
+<div class="hero-character-pills"><span>Pak Darwis</span><span>Sumiati</span><span>Bagas</span><span>Rian</span></div>
+<div class="hero-quote-card"><b>Inti cerita</b>Kusta bisa disembuhkan. Yang paling dibutuhkan pasien bukan hanya obat, tetapi juga ruang aman untuk kembali percaya diri.</div>
+</div>
+<div class="info-card-hero"><h2>Visual Cerita</h2><div><span class="info-number">MDT</span> <span class="info-unit">gratis</span></div><div class="meter"></div><div class="status-pills"><span class="ok">Sembuh</span><span class="warn">Dukung</span><span class="high">Lawan stigma</span></div><p class="mini">Cerita ini menegaskan bahwa kusta bisa disembuhkan dan pasien berhak didukung.</p></div>
+<div class="feature-bar"><div><b>📖 Cerpen</b><span>Kisah Pak Darwis dan keluarganya</span></div><div><b>🩺 Edukasi</b><span>Gejala, MDT, dan fakta medis</span></div><div><b>✅ Aksi</b><span>Ambil obat dan kembali ke Puskesmas</span></div></div>
+</div>
+</div>
+</section>
+<nav aria-label="Navigasi utama aplikasi" class="tabs" id="tabs">
+<button class="tab active" data-nav="awal materi" type="button"><span class="ico">🏠</span><span>Awal Materi</span></button>
+<button class="tab" data-nav="petunjuk" type="button"><span class="ico">📌</span><span>Petunjuk</span></button>
+<button class="tab" data-nav="tokoh" type="button"><span class="ico">👥</span><span>Tokoh</span></button>
+<button class="tab" data-nav="cerita" type="button"><span class="ico">📖</span><span>Cerita</span></button>
+<button class="tab" data-nav="sadari" type="button"><span class="ico">S</span><span>Sadari</span></button>
+<button class="tab" data-nav="aktif" type="button"><span class="ico">A</span><span>Aktif</span></button>
+<button class="tab" data-nav="kritis" type="button"><span class="ico">K</span><span>Kritis</span></button>
+<button class="tab" data-nav="terbuka" type="button"><span class="ico">T</span><span>Terbuka</span></button>
+<button class="tab" data-nav="imersif" type="button"><span class="ico">I</span><span>Imersif</span></button>
+<button class="tab" data-nav="aksi" type="button"><span class="ico">✓</span><span>Aksi</span></button>
+<button class="tab" data-nav="ringkasan" type="button"><span class="ico">📝</span><span>Ringkasan</span></button>
+</nav>
+<div aria-label="Progres membaca SAKTI" class="sakti-progress"><div class="progress-item active" data-step-target="beranda"><b>🏠</b><span>Beranda</span></div><div class="progress-item" data-step-target="sadari"><b>S</b><span>Sadari</span></div><div class="progress-item" data-step-target="aktif"><b>A</b><span>Aktif</span></div><div class="progress-item" data-step-target="kritis"><b>K</b><span>Kritis</span></div><div class="progress-item" data-step-target="terbuka"><b>T</b><span>Terbuka</span></div><div class="progress-item" data-step-target="imersif"><b>I</b><span>Imersif</span></div><div class="progress-line"><i id="progressLine"></i></div></div>
+<main id="mainContent" tabindex="-1">
+<section class="section active" id="beranda">
+<div class="dashboard-grid">
+<article class="card"><div class="head"><span>DASHBOARD CERITA</span><b>Serpihan Kayu dan Harapan</b></div><p>Aplikasi ini berbasis <b>cerpen edukasi kesehatan</b>. Anda akan mengikuti kisah Pak Darwis yang memilih untuk tidak menyerah setelah didiagnosis kusta. Visual tokohnya kini dibuat khusus untuk cerita ini agar pengalaman membaca terasa lebih emosional dan lebih premium.</p><div class="character-montage"><div class="story-stage-card"><div class="mini-badge">Pratinjau Cerita</div><div class="mini-note"><b>Nuansa utama</b>Bengkel kayu, dukungan keluarga, dan keberanian untuk kembali melangkah.</div><div class="wood-table"></div><div class="wood-plank"></div><div class="stage-family"><img alt="Keluarga Pak Darwis" data-img="family" loading="lazy" src=""/></div></div><div class="char-card-grid"><div class="char-mini-card"><div class="char-mini-thumb"><img alt="Pak Darwis" data-img="darwis" loading="lazy" src=""/></div><div class="char-mini-info"><b>Pak Darwis</b><span>Tukang kayu yang berjuang melawan takut dan stigma.</span></div></div><div class="char-mini-card"><div class="char-mini-thumb"><img alt="Sumiati" data-img="sumiati" loading="lazy" src=""/></div><div class="char-mini-info"><b>Sumiati</b><span>Istri yang menguatkan dalam diam dan kesetiaan.</span></div></div><div class="char-mini-card"><div class="char-mini-thumb"><img alt="Bagas" data-img="bagas" loading="lazy" src=""/></div><div class="char-mini-info"><b>Bagas</b><span>Anak sulung yang menghadirkan keberanian baru.</span></div></div><div class="char-mini-card"><div class="char-mini-thumb"><img alt="Rian" data-img="rian" loading="lazy" src=""/></div><div class="char-mini-info"><b>Rian</b><span>Anak kecil yang menjadi tanda penerimaan kembali.</span></div></div></div></div><button class="btn primary" data-nav="cerita" type="button">Baca Cerita →</button></article>
+<article class="card"><div class="head"><span>RINGKAS CEPAT</span><b>5 pokok</b></div><ul><li>Kusta adalah penyakit infeksi kronis oleh <i>Mycobacterium leprae</i>.</li><li>Kusta bisa disembuhkan dengan pengobatan MDT.</li><li>MDT tersedia gratis di Puskesmas.</li><li>Setelah mulai MDT sesuai anjuran, risiko penularan turun sangat besar; tetap ikuti arahan petugas kesehatan.</li><li>Dukungan keluarga membantu proses penyembuhan dan mengurangi stigma.</li></ul><button class="btn secondary" data-nav="aktif" type="button">Baca Edukasi Kusta →</button></article>
+</div>
+<div class="insight-strip"><article><b>🧠 Pahami</b><span>Kusta bukan kutukan dan bukan aib. Kusta adalah penyakit yang dapat diobati.</span></article><article><b>🩺 Obati</b><span>MDT perlu diminum sesuai anjuran sampai tuntas.</span></article><article><b>🤝 Dukung</b><span>Dukungan keluarga dan masyarakat membantu pasien kembali percaya diri.</span></article></div>
+<div class="widget-grid">
+<article class="widget"><div class="widget-title"><i>✅</i>PELACAK DUKUNGAN &amp; PENGOBATAN</div><p class="mini">Pantau langkah kecil hari ini.</p><div aria-label="Progres langkah dukungan dan pengobatan" aria-valuemax="5" aria-valuemin="0" aria-valuenow="0" class="ring" id="lifeRing" role="progressbar"><strong id="lifeCount">0/5</strong><small>langkah</small></div><div class="checks" id="lifeChecks"><label><input data-life="" type="checkbox"/> Mengambil obat MDT hari ini</label><label><input data-life="" type="checkbox"/> Membaca ulang informasi kusta</label><label><input data-life="" type="checkbox"/> Bertanya ke petugas Puskesmas</label><label><input data-life="" type="checkbox"/> Berbagi cerita kepada orang tepercaya</label><label><input data-life="" type="checkbox"/> Menguatkan diri untuk melangkah hari ini</label></div></article>
+<article class="widget"><div class="widget-title"><i>👥</i>TOKOH CERITA</div><p class="mini">Tokoh pada aplikasi ini kini dibuat khusus untuk cerita kusta, bukan lagi mengambil pendekatan visual generik.</p><div class="mini-character-row"><div class="mini-character-chip"><img alt="Pak Darwis" data-img="darwis" loading="lazy" src=""/><b>Pak Darwis</b></div><div class="mini-character-chip"><img alt="Sumiati" data-img="sumiati" loading="lazy" src=""/><b>Sumiati</b></div><div class="mini-character-chip"><img alt="Bagas" data-img="bagas" loading="lazy" src=""/><b>Bagas</b></div><div class="mini-character-chip"><img alt="Rian" data-img="rian" loading="lazy" src=""/><b>Rian</b></div></div></article>
+<article class="widget"><div class="widget-title"><i>🪵</i>SIMBOL CERITA</div><p>Bengkel, pahat, palu, dan lemari kayu menjadi simbol bahwa pemulihan bukan hanya soal bercak yang memudar, tetapi juga tentang keberanian kembali menjadi diri sendiri.</p></article>
+<article class="widget"><div class="widget-title"><i>💬</i>DUKUNGAN</div><p>Jangan berjalan sendiri. Keluarga, petugas Puskesmas, dan orang tepercaya dapat menjadi tempat bertanya dan berbagi.</p><button class="btn secondary" data-nav="aksi" type="button">Buat Rencana Aksi</button></article>
+</div>
+</section>
+<section class="section" id="petunjuk"><article class="panel"><h2>Petunjuk Penggunaan Media</h2><p>Selamat datang! Ini adalah media interaktif berbasis cerpen yang dirancang khusus untuk Anda. Silakan baca dan ikuti setiap petunjuk hingga selesai:</p><ol><li>“Serpihan Kayu dan Harapan” adalah kisah tentang Pak Darwis yang memilih untuk tidak menyerah.</li><li>Cerita akan dibagi menjadi beberapa bagian. Silakan baca alurnya dari awal hingga akhir.</li><li>Ikuti setiap tahap dengan tenang dan sesuai dengan kenyamanan Anda.</li></ol><p><b>Selamat membaca dan semoga bermanfaat!</b></p><div class="premium-callout"><h3>Pembuka</h3><p>Assalamualaikum warahmatullahi wabarakatuh. Salam sehat untuk Anda. Semoga Allah melindungi Anda dan memberikan ilmu yang bermanfaat. Amin.</p><p>Selamat datang di Ruang Membaca SAKTI. Media ini hadir untuk menemani Anda, bukan untuk menghakimi, tapi untuk menguatkan.</p></div><button class="btn primary" data-nav="tokoh" type="button">Lanjut ke Tokoh Cerita</button></article></section>
+<section class="section" id="tokoh"><article class="panel"><h2>Tokoh Cerita</h2><p>Visual tokoh pada aplikasi ini kini dibuat khusus untuk naskah Kusta agar tampil lebih selaras, lebih hidup, dan lebih premium. Setiap tokoh mewakili peran yang penting dalam perjalanan Pak Darwis menuju pemulihan.</p><div class="tokoh-premium-grid"><div class="tokoh-stage-premium"><div class="stage-heading">Keluarga dan Harapan</div><div class="stage-speech"><b>Pesan utama</b>Kesembuhan bukan hanya soal obat. Dukungan keluarga dan penerimaan sosial ikut memulihkan keberanian.</div><div class="wood-table"></div><div class="group-shot"><img alt="Keluarga Pak Darwis" data-img="family" loading="lazy" src=""/></div></div><div class="portrait-gallery"><div class="portrait-card-premium"><div class="art"><img alt="Pak Darwis" data-img="darwis" loading="lazy" src=""/></div><div class="meta"><b>Pak Darwis</b><span>Tukang kayu yang awalnya menyembunyikan bercak mati rasa, lalu belajar kembali percaya bahwa ia berhak sembuh dan diterima.</span></div></div><div class="portrait-card-premium"><div class="art"><img alt="Sumiati" data-img="sumiati" loading="lazy" src=""/></div><div class="meta"><b>Sumiati</b><span>Istri yang sabar, tenang, dan setia. Ia menjadi sumber dukungan paling dekat bagi Pak Darwis.</span></div></div><div class="portrait-card-premium"><div class="art"><img alt="Bagas" data-img="bagas" loading="lazy" src=""/></div><div class="meta"><b>Bagas</b><span>Anak sulung, mahasiswa di kota, yang pulang dan menemani ayahnya berobat. Kehadirannya menjadi titik balik keberanian Darwis.</span></div></div><div class="portrait-card-premium"><div class="art"><img alt="Rian" data-img="rian" loading="lazy" src=""/></div><div class="meta"><b>Rian</b><span>Anak kecil desa yang menandai bahwa Pak Darwis perlahan kembali diterima dalam kehidupan sehari-hari.</span></div></div></div></div><div class="character-note"><b>Catatan penting:</b> Karena teks ini berbentuk <b>cerpen edukasi kesehatan</b>, tokoh-tokoh pada halaman ini disebut <b>tokoh cerita</b>, bukan tokoh drama. Namun, visualnya tetap dibuat setara kualitasnya dengan aplikasi premium SAKTI lainnya.</div><button class="btn primary" data-nav="cerita" type="button">Masuk ke Cerita</button></article></section>
+<section class="section" id="cerita"><article class="panel"><div class="head"><span>CERPEN UTAMA</span><b>Serpihan Kayu dan Harapan</b></div><h2>Serpihan Kayu dan Harapan — Alur Cerita Lengkap</h2><div class="story-cover"><img alt="Sampul cerpen Serpihan Kayu dan Harapan" loading="lazy" src="kusta_assets/Sampul.png"/><div class="story-cover-caption"><b>Serpihan Kayu dan Harapan</b><span>Kisah Pak Darwis, seorang tukang kayu yang belajar kembali percaya pada pengobatan, keluarga, dan dirinya sendiri.</span></div></div><p class="lead">Cerita berikut disusun bertahap sesuai perjalanan Pak Darwis: menyembunyikan penyakit, menghadapi stigma, menerima dukungan, menjalani pengobatan, lalu kembali berkarya.</p><div class="story-gallery"><div class="gallery-card"><div class="art"><img alt="Pak Darwis" data-img="darwis" loading="lazy" src=""/></div><div class="meta"><b>Awal Ketakutan</b><span>Darwis menyadari bercak mati rasa dan memendam takut.</span></div></div><div class="gallery-card"><div class="art"><img alt="Sumiati" data-img="sumiati" loading="lazy" src=""/></div><div class="meta"><b>Dukungan Istri</b><span>Sumiati menguatkan bahwa keluarga tetap membutuhkan ayahnya.</span></div></div><div class="gallery-card"><div class="art"><img alt="Bagas" data-img="bagas" loading="lazy" src=""/></div><div class="meta"><b>Keberanian Baru</b><span>Bagas pulang dan menemani ayahnya kembali ke Puskesmas.</span></div></div><div class="gallery-card"><div class="art"><img alt="Rian" data-img="rian" loading="lazy" src=""/></div><div class="meta"><b>Tanda Penerimaan</b><span>Rian datang ke bengkel dan mengembalikan harapan Darwis.</span></div></div></div><div class="story-grid">
+<article class="story-card wide"><span class="story-no">01</span><img alt="Awal Kisah" loading="lazy" src="kusta_assets/Adegan%201.png"/><h3>Awal Kisah</h3><p>Kicau burung menyatu mengalir dengan semilir angin pagi ini. Lantunan doa menyelimuti udara desa. Suasana pagi terasa hangat dengan senyum sang mentari yang menyapa seluruh makhluk hidup.</p><p>Pak Darwis, seorang tukang kayu yang terkenal dengan senyumnya yang semringah dan semangat kerjanya, tetap menjalankan aktivitasnya seperti biasa. Namun, jauh di lubuk hatinya, ia menyembunyikan sesuatu yang tidak banyak diketahui warga desa. Itu bermula ketika suatu pagi ia menyadari ada bercak putih di tangannya yang mati rasa. Sejak saat itu, ia selalu menyembunyikan fakta itu.</p><p>Setelah beberapa waktu, Pak Darwis memutuskan untuk pergi ke puskesmas. Ia didiagnosis menderita penyakit kusta. Pak Darwis kaget bukan kepalang. Ia pulang dari puskesmas dengan kepala kosong dan ketakutan, sehingga seluruh tubuhnya gemetar. Ketakutan itu bukan tanpa alasan. Ia khawatir warga desa mengetahui penyakitnya.</p></article>
+<article class="story-card"><span class="story-no">02</span><img alt="Obat di Laci Bawah" loading="lazy" src="kusta_assets/Adegan%202.png"/><h3>Obat di Laci Bawah</h3><p>Kekhawatiran Pak Darwis terbukti. Alat makannya dipisahkan oleh ibu mertuanya tanpa sepatah kata pun. Tempat duduk di teras warung kopi perlahan-lahan dikosongkan. Bahkan anak-anak kecil yang biasa berlarian di sekitar bengkelnya kini dilarang mendekat. Obat dari Puskesmas itu ia simpan di laci paling bawah.</p><div class="quote">Untuk apa diminum kalau sembuh pun tidak akan mengubah cara orang memandangnya?. Pikirnya.</div><p>Sampai suatu malam Sumiati duduk di sampingnya dan berkata pelan, “Mas, anak-anak masih butuh ayahnya.” Darwis tidak menjawab. Tapi malam itu, ia membuka kembali laci itu.</p></article>
+<article class="story-card"><span class="story-no">03</span><img alt="Kalimat yang Meruntuhkan Tembok" loading="lazy" src="kusta_assets/Adegan%203.png"/><h3>Kalimat yang Meruntuhkan Tembok</h3><p>Darwis kembali ke Puskesmas dengan perasaan yang campur aduk, langkah kaki yang berat, dan sedikit rasa enggan yang menyelimuti sanubarinya. Saat menunggu di lobi, ponselnya bergetar cukup keras. Pesan dari anaknya yang sulung, namanya Bagas, ia merupakan mahasiswa di kota. Hanya foto lama. Darwis menggendong Bagas kecil di pundaknya. Keduanya tertawa di depan bengkel kayu. Di bawah foto itu, Bagas menulis, “Pak, aku mau pulang minggu ini. Temani Bapak berobat.”</p><p>Membaca pesan tersebut, Darwis perlahan meletakkan ponselnya. Matanya panas, air matanya mengalir pelan-pelan. Dalam pikirannya, ia selalu berpikir bahwa ia melindungi keluarganya secara diam-diam. Ternyata justru mereka yang sedang berusaha melindunginya.</p><p>Hari demi hari berlalu. Bagas benar-benar pulang minggu itu. Kali ini, ia yang menemani Darwis ke Puskesmas, duduk di samping ayahnya saat petugas menjelaskan jadwal minum obat MDT, dan ia pula yang pertama kali membacakan dengan lantang kalimat yang tertulis di lembar informasi pasien: “Pasien kusta yang sudah menjalani pengobatan tidak menularkan penyakit kepada orang lain.” Darwis memintanya membaca ulang. Mendengar apa yang diucapkan anaknya, matanya berkaca-kaca, hatinya melambungkan doa penuh harap.</p></article>
+<article class="story-card"><span class="story-no">04</span><img alt="Satu Hari dalam Satu Waktu" loading="lazy" src="kusta_assets/Adegan%204.png"/><h3>Satu Hari dalam Satu Waktu</h3><p>Bulan demi bulan berlalu. Setiap pagi Sumiati menyiapkan obatnya, dan setiap malam Bagas mengirim pesan singkat dari kota, meski kadang hanya emoji jempol, kadang hanya tulisan “semangat, Pak.”. Seiring dengan berjalannya waktu, bercak di tangan Darwis perlahan memudar. Ia juga mulai keluar rumah lagi.</p></article>
+<article class="story-card"><span class="story-no">05</span><img alt="Kembali Menjadi Diri Sendiri" loading="lazy" src="kusta_assets/Adegan%205.png"/><h3>Kembali Menjadi Diri Sendiri</h3><p>Hari terakhir pengobatan, Darwis membuka bengkelnya kembali. Pahat dan palu yang sudah berbulan-bulan beristirahat kini kembali ia genggam. Lemari kayu yang dulu ia tinggalkan di tengah jalan, setengah jadi, penuh debu, ia selesaikan hari itu juga.</p><p>Menjelang sore, Rian, anak kecil dari ujung desa yang dulu memesan mainan untuk adiknya, berlari masuk ke bengkel. “Pak Darwis, Ibu mau pesan kursi!” teriaknya polos. Darwis tertawa, tawa yang sudah lama tidak ia keluarkan dengan bebas.</p><p>Di luar bengkel, matahari sore menyepuh desa dengan cahaya keemasan. Tangannya yang dulu bercak putih kini kembali mengukir, kembali menciptakan. Dan untuk pertama kalinya setelah sekian lama, Darwis merasa ia bukan hanya sedang sembuh. Ia sedang kembali menjadi dirinya sendiri.</p></article>
+</div><button class="btn primary" data-nav="sadari" type="button">Lanjut ke SAKTI</button></article></section>
+<section class="section" id="sadari"><article class="panel"><h2>S — Sadari — Pernyataan Niat</h2><div class="phase-visual"><div class="figure"><img alt="Pak Darwis" data-img="darwis" loading="lazy" src=""/></div><div class="copy"><b>Mengenali ketakutan adalah awal keberanian</b><p>Pada tahap ini, pembaca diajak menyadari bahwa rasa takut seperti yang dirasakan Pak Darwis tidak perlu disembunyikan selamanya. Kesadaran itu menjadi awal untuk melangkah lebih jujur terhadap diri sendiri.</p></div></div><p>Pada tahap ini, Anda diajak untuk menyadari bahwa membaca informasi ini adalah bentuk keberanian dan kepedulian Anda terhadap diri sendiri. Silakan ucapkan pernyataan niat berikut dengan tenang:</p><div class="choicebox"><b>♥ Saya membaca informasi ini dengan niat memahami kusta secara benar, agar saya bisa menjalani pengobatan dengan lebih yakin dan tidak lagi terjebak dalam rasa takut sendiri.</b><div class="choice-row" data-choice="sadari1"><button class="choice" type="button">SETUJU</button><button class="choice" type="button">SIAP</button><button class="choice" type="button">OKE</button><button class="choice" type="button">BISMILLAH</button></div></div><div class="choicebox"><b>♥ Saya percaya bahwa saya berhak sembuh, berhak diterima, dan berhak mendapatkan dukungan yang tulus.</b><div class="choice-row" data-choice="sadari2"><button class="choice" type="button">SETUJU</button><button class="choice" type="button">SIAP</button><button class="choice" type="button">OKE</button><button class="choice" type="button">BISMILLAH</button></div></div><div class="premium-callout"><h3>Kenali Sejak Awal: Anda Tidak Sendirian</h3><p>Mungkin Anda pernah merasakan hal yang sama seperti Pak Darwis. Ada rasa takut dan keinginan untuk menyembunyikan semuanya. Kisah ini dimulai dari sana.</p></div><button class="btn primary" data-nav="aktif" type="button">Lanjut ke Aktif</button></article></section>
+<section class="section" id="aktif"><article class="panel"><h2>A — Aktif — Membaca Teks Utama</h2><div class="phase-visual"><div class="figure"><img alt="Visual keluarga Pak Darwis" data-img="family" loading="lazy" src=""/></div><div class="copy"><b>Belajar dari cerita sekaligus dari fakta medis</b><p>Bagian ini memadukan kisah Pak Darwis dengan informasi penting tentang gejala, pengobatan MDT, serta dukungan keluarga yang membantu proses pemulihan.</p></div></div><p>Pada tahap ini, Anda diajak menyerap informasi penting tentang kusta sambil mengikuti kelanjutan kisah Pak Darwis.</p><div class="premium-callout"><h3>Apa Itu Kusta dan Bagaimana Pengobatannya?</h3><p>Kusta adalah penyakit infeksi kronis yang disebabkan oleh bakteri <i>Mycobacterium leprae</i>. Kusta <b>bisa disembuhkan</b> dengan pengobatan MDT atau <i>Multi Drug Therapy</i> yang tersedia <b>gratis</b> di Puskesmas. Anda yang menjalani pengobatan MDT risiko penularannya turun sangat besar setelah mulai MDT sesuai anjuran kepada orang lain.</p></div><div class="two"><div class="premium-callout"><h3>Gejala Kusta yang Perlu Anda Kenali</h3><ol><li>Bercak putih atau kemerahan di kulit yang mati rasa.</li><li>Kulit menebal atau mengeras di area tertentu.</li><li>Mati rasa atau kesemutan pada tangan, kaki, atau wajah.</li><li>Kelemahan ringan pada anggota gerak.</li><li>Luka yang tidak terasa sakit di telapak tangan atau kaki.</li><li>Alis atau bulu mata yang rontok.</li></ol></div><div class="premium-callout"><h3>Pengobatan MDT — Gratis untuk Anda</h3><p>Kusta tipe PB: <b>6 bulan</b>. Kusta tipe MB: <b>12 bulan</b>. Anda yang sudah menjalani MDT risiko penularannya turun sangat besar setelah mulai MDT sesuai anjuran kepada orang lain. Ini fakta medis.</p><p class="notice">Materi ini tidak menggantikan saran dokter atau petugas kesehatan Anda. Jangan ragu bertanya kepada petugas Puskesmas.</p></div></div><div class="reflect"><div class="choicebox"><label><b>Menurut saya, bagian penting dari cerita Serpihan Kayu dan Harapan adalah…</b></label><textarea aria-label="Tuliskan jawaban Anda" data-save="r7" placeholder="Tuliskan jawaban Anda..."></textarea></div></div><button class="btn primary" data-nav="kritis" type="button">Lanjut ke Kritis</button></article></section>
+<section class="section" id="kritis"><article class="panel"><h2>K — Kritis — Refleksi Diri</h2><div class="phase-visual"><div class="figure"><img alt="Bagas" data-img="bagas" loading="lazy" src=""/></div><div class="copy"><b>Satu kalimat bisa meruntuhkan tembok yang lama dibangun</b><p>Bagas hadir sebagai pengingat bahwa dukungan yang sederhana pun dapat mengubah arah keberanian seseorang. Pada tahap ini, Anda diajak memikirkan pengalaman pribadi Anda sendiri.</p></div></div><p>Saatnya Anda merefleksikan apa yang baru saja Anda baca dan mengaitkannya dengan perjalanan Anda sendiri. Perhatikan momen ketika satu kalimat sederhana mampu meruntuhkan tembok yang paling kokoh. Apakah ada kalimat seperti ini yang pernah menyentuh Anda?</p><div class="reflect"><div class="choicebox"><label><b>1. Hal yang paling relevan dengan perjalanan saya dari kisah Pak Darwis adalah…</b></label><textarea aria-label="Tuliskan jawaban Anda" data-save="r1" placeholder="Tuliskan jawaban Anda..."></textarea></div><div class="choicebox"><label><b>2. Perasaan yang saya rasakan saat membaca bagian ini adalah…</b></label><textarea aria-label="Tuliskan jawaban Anda" data-save="r2" placeholder="Tuliskan jawaban Anda..."></textarea></div><div class="choicebox"><label><b>3. Satu hal yang ingin saya sampaikan kepada orang terdekat saya setelah membaca ini adalah…</b></label><textarea aria-label="Tuliskan jawaban Anda" data-save="r3" placeholder="Tuliskan jawaban Anda..."></textarea></div></div><button class="btn primary" data-nav="terbuka" type="button">Lanjut ke Terbuka</button></article></section>
+<section class="section" id="terbuka"><article class="panel"><h2>T — Terbuka — Pernyataan Keterbukaan</h2><div class="phase-visual"><div class="figure"><img alt="Sumiati" data-img="sumiati" loading="lazy" src=""/></div><div class="copy"><b>Dukungan yang tenang tetap dapat mengubah segalanya</b><p>Sumiati menunjukkan bahwa penerimaan tidak selalu hadir lewat kata-kata besar. Terkadang, kesetiaan sederhana justru menjadi kekuatan yang paling dibutuhkan.</p></div></div><p>Pada tahap ini, Anda diajak untuk menerima dengan terbuka bahwa kesembuhan adalah hak Anda, dan dukungan adalah sesuatu yang boleh Anda terima.</p><div class="choicebox"><b>♥ Saya ingin memahami bahwa kusta bukan kutukan dan bukan aib. Saya berhak sembuh, dan saya berhak didukung.</b><div class="choice-row" data-choice="terbuka1"><button class="choice" type="button">SETUJU</button><button class="choice" type="button">SIAP</button><button class="choice" type="button">OKE</button><button class="choice" type="button">BISMILLAH</button></div></div><div class="choicebox"><b>♥ Dengan memahami perjalanan saya, saya sedang belajar mencintai diri sendiri dan menerima bantuan yang saya butuhkan.</b><div class="choice-row" data-choice="terbuka2"><button class="choice" type="button">SETUJU</button><button class="choice" type="button">SIAP</button><button class="choice" type="button">OKE</button><button class="choice" type="button">BISMILLAH</button></div></div><div class="premium-callout"><h3>Dukungan yang Mengubah Segalanya</h3><p>Perhatikan bagaimana dukungan kecil dari orang-orang terdekat Pak Darwis mengubah segalanya. Perubahan yang terjadi secara perlahan, tapi pasti.</p><p>Bulan demi bulan berlalu. Setiap pagi Sumiati menyiapkan obatnya, setiap malam Bagas mengirim pesan singkat dari kota meski kadang hanya emoji jempol, kadang hanya tulisan “semangat, Pak.”</p><p>Bercak di tangan Darwis perlahan memudar. Yang lebih lama pulih adalah keberaniannya untuk kembali keluar rumah. Tapi ia terus melangkah, satu hari dalam satu waktu.</p></div><button class="btn primary" data-nav="imersif" type="button">Lanjut ke Imersif</button></article></section>
+<section class="section" id="imersif"><article class="panel"><h2>I — Imersif — Penghayatan</h2><div class="phase-visual"><div class="figure"><img alt="Rian" data-img="rian" loading="lazy" src=""/></div><div class="copy"><b>Harapan sering datang lewat isyarat yang sederhana</b><p>Kehadiran Rian menandai bahwa Pak Darwis perlahan diterima kembali. Pada tahap ini, Anda diajak meresapi penutup cerita sebagai pengingat bahwa pemulihan selalu mungkin terjadi.</p></div></div><p>Pada tahap terakhir ini, Anda diajak meresapi akhir dari kisah Pak Darwis, sebuah pengingat bahwa pulih bukan hanya tentang bercak yang memudar.</p><div class="choicebox"><b>♥ Setiap informasi yang saya baca membawa saya lebih memahami perjalanan kesehatan saya sendiri.</b><div class="choice-row" data-choice="imersif1"><button class="choice" type="button">SETUJU</button><button class="choice" type="button">SIAP</button><button class="choice" type="button">OKE</button><button class="choice" type="button">BISMILLAH</button></div></div><div class="choicebox"><b>♥ Saya mengizinkan diri saya untuk terhubung dengan kisah ini, dan menyadari bahwa saya pun mampu melangkah satu hari dalam satu waktu.</b><div class="choice-row" data-choice="imersif2"><button class="choice" type="button">SETUJU</button><button class="choice" type="button">SIAP</button><button class="choice" type="button">OKE</button><button class="choice" type="button">BISMILLAH</button></div></div><div class="choicebox"><b>♥ Pengetahuan ini adalah anugerah, dan saya siap menghadapi setiap hari dengan lebih yakin.</b><div class="choice-row" data-choice="imersif3"><button class="choice" type="button">SETUJU</button><button class="choice" type="button">SIAP</button><button class="choice" type="button">OKE</button><button class="choice" type="button">BISMILLAH</button></div></div><div class="premium-callout"><h3>Langkah yang Bisa Anda Mulai Hari Ini</h3><ol><li>Ambil obat MDT Anda hari ini, satu hari satu langkah, seperti Pak Darwis.</li><li>Ingat: setelah mulai MDT sesuai anjuran, risiko penularan turun sangat besar dan Anda tetap berhak hidup bermartabat.</li><li>Kembali ke Puskesmas jika ada pertanyaan atau keluhan.</li></ol></div><div class="premium-callout"><h3>Penutup</h3><p>Anda sudah melangkah jauh. Seperti Pak Darwis, Anda pun sedang dalam perjalanan untuk kembali menjadi diri sendiri.</p></div><div class="reflect"><div class="choicebox"><label><b>1. Langkah kecil yang siap saya mulai hari ini dalam perjalanan pemulihan saya adalah…</b></label><textarea aria-label="Tuliskan langkah Anda" data-save="r4" placeholder="Tuliskan langkah Anda..."></textarea></div><div class="choicebox"><label><b>2. Orang terdekat yang ingin saya ajak berbagi tentang perjalanan saya adalah…</b></label><textarea aria-label="Tuliskan nama atau hubungan orang tersebut" data-save="r5" placeholder="Tuliskan nama atau hubungan orang tersebut..."></textarea></div><div class="choicebox"><label><b>3. Ternyata hal penting yang saya pahami dari kisah ini adalah…</b></label><textarea aria-label="Tuliskan refleksi akhir Anda" data-save="r6" placeholder="Tuliskan refleksi akhir Anda..."></textarea></div></div><div class="choicebox"><b>♥ Setelah membaca kisah ini, saya merasa lebih kuat dan lebih berani untuk menatap hari esok.</b><div class="choice-row" data-choice="imersif4"><button class="choice" type="button">SETUJU</button><button class="choice" type="button">SIAP</button><button class="choice" type="button">OKE</button><button class="choice" type="button">BISMILLAH</button></div></div><button class="btn primary" data-nav="aksi" type="button">Masuk ke Aksi</button></article></section>
+<section class="section" id="aksi"><article class="panel"><h2>Rencana Aksi Pemulihan</h2><p>Pilih langkah konkret yang siap Anda mulai. Pilihan ini akan masuk ke ringkasan pribadi Anda.</p><div class="actions-grid" id="actionGrid"><label class="action-item"><input type="checkbox" value="Mengambil obat MDT hari ini, satu hari satu langkah."/><span>Mengambil obat MDT hari ini, satu hari satu langkah.</span></label><label class="action-item"><input type="checkbox" value="Mengingat bahwa setelah mulai MDT sesuai anjuran, risiko penularan turun sangat besar."/><span>Mengingat bahwa setelah mulai MDT sesuai anjuran, risiko penularan turun sangat besar.</span></label><label class="action-item"><input type="checkbox" value="Kembali ke Puskesmas jika ada pertanyaan atau keluhan."/><span>Kembali ke Puskesmas jika ada pertanyaan atau keluhan.</span></label><label class="action-item"><input type="checkbox" value="Berbicara kepada satu orang terdekat yang dapat dipercaya."/><span>Berbicara kepada satu orang terdekat yang dapat dipercaya.</span></label><label class="action-item"><input type="checkbox" value="Menolak stigma dan mengingat bahwa kusta bukan kutukan."/><span>Menolak stigma dan mengingat bahwa kusta bukan kutukan.</span></label><label class="action-item"><input type="checkbox" value="Melanjutkan aktivitas secara bertahap sesuai kondisi."/><span>Melanjutkan aktivitas secara bertahap sesuai kondisi.</span></label></div><button class="btn primary" data-nav="ringkasan" id="makeSummary" type="button">Lihat Ringkasan</button></article></section>
+<section class="section" id="ringkasan"><article class="panel"><h2>Ringkasan Catatan Saya</h2><p>Ringkasan ini disusun dari refleksi dan rencana aksi yang Anda isi.</p><div class="summary" id="summaryBox"></div><div class="privacy-note"><b>Privasi:</b> catatan disimpan di perangkat/browser ini saja melalui localStorage. Hindari menulis data medis yang sangat sensitif bila perangkat dipakai bersama.</div><p class="notice">Informasi ini bersifat edukatif. Untuk gejala, pemeriksaan, dan obat MDT, hubungi Puskesmas, dokter, atau tenaga kesehatan setempat.</p><p>🌱 Terima kasih. Anda sudah berani membaca sampai di sini — itu bukan hal kecil. 🌿</p><button class="btn greenbtn" id="copySummary" type="button">Salin Ringkasan</button><button class="btn orange" id="downloadSummary" type="button">Unduh TXT</button><button class="btn primary" id="printSummary" type="button">Cetak / Simpan PDF</button></article><article class="panel" style="margin-top:16px"><h2>Daftar Referensi Resmi</h2><ol><li><a href="https://www.who.int/en/news-room/fact-sheets/detail/leprosy" rel="noopener" target="_blank">WHO - Leprosy fact sheet</a></li><li><a href="https://www.cdc.gov/leprosy/signs-symptoms/index.html" rel="noopener" target="_blank">CDC - Signs and symptoms of Hansen's disease</a></li><li><a href="https://kemkes.go.id/id/penyakit-kusta" rel="noopener" target="_blank">Kementerian Kesehatan RI - Penyakit Kusta</a></li><li><a href="https://ayosehat.kemkes.go.id/topik-penyakit/pencegahan-infeksi-pada-usia-produktif/kusta" rel="noopener" target="_blank">Ayo Sehat Kemenkes - Kusta</a></li></ol><p class="notice">Kusta dapat disembuhkan dengan MDT. Deteksi dini, pengobatan tuntas, perawatan diri, dan dukungan sosial membantu mencegah disabilitas dan mengurangi stigma.</p></article></section>
+</main>
+<footer class="footer">SAKTI Interaktif — Kusta (Lepra) pada Masyarakat · Sastra · Cerpen Edukasi Kesehatan</footer>
+</div>
+<script>const SAKTI_IMAGE_ASSETS={"family":"kusta_assets/Keluarga.png","darwis":"kusta_assets/Pak%20Darwis.png","sumiati":"kusta_assets/Sumiati.png","bagas":"kusta_assets/Bagas.png","rian":"kusta_assets/Rian.png"};document.addEventListener("DOMContentLoaded",()=>{document.querySelectorAll("img[data-img]").forEach(img=>{const key=img.dataset.img;if(SAKTI_IMAGE_ASSETS[key]) img.src=SAKTI_IMAGE_ASSETS[key];});});</script><script>
+const tabs = document.getElementById('tabs');
+const menuBtn = document.getElementById('menuBtn');
+const darkBtn = document.getElementById('darkBtn');
+const readBtn = document.getElementById('readBtn');
+const summaryBox = document.getElementById('summaryBox');
+const lifeCount = document.getElementById('lifeCount');
+const lifeRing = document.getElementById('lifeRing');
+const makeSummary = document.getElementById('makeSummary');
+const copySummary = document.getElementById('copySummary');
+const downloadSummary = document.getElementById('downloadSummary');
+const printSummary = document.getElementById('printSummary');
+
+function save(k,v){ try{ localStorage.setItem('sakti_kusta_' + k, v); }catch(e){} }
+function load(k){ try{ return localStorage.getItem('sakti_kusta_' + k) || ''; }catch(e){ return ''; } }
+function setStatus(message){ const el = document.getElementById('appStatus'); if(el) el.textContent = message; }
+
+function updateSaktiProgress(id){
+  const order = ['beranda','sadari','aktif','kritis','terbuka','imersif'];
+  const current = order.includes(id) ? id : (id === 'ringkasan' || id === 'aksi' ? 'imersif' : 'beranda');
+  const idx = Math.max(0, order.indexOf(current));
+  document.querySelectorAll('.progress-item').forEach(el => el.classList.toggle('active', el.dataset.stepTarget === current));
+  const line = document.getElementById('progressLine');
+  if(line) line.style.width = ((idx + 1) / order.length * 100) + '%';
+}
+
+function nav(id, options = {}){
+  const target = document.getElementById(id);
+  if(!target || !target.classList.contains('section')) return;
+  updateSaktiProgress(id);
+  document.body.classList.toggle('not-home', id !== 'beranda');
+  document.querySelectorAll('.section').forEach(section => {
+    const active = section.id === id;
+    section.classList.toggle('active', active);
+    section.setAttribute('aria-hidden', active ? 'false' : 'true');
+  });
+  document.querySelectorAll('[data-nav]').forEach(button => {
+    const active = button.dataset.nav === id;
+    button.classList.toggle('active', active);
+    if(button.closest('#tabs')){
+      if(active) button.setAttribute('aria-current', 'page');
+      else button.removeAttribute('aria-current');
+    }
+  });
+  tabs?.classList.remove('open');
+  menuBtn?.setAttribute('aria-expanded', 'false');
+  if(id === 'ringkasan') summary();
+  save('lastSection', id);
+  if(options.hash !== false && location.hash.slice(1) !== id){
+    history.replaceState(null, '', '#' + id);
+  }
+  setStatus('Membuka bagian ' + (target.querySelector('h2')?.textContent || id) + '.');
+  scrollTo({ top: 0, behavior: options.instant ? 'auto' : 'smooth' });
+}
+
+function lifeTracker(){
+  const boxes = [...document.querySelectorAll('[data-life]')];
+  const done = boxes.filter(item => item.checked).length;
+  const total = boxes.length || 1;
+  if(lifeCount) lifeCount.textContent = done + '/' + boxes.length;
+  if(lifeRing){
+    lifeRing.style.background = 'conic-gradient(#21b765 ' + Math.round(done / total * 360) + 'deg,#eaf3f0 0deg)';
+    lifeRing.setAttribute('aria-valuenow', String(done));
+    lifeRing.setAttribute('aria-valuemax', String(boxes.length));
+  }
+  save('life', JSON.stringify(boxes.map(item => item.checked)));
+}
+
+function selectedActions(){
+  return [...document.querySelectorAll('#actionGrid input:checked')].map(item => '- ' + item.value);
+}
+
+function saveActions(){
+  save('actions', JSON.stringify([...document.querySelectorAll('#actionGrid input:checked')].map(item => item.value)));
+}
+
+function summary(){
+  saveActions();
+  const actions = selectedActions();
+  const t = `RINGKASAN SAKTI - KUSTA (LEPRA) PADA MASYARAKAT
+
+Jenis teks: Sastra - Cerpen Edukasi Kesehatan
+Judul cerita: Serpihan Kayu dan Harapan
+
+1. Hal yang paling relevan dengan perjalanan saya
+${load('r1') || '-'}
+
+2. Perasaan yang saya rasakan
+${load('r2') || '-'}
+
+3. Hal yang ingin saya sampaikan kepada orang terdekat
+${load('r3') || '-'}
+
+4. Langkah kecil yang siap saya mulai
+${load('r4') || '-'}
+
+5. Orang terdekat yang ingin saya ajak berbagi
+${load('r5') || '-'}
+
+6. Hal penting yang saya pahami dari kisah ini
+${load('r6') || '-'}
+
+7. Rencana aksi
+${actions.length ? actions.join('\n') : '- Belum ada tindakan yang dipilih.'}
+
+Pernyataan akhir
+Kusta bukan kutukan dan bukan aib. Kusta dapat disembuhkan dengan MDT sesuai anjuran tenaga kesehatan. Setelah mulai MDT, risiko penularan turun sangat besar; pengobatan tetap perlu dituntaskan dan keluhan baru perlu dikonsultasikan ke Puskesmas atau dokter.`;
+  if(summaryBox) summaryBox.textContent = t;
+  return t;
+}
+
+function setModeLabels(){
+  if(darkBtn){
+    const dark = document.body.classList.contains('dark');
+    darkBtn.textContent = dark ? 'Mode Terang' : 'Mode Gelap';
+    darkBtn.setAttribute('aria-pressed', dark ? 'true' : 'false');
+    darkBtn.setAttribute('aria-label', dark ? 'Nonaktifkan mode gelap' : 'Aktifkan mode gelap');
+  }
+  if(readBtn){
+    const reading = document.body.classList.contains('reading');
+    readBtn.setAttribute('aria-pressed', reading ? 'true' : 'false');
+    readBtn.setAttribute('aria-label', reading ? 'Nonaktifkan mode baca' : 'Aktifkan mode baca');
+  }
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  document.querySelectorAll('button').forEach(button => {
+    if(!button.hasAttribute('type')) button.setAttribute('type', 'button');
+  });
+
+  document.querySelectorAll('[data-nav]').forEach(button => button.addEventListener('click', () => nav(button.dataset.nav)));
+  menuBtn?.addEventListener('click', () => {
+    const open = !tabs.classList.contains('open');
+    tabs.classList.toggle('open', open);
+    menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  darkBtn?.addEventListener('click', () => {
+    const dark = !document.body.classList.contains('dark');
+    document.body.classList.toggle('dark', dark);
+    save('dark', dark ? '1' : '0');
+    setModeLabels();
+  });
+  readBtn?.addEventListener('click', () => {
+    const reading = !document.body.classList.contains('reading');
+    document.body.classList.toggle('reading', reading);
+    save('read', reading ? '1' : '0');
+    setModeLabels();
+  });
+  if(load('dark') === '1') document.body.classList.add('dark');
+  if(load('read') === '1') document.body.classList.add('reading');
+  setModeLabels();
+
+  document.querySelectorAll('textarea[data-save]').forEach(textarea => {
+    textarea.value = load(textarea.dataset.save);
+    textarea.addEventListener('input', () => save(textarea.dataset.save, textarea.value));
+  });
+
+  document.querySelectorAll('.choice-row').forEach(row => {
+    const key = row.dataset.choice;
+    const saved = load(key);
+    row.querySelectorAll('.choice').forEach(button => {
+      const selected = button.textContent.trim() === saved;
+      button.classList.toggle('selected', selected);
+      button.setAttribute('aria-pressed', selected ? 'true' : 'false');
+      button.addEventListener('click', () => {
+        row.querySelectorAll('.choice').forEach(item => {
+          item.classList.remove('selected');
+          item.setAttribute('aria-pressed', 'false');
+        });
+        button.classList.add('selected');
+        button.setAttribute('aria-pressed', 'true');
+        save(key, button.textContent.trim());
+      });
+    });
+  });
+
+  let lifeSaved = [];
+  try{ lifeSaved = JSON.parse(load('life') || '[]'); }catch(e){ lifeSaved = []; }
+  document.querySelectorAll('[data-life]').forEach((box, index) => {
+    box.checked = !!lifeSaved[index];
+    box.addEventListener('change', lifeTracker);
+  });
+  lifeTracker();
+
+  let savedActions = [];
+  try{ savedActions = JSON.parse(load('actions') || '[]'); }catch(e){ savedActions = []; }
+  document.querySelectorAll('#actionGrid input').forEach(input => {
+    input.checked = savedActions.includes(input.value);
+    input.addEventListener('change', saveActions);
+  });
+
+  makeSummary?.addEventListener('click', summary);
+  copySummary?.addEventListener('click', async event => {
+    try{
+      await navigator.clipboard.writeText(summary());
+      event.currentTarget.textContent = 'Tersalin';
+      setTimeout(() => { event.currentTarget.textContent = 'Salin Ringkasan'; }, 1200);
+    }catch(e){
+      alert('Ringkasan belum dapat disalin.');
+    }
+  });
+  downloadSummary?.addEventListener('click', () => {
+    const link = document.createElement('a');
+    link.href = URL.createObjectURL(new Blob([summary()], { type: 'text/plain;charset=utf-8' }));
+    link.download = 'ringkasan-sakti-kusta-lepra.txt';
+    link.click();
+    URL.revokeObjectURL(link.href);
+  });
+  printSummary?.addEventListener('click', () => window.print());
+
+  const initial = location.hash.slice(1) || load('lastSection') || 'beranda';
+  nav(document.getElementById(initial)?.classList.contains('section') ? initial : 'beranda', { hash: Boolean(location.hash), instant: true });
+  window.addEventListener('hashchange', () => {
+    const id = location.hash.slice(1);
+    if(id) nav(id, { hash: false });
+  });
+});
+</script>
+<script src="sakti_assets/premium.js"></script>
+</body>
+</html>

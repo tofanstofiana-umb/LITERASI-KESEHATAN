@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" role="img" aria-label="Ikon HIV AIDS">
+<defs><linearGradient id="bg" x1="18" y1="18" x2="142" y2="142" gradientUnits="userSpaceOnUse"><stop stop-color="#fff1f5"/><stop offset="1" stop-color="#eef4ff"/></linearGradient></defs>
+<rect width="160" height="160" rx="34" fill="url(#bg)"/><circle cx="126" cy="34" r="18" fill="#fff" opacity=".55"/><path d="M76 35c-13 19-27 39-31 56-5 23 10 40 31 40-11-16-14-29-8-43 5-12 12-23 17-34l-9-19Z" fill="#e44f78"/><path d="M84 35c13 19 27 39 31 56 5 23-10 40-31 40 11-16 14-29 8-43-5-12-12-23-17-34l9-19Z" fill="#f07a98"/><path d="M60 111c14-8 28-25 39-47" stroke="#fff" stroke-width="7" stroke-linecap="round" fill="none"/>
+</svg>

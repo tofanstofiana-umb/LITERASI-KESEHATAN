@@ -1,0 +1,799 @@
+﻿<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1.0" name="viewport"/>
+<title>SAKTI Interaktif · Kanker &amp; Kesehatan Jiwa Pasien</title>
+<style>
+:root{--navy:#061536;--purple:#6732c9;--purple2:#8b5cf6;--orange:#f7a22a;--ink:#0c1737;--muted:#667085;--line:#e8ecf5;--shadow:0 18px 42px rgba(9,25,58,.16);--font:Inter,system-ui,Arial,sans-serif}*{box-sizing:border-box}body{margin:0;font-family:var(--font);background:#f4f7ff;color:var(--ink)}button,textarea,input{font-family:inherit}button{cursor:pointer}body.dark{background:#050b1e;color:#eef3ff}body.reading{font-size:18px}.app{max-width:1180px;margin:0 auto;background:#fff;min-height:100vh;box-shadow:0 30px 80px rgba(6,21,54,.14)}body.dark .app{background:#07122f}.top{position:sticky;top:0;z-index:80;background:linear-gradient(135deg,#061536,#071b45);color:#fff;border-radius:0 0 34px 34px;padding:16px 30px;display:flex;align-items:center;gap:18px;justify-content:space-between}.brand{display:flex;align-items:center;gap:12px;min-width:260px}.logo{width:74px;height:54px;border-radius:16px;background:#0b2a5d;display:grid;place-items:center;color:#f7a22a;font:900 26px Georgia}.brand b{display:block;color:#f7a22a;font:900 32px Georgia}.brand span,.topic span{font-size:12px;font-weight:800}.topic{display:flex;gap:14px;align-items:center;flex:1}.pill{background:linear-gradient(135deg,#9158ff,#5a32bf);border-radius:999px;padding:10px 28px;font-weight:1000;font-size:20px}.topic strong{font-size:22px}.actions{display:flex;gap:10px}.mode,.menu{border:1px solid rgba(255,255,255,.25);border-radius:999px;background:rgba(255,255,255,.07);color:#fff;padding:12px 16px;font-weight:900}.menu{display:none}.hero{margin:22px 18px 0;min-height:416px;position:relative;overflow:hidden;background:linear-gradient(90deg,rgba(255,250,239,.98) 0%,rgba(255,250,239,.88) 36%,rgba(255,250,239,.12) 65%),linear-gradient(135deg,#fff2e1,#e8f3ff 55%,#d3e0f6)}.hero:after{content:'“Kamu tidak sendirian.”';position:absolute;right:56px;top:32px;background:#fff6df;color:#8a4b00;border:1px solid #f3d99e;border-radius:14px;padding:15px 22px;font-weight:900;transform:rotate(4deg)}.hero-copy{position:relative;z-index:5;width:50%;padding:54px 0 42px 50px}.eyebrow{display:inline-flex;background:#fff8ea;border:1px solid #eab867;color:#8a4b00;border-radius:999px;padding:9px 15px;font-weight:1000;margin-bottom:12px}h1{margin:0;font-size:clamp(3.3rem,5.8vw,5.4rem);letter-spacing:-.065em;line-height:.96;color:#061536}.hero-copy p{font-size:1.12rem;line-height:1.65;color:#0b2a5d}.btn{border:0;border-radius:15px;padding:12px 16px;font-weight:1000;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;margin:4px}.primary{background:linear-gradient(135deg,var(--purple),var(--purple2));color:#fff}.orange{background:linear-gradient(135deg,#f7a22a,#ffbe5d);color:#211000}.secondary{background:#fff;color:#37147b;border:1px solid #ded3ff}.green{background:linear-gradient(135deg,#179a58,#32bf7a);color:#fff}.stage-hero{position:absolute;right:0;top:0;bottom:0;width:62%}.clinic{position:relative;height:100%;min-height:260px;overflow:hidden;background:linear-gradient(180deg,#fff0d8 0%,#eaf2ff 51%,#d8e2f0 51%,#d1dbe8 100%)}.clinic:before{content:'';position:absolute;right:8%;top:18%;width:25%;height:28%;border:6px solid #fff;border-radius:24px;background:#dff0ff}.desk{position:absolute;left:8%;right:8%;bottom:7%;height:18%;background:linear-gradient(#9b6c3b,#704b2c);border-radius:28px 28px 16px 16px}.plant{position:absolute;right:4%;bottom:22%;font-size:52px}.cast{position:absolute;left:18%;right:4%;bottom:3%;display:flex;align-items:flex-end;justify-content:flex-end;gap:24px}.actor{width:38%;max-width:215px;display:flex;flex-direction:column;align-items:center;filter:drop-shadow(0 16px 20px rgba(6,21,54,.18));transition:.25s}.actor.active{transform:translateY(-9px) scale(1.04)}.actor.dim{opacity:.78;transform:translateY(3px) scale(.94)}.actor svg{width:100%;height:auto}.nameplate{background:#fff;color:#172244;border-radius:999px;padding:6px 10px;font-weight:1000;box-shadow:0 8px 18px rgba(0,0,0,.12)}#heroCast .nameplate{display:none}.tabs{display:grid;grid-template-columns:repeat(11,1fr);gap:8px;position:relative;z-index:30;margin:-38px 34px 16px;padding:12px 14px;border-radius:22px;box-shadow:var(--shadow);background:rgba(255,255,255,.96)}.tab{min-height:72px;border:0;border-radius:16px;background:transparent;color:#06245a;font-weight:1000;display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 6px}.tab .ico{font-size:22px}.tab.active{background:linear-gradient(135deg,#6d37d8,#8b5cf6);color:#fff}.section{display:none;padding:0 34px 24px}.section.active{display:block}.grid2{display:grid;grid-template-columns:1.05fr .95fr;gap:16px}.widgets{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:14px}.card,.panel,.widget,.stage,.dialogue,.choicebox,.info{background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:0 10px 28px rgba(9,25,58,.08);padding:16px;overflow:hidden}body.dark .card,body.dark .panel,body.dark .widget,body.dark .stage,body.dark .dialogue,body.dark .choicebox,body.dark .info{background:#0d1b3b;border-color:rgba(255,255,255,.12);color:#eef3ff}.head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}.head span{background:#efe5ff;color:#47229a;border-radius:10px;padding:8px 12px;font-weight:1000;font-size:.82rem}.head b{background:#f3edff;color:#47229a;border-radius:999px;padding:8px 12px}.muted,.mini{color:var(--muted);line-height:1.55}body.dark .muted,body.dark .mini{color:#d8e0f4}.characters{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;text-align:center}.characters.compact .actor{max-width:110px;margin:auto}.characters .actor{max-width:190px;margin:auto}.characters.compact .desc{display:none}.mini-scene{display:grid;grid-template-columns:1fr .95fr;gap:14px}.scene-art{height:270px;border-radius:18px;overflow:hidden;border:1px solid #dce6f4}.scene-art .cast{left:8%;right:8%;bottom:8%;justify-content:space-around;gap:6px}.scene-art .actor{max-width:108px}.scene-art .nameplate{font-size:.7rem;padding:4px 7px}.widget{min-height:238px}.widget.wide{grid-column:span 2;min-height:210px}.widget-title{display:flex;gap:8px;align-items:center;font-weight:1000;font-size:.82rem}.widget-title i{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#efe5ff;font-style:normal}.ring{margin:10px auto;width:92px;height:92px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(#21b765 0deg,#eaf3f0 0deg);border:8px solid #eef8f3;color:#083b29}.ring strong{font-size:1.15rem}.ring small{margin-top:-26px;color:#667085}.checks,.commit{display:grid;gap:6px;font-size:.78rem}.checks label,.commit label{display:flex;gap:6px}input[type=checkbox]{accent-color:#21b765}.stagewrap{display:grid;grid-template-columns:1.05fr .95fr;gap:16px}.stage .clinic{height:430px;border-radius:20px}.stage .cast{left:12%;right:12%;bottom:6%;justify-content:space-around}.stage .actor{max-width:205px}.badge{border-radius:999px;background:#f3edff;color:#3d2480;padding:7px 10px;font-weight:900;font-size:.86rem}.speaker{display:inline-flex;background:#fff3df;color:#8a4b00;border-radius:999px;padding:8px 12px;font-weight:1000;width:max-content}.dialogue-text{font-size:1.16rem;line-height:1.76;border-left:5px solid var(--purple);padding-left:14px;min-height:120px;color:#1b2748}.barwrap{height:10px;background:#ececf5;border-radius:999px;overflow:hidden;margin:14px 0}.bar{height:100%;width:0;background:linear-gradient(90deg,var(--orange),var(--purple2))}.scene-list{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.script-act{padding:16px 0;border-bottom:1px solid var(--line)}.script-act:first-child{padding-top:0}.script-act:last-child{border-bottom:none;padding-bottom:0}.script-act-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}.script-act-title{display:block;font-size:1.2rem;font-weight:900;color:#2b1a63;margin:2px 0 8px}body.dark .script-act-title{color:#efe5ff!important}.script-act img{width:100%;max-height:420px;object-fit:contain;background:linear-gradient(180deg,#fbf9ff,#ffffff);border-radius:18px;padding:6px;margin-bottom:12px;box-shadow:0 10px 28px rgba(9,25,58,.08)}.stage-hero .hero-scene-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 25%}.scene-art{position:relative}.scene-art-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 25%;border-radius:18px}.chip{border:1px solid #ded3ff;background:#fff;color:#3b197c;border-radius:999px;padding:9px 11px;font-weight:900}.chip.active{background:linear-gradient(135deg,var(--purple),var(--purple2));color:#fff}.round{width:46px;height:46px;border-radius:50%;border:0;background:#f1edff;color:#3e1d87;font-size:1.2rem;font-weight:900}.controls{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}.choice-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}.choice{border:2px solid #ded3ff;border-radius:999px;background:#fff;color:#37147b;font-weight:1000;padding:10px 14px}.choice.selected{background:linear-gradient(135deg,var(--purple),var(--purple2));color:#fff;border-color:transparent}textarea{width:100%;min-height:125px;border:2px solid #deddf2;border-radius:18px;padding:14px;resize:vertical;line-height:1.6}.reflect,.actions-grid,.three{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.three{grid-template-columns:repeat(3,1fr)}.action-item{display:flex;gap:10px;border:1px solid var(--line);border-radius:18px;padding:14px;background:#fff}.summary{white-space:pre-wrap;background:#fbfaff;border:1px solid var(--line);border-radius:22px;padding:18px;min-height:180px;line-height:1.7}.notice{background:#fff9ed;border-left:6px solid var(--orange);border-radius:18px;padding:14px 16px;color:#4b371b;margin:14px 0}body.dark .hero{background:linear-gradient(90deg,rgba(8,22,52,.98) 0%,rgba(8,22,52,.7) 42%,rgba(8,22,52,.08) 72%),linear-gradient(135deg,#081634,#101d3e 58%,#0b1f4a)}body.dark h1{color:#f7a22a}body.dark .hero-copy p,body.dark .dialogue-text{color:#d8e0f4}body.dark .tabs{background:rgba(13,27,59,.96)}body.dark .tab{color:#dbe4ff}body.dark .clinic{background:linear-gradient(180deg,#122b5a 0%,#0d1b3b 51%,#172447 51%,#101a34 100%)}body.dark .nameplate{background:#0d1b3b;color:#eef3ff}body.not-home .hero{display:none!important}body.not-home .tabs{margin:14px 34px 18px;position:sticky;top:86px;z-index:70}.footer{text-align:center;color:#667085;padding:22px;font-size:.9rem}
+@media(max-width:1050px){.tabs{grid-template-columns:repeat(6,1fr)}.widgets{grid-template-columns:repeat(2,1fr)}.widget.wide{grid-column:span 1}}
+@media(max-width:900px){.topic{display:none}.menu{display:block}.hero{margin:10px 8px 0}.hero-copy{width:100%;padding:34px 24px 16px}.stage-hero{position:relative;width:100%;height:330px}.tabs{margin:-22px 18px 16px;grid-template-columns:repeat(4,1fr)}.grid2,.stagewrap,.mini-scene{grid-template-columns:1fr}}
+@media(max-width:720px){.top{padding:12px}.brand{min-width:0}.brand b{font-size:24px}.mode{display:none}.hero:after{display:none}h1{font-size:2.7rem}.hero-copy{padding:24px 16px 12px}.stage-hero{height:270px}.stage-hero .actor{max-width:150px}.tabs{display:none;position:fixed;top:74px;left:10px;right:10px;margin:0;grid-template-columns:repeat(2,1fr);max-height:75vh;overflow:auto}.tabs.open{display:grid}.section{padding:0 10px 20px}.characters,.widgets,.reflect,.actions-grid,.three{grid-template-columns:1fr}.btn{width:100%}.controls .btn{width:auto}body.not-home .tabs{display:none;position:fixed;top:74px;left:10px;right:10px;margin:0}body.not-home .tabs.open{display:grid}}
+@media print{.top,.tabs,.controls,.scene-list,.footer{display:none!important}.section{display:block!important}body,.app{background:#fff;box-shadow:none}}
+
+/* === REVISI TOKOH DRAMA KANKER: tokoh drama semi-realist drama ala TBC === */
+.actor svg{display:none!important}
+.actor .comic-img{display:block;width:100%;height:auto;object-fit:contain;object-position:bottom center;filter:drop-shadow(0 16px 20px rgba(6,21,54,.18))}
+.actor{max-width:235px}
+#heroCast .actor{max-width:250px;width:42%}
+#dashCast .actor,.scene-art .actor{max-width:128px}
+#stageCast .actor,.stage .actor{max-width:235px}
+.characters .actor{max-width:215px}
+.characters.compact .actor{max-width:138px}
+body.dark .actor .comic-img{filter:drop-shadow(0 18px 22px rgba(0,0,0,.38))}
+@media(max-width:720px){
+  #heroCast .actor{max-width:155px}
+  #stageCast .actor,.stage .actor{max-width:165px}
+  .characters .actor{max-width:185px}
+}
+
+
+/* === PENYEMPURNAAN FINAL: logo, hero sinematik, dashboard premium, dan adegan kanker === */
+.logo{
+  background:transparent!important;
+  overflow:hidden!important;
+  border-radius:18px!important;
+  width:78px!important;
+  height:58px!important;
+}
+.logo img{
+  display:block;
+  width:78px;
+  height:58px;
+  object-fit:contain;
+  filter:drop-shadow(0 8px 14px rgba(0,0,0,.28));
+}
+.hero{
+  background:
+    linear-gradient(90deg,rgba(255,250,239,.98) 0%,rgba(255,250,239,.92) 32%,rgba(255,250,239,.36) 53%,rgba(255,250,239,.03) 72%),
+    radial-gradient(circle at 62% 18%,rgba(255,255,255,.9) 0 8%,transparent 9%),
+    radial-gradient(circle at 78% 26%,rgba(255,217,171,.46) 0 12%,transparent 13%),
+    linear-gradient(135deg,#fff0dc 0%,#eaf4ff 50%,#cfddf4 100%)!important;
+}
+.hero:before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:
+    linear-gradient(90deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.42) 42%,rgba(255,255,255,0) 76%),
+    radial-gradient(circle at 82% 74%,rgba(71,48,126,.10) 0 18%,transparent 19%);
+  pointer-events:none;
+  z-index:1;
+}
+.hero-copy{z-index:6!important}
+.hero-copy h1{
+  max-width:650px;
+  text-shadow:0 1px 0 rgba(255,255,255,.45);
+}
+.stage-hero{
+  z-index:3;
+}
+.stage-hero .clinic{
+  background:
+    linear-gradient(180deg,rgba(255,255,255,.24),rgba(255,255,255,.06)),
+    linear-gradient(180deg,#fff4df 0%,#eaf4ff 48%,#d8e2f0 48%,#d1dbe8 100%)!important;
+}
+.stage-hero .clinic:after{
+  content:"Klinik Onkologi";
+  position:absolute;
+  left:38%;
+  top:54%;
+  z-index:2;
+  padding:10px 15px;
+  border-radius:999px;
+  background:rgba(255,255,255,.82);
+  color:#0b2a5d;
+  font-weight:1000;
+  box-shadow:0 12px 26px rgba(9,25,58,.08);
+}
+#heroCast{
+  left:22%!important;
+  right:3%!important;
+  bottom:0!important;
+  gap:18px!important;
+}
+#heroCast .actor{
+  max-width:275px!important;
+  width:45%!important;
+}
+#heroCast .actor[data-actor="sari"]{transform:translateY(2px) scale(1.02)}
+#heroCast .actor[data-actor="dira"]{transform:translateY(14px) scale(.94)}
+#heroCast .comic-img{
+  max-height:390px;
+}
+#dashCast .actor,.scene-art .actor{
+  max-width:132px!important;
+}
+#stageCast .actor,.stage .actor{
+  max-width:250px!important;
+}
+.actor .comic-img{
+  border-radius:0!important;
+  filter:drop-shadow(0 18px 22px rgba(6,21,54,.20))!important;
+}
+.actor.active .comic-img{
+  filter:drop-shadow(0 24px 28px rgba(103,50,201,.32))!important;
+}
+.card,.panel,.widget,.stage,.dialogue,.choicebox,.info{
+  box-shadow:0 14px 34px rgba(9,25,58,.09)!important;
+}
+.widget-title i{
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 8px 18px rgba(9,25,58,.08);
+}
+.scene-art{
+  background:
+    linear-gradient(180deg,rgba(255,255,255,.22),rgba(255,255,255,.04)),
+    linear-gradient(180deg,#fff3df 0%,#eaf4ff 50%,#dce3ee 50%,#d3dce9 100%)!important;
+}
+.scene-art:after{
+  content:"Ruang Tunggu";
+  position:absolute;
+  left:8%;
+  top:12%;
+  padding:8px 12px;
+  border-radius:999px;
+  background:rgba(255,255,255,.84);
+  color:#0b2a5d;
+  font-weight:1000;
+  font-size:.76rem;
+}
+.stage .clinic{
+  background:
+    linear-gradient(180deg,rgba(255,255,255,.18),rgba(255,255,255,.04)),
+    linear-gradient(180deg,#fff3df 0%,#eaf4ff 51%,#d8e2f0 51%,#d1dbe8 100%)!important;
+}
+.stage .clinic:after{
+  content:"Ruang Tunggu Klinik Onkologi";
+  position:absolute;
+  left:8%;
+  top:9%;
+  padding:9px 13px;
+  border-radius:999px;
+  background:rgba(255,255,255,.86);
+  color:#0b2a5d;
+  font-weight:1000;
+}
+.stage .cast{
+  bottom:3%!important;
+}
+body.dark .logo img{
+  filter:drop-shadow(0 8px 14px rgba(0,0,0,.42));
+}
+body.dark .hero{
+  background:
+    linear-gradient(90deg,rgba(8,22,52,.98) 0%,rgba(8,22,52,.88) 35%,rgba(8,22,52,.38) 58%,rgba(8,22,52,.06) 76%),
+    radial-gradient(circle at 62% 18%,rgba(255,255,255,.13) 0 8%,transparent 9%),
+    radial-gradient(circle at 78% 26%,rgba(247,162,42,.20) 0 12%,transparent 13%),
+    linear-gradient(135deg,#081634 0%,#101d3e 54%,#0b1f4a 100%)!important;
+}
+body.dark .stage-hero .clinic,
+body.dark .scene-art,
+body.dark .stage .clinic{
+  background:linear-gradient(180deg,#122b5a 0%,#0d1b3b 50%,#172447 50%,#101a34 100%)!important;
+}
+body.dark .stage-hero .clinic:after,
+body.dark .scene-art:after,
+body.dark .stage .clinic:after{
+  background:rgba(13,27,59,.88);
+  color:#eef3ff;
+  border:1px solid rgba(255,255,255,.12);
+}
+body.dark .actor .comic-img{
+  filter:drop-shadow(0 20px 26px rgba(0,0,0,.48))!important;
+}
+@media(max-width:900px){
+  #heroCast{
+    left:8%!important;
+    right:8%!important;
+    justify-content:center!important;
+  }
+  #heroCast .actor{
+    max-width:220px!important;
+  }
+  #heroCast .comic-img{
+    max-height:285px;
+  }
+}
+@media(max-width:720px){
+  .logo,.logo img{width:70px!important;height:50px!important}
+  .stage-hero .clinic:after{left:18px;top:18px;font-size:.78rem}
+  #heroCast .actor{max-width:160px!important;width:46%!important}
+  #heroCast .comic-img{max-height:190px}
+  #stageCast .actor,.stage .actor{max-width:172px!important}
+}
+
+
+/* === Nuansa visual per adegan === */
+body.scene-sadar .stage .clinic{box-shadow:inset 0 0 0 999px rgba(255,244,223,.04)}
+body.scene-aktif .stage .clinic{box-shadow:inset 0 0 0 999px rgba(242,154,164,.08)}
+body.scene-kritis .stage .clinic{box-shadow:inset 0 0 0 999px rgba(103,50,201,.08)}
+body.scene-terbuka .stage .clinic{box-shadow:inset 0 0 0 999px rgba(34,199,217,.08)}
+body.scene-imersif .stage .clinic{box-shadow:inset 0 0 0 999px rgba(33,183,101,.08)}
+
+
+/* === FIX FINAL: hilangkan latar putih tokoh drama === */
+.actor,.actor.active,.actor.dim{background:transparent!important;box-shadow:none!important}
+.actor .comic-img{
+  background:transparent!important;
+  mix-blend-mode:multiply;
+}
+.character-card .actor,
+#heroCast .actor,
+#dashCast .actor,
+#stageCast .actor{
+  background:transparent!important;
+}
+
+
+/* === FINAL FIX: proporsi tokoh agar kepala tidak terpotong di adegan === */
+.actor{
+  overflow:visible!important;
+}
+.actor .comic-img{
+  width:auto!important;
+  max-width:100%!important;
+  height:auto!important;
+  object-fit:contain!important;
+  object-position:bottom center!important;
+}
+#heroCast .comic-img{
+  max-height:390px!important;
+}
+#dashCast .comic-img,
+.scene-art .comic-img{
+  max-height:168px!important;
+}
+.characters.compact .comic-img{
+  max-height:150px!important;
+}
+.characters:not(.compact) .comic-img{
+  max-height:330px!important;
+}
+#stageCast .comic-img,
+.stage .comic-img{
+  max-height:335px!important;
+}
+#stageCast .actor,
+.stage .actor{
+  max-width:145px!important;
+  width:34%!important;
+}
+.stage .cast{
+  bottom:2%!important;
+  left:10%!important;
+  right:10%!important;
+  align-items:flex-end!important;
+}
+.stage .clinic{
+  min-height:430px!important;
+  overflow:hidden!important;
+}
+.stage .nameplate{
+  margin-top:2px!important;
+}
+@media(max-width:900px){
+  #stageCast .comic-img,
+  .stage .comic-img{
+    max-height:305px!important;
+  }
+  #stageCast .actor,
+  .stage .actor{
+    max-width:130px!important;
+  }
+}
+@media(max-width:720px){
+  #heroCast .comic-img{max-height:185px!important}
+  #dashCast .comic-img,.scene-art .comic-img{max-height:135px!important}
+  .characters.compact .comic-img{max-height:128px!important}
+  .characters:not(.compact) .comic-img{max-height:260px!important}
+  #stageCast .comic-img,.stage .comic-img{max-height:255px!important}
+  #stageCast .actor,.stage .actor{max-width:118px!important;width:38%!important}
+  .stage .clinic{min-height:340px!important}
+}
+
+
+/* === FINAL FIX: samakan logo dengan aplikasi TBC === */
+.logo{
+  position:relative!important;
+  width:86px!important;
+  height:58px!important;
+  flex:0 0 86px!important;
+  display:grid!important;
+  place-items:center!important;
+  border-radius:18px!important;
+  background:transparent!important;
+  overflow:hidden!important;
+}
+.logo img{
+  width:86px!important;
+  height:58px!important;
+  object-fit:contain!important;
+  display:block!important;
+  filter:none!important;
+}
+@media(max-width:720px){
+  .logo,.logo img{
+    width:78px!important;
+    height:52px!important;
+  }
+}
+
+
+/* === FINAL FIX: dark mode agar teks tetap terlihat jelas === */
+body.dark .action-item{
+  background:#111c35!important;
+  border:1px solid rgba(255,255,255,.14)!important;
+  color:#f3f7ff!important;
+}
+body.dark .action-item span,
+body.dark .action-item label,
+body.dark .checks label,
+body.dark .commit label,
+body.dark .choicebox label,
+body.dark .panel label,
+body.dark .widget label{
+  color:#f3f7ff!important;
+}
+body.dark .action-item input[type="checkbox"],
+body.dark .checks input[type="checkbox"],
+body.dark .commit input[type="checkbox"]{
+  accent-color:#8b5cf6;
+}
+body.dark textarea{
+  background:#111c35!important;
+  color:#f3f7ff!important;
+  border:2px solid rgba(255,255,255,.14)!important;
+}
+body.dark textarea::placeholder{
+  color:#bfc9df!important;
+  opacity:1!important;
+}
+body.dark .summary{
+  background:#111c35!important;
+  color:#f3f7ff!important;
+  border-color:rgba(255,255,255,.14)!important;
+}
+body.dark .notice{
+  background:#1a2544!important;
+  color:#f3f7ff!important;
+  border-left-color:#f7a22a!important;
+}
+body.dark .notice b,
+body.dark .notice strong{
+  color:#ffffff!important;
+}
+body.dark .mini,
+body.dark .muted,
+body.dark p,
+body.dark li{
+  color:#d7e0f5!important;
+}
+body.dark h1,
+body.dark h2,
+body.dark h3,
+body.dark .brand b,
+body.dark .topic strong{
+  color:#f3f7ff!important;
+}
+body.dark .btn.secondary{
+  background:#0d1b3b!important;
+  color:#f3f7ff!important;
+  border-color:rgba(255,255,255,.16)!important;
+}
+
+
+/* === FINAL PREMIUM OVERRIDE: hero menyatu, tokoh tidak menimpa teks, kartu adegan rapi === */
+.hero{
+  display:grid!important;
+  grid-template-columns:minmax(0,46%) minmax(0,54%)!important;
+  align-items:stretch!important;
+  min-height:476px!important;
+  background:
+    radial-gradient(circle at 18% 15%, rgba(255,255,255,.32) 0%, transparent 32%),
+    radial-gradient(circle at 78% 22%, rgba(255,212,150,.22) 0%, transparent 26%),
+    linear-gradient(180deg,#fff2de 0 54%, #e7effd 54% 100%)!important;
+}
+.hero:after{
+  right:40px!important;
+  top:26px!important;
+  z-index:6!important;
+}
+.hero-copy{
+  width:auto!important;
+  max-width:none!important;
+  padding:54px 28px 44px 42px!important;
+  z-index:6!important;
+}
+.hero-copy p{max-width:520px}
+.stage-hero{
+  position:relative!important;
+  right:auto!important; top:auto!important; bottom:auto!important;
+  width:auto!important;
+  min-height:476px!important;
+  display:flex!important;
+  align-items:stretch!important;
+  justify-content:flex-end!important;
+  overflow:hidden!important;
+}
+.stage-hero .clinic{
+  width:100%!important;
+  min-height:476px!important;
+  height:100%!important;
+  background:transparent!important;
+}
+.stage-hero .clinic:before{
+  right:8%!important;
+  top:18%!important;
+}
+.stage-hero .desk{
+  left:10%!important;
+  right:10%!important;
+  bottom:8%!important;
+  height:18%!important;
+}
+#heroCast{
+  left:20%!important;
+  right:4%!important;
+  bottom:2%!important;
+  justify-content:flex-end!important;
+  gap:18px!important;
+  z-index:5!important;
+}
+#heroCast .actor{
+  width:auto!important;
+}
+#heroCast .actor[data-actor="sari"]{
+  max-width:210px!important;
+  transform:translateY(8px) scale(.96)!important;
+}
+#heroCast .actor[data-actor="dira"]{
+  max-width:158px!important;
+  transform:translateY(22px) scale(.88)!important;
+  opacity:.96!important;
+}
+#heroCast .comic-img{
+  max-height:360px!important;
+}
+/* Beranda: kartu adegan */
+.mini-scene{display:grid;grid-template-columns:.9fr 1.1fr;gap:16px;align-items:center}
+.scene-art{
+  height:262px!important;
+  border-radius:22px!important;
+  background:
+    linear-gradient(180deg, rgba(255,255,255,.10), rgba(255,255,255,.02)),
+    linear-gradient(180deg,#fff1dc 0 53%, #dfe8f6 53% 100%)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.45), 0 12px 26px rgba(9,25,58,.08)!important;
+}
+.scene-art .cast{
+  left:9%!important;
+  right:9%!important;
+  bottom:8%!important;
+  align-items:flex-end!important;
+  justify-content:space-between!important;
+  gap:12px!important;
+}
+.scene-art .actor{max-width:84px!important;width:42%!important}
+.scene-art .comic-img{max-height:145px!important}
+.scene-art .nameplate{margin-top:3px!important}
+/* Stage adegan */
+.stage .clinic{
+  min-height:438px!important;
+  background:
+    linear-gradient(180deg, rgba(255,255,255,.10), rgba(255,255,255,.02)),
+    linear-gradient(180deg,#fff1dc 0 53%, #dfe8f6 53% 100%)!important;
+}
+.stage .cast{
+  left:11%!important;
+  right:11%!important;
+  bottom:4%!important;
+  align-items:flex-end!important;
+}
+.stage .actor[data-actor="sari"]{max-width:132px!important}
+.stage .actor[data-actor="dira"]{max-width:118px!important}
+#stageCast .comic-img,.stage .comic-img{max-height:296px!important}
+/* Character cards premium */
+#characterStrip .card,#bigCharacters .card{
+  background:linear-gradient(180deg,#ffffff,#fafbff)!important;
+  border:1px solid var(--line)!important;
+  border-radius:22px!important;
+  box-shadow:0 14px 28px rgba(9,25,58,.08)!important;
+}
+#characterStrip .comic-img{max-height:168px!important}
+#bigCharacters .comic-img{max-height:285px!important}
+/* Dark mode coherent background */
+body.dark .hero{
+  background:
+    radial-gradient(circle at 15% 14%, rgba(255,255,255,.08) 0%, transparent 28%),
+    radial-gradient(circle at 80% 24%, rgba(247,162,42,.14) 0%, transparent 24%),
+    linear-gradient(180deg,#10275b 0 54%, #16274f 54% 100%)!important;
+}
+body.dark .hero-copy h1{color:#f3f7ff!important;text-shadow:0 8px 18px rgba(0,0,0,.18)}
+body.dark .hero-copy p{color:#deebff!important}
+body.dark .eyebrow{background:rgba(255,255,255,.95)!important;color:#9a5900!important}
+body.dark .stage-hero .clinic,
+body.dark .scene-art,
+body.dark .stage .clinic{
+  background:
+    linear-gradient(180deg, rgba(255,255,255,.03), rgba(255,255,255,.01)),
+    linear-gradient(180deg,#18356f 0 53%, #16274f 53% 100%)!important;
+}
+body.dark .scene-art,
+body.dark .stage .clinic{border-color:rgba(255,255,255,.12)!important}
+body.dark .card,
+body.dark #characterStrip .card,
+body.dark #bigCharacters .card,
+body.dark .panel,
+body.dark .widget,
+body.dark .dialogue,
+body.dark .stage{
+  background:#0f2147!important;
+  border-color:rgba(255,255,255,.12)!important;
+}
+body.dark .head span,
+body.dark .badge{background:#efe5ff!important;color:#3d2480!important}
+body.dark .scene-art:after,
+body.dark .stage .clinic:after,
+body.dark .stage-hero .clinic:after{
+  background:rgba(11,28,64,.86)!important;
+  color:#eef3ff!important;
+  border:1px solid rgba(255,255,255,.12)!important;
+}
+body.dark .nameplate{background:#101d3d!important;color:#eef3ff!important}
+body.dark .desc, body.dark .mini, body.dark .muted{color:#d1dbf3!important}
+@media(max-width:900px){
+  .hero{grid-template-columns:1fr!important;min-height:auto!important}
+  .hero-copy{padding:34px 24px 8px!important}
+  .stage-hero{min-height:340px!important}
+  .stage-hero .clinic{min-height:340px!important}
+  #heroCast{left:10%!important;right:8%!important;bottom:0!important;justify-content:center!important}
+  #heroCast .actor[data-actor="sari"]{max-width:170px!important;transform:translateY(12px) scale(.94)!important}
+  #heroCast .actor[data-actor="dira"]{max-width:130px!important;transform:translateY(24px) scale(.86)!important}
+  .scene-art{height:246px!important}
+}
+@media(max-width:720px){
+  .hero{margin:10px 8px 0!important}
+  .hero-copy{padding:24px 16px 8px!important}
+  .stage-hero{min-height:286px!important}
+  .stage-hero .clinic{min-height:286px!important}
+  #heroCast{left:6%!important;right:6%!important;gap:8px!important}
+  #heroCast .actor[data-actor="sari"]{max-width:142px!important;transform:translateY(12px) scale(.92)!important}
+  #heroCast .actor[data-actor="dira"]{max-width:106px!important;transform:translateY(22px) scale(.82)!important}
+  #heroCast .comic-img{max-height:215px!important}
+  .mini-scene{grid-template-columns:1fr!important}
+  .scene-art{height:230px!important}
+  .scene-art .actor{max-width:78px!important}
+  .scene-art .comic-img{max-height:128px!important}
+  .stage .clinic{min-height:348px!important}
+  #stageCast .comic-img,.stage .comic-img{max-height:225px!important}
+  .stage .actor[data-actor="sari"]{max-width:108px!important}
+  .stage .actor[data-actor="dira"]{max-width:95px!important}
+}
+
+</style><style id="sakti-home-return-style">
+.sakti-home-return{position:fixed;right:18px;bottom:18px;z-index:2147483000;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:11px 16px;border-radius:8px;background:#153f84;color:#fff!important;text-decoration:none!important;font-family:Arial,Helvetica,sans-serif;font-size:14px;font-weight:900;line-height:1;box-shadow:0 16px 34px rgba(21,63,132,.24);border:1px solid rgba(255,255,255,.28)}
+.sakti-home-return:hover,.sakti-home-return:focus-visible{transform:translateY(-2px);outline:3px solid rgba(39,100,216,.28);outline-offset:3px}
+@media(max-width:640px){.sakti-home-return{left:10px;right:10px;bottom:10px;width:auto;min-height:48px;border-radius:8px}.sakti-home-return span{white-space:nowrap}}
+@media print{.sakti-home-return{display:none!important}}
+</style>
+<link href="sakti_assets/premium.css" rel="stylesheet"/>
+</head><body>
+<a aria-label="Kembali ke Katalog" class="sakti-home-return" href="index.html#katalog"><span>Kembali ke Katalog</span></a><div class="app">
+<header class="top"><div class="brand"><div class="logo"><img alt="Logo SAKTI" src="kanker_assets/asset-001-3e75db2045.png"/></div><div><b>SAKTI</b><span>Platform Literasi Kesehatan Interaktif</span></div></div><div class="topic"><div class="pill">Kanker</div><div><strong>Sastra · Naskah Drama</strong><span>Kamu Tidak Sendirian</span></div></div><div class="actions"><button class="mode" id="readBtn" type="button">A+ Mode Baca</button><button class="mode" id="darkBtn" type="button">🌙 Dark</button><button class="menu" id="menuBtn" type="button">☰</button></div></header>
+<section class="hero"><div class="hero-copy"><span class="eyebrow">Media Literasi Kesehatan Berbasis Drama</span><h1>Kamu Tidak Sendirian</h1><p>Cerita interaktif tentang Dira dan Sari di ruang tunggu klinik onkologi. Media ini menemani pasien memahami rasa takut, kelelahan emosional, dukungan psikososial, dan keberanian untuk bercerita.</p><button class="btn primary" data-nav="adegan" type="button">Mulai Slide Adegan</button><button class="btn orange" data-nav="tokoh" type="button">Lihat Tokoh Drama</button><button class="btn secondary" data-nav="petunjuk" type="button">Petunjuk</button></div><div class="stage-hero"><img alt="Sari dan Dira di ruang tunggu klinik onkologi" class="hero-scene-img" src="kanker_assets/Adegan%201.png"/></div></section>
+<nav class="tabs" id="tabs"><button class="tab active" data-nav="awal materi" type="button"><span class="ico">🏠</span><span>Awal Materi</span></button><button class="tab" data-nav="petunjuk" type="button"><span class="ico">📌</span><span>Petunjuk</span></button><button class="tab" data-nav="tokoh" type="button"><span class="ico">👥</span><span>Tokoh</span></button><button class="tab" data-nav="adegan" type="button"><span class="ico">🎭</span><span>Adegan</span></button><button class="tab" data-nav="sadari" type="button"><span class="ico">S</span><span>Sadari</span></button><button class="tab" data-nav="aktif" type="button"><span class="ico">A</span><span>Aktif</span></button><button class="tab" data-nav="kritis" type="button"><span class="ico">K</span><span>Kritis</span></button><button class="tab" data-nav="terbuka" type="button"><span class="ico">T</span><span>Terbuka</span></button><button class="tab" data-nav="imersif" type="button"><span class="ico">I</span><span>Imersif</span></button><button class="tab" data-nav="aksi" type="button"><span class="ico">✓</span><span>Aksi</span></button><button class="tab" data-nav="ringkasan" type="button"><span class="ico">📝</span><span>Ringkasan</span></button></nav>
+<main>
+<section class="section active" id="beranda"><div class="grid2"><article class="card"><div class="head"><span>TOKOH CERITA</span></div><p class="mini">Kenali Sari dan Dira dalam drama “Kamu Tidak Sendirian”.</p><div class="characters compact" id="characterStrip"></div><button class="btn secondary" data-nav="tokoh" type="button">Lihat Semua Tokoh →</button></article><article class="card"><div class="head"><span>ADEGAN CERITA</span><b>1/5</b></div><div class="mini-scene"><div class="scene-art"><img alt="Kenali Sejak Awal" class="scene-art-img" src="kanker_assets/Adegan%201.png"/></div><div><b>Adegan 1</b><h2>Kenali Sejak Awal</h2><p class="mini">Dira memasuki ruang tunggu klinik onkologi; Sari menyapanya dengan hangat.</p><button class="btn primary" data-nav="adegan" type="button">Lihat Adegan →</button></div></div></article></div><div class="widgets">
+<article class="widget"><div class="widget-title"><i>✅</i>PELACAK DUKUNGAN JIWA</div><p class="mini">Pantau langkah kecil hari ini.</p><div class="ring" id="homeTrackerRing"><strong id="homeTrackerCount">0/4</strong><small>langkah</small></div><div class="checks"><label><input data-home-track="" type="checkbox"/> Mengizinkan diri merasakan emosi</label><label><input data-home-track="" type="checkbox"/> Bercerita kepada orang tepercaya</label><label><input data-home-track="" type="checkbox"/> Bertanya tentang konseling</label><label><input data-home-track="" type="checkbox"/> Melakukan satu hal kecil hari ini</label></div></article>
+<article class="widget"><div class="widget-title"><i>🌤️</i>PENGINGAT HARI INI</div><p class="mini">Tidak perlu menyelesaikan semuanya sekaligus.</p><p>Tarik napas, akui perasaan, istirahat, dan catat satu hal kecil yang berhasil dilakukan.</p></article>
+<article class="widget"><div class="widget-title"><i>📝</i>CATATAN PERASAAN</div><p class="mini">Tandai rasa yang mungkin hadir hari ini.</p><div class="checks"><label><input type="checkbox"/> Lelah</label><label><input type="checkbox"/> Takut</label><label><input type="checkbox"/> Merasa sendiri</label><label><input type="checkbox"/> Ingin bercerita</label></div></article>
+<article class="widget"><div class="widget-title"><i>📘</i>EDUKASI PSIKOSOSIAL</div><ul><li>Menangis bukan tanda lemah.</li><li>Rasa takut boleh ada.</li><li>Bercerita dapat meringankan beban.</li><li>Konseling dapat ditanyakan kepada tim medis.</li></ul></article>
+<article class="widget wide"><div class="widget-title"><i>🤝</i>DUKUNGAN ORANG TERDEKAT</div><p>“Tidak perlu kuat setiap saat. Hari ini, cukup jujur pada diri sendiri.”</p><button class="btn secondary" data-nav="imersif" type="button">Baca Dukungan →</button></article>
+<article class="widget wide"><div class="widget-title"><i>🟢</i>KOMITMEN SAYA</div><div class="commit"><label><input type="checkbox"/> Saya berhak merasa</label><label><input type="checkbox"/> Saya berhak bercerita</label><label><input type="checkbox"/> Saya tidak sendirian</label></div><button class="btn secondary" data-nav="ringkasan" type="button">Buat Komitmen →</button></article>
+</div></section>
+<section class="section" id="petunjuk">
+<article class="panel">
+<h2>Petunjuk Penggunaan Media</h2>
+<p>Selamat datang! Ini adalah media interaktif berbasis drama yang dirancang khusus untuk Anda. Silakan baca dan ikuti setiap petunjuk hingga selesai:</p>
+<ul>
+<li><b>“Kamu Tidak Sendirian”</b> adalah drama tentang percakapan dua perempuan di ruang tunggu klinik onkologi yang mengubah hari menjadi sedikit lebih ringan.</li>
+<li>Drama akan dibacakan secara bertahap pada setiap bagian, mengikuti alurnya dari awal hingga akhir.</li>
+<li>Ikuti setiap tahap dengan tenang dan sesuai dengan kenyamanan Anda.</li>
+</ul>
+<p><b>Selamat membaca dan semoga bermanfaat!</b></p>
+<div class="info">
+<h3>Pembuka</h3>
+<p>Assalamualaikum warahmatullahi wabarakatuh. Salam sehat untuk Anda. Semoga Allah melindungi Anda dan memberi kekuatan di setiap langkah perjalanan Anda. Amin.</p>
+<p>Selamat datang di <b>Ruang Membaca SAKTI</b>. Media ini hadir untuk menemani Anda, bukan untuk menghakimi atau menggurui, melainkan untuk duduk bersama Anda, seperti Sari duduk bersama Dira.</p>
+</div>
+<p class="notice">Materi ini tidak menggantikan konsultasi dengan dokter, psikolog, atau konselor. Jika Anda merasa membutuhkan pendampingan psikologis, jangan ragu untuk menyampaikan hal tersebut kepada tim medis Anda.</p>
+<button class="btn primary" data-nav="tokoh" type="button">Lanjut ke Tokoh Drama</button>
+</article>
+</section>
+<section class="section" id="tokoh"><article class="panel"><h2>Lembar Tokoh Drama</h2><p class="muted">Tokoh divisualkan sebagai visual tokoh drama agar pembaca mudah mengikuti emosi, dialog, dan suasana.</p><div class="characters" id="bigCharacters"></div><p class="notice">Kanker pada platform SAKTI mengikuti jenis teks Sastra · Naskah Drama, sehingga aplikasi memuat tokoh, adegan, dialog, dan penghayatan.</p><button class="btn primary" data-nav="adegan" type="button">Lanjut ke Slide Adegan</button></article></section>
+<section class="section" id="adegan"><div class="stagewrap"><article class="stage"><div class="head"><span>Naskah Lengkap</span><b>Kamu Tidak Sendirian</b></div><div class="clinic"><div class="plant">🌿</div><div class="desk"></div><div class="cast" id="stageCast"></div></div><div class="scene-list" id="sceneList"></div></article><article class="dialogue"><div id="scriptContainer"></div></article></div></section>
+<section class="section" id="sadari">
+<article class="panel">
+<h2>S — Sadari — Pernyataan Niat</h2>
+<p>Pada tahap ini, Anda diajak untuk menyadari bahwa membaca informasi ini merupakan bentuk keberanian dan kepedulian terhadap diri sendiri. Silakan ucapkan pernyataan niat berikut dengan tenang:</p>
+<div class="choicebox">
+<b>♥ Saya membaca informasi ini dengan niat untuk memahami perjalanan saya lebih dalam agar saya bisa menjalaninya dengan lebih yakin, lebih jujur, dan tidak lagi sendirian.</b>
+<div class="choice-row" data-choice="sadari1"><button class="choice" type="button">SETUJU</button><button class="choice" type="button">SIAP</button><button class="choice" type="button">OKE</button><button class="choice" type="button">BISMILLAH</button></div>
+</div>
+<div class="choicebox">
+<b>♥ Saya percaya bahwa saya berhak untuk merasa, berhak untuk bercerita, dan berhak mendapatkan dukungan yang tulus di setiap tahap perjalanan ini.</b>
+<div class="choice-row" data-choice="sadari2"><button class="choice" type="button">SETUJU</button><button class="choice" type="button">SIAP</button><button class="choice" type="button">OKE</button><button class="choice" type="button">BISMILLAH</button></div>
+</div>
+<div class="info">
+<h3>Kenali Sejak Awal: Anda Tidak Harus Berpura-pura Baik-baik Saja</h3>
+<p>Mungkin Anda pernah masuk ke ruangan seperti ini dengan wajah lelah tapi mata yang masih menyimpan cahaya kecil, seperti Dira. Drama ini dimulai dari momen itu.</p>
+<p><b>LATAR:</b> Ruang tunggu klinik onkologi yang hangat. Ada tanaman hijau di sudut, lukisan matahari terbit di dinding. Cahaya masuk dari jendela besar. Sari duduk membaca. Dira masuk perlahan, wajahnya lelah namun matanya masih menyimpan cahaya kecil.</p>
+<p>Dira membawa rasa yang mungkin juga pernah Anda rasakan, yaitu takut membayangkan ke depan, lelah dengan perjalanan yang belum selesai. Rasa itu sangat manusiawi. Dan seperti Sari, ada orang-orang yang pernah duduk di tempat yang sama dan melewatinya.</p>
+</div>
+<button class="btn primary" data-nav="aktif" type="button">Lanjut ke Aktif</button>
+</article>
+</section>
+<section class="section" id="aktif">
+<article class="panel">
+<h2>A — Aktif — Membaca Teks Utama</h2>
+<p>Pada tahap ini, Anda diajak menyerap informasi penting tentang kanker dan kesehatan jiwa pasien sambil mengikuti kelanjutan percakapan Dira dan Sari.</p>
+<div class="info">
+<h3>Tentang Perjalanan Emosional Pasien Kanker</h3>
+<p>Depresi, kecemasan, dan perasaan terisolasi adalah pengalaman yang sangat umum dialami pasien kanker dan sama nyatanya dengan efek fisik pengobatan. Mengakui perasaan ini bukan tanda kelemahan. Justru sebaliknya: itu adalah langkah pertama menuju ketahanan <i>(resilience)</i> yang sesungguhnya.</p>
+<p>Inilah kelanjutan percakapan Dira dan Sari saat Dira akhirnya mulai bercerita tentang apa yang sesungguhnya ia rasakan.</p>
+</div>
+<div class="three">
+<div class="info">
+<h3>Yang Mungkin Sedang Anda Rasakan</h3>
+<ul>
+<li>Kelelahan fisik dan emosional yang datang bersamaan dan sulit dipisahkan.</li>
+<li>Perasaan harus “terlihat kuat” di depan keluarga meski di dalam terasa berat.</li>
+<li>Rasa takut bertanya “sampai kapan?” yang tidak berani diucapkan.</li>
+<li>Perasaan bahwa tidak ada yang benar-benar mengerti apa yang Anda alami.</li>
+<li>Kesulitan membayangkan masa depan atau merencanakan hal-hal ke depan.</li>
+</ul>
+</div>
+<div class="info">
+<h3>Dukungan Psikososial adalah Bagian dari Pengobatan Anda</h3>
+<p>Penelitian menunjukkan bahwa faktor psikososial, termasuk dukungan sosial, ekspresi emosi, dan rasa terhubung, berperan signifikan dalam ketahanan pasien kanker. Bercerita, menangis, dan menerima dukungan bukan kemewahan. Itu bagian dari proses penyembuhan.</p>
+</div>
+<div class="info">
+<h3>Catatan</h3>
+<p>Materi ini tidak menggantikan konsultasi dengan dokter, psikolog, atau konselor. Jika Anda merasa membutuhkan pendampingan psikologis, jangan ragu untuk menyampaikan hal tersebut kepada tim medis Anda.</p>
+</div>
+</div>
+<div class="reflect">
+<div class="choicebox"><label><b>Menurut saya, bagian penting dari cerita Kamu Tidak Sendirian adalah…</b></label><textarea aria-label="Tuliskan refleksi Anda" data-save="r9" placeholder="Tuliskan refleksi Anda..."></textarea></div>
+</div>
+<button class="btn primary" data-nav="kritis" type="button">Lanjut ke Kritis</button>
+</article>
+</section>
+<section class="section" id="kritis">
+<article class="panel">
+<h2>K — Kritis — Refleksi Diri</h2>
+<p>Saatnya Anda merefleksikan apa yang baru saja Anda baca dan mengaitkannya dengan perjalanan Anda sendiri.</p>
+<p>Perhatikan kebijaksanaan sederhana Sari dalam menghadapi hari-hari paling gelap. Ia menghadapinya bukan dengan melawan semua rasa takut sekaligus, melainkan dengan satu pertanyaan kecil. Apakah ini juga berlaku untuk Anda?</p>
+<p>Silakan isi refleksi berikut berdasarkan pengalaman dan perasaan Anda sendiri:</p>
+<div class="reflect">
+<div class="choicebox"><label><b>1. Hal kecil yang masih bisa saya lakukan hari ini untuk tetap terhubung dengan kehidupan adalah…</b></label><textarea aria-label="Tuliskan refleksi Anda" data-save="r1" placeholder="Tuliskan refleksi Anda..."></textarea></div>
+<div class="choicebox"><label><b>2. Momen dalam perjalanan saya ketika saya merasa paling sendirian adalah… dan apa yang saya butuhkan waktu itu adalah…</b></label><textarea aria-label="Tuliskan refleksi Anda" data-save="r2" placeholder="Tuliskan refleksi Anda..."></textarea></div>
+<div class="choicebox"><label><b>3. Satu hal yang ingin saya izinkan diri saya rasakan secara jujur setelah membaca bagian ini adalah…</b></label><textarea aria-label="Tuliskan refleksi Anda" data-save="r3" placeholder="Tuliskan refleksi Anda..."></textarea></div>
+<div class="choicebox"><label><b>4. Pertanyaan yang ingin saya sampaikan kepada tim medis, psikolog, atau konselor adalah…</b></label><textarea aria-label="Tuliskan pertanyaan Anda" data-save="r4" placeholder="Tuliskan pertanyaan Anda..."></textarea></div>
+</div>
+<button class="btn primary" data-nav="terbuka" type="button">Lanjut ke Terbuka</button>
+</article>
+</section>
+<section class="section" id="terbuka">
+<article class="panel">
+<h2>T — Terbuka — Pernyataan Keterbukaan</h2>
+<p>Pada tahap ini, Anda diajak untuk menerima dengan terbuka bahwa rasa takut boleh ada, tetapi Anda tetap memegang kendali.</p>
+<div class="choicebox">
+<b>♥ Saya ingin memahami bahwa rasa takut adalah bagian dari perjalanan ini, bukan musuh saya. Yang pegang setir tetap saya.</b>
+<div class="choice-row" data-choice="terbuka1"><button class="choice" type="button">SETUJU</button><button class="choice" type="button">SIAP</button><button class="choice" type="button">OKE</button><button class="choice" type="button">BISMILLAH</button></div>
+</div>
+<div class="choicebox">
+<b>♥ Dengan mengizinkan diri saya merasa dan bercerita, saya sedang belajar mencintai diri sendiri dengan cara yang paling jujur.</b>
+<div class="choice-row" data-choice="terbuka2"><button class="choice" type="button">SETUJU</button><button class="choice" type="button">SIAP</button><button class="choice" type="button">OKE</button><button class="choice" type="button">BISMILLAH</button></div>
+</div>
+<div class="grid2">
+<div class="info">
+<h3>Mengapa Banyak Pasien Menyimpan Perasaan Sendiri?</h3>
+<ul>
+<li>Tidak ingin menjadi beban bagi keluarga yang sudah merawat.</li>
+<li>Merasa harus “terlihat kuat” agar keluarga tidak ikut khawatir.</li>
+<li>Tidak tahu bahwa dukungan psikologis adalah bagian sah dari pengobatan.</li>
+<li>Takut perasaannya dianggap berlebihan atau tidak realistis.</li>
+<li>Belum menemukan ruang yang aman untuk berbicara jujur.</li>
+</ul>
+</div>
+<div class="choicebox">
+<label><b>Setelah membaca bagian ini, hal yang membuat saya lebih terbuka untuk bercerita adalah…</b></label>
+<textarea aria-label="Tuliskan jawaban Anda" data-save="r5" placeholder="Tuliskan jawaban Anda..."></textarea>
+</div>
+</div>
+<button class="btn primary" data-nav="imersif" type="button">Lanjut ke Imersif</button>
+</article>
+</section>
+<section class="section" id="imersif">
+<article class="panel">
+<h2>I — Imersif — Penghayatan</h2>
+<p>Pada tahap terakhir ini, Anda diajak meresapi akhir percakapan ini sebagai pengingat bahwa Anda tidak pernah sendirian dalam perjalanan ini.</p>
+<div class="choicebox">
+<b>♥ Setiap informasi yang saya baca membuat saya lebih memahami perjalanan saya sendiri.</b>
+<div class="choice-row" data-choice="imersif1"><button class="choice" type="button">SETUJU</button><button class="choice" type="button">SIAP</button><button class="choice" type="button">OKE</button><button class="choice" type="button">BISMILLAH</button></div>
+</div>
+<div class="choicebox">
+<b>♥ Saya mengizinkan diri saya merasakan bahwa ada yang mengerti — dan bahwa saya tidak sendirian.</b>
+<div class="choice-row" data-choice="imersif2"><button class="choice" type="button">SETUJU</button><button class="choice" type="button">SIAP</button><button class="choice" type="button">OKE</button><button class="choice" type="button">BISMILLAH</button></div>
+</div>
+<div class="choicebox">
+<b>♥ Pengetahuan ini adalah anugerah, dan saya siap menghadapi setiap hari dengan lebih yakin — setiap hari yang saya lalui adalah bukti bahwa saya lebih kuat daripada yang saya kira.</b>
+<div class="choice-row" data-choice="imersif3"><button class="choice" type="button">SETUJU</button><button class="choice" type="button">SIAP</button><button class="choice" type="button">OKE</button><button class="choice" type="button">BISMILLAH</button></div>
+</div>
+<div class="info">
+<h3>Penutup</h3>
+<p>Anda sudah membaca sampai di sini — dan itu bukan hal kecil. Seperti Dira, Anda datang. Anda duduk. Anda berani berbicara jujur tentang apa yang Anda rasakan. Dan itu luar biasa.</p>
+</div>
+<div class="choicebox">
+<label><b>Refleksi Akhir: Ternyata hal penting yang saya pahami dari percakapan ini adalah…</b></label>
+<textarea aria-label="Tuliskan penghayatan akhir Anda" data-save="r6" placeholder="Tuliskan penghayatan akhir Anda..."></textarea>
+</div>
+<button class="btn primary" data-nav="aksi" type="button">Lanjut ke Aksi</button>
+</article>
+</section>
+<section class="section" id="aksi">
+<article class="panel">
+<h2>Langkah yang Bisa Anda Mulai Hari Ini</h2>
+<div class="actions-grid" id="actionGrid">
+<label class="action-item"><input type="checkbox" value="Izinkan diri Anda merasakan apa yang sedang Anda rasakan tanpa menghakimi diri sendiri."/><span>Izinkan diri Anda merasakan apa yang sedang Anda rasakan tanpa menghakimi diri sendiri.</span></label>
+<label class="action-item"><input type="checkbox" value="Ceritakan kepada satu orang yang Anda percaya bagaimana perasaan Anda hari ini, tidak perlu semuanya, mulai dari sedikit saja."/><span>Ceritakan kepada satu orang yang Anda percaya bagaimana perasaan Anda hari ini, tidak perlu semuanya, mulai dari sedikit saja.</span></label>
+<label class="action-item"><input type="checkbox" value="Tanyakan kepada tim medis Anda tentang layanan konseling atau dukungan psikososial yang tersedia."/><span>Tanyakan kepada tim medis Anda tentang layanan konseling atau dukungan psikososial yang tersedia.</span></label>
+<label class="action-item"><input type="checkbox" value="Temukan satu hal kecil yang bisa Anda lakukan hari ini untuk tetap terhubung dengan kehidupan."/><span>Temukan satu hal kecil yang bisa Anda lakukan hari ini untuk tetap terhubung dengan kehidupan.</span></label>
+<label class="action-item"><input type="checkbox" value="Ingat kalimat Sari: setiap hari yang Anda lalui adalah bukti bahwa Anda lebih kuat dari yang Anda kira."/><span>Ingat kalimat Sari: setiap hari yang Anda lalui adalah bukti bahwa Anda lebih kuat dari yang Anda kira.</span></label>
+</div>
+<div class="reflect" style="margin-top:14px">
+<div class="choicebox"><label><b>Kalimat dari drama ini yang paling ingin saya ingat dan bawa pulang hari ini adalah…</b></label><textarea aria-label="Tuliskan kalimat penting Anda" data-save="r7" placeholder="Tuliskan kalimat penting Anda..."></textarea></div>
+<div class="choicebox"><label><b>Satu orang yang ingin saya ceritakan tentang perasaan saya setelah membaca ini adalah…</b></label><textarea aria-label="Tuliskan nama atau hubungan orang tersebut" data-save="r8" placeholder="Tuliskan nama atau hubungan orang tersebut..."></textarea></div>
+</div>
+<button class="btn primary" data-nav="ringkasan" id="makeSummary" type="button">Lihat Ringkasan</button>
+</article>
+</section>
+<section class="section" id="ringkasan">
+<article class="panel">
+<h2>Ringkasan Catatan Saya</h2>
+<p>Ringkasan ini disusun dari refleksi, pilihan respons, dan rencana aksi yang Anda isi. Data tersimpan pada browser perangkat ini.</p>
+<div class="summary" id="summaryBox"></div>
+<div class="choicebox">
+<b>♥ Setelah membaca drama ini, saya merasa lebih dipahami — dan lebih berani untuk mengizinkan diri saya merasa, bercerita, dan menerima dukungan.</b>
+<div class="choice-row" data-choice="akhir1"><button class="choice" type="button">SETUJU</button><button class="choice" type="button">SIAP</button><button class="choice" type="button">OKE</button><button class="choice" type="button">BISMILLAH</button></div>
+</div>
+<div class="choicebox">
+<b>♥ Saya merasa lebih sadar bahwa saya tidak sendirian — dan bahwa setiap hari yang saya lalui adalah bukti nyata dari kekuatan saya.</b>
+<div class="choice-row" data-choice="akhir2"><button class="choice" type="button">SETUJU</button><button class="choice" type="button">SIAP</button><button class="choice" type="button">OKE</button><button class="choice" type="button">BISMILLAH</button></div>
+</div>
+<p class="notice">Informasi &amp; Bantuan: Jika Anda memerlukan informasi lebih lanjut atau pendampingan, silakan hubungi WhatsApp: +62 821-1999-1197.</p>
+<p>🌱 Terima kasih. Anda sudah berani membaca sampai di sini — dan itu bukan hal kecil. 🌿</p>
+<button class="btn green" id="copySummary" type="button">Salin Ringkasan</button>
+<button class="btn orange" id="downloadSummary" type="button">Unduh TXT</button>
+<button class="btn primary" onclick="window.print()" type="button">Cetak / Simpan PDF</button>
+</article>
+<article class="panel" style="margin-top:16px">
+<h2>Daftar Referensi</h2>
+<ol>
+<li><b>Faktor Psikososial &amp; Ketahanan Penyintas Kanker Payudara:</b> Dong, R., Mohamad Aun, N. S., Amin, A. S., &amp; Hassan, N. (2025). Psychosocial factors promoting resilience in breast cancer survivors: A qualitative study. <i>SAGE Open, 15</i>(1), 1–11. https://doi.org/10.1177/21582440251323654</li>
+<li><b>Statistik Kanker Global 2026:</b> Siegel, R. L., Kratzer, T. B., Wagle, N. S., Sung, H., &amp; Jemal, A. (2026). Cancer statistics, 2026. <i>CA: A Cancer Journal for Clinicians</i>, e70043. https://doi.org/10.3322/caac.70043</li>
+<li><b>Kemajuan Imunoterapi Kanker:</b> Vatsavai, N., Kaur Bhinder, S., Shaik, R., Mahira, S., Kapoor, S., Ali, M. S., Verma, D., Singh, J., Badavenkatappa Gari, S., Upadhyay, P., Meshkovska, Y., Godugu, C., Thatikonda, S., &amp; Pooladanda, V. (2025). Advances and challenges in cancer immunotherapy: Mechanisms, clinical applications, and future directions. <i>Frontiers in Pharmacology, 16</i>, 1602529. https://doi.org/10.3389/fphar.2025.1602529</li>
+</ol>
+</article>
+</section>
+</main><footer class="footer">SAKTI Interaktif — Kanker &amp; Kesehatan Jiwa Pasien · Sastra · Naskah Drama</footer></div>
+<script>
+const scenes=[{"stage": "S — Sadari", "img": "kanker_assets/Adegan%201.png", "title": "Kenali Sejak Awal: Anda Tidak Harus Berpura-pura Baik-baik Saja", "caption": "Mungkin Anda pernah masuk ke ruangan seperti ini dengan wajah lelah tapi mata yang masih menyimpan cahaya kecil, seperti Dira. Drama ini dimulai dari momen itu.", "takeaway": "Dira membawa rasa yang mungkin juga pernah Anda rasakan, yaitu takut membayangkan ke depan, lelah dengan perjalanan yang belum selesai. Rasa itu sangat manusiawi.", "dialogues": [["narator", "LATAR: Ruang tunggu klinik onkologi yang hangat. Ada tanaman hijau di sudut, lukisan matahari terbit di dinding. Cahaya masuk dari jendela besar. Sari duduk membaca. Dira masuk perlahan, wajahnya lelah namun matanya masih menyimpan cahaya kecil."], ["sari", "(menoleh, tersenyum hangat) Silakan duduk di sini. Dari jendela ini cahayanya paling bagus."], ["dira", "(duduk, menghela napas) Terima kasih. Ibu sudah lama menunggu?"], ["sari", "Saya bukan menunggu jadwal. Saya memang sering ke sini untuk menemani teman-teman baru. Sari."], ["dira", "Saya, Dira. Jadi Ibu bukan pasien, ya?"], ["sari", "(tersenyum) Sepuluh tahun lalu, saya duduk persis di kursi itu. Sama seperti Ibu dan pasien yang lain. Saya divonis Kanker payudara, stadium dua. Sekarang Alhamdulillah, saya sudah sehat walafiat."], ["dira", "(terdiam) Sepuluh tahun. Saya bahkan tidak berani membayangkan sepuluh bulan ke depan, Bu."], ["narator", "Dira membawa rasa yang mungkin juga pernah Anda rasakan, yaitu takut membayangkan ke depan, lelah dengan perjalanan yang belum selesai. Rasa itu sangat manusiawi. Dan seperti Sari, ada orang-orang yang pernah duduk di tempat yang sama dan melewatinya."]]}, {"stage": "A — Aktif", "img": "kanker_assets/Adegan%202.png", "title": "Berhenti Berpura-pura Baik-baik Saja", "caption": "Inilah kelanjutan percakapan Dira dan Sari saat Dira akhirnya mulai bercerita tentang apa yang sesungguhnya ia rasakan.", "takeaway": "Menangis, marah, dan mengakui bahwa perjalanan ini memang berat bukan tanda kelemahan. Itu bagian dari proses menjadi manusia yang sedang berjuang sungguh-sungguh.", "dialogues": [["narator", "Tentang Perjalanan Emosional Pasien Kanker: Depresi, kecemasan, dan perasaan terisolasi adalah pengalaman yang sangat umum dialami pasien kanker dan sama nyatanya dengan efek fisik pengobatan. Mengakui perasaan ini bukan tanda kelemahan. Justru sebaliknya, itu adalah langkah pertama menuju ketahanan yang sesungguhnya."], ["sari", "Kamu baru mulai perjalanannya?"], ["dira", "Baru selesai kemo keempat minggu lalu, Bu. Mual, rambut rontok, tidak bisa bekerja seperti dulu. Suami saya bilang saya kuat. Tapi di lubuk hati yang paling dalam saya sering bertanya, sampai kapan saya bisa bertahan?"], ["sari", "(mengangguk pelan) Saya pernah bertanya hal yang sama. Setiap malam, bahkan mungkin hampir setahun penuh."], ["dira", "Lalu apa yang membuat Ibu bisa melewatinya?"], ["sari", "Hmmm… Banyak hal kecil sebenarnya, Bu. Tapi yang paling mengubah segalanya adalah saya berhenti berpura-pura baik-baik saja. Saya mencoba mengizinkan diri saya menangis, marah, dan mengakui bahwa ini memang berat. Namun, anehnya, justru setelah itu saya merasa lebih ringan."], ["dira", "(melamun sejenak) Saya takut kalau mulai menangis, saya tidak akan bisa berhenti."], ["sari", "(berbicara dengan nada yang lembut) Ibu pasti akan bisa berhenti. Dan yang saya rasakan, napas setelahnya terasa lebih dalam, lebih jujur. Bu, menangis bukan tanda kita lemah, kok. Itu tanda kita, manusia yang sedang berjuang sungguh-sungguh."]]}, {"stage": "K — Kritis", "img": "kanker_assets/Adegan%203.png", "title": "Satu Hal Kecil yang Menjaga Kita Tetap Terhubung", "caption": "Perhatikan kebijaksanaan sederhana Sari dalam menghadapi hari-hari paling gelap.", "takeaway": "Sari menghadapi hari-hari paling gelap bukan dengan melawan semua rasa takut sekaligus, melainkan dengan satu pertanyaan kecil.", "dialogues": [["narator", "Saatnya Anda merefleksikan apa yang baru saja Anda baca dan mengaitkannya dengan perjalanan Anda sendiri. Apakah kebijaksanaan sederhana Sari juga berlaku untuk Anda?"], ["dira", "(terdiam sejenak) Bagaimana Ibu menghadapi hari-hari yang paling gelap? Hari ketika semuanya terasa sia-sia?"], ["sari", "Saya belajar satu hal yang sederhana tapi memang sedikit sulit. Saya tidak mencoba mengalahkan semua rasa takut sekaligus. Saya cukup bertanya: hari ini, satu hal kecil apa yang bisa saya lakukan?"], ["sari", "Kadang jawabannya hanya minum teh hangat di teras. Atau menelepon sahabat lama. Hal-hal kecil itulah yang menjaga saya tetap terhubung dengan kehidupan."]]}, {"stage": "T — Terbuka", "img": "kanker_assets/Adegan%204.png", "title": "Rasa Takut Boleh Ada, Tetapi Bukan Pengemudi", "caption": "Perhatikan pertukaran kecil ini, sebuah pertanyaan yang berani dan jawaban yang mengubah cara Dira memandang rasa takutnya sendiri.", "takeaway": "Rasa takut boleh ada, tetapi yang memegang kendali tetap diri kita.", "dialogues": [["narator", "Pada tahap ini, Anda diajak untuk menerima dengan terbuka bahwa rasa takut boleh ada, tetapi Anda tetap memegang kendali."], ["dira", "(pelan) Apakah Ibu tidak takut sakitnya kambuh?"], ["sari", "Ketakutan itu memang kadang masih sering terlintas di benak saya. Tapi saya tidak membiarkan rasa takut itu duduk di kursi pengemudi. Rasa takut boleh ada tapi yang pegang setir, tetap kita."], ["dira", "(tersenyum tipis) Saya ingin bisa seperti itu, Bu."], ["sari", "Ibu sudah memulainya, Bu Dira. Ibu datang hari ini. Ibu duduk di sini. Ibu sudah berani berbicara jujur tentang apa yang Ibu rasakan. Itu bukan hal kecil; itu luar biasa, Bu."]]}, {"stage": "I — Imersif", "img": "kanker_assets/Adegan%205.png", "title": "Kamu Tidak Sendirian", "caption": "Inilah akhir dari percakapan Dira dan Sari, sebuah momen sederhana yang mengubah cara Dira melangkah masuk.", "takeaway": "Ilmu kedokteran membantu tubuh. Sesama manusia, dengan berbicara dan mendengar, membantu jiwa tetap teguh.", "dialogues": [["narator", "Pada tahap terakhir ini, Anda diajak meresapi akhir percakapan ini sebagai pengingat bahwa Anda tidak pernah sendirian dalam perjalanan ini."], ["dira", "(matanya berkaca-kaca) Selama ini, saya kadang merasa sendirian dalam semua ini. Seolah tidak ada yang benar-benar mengerti."], ["sari", "(menggenggam tangan Bu Dira) Saya mengerti. Sebagai seseorang yang juga pernah duduk tepat di tempat Ibu duduk sekarang, saya dulu juga sama seperti Ibu. Dan saya ingin Ibu tahu: Ibu tidak sendirian. Tidak pernah."], ["narator", "Hening sejenak. Sinar matahari dari jendela jatuh dengan hangat ke wajah keduanya."], ["dira", "(menarik napas panjang) Ibu Sari… terima kasih. Saya tidak menyangka hari ini bisa terasa sedikit lebih ringan hanya dengan duduk dan berbicara seperti ini."], ["sari", "(tersenyum) Itulah gunanya kita ada satu sama lain. Ilmu kedokteran membantu tubuh kita, tapi sesama manusia, dengan berbicara dengan orang lain, itulah yang membantu jiwa kita tetap teguh."], ["dira", "(berdiri, lebih teguh dari ketika ia pertama masuk) Saya mau masuk dulu, Bu. Doakan saya ya."], ["sari", "(menggenggam tangan Dira sekali lagi) Selalu akan saya doakan, Bu. Dan ingat, ya, Bu, apa pun yang Ibu dengar di dalam sana, ingat: setiap hari yang Ibu lalui adalah bukti bahwa Ibu lebih kuat daripada yang Ibu kira."], ["narator", "Dira mengangguk. Di ambang pintu, ia berhenti sejenak sambil menatap cahaya dari jendela. Lalu menarik napas panjang dan melangkah masuk dengan langkah yang lebih teguh."], ["sari", "(berbisik sendiri, menatap pintu yang tertutup) Ayo, Bu Dira. Bismillah. Kamu bisa."], ["narator", "- Tamat -"]]}];let sceneIndex=0,dialogueIndex=0;const names={sari:'Sari',dira:'Dira',narator:'Narator'};
+function save(k,v){try{localStorage.setItem('sakti_kanker_'+k,v)}catch(e){}}function load(k){try{return localStorage.getItem('sakti_kanker_'+k)||''}catch(e){return''}}
+function actor(w,a='',plate=true){const portraits={"sari": "kanker_assets/asset-002-4a0e2d29cb.png","dira": "kanker_assets/asset-003-ef9230f04e.png"};return `<div class="actor ${a}" data-actor="${w}"><img class="comic-img" src="${portraits[w]}" alt="${names[w]}">${plate?`<div class="nameplate">${names[w]}</div>`:''}</div>`}function cast(active){return ['sari','dira'].map(w=>actor(w,w===active?'active':'dim')).join('')}function fill(active='sari'){['stageCast'].forEach(id=>{let e=document.getElementById(id);if(e)e.innerHTML=cast(active)})}function cards(){let desc={sari:'Penyintas kanker payudara yang hangat dan empatik.',dira:'Pasien yang sedang menjalani kemoterapi dan belajar membuka diri.'};let h=['sari','dira'].map(w=>`<div class="card"><div>${actor(w,'active',false)}</div><b>${names[w]}</b><p class="desc">${desc[w]}</p></div>`).join('');document.getElementById('characterStrip').innerHTML=h;document.getElementById('bigCharacters').innerHTML=h}
+function nav(id){document.body.classList.toggle('not-home',id!=='beranda');document.querySelectorAll('.section').forEach(s=>s.classList.toggle('active',s.id===id));document.querySelectorAll('[data-nav]').forEach(b=>b.classList.toggle('active',b.dataset.nav===id));document.getElementById('tabs').classList.remove('open');scrollTo({top:0,behavior:'smooth'});if(id==='ringkasan')summary()}
+function sceneList(){document.getElementById('sceneList').innerHTML=scenes.map((s,i)=>`<a href="#act-${i}" class="chip" data-scene="${i}">${i+1}. ${s.stage[0]}</a>`).join('')}
+function render(){document.getElementById('scriptContainer').innerHTML=scenes.map((s,i)=>`<div class="script-act" id="act-${i}"><div class="script-act-head"><span class="badge">Adegan ${i+1}/${scenes.length}</span><span class="badge">${s.stage}</span></div><b class="script-act-title">${s.title}</b>${s.img?`<img alt="${s.title}" loading="lazy" src="${s.img}">`:''}<p class="muted">${s.caption}</p><div class="dialogue-text">${s.dialogues.map(d=>'<p><b>'+names[d[0]]+':</b> '+d[1]+'</p>').join('')}</div><p class="notice"><b>Inti adegan:</b> ${s.takeaway}</p></div>`).join('');fill();sceneList()}
+function actions(){return Array.from(document.querySelectorAll('#actionGrid input:checked')).map(x=>'• '+x.value)}function summary(){let a=actions();save('actions',JSON.stringify(a));let t=`RINGKASAN SAKTI KANKER & KESEHATAN JIWA PASIEN\n\nJenis teks: Sastra, Naskah Drama\nJudul drama: Kamu Tidak Sendirian\n\n1. Hal kecil hari ini:\n${load('r1')||'-'}\n\n2. Momen paling sendirian dan kebutuhan saya:\n${load('r2')||'-'}\n\n3. Perasaan yang saya izinkan hadir:\n${load('r3')||'-'}\n\n4. Pertanyaan untuk tim medis atau konselor:\n${load('r4')||'-'}\n\n5. Hal yang membuat saya lebih terbuka:\n${load('r5')||'-'}\n\n6. Penghayatan akhir:\n${load('r6')||'-'}\n\n7. Langkah konkret:\n${load('r7')||'-'}\n\n8. Orang yang ingin saya ceritakan:\n${load('r8')||'-'}\n\n9. Rencana aksi:\n${a.length?a.join('\n'):'-'}\n\nSaya tidak harus berpura-pura baik-baik saja. Saya berhak merasa, bercerita, menerima dukungan, dan menjalani hari demi hari dengan lebih jujur.`;document.getElementById('summaryBox').textContent=t;return t}
+function tracker(){let b=[...document.querySelectorAll('[data-home-track]')],d=b.filter(x=>x.checked).length;document.getElementById('homeTrackerCount').textContent=d+'/'+b.length;document.getElementById('homeTrackerRing').style.background='conic-gradient(#21b765 '+Math.round(d/b.length*360)+'deg,#eaf3f0 0deg)';save('homeTrack',JSON.stringify(b.map(x=>x.checked)))}
+document.addEventListener('DOMContentLoaded',()=>{cards();fill();render();document.querySelectorAll('[data-nav]').forEach(b=>b.onclick=()=>nav(b.dataset.nav));menuBtn.onclick=()=>tabs.classList.toggle('open');darkBtn.onclick=()=>{document.body.classList.toggle('dark');save('dark',document.body.classList.contains('dark')?'1':'0')};if(load('dark')==='1')document.body.classList.add('dark');readBtn.onclick=()=>{document.body.classList.toggle('reading');save('read',document.body.classList.contains('reading')?'1':'0')};if(load('read')==='1')document.body.classList.add('reading');document.querySelectorAll('textarea[data-save]').forEach(t=>{t.value=load(t.dataset.save);t.oninput=()=>save(t.dataset.save,t.value)});document.querySelectorAll('.choice-row').forEach(r=>{let key=r.dataset.choice,s=load(key);r.querySelectorAll('.choice').forEach(b=>{if(b.textContent.trim()===s)b.classList.add('selected');b.onclick=()=>{r.querySelectorAll('.choice').forEach(x=>x.classList.remove('selected'));b.classList.add('selected');save(key,b.textContent.trim())}})});let sa=JSON.parse(load('actions')||'[]');document.querySelectorAll('#actionGrid input').forEach(i=>{i.checked=sa.some(v=>v.replace(/^• /,'')===i.value);i.onchange=()=>save('actions',JSON.stringify(actions()))});let ht=JSON.parse(load('homeTrack')||'[]');document.querySelectorAll('[data-home-track]').forEach((b,i)=>{b.checked=!!ht[i];b.onchange=tracker});tracker();makeSummary.onclick=summary;copySummary.onclick=async()=>{try{await navigator.clipboard.writeText(summary());alert('Ringkasan berhasil disalin.')}catch(e){alert('Silakan salin manual.')}};downloadSummary.onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([summary()],{type:'text/plain;charset=utf-8'}));a.download='Ringkasan_SAKTI_Kanker_Kesehatan_Jiwa.txt';a.click();URL.revokeObjectURL(a.href)}});
+</script><!-- Final polished: logo visual, tokoh drama semi-realist drama, fungsi SVG lama dibersihkan, hero sinematik, scene mood, dark mode dipertahankan. -->
+<!-- Terminologi final: tokoh drama, bukan tokoh drama, sesuai jenis teks Sastra · Naskah Drama. -->
+<script src="sakti_assets/premium.js"></script>
+</body></html>

@@ -1,0 +1,4288 @@
+<!DOCTYPE html>
+
+<html lang="id">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>SAKTI Interaktif — Hipertensi</title>
+<meta content="Aplikasi literasi kesehatan interaktif SAKTI untuk memahami hipertensi melalui infografis, video, refleksi, dan rencana aksi." name="description"/>
+<style>
+:root{
+  --bg:#eaf8ff;
+  --bg2:#f6fdff;
+  --card:#ffffff;
+  --text:#043e73;
+  --text2:#07569f;
+  --muted:#5d7f96;
+  --cyan:#27c5e5;
+  --cyan2:#baf5ff;
+  --blue:#075caf;
+  --blue2:#0c77d8;
+  --pink:#e4317d;
+  --pink2:#ffe7f1;
+  --mint:#e8fff6;
+  --green:#229b73;
+  --warning:#fff4cf;
+  --shadow:0 18px 45px rgba(0,82,145,.14);
+  --shadow2:0 10px 28px rgba(0,82,145,.10);
+  --radius:28px;
+  --font: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:var(--font);
+  color:var(--text);
+  background:
+    radial-gradient(900px 500px at 10% -10%, rgba(39,197,229,.32), transparent 65%),
+    radial-gradient(700px 400px at 110% 12%, rgba(228,49,125,.13), transparent 60%),
+    linear-gradient(180deg,#e6f8ff 0%,#f7fdff 45%,#eaf8ff 100%);
+  min-height:100vh;
+}
+body.reading-mode{
+  --text:#032b4d;
+  --text2:#044b8d;
+  font-size:18px;
+}
+body.reading-mode .content-card p,
+body.reading-mode .content-card li,
+body.reading-mode textarea{font-size:1.08rem;line-height:1.8}
+body.reading-mode .nav-chip{font-size:.96rem}
+a{color:inherit}
+button, input, textarea{font-family:inherit}
+.skip-link{
+  position:absolute;left:-999px;top:auto;width:1px;height:1px;overflow:hidden;
+}
+.skip-link:focus{
+  left:16px;top:16px;width:auto;height:auto;z-index:9999;background:#fff;padding:12px 14px;border-radius:12px;
+}
+.app-shell{max-width:1180px;margin:0 auto;padding:14px 18px 36px}
+.topbar{
+  position:sticky;top:0;z-index:50;
+  display:flex;align-items:center;gap:14px;justify-content:space-between;
+  padding:12px 14px;
+  background:rgba(234,248,255,.82);
+  backdrop-filter: blur(16px);
+  border:1px solid rgba(39,197,229,.28);
+  border-radius:0 0 28px 28px;
+  box-shadow:0 10px 30px rgba(6,92,175,.08);
+}
+.brand{display:flex;align-items:center;gap:12px;min-width:210px}
+.logo{
+  width:48px;height:48px;border-radius:16px;
+  display:grid;place-items:center;
+  background:linear-gradient(135deg,#22d3ee,#4fc3d6 55%,#fff);
+  color:#fff;font-weight:1000;box-shadow:0 10px 24px rgba(39,197,229,.32);
+}
+.brand strong{display:block;color:var(--blue);font-size:1.08rem}
+.brand span{display:block;color:var(--muted);font-size:.78rem;font-weight:700;margin-top:1px}
+.nav{
+  display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end;
+}
+.nav-chip{
+  border:0;background:#fff;color:var(--blue);
+  border-radius:999px;padding:10px 14px;
+  font-weight:900;cursor:pointer;
+  box-shadow:var(--shadow2);
+  transition:.18s ease;
+}
+.nav-chip:hover{transform:translateY(-2px);background:#f4fdff}
+.nav-chip.active{
+  background:linear-gradient(135deg,var(--blue),var(--blue2));
+  color:#fff;
+}
+.icon-btn{
+  border:0;border-radius:999px;background:#fff;color:var(--blue);
+  padding:10px 12px;font-weight:900;cursor:pointer;box-shadow:var(--shadow2);
+}
+.mobile-menu-btn{display:none}
+.progress-wrap{display:flex;align-items:center;gap:10px;margin:12px 0 22px}
+.progress-track{height:10px;background:#d7edf6;border-radius:999px;overflow:hidden;flex:1}
+.progress-fill{height:100%;width:0;background:linear-gradient(90deg,var(--pink),var(--cyan));transition:width .3s ease}
+.progress-label{min-width:48px;text-align:right;font-weight:900;color:var(--blue)}
+.hero{
+  display:grid;grid-template-columns:1.05fr .95fr;gap:22px;align-items:stretch;
+}
+.panel{
+  background:rgba(255,255,255,.9);
+  border:1px solid rgba(39,197,229,.28);
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+}
+.hero-main{padding:34px}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:8px 12px;border-radius:999px;background:var(--pink2);color:var(--pink);
+  font-weight:1000;margin-bottom:14px
+}
+h1,h2,h3{margin:0;color:var(--blue)}
+h1{font-size:clamp(2.1rem,4vw,4.2rem);line-height:1.04;letter-spacing:-1px}
+h2{font-size:clamp(1.65rem,3vw,2.7rem);line-height:1.12;margin-bottom:12px}
+h3{font-size:1.2rem;margin-bottom:8px}
+p{line-height:1.7}
+.hero-main p{font-size:1.08rem;color:#064f91;max-width:68ch}
+.cta-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.btn{
+  border:0;border-radius:16px;padding:13px 18px;
+  font-weight:1000;cursor:pointer;
+  transition:.18s ease;
+}
+.btn.primary{background:linear-gradient(135deg,var(--pink),#f2619d);color:#fff;box-shadow:0 12px 24px rgba(228,49,125,.22)}
+.btn.secondary{background:#fff;color:var(--blue);box-shadow:var(--shadow2)}
+.btn.ghost{background:#eafdff;color:var(--blue);border:1px solid #aeefff}
+.btn.green{background:linear-gradient(135deg,#1eaf83,#37cb9d);color:#fff}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.02)}
+.hero-side{padding:24px;display:flex;flex-direction:column;gap:14px}
+.stat-card{
+  border-radius:22px;background:#f4fdff;border:1px solid #bdeefa;
+  padding:16px;display:flex;gap:14px;align-items:flex-start
+}
+.stat-icon{
+  width:42px;height:42px;border-radius:14px;display:grid;place-items:center;
+  background:#fff;color:var(--pink);font-weight:1000;box-shadow:var(--shadow2);flex:0 0 auto
+}
+.stat-card b{display:block;color:var(--blue);font-size:1.02rem}
+.stat-card span{display:block;color:#316b91;line-height:1.55;margin-top:4px}
+.journey{
+  margin:22px 0;
+  display:grid;grid-template-columns:repeat(6,1fr);gap:10px;
+}
+.step{
+  padding:14px 12px;border-radius:20px;background:#fff;border:1px solid #c5eef8;box-shadow:var(--shadow2);
+  text-align:center;cursor:pointer;transition:.18s ease;min-height:96px;
+}
+.step:hover{transform:translateY(-3px)}
+.step.active{background:linear-gradient(160deg,#fff,#eafeff);border-color:#31cbe9}
+.step .num{width:30px;height:30px;border-radius:11px;display:grid;place-items:center;margin:0 auto 8px;background:var(--blue);color:#fff;font-weight:1000}
+.step b{display:block;color:var(--blue)}
+.step span{display:block;color:var(--muted);font-size:.82rem;margin-top:3px}
+.section{display:none;animation:fade .25s ease}
+.section.active{display:block}
+@keyframes fade{from{opacity:.1;transform:translateY(8px)}to{opacity:1;transform:none}}
+.content-card{padding:30px;margin-bottom:18px}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.info-box{
+  background:#f5fdff;border:1px solid #bdeefa;border-radius:22px;padding:18px;box-shadow:var(--shadow2)
+}
+.info-box.pink{background:#fff4f9;border-color:#ffbfda}
+.info-box.mint{background:#f0fff8;border-color:#b7efd9}
+.info-box.warning{background:#fffbeb;border-color:#ffe08a}
+.info-box b{color:var(--blue)}
+.notice{
+  padding:14px 18px;border-radius:18px;background:#fff2f8;border-left:5px solid var(--pink);
+  color:#075190;margin:18px 0
+}
+.viewer-tools{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0 18px}
+.infographic-zone{
+  display:grid;grid-template-columns:minmax(260px,480px) 1fr;gap:22px;align-items:start;
+}
+.infographic-frame{
+  position:relative;margin:0 auto;background:#11bfe4;border-radius:26px;padding:10px;
+  box-shadow:var(--shadow);max-width:500px;width:100%;
+}
+.infographic-frame img{display:block;width:100%;height:auto;border-radius:20px}
+.hotspot{
+  position:absolute;border:3px solid rgba(255,255,255,.0);background:rgba(255,255,255,0);
+  border-radius:12px;cursor:pointer;transition:.18s ease;
+}
+.hotspot.show, .hotspot:hover{
+  border-color:rgba(255,255,255,.95);
+  background:rgba(228,49,125,.20);
+  box-shadow:0 0 0 4px rgba(228,49,125,.20), 0 10px 24px rgba(0,0,0,.16);
+}
+.hotspot::after{
+  content:"Klik";
+  position:absolute;right:6px;top:6px;
+  background:var(--pink);color:#fff;font-size:.7rem;font-weight:1000;
+  border-radius:999px;padding:4px 7px;opacity:0;transition:.18s ease;
+}
+.hotspot.show::after,.hotspot:hover::after{opacity:1}
+.hotspot.h1{left:4%;top:22.8%;width:56%;height:7.7%}
+.hotspot.h2{left:46%;top:36.2%;width:49%;height:10.6%}
+.hotspot.h3{left:2.5%;top:51.5%;width:43%;height:12.2%}
+.hotspot.h4{left:47.5%;top:50%;width:48%;height:17.4%}
+.hotspot.h5{left:6.5%;top:79.5%;width:42%;height:6.1%}
+.hotspot.h6{left:51%;top:79.5%;width:41%;height:6.1%}
+.hotspot.h7{left:6.5%;top:86.3%;width:42%;height:6.1%}
+.hotspot.h8{left:51%;top:86.3%;width:41%;height:6.1%}
+.hotspot.h9{left:6.5%;top:93.2%;width:42%;height:5.6%}
+.hotspot.h10{left:51%;top:93.2%;width:41%;height:5.6%}
+.interactive-list{display:grid;gap:10px}
+.mini-card{
+  text-align:left;border:1px solid #bdeefa;border-radius:18px;background:#fff;padding:14px 15px;cursor:pointer;
+  box-shadow:var(--shadow2);transition:.18s ease;color:var(--text)
+}
+.mini-card:hover{transform:translateY(-2px);border-color:#27c5e5}
+.mini-card b{display:block;color:var(--blue);margin-bottom:3px}
+.video-frame{
+  width:min(100%,520px);aspect-ratio:542/803;margin:18px auto;border-radius:24px;overflow:hidden;
+  background:#111;box-shadow:var(--shadow);border:6px solid #fff;
+}
+
+.video-note{
+  max-width:760px;margin:10px auto 0;border:2px solid #36c4e7;background:#f1fcff;color:#035591;border-radius:18px;padding:14px 16px;line-height:1.55
+}
+.reflection-card{
+  background:#fff;border:1px solid #c5eef8;border-radius:24px;padding:20px;box-shadow:var(--shadow2);
+}
+.question-count{font-weight:1000;color:var(--pink);margin-bottom:8px}
+textarea{
+  width:100%;min-height:150px;resize:vertical;border:2px solid #bdeefa;border-radius:18px;padding:14px 16px;
+  outline:0;color:#064f91;background:#fafdff;line-height:1.6
+}
+textarea:focus{border-color:var(--pink);box-shadow:0 0 0 4px rgba(228,49,125,.12)}
+.choice-row{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
+.choice{
+  border:2px solid #bdeefa;background:#fff;color:var(--blue);border-radius:999px;padding:10px 14px;font-weight:1000;cursor:pointer
+}
+.choice.selected{background:var(--blue);color:#fff;border-color:var(--blue)}
+.action-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.action-item{
+  display:flex;gap:10px;align-items:flex-start;padding:14px;border-radius:18px;border:1px solid #bdeefa;background:#fff;cursor:pointer;
+}
+.action-item input{transform:scale(1.25);margin-top:4px}
+.summary-box{
+  background:#f7fdff;border:1px solid #bdeefa;border-radius:22px;padding:18px;white-space:pre-wrap;line-height:1.6;min-height:160px
+}
+.modal-backdrop{
+  position:fixed;inset:0;background:rgba(2,25,46,.62);display:none;align-items:center;justify-content:center;z-index:100;padding:20px
+}
+.modal-backdrop.open{display:flex}
+.modal{
+  width:min(760px,100%);max-height:90vh;overflow:auto;background:#fff;border-radius:30px;box-shadow:0 25px 80px rgba(0,0,0,.28);
+  border:1px solid #bdeefa;padding:26px;position:relative
+}
+.modal-close{
+  position:absolute;right:18px;top:16px;width:42px;height:42px;border-radius:999px;border:0;background:#f0fbff;color:var(--blue);font-size:1.4rem;font-weight:1000;cursor:pointer
+}
+.modal-stage{display:inline-block;background:#fff1f7;color:var(--pink);border-radius:999px;padding:7px 12px;font-weight:1000;margin-bottom:10px}
+.modal h3{font-size:1.7rem;margin-right:52px}
+.modal p,.modal li{font-size:1.05rem;line-height:1.75;color:#154f73}
+.modal ul{padding-left:1.2rem}
+.bottom-actions{
+  display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:20px
+}
+.footer{
+  margin-top:26px;text-align:center;color:#6c8da0;font-size:.88rem;padding:18px
+}
+.hidden{display:none!important}
+@media(max-width:920px){
+  .hero,.grid-2,.infographic-zone{grid-template-columns:1fr}
+  .journey{grid-template-columns:repeat(3,1fr)}
+  .grid-3{grid-template-columns:1fr}
+  .action-grid{grid-template-columns:1fr}
+}
+@media(max-width:760px){
+  .app-shell{padding:0 12px 28px}
+  .topbar{border-radius:0 0 22px 22px;padding:10px}
+  .brand{min-width:0}
+  .brand strong{font-size:.95rem}
+  .brand span{font-size:.68rem}
+  .logo{width:42px;height:42px}
+  .mobile-menu-btn{display:inline-flex}
+  .nav{
+    position:fixed;left:12px;right:12px;top:76px;
+    background:rgba(255,255,255,.96);border:1px solid #bdeefa;border-radius:22px;padding:12px;
+    box-shadow:var(--shadow);display:none;justify-content:flex-start
+  }
+  .nav.open{display:flex}
+  .nav-chip{padding:10px 12px}
+  .hero-main,.hero-side,.content-card{padding:22px}
+  .journey{display:flex;overflow:auto;padding-bottom:8px}
+  .step{min-width:150px}
+  .video-frame{width:min(100%,390px)}
+  h1{font-size:2.15rem}
+  h2{font-size:1.75rem}
+  .modal-backdrop{align-items:flex-end;padding:0}
+  .modal{border-radius:28px 28px 0 0;max-height:86vh}
+  .hotspot::after{font-size:.62rem}
+}
+@media print{
+  .topbar,.progress-wrap,.journey,.cta-row,.viewer-tools,.bottom-actions,.modal-backdrop{display:none!important}
+  .section{display:block!important}
+  body{background:#fff}
+  .panel,.content-card{box-shadow:none;border:1px solid #ddd}
+}
+
+/* SAKTI HIPERTENSI */
+:root{
+  --sakti-navy:#061536;
+  --sakti-navy2:#0a214a;
+  --sakti-red:#e4317d;
+  --sakti-red2:#ff7a55;
+  --sakti-cyan:#27c5e5;
+  --sakti-card:#ffffff;
+}
+body{
+  background:radial-gradient(circle at 8% 0%,rgba(39,197,229,.18),transparent 26%),radial-gradient(circle at 92% 8%,rgba(228,49,125,.14),transparent 22%),linear-gradient(180deg,#effbff 0%,#ffffff 48%,#f8fcff 100%)!important;
+  overflow-x:hidden;
+}
+.app-shell{
+  max-width:1180px!important;
+  margin:0 auto!important;
+  padding:0 0 36px!important;
+  background:linear-gradient(180deg,#ffffff,#fbfeff)!important;
+  border-radius:0 0 34px 34px!important;
+  box-shadow:0 34px 110px rgba(6,21,54,.12)!important;
+  overflow:hidden!important;
+}
+.topbar{
+  background:linear-gradient(135deg,var(--sakti-navy),var(--sakti-navy2) 66%,#123160)!important;
+  color:#fff!important;
+  padding:16px 28px!important;
+  border:0!important;
+  border-bottom:1px solid rgba(255,255,255,.10)!important;
+  border-radius:0 0 34px 34px!important;
+  box-shadow:0 18px 42px rgba(6,21,54,.26)!important;
+  gap:18px!important;
+}
+.brand{min-width:230px!important;gap:14px!important}
+.brand-mark{width:84px;height:66px;flex:0 0 84px;display:flex;align-items:center;justify-content:center;overflow:visible;background:transparent;border:none;box-shadow:none}
+.brand-mark img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 4px 8px rgba(0,0,0,.24)) drop-shadow(0 0 3px rgba(255,255,255,.52))}
+.logo{display:none!important}
+.brand strong{font-family:Georgia,serif!important;color:#f6a53b!important;font-size:1.85rem!important;letter-spacing:.05em!important;line-height:1!important;text-shadow:0 2px 8px rgba(0,0,0,.25)}
+.brand span{color:#ffffff!important;font-size:.74rem!important;font-weight:800!important;text-shadow:0 2px 7px rgba(0,0,0,.28)}
+.topic-identity{display:flex;align-items:center;gap:14px;flex:1;min-width:260px;color:#fff}
+.topic-pill{background:linear-gradient(135deg,var(--sakti-red2),var(--sakti-red));padding:10px 24px;border-radius:999px;font-weight:1000;font-size:1.35rem;box-shadow:0 14px 28px rgba(228,49,125,.24),inset 0 1px 0 rgba(255,255,255,.22)}
+.topic-copy b{display:block;font-size:1.18rem;color:#fff}.topic-copy span{display:block;font-size:.9rem;color:#eaf7ff;margin-top:3px}
+.nav{gap:9px!important}
+.nav-chip,.icon-btn{
+  background:rgba(255,255,255,.10)!important;
+  color:#fff!important;
+  border:1px solid rgba(255,255,255,.20)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 10px 24px rgba(0,0,0,.14)!important;
+  backdrop-filter:blur(12px)!important;
+}
+.nav-chip.active,.nav-chip:hover{
+  background:linear-gradient(135deg,var(--sakti-red2),var(--sakti-red))!important;
+  color:#fff!important;
+  transform:translateY(-2px)!important;
+}
+.progress-wrap{padding:0 32px;margin:18px 0 20px!important}.progress-label{color:#075caf!important}.progress-track{background:#e2f3fa!important}.progress-fill{background:linear-gradient(90deg,var(--sakti-red),var(--sakti-red2),var(--sakti-cyan))!important}
+main{padding:0 32px 0!important}.hero{gap:22px!important}
+.panel{border:1px solid #e2edf4!important;border-radius:30px!important;box-shadow:0 18px 44px rgba(6,21,54,.09)!important;background:linear-gradient(180deg,#fff,#fbfeff)!important;position:relative;overflow:hidden}
+.panel::before{content:"";position:absolute;left:0;top:0;right:0;height:6px;background:linear-gradient(90deg,var(--sakti-red),var(--sakti-red2),var(--sakti-cyan));opacity:.92}
+.hero-main{padding:38px!important;background:radial-gradient(circle at top right,rgba(39,197,229,.12),transparent 36%),linear-gradient(180deg,#fff,#fbfeff)!important}
+.eyebrow{background:#fff1f6!important;color:#bd185b!important;border:1px solid #ffd3e3!important;box-shadow:0 10px 24px rgba(228,49,125,.08)!important}
+h1{font-size:clamp(2.4rem,4vw,4.35rem)!important;letter-spacing:-.06em!important;color:#071a38!important}h2,h3{color:#071a38!important}
+.hero-main p,.content-card p,.content-card li{color:#43566d!important}.btn{border-radius:18px!important}.btn.primary{background:linear-gradient(135deg,var(--sakti-red2),var(--sakti-red))!important;color:#fff!important;box-shadow:0 16px 34px rgba(228,49,125,.22)!important}.btn.secondary{background:#fff!important;color:#0a214a!important;border:1px solid #e2edf4!important}.btn.ghost{background:#eefbff!important;color:#075caf!important;border:1px solid #caedf7!important}.btn.green{background:linear-gradient(135deg,#1eaf83,#37cb9d)!important}
+.hero-side{padding:18px!important}.bp-visual-card{min-height:240px;border-radius:26px;background:linear-gradient(135deg,#fff,#f2fbff 55%,#fff6fa);border:1px solid #e2edf4;display:grid;place-items:center;margin-bottom:14px;box-shadow:0 14px 34px rgba(6,21,54,.08);overflow:hidden}.bp-visual-card svg{width:100%;height:100%}.bp-b1{animation:bpFloat 5s ease-in-out infinite}.bp-b2{animation:bpFloat 6s ease-in-out infinite .7s}.bp-wave{animation:bpPulse 2.8s ease-in-out infinite}.bp-needle{transform-origin:495px 158px;animation:needle 3.5s ease-in-out infinite}@keyframes bpFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}@keyframes bpPulse{0%,100%{stroke-dasharray:1 0;opacity:1}50%{opacity:.72}}@keyframes needle{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(12deg)}}
+.stat-card,.step,.info-box,.content-card,.reflection-card,.action-card,.popup-card{border-radius:22px!important;border-color:#e2edf4!important;background:#fff!important;box-shadow:0 12px 28px rgba(6,21,54,.06)!important}.stat-icon,.num{background:linear-gradient(135deg,var(--sakti-red2),var(--sakti-red))!important;color:#fff!important}.journey{background:rgba(255,255,255,.92)!important;border:1px solid #e2edf4!important;border-radius:28px!important;box-shadow:0 14px 32px rgba(6,21,54,.06)!important}.step.active,.step:hover{background:linear-gradient(135deg,#fff3f8,#fff)!important;transform:translateY(-2px)!important}
+.notice{background:#fff7f2!important;border-color:#ffd9c6!important;color:#5b4330!important}.info-box.mint{background:#effff9!important}.choice.selected,.choice-row .selected{background:linear-gradient(135deg,var(--sakti-red2),var(--sakti-red))!important;color:#fff!important}.modal-card{border-radius:30px!important}.modal-title{color:#071a38!important}
+body.dark-mode{background:linear-gradient(180deg,#050b1d,#071126)!important;color:#f4f7ff!important}body.dark-mode .app-shell{background:#071126!important;box-shadow:0 30px 90px rgba(0,0,0,.45)!important}body.dark-mode .topbar{background:linear-gradient(135deg,#020817,#061536 70%,#111d3f)!important}body.dark-mode .panel,body.dark-mode .content-card,body.dark-mode .info-box,body.dark-mode .stat-card,body.dark-mode .step,body.dark-mode .journey,body.dark-mode .reflection-card,body.dark-mode .action-card,body.dark-mode .popup-card,body.dark-mode .modal-card{background:#101b3a!important;border-color:#2a3b66!important;color:#f4f7ff!important;box-shadow:0 18px 44px rgba(0,0,0,.28)!important}body.dark-mode h1,body.dark-mode h2,body.dark-mode h3,body.dark-mode .brand strong,body.dark-mode .modal-title{color:#fff!important}body.dark-mode p,body.dark-mode li,body.dark-mode span,body.dark-mode label,body.dark-mode textarea,body.dark-mode .hero-main p,body.dark-mode .content-card p,body.dark-mode .content-card li{color:#e6eeff!important;opacity:1!important}body.dark-mode .btn.secondary,body.dark-mode .btn.ghost,body.dark-mode .choice:not(.selected){background:#112647!important;color:#f4f7ff!important;border-color:#29416d!important}body.dark-mode .notice{background:#2d2118!important;border-color:#744326!important;color:#f7e6d7!important}body.dark-mode textarea,body.dark-mode input{background:#081329!important;color:#fff!important;border-color:#3a4f7c!important}body.dark-mode .bp-visual-card{background:linear-gradient(135deg,#0c1834,#15254a)!important;border-color:#2a3b66!important}.section.active{animation:unifiedIn .28s ease both}@keyframes unifiedIn{from{opacity:.2;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:900px){.topbar{padding:14px 16px!important;flex-wrap:wrap}.brand-mark{width:70px!important;height:56px!important;flex-basis:70px!important}.topic-identity{order:3;flex-basis:100%}.nav{order:4;flex-basis:100%}.progress-wrap{padding:0 18px!important}main{padding:0 18px!important}.bp-visual-card{min-height:210px}.mobile-menu-btn{display:grid!important}}
+@media(max-width:640px){.app-shell{width:100%;border-radius:0!important}.topbar{border-radius:0 0 24px 24px!important}.brand-mark{width:60px!important;height:48px!important;flex-basis:60px!important}.brand strong{font-size:1.3rem!important}.brand span{display:none!important}.topic-pill{font-size:1rem!important;padding:8px 14px!important}.topic-copy b{font-size:.96rem!important}.topic-copy span{font-size:.78rem!important}.nav:not(.open){display:none!important}.nav.open{display:grid!important;grid-template-columns:1fr 1fr;width:100%;background:rgba(7,17,38,.95);border:1px solid rgba(255,255,255,.12);border-radius:22px;padding:12px}.hero-main{padding:24px 16px!important}h1{font-size:2.55rem!important}.bp-visual-card{min-height:190px}.progress-wrap{margin:12px 0 16px!important}.nav-chip,.icon-btn{min-height:44px}.btn{width:100%}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+
+/* SAKTI HIPERTENSI */
+:root{
+  --unggulan-glass:rgba(255,255,255,.82);
+  --unggulan-border:rgba(255,255,255,.55);
+  --unggulan-red:#f04d78;
+  --unggulan-orange:#ff7a55;
+  --unggulan-cyan:#27c5e5;
+  --unggulan-blue:#075caf;
+  --unggulan-deep:#061536;
+}
+body{
+  background:
+    radial-gradient(900px 560px at 9% -6%, rgba(39,197,229,.28), transparent 62%),
+    radial-gradient(760px 470px at 94% 7%, rgba(240,77,120,.18), transparent 62%),
+    radial-gradient(620px 420px at 50% 102%, rgba(7,92,175,.10), transparent 62%),
+    linear-gradient(180deg,#f2fbff 0%,#ffffff 44%,#f8fcff 100%) !important;
+}
+.app-shell{
+  position:relative;
+  isolation:isolate;
+}
+.app-shell::before{
+  content:"";
+  position:absolute;
+  inset:0 0 auto 0;
+  height:610px;
+  background:
+    radial-gradient(circle at 14% 8%, rgba(39,197,229,.22), transparent 22%),
+    radial-gradient(circle at 88% 10%, rgba(240,77,120,.16), transparent 21%),
+    linear-gradient(180deg,rgba(255,255,255,.20),rgba(255,255,255,0));
+  pointer-events:none;
+  z-index:0;
+}
+.app-shell::after{
+  content:"";
+  position:absolute;
+  top:136px;
+  right:-120px;
+  width:340px;
+  height:340px;
+  border-radius:50%;
+  background:radial-gradient(circle,rgba(39,197,229,.16),rgba(39,197,229,0) 70%);
+  pointer-events:none;
+  z-index:0;
+}
+.topbar, .progress-wrap, main, .footer{position:relative;z-index:1}
+.topbar{
+  box-shadow:0 24px 58px rgba(6,21,54,.25), inset 0 1px 0 rgba(255,255,255,.10) !important;
+}
+.brand-mark, .logo{
+  box-shadow:0 14px 28px rgba(39,197,229,.18), inset 0 1px 0 rgba(255,255,255,.24) !important;
+}
+.topic-pill{
+  box-shadow:0 16px 32px rgba(240,77,120,.24), inset 0 1px 0 rgba(255,255,255,.24) !important;
+}
+
+/* Premium hero composition */
+.hero{
+  position:relative;
+  padding:22px;
+  border-radius:34px;
+  background:
+    linear-gradient(135deg,rgba(255,255,255,.74),rgba(255,255,255,.34)),
+    radial-gradient(circle at 68% 24%,rgba(39,197,229,.16),transparent 34%),
+    radial-gradient(circle at 16% 14%,rgba(240,77,120,.10),transparent 26%) !important;
+  border:1px solid rgba(226,237,244,.90);
+  box-shadow:0 24px 72px rgba(6,21,54,.10), inset 0 1px 0 rgba(255,255,255,.70);
+  overflow:hidden;
+}
+.hero::before{
+  content:"";
+  position:absolute;
+  inset:18px;
+  border-radius:28px;
+  border:1px solid rgba(255,255,255,.58);
+  pointer-events:none;
+}
+.hero::after{
+  content:"";
+  position:absolute;
+  left:-80px;
+  bottom:-120px;
+  width:320px;
+  height:320px;
+  border-radius:50%;
+  background:radial-gradient(circle,rgba(240,77,120,.12),rgba(240,77,120,0) 68%);
+  pointer-events:none;
+}
+.hero-main,.hero-side{
+  position:relative;
+  z-index:1;
+}
+.hero-main{
+  background:linear-gradient(180deg,rgba(255,255,255,.94),rgba(255,255,255,.78)) !important;
+  border:1px solid rgba(255,255,255,.76) !important;
+  box-shadow:0 22px 58px rgba(6,21,54,.10), inset 0 1px 0 rgba(255,255,255,.86) !important;
+}
+.hero-side{
+  background:linear-gradient(180deg,rgba(255,255,255,.92),rgba(250,254,255,.80)) !important;
+  border:1px solid rgba(255,255,255,.76) !important;
+  box-shadow:0 22px 58px rgba(6,21,54,.10), inset 0 1px 0 rgba(255,255,255,.86) !important;
+}
+.eyebrow{
+  background:linear-gradient(135deg,#fff5f9,#ffffff) !important;
+  border:1px solid #ffd1e4;
+  box-shadow:0 12px 26px rgba(228,49,125,.10);
+}
+h1{
+  letter-spacing:-.045em !important;
+  text-shadow:0 1px 0 rgba(255,255,255,.7);
+}
+.hero-main p{
+  color:#0d4f83 !important;
+  font-weight:550;
+}
+
+/* Hero illustration becomes unggulan health dashboard */
+.bp-visual-card{
+  position:relative;
+  min-height:280px !important;
+  border-radius:30px !important;
+  background:
+    radial-gradient(circle at 20% 15%,rgba(39,197,229,.24),transparent 26%),
+    radial-gradient(circle at 84% 18%,rgba(228,49,125,.16),transparent 24%),
+    linear-gradient(135deg,#ffffff,#f4fcff 52%,#fff7fb) !important;
+  border:1px solid rgba(226,237,244,.92) !important;
+  box-shadow:0 24px 64px rgba(6,21,54,.13), inset 0 1px 0 rgba(255,255,255,.85) !important;
+}
+.bp-visual-card::before{
+  content:"";
+  position:absolute;
+  left:18px;
+  top:16px;
+  z-index:2;
+  background:#fff;
+  color:#075caf;
+  font-weight:1000;
+  border-radius:999px;
+  padding:8px 13px;
+  box-shadow:0 10px 24px rgba(6,21,54,.08);
+  border:1px solid #e2edf4;
+}
+.bp-visual-card::after{
+  content:"";
+  position:absolute;
+  right:-48px;
+  bottom:-48px;
+  width:160px;
+  height:160px;
+  border-radius:50%;
+  background:radial-gradient(circle,rgba(39,197,229,.18),rgba(39,197,229,0) 68%);
+  pointer-events:none;
+}
+.bp-visual-card svg{
+  transform:translateY(8px) scale(1.02);
+  filter:drop-shadow(0 18px 26px rgba(6,21,54,.10));
+}
+
+/* Premium cards */
+.panel,.content-card,.stat-card,.step,.info-box,.reflection-card,.action-item,.summary-box,.video-note,.modal{
+  backdrop-filter:saturate(125%);
+}
+.content-card{
+  background:linear-gradient(180deg,#ffffff,#fbfeff) !important;
+  border:1px solid #e5f0f6 !important;
+  border-radius:30px !important;
+  box-shadow:0 22px 58px rgba(6,21,54,.08), inset 0 1px 0 rgba(255,255,255,.74) !important;
+}
+.content-card::before{
+  content:"";
+  position:absolute;
+  inset:0 0 auto 0;
+  height:6px;
+  background:linear-gradient(90deg,var(--unggulan-cyan),var(--unggulan-blue),var(--unggulan-orange),var(--unggulan-red));
+  opacity:.9;
+}
+.content-card{
+  position:relative;
+  overflow:hidden;
+}
+.content-card::after{
+  content:"";
+  position:absolute;
+  right:-70px;
+  bottom:-70px;
+  width:190px;
+  height:190px;
+  border-radius:50%;
+  background:radial-gradient(circle,rgba(39,197,229,.09),rgba(39,197,229,0) 70%);
+  pointer-events:none;
+}
+.stat-card,.info-box,.reflection-card,.action-item,.summary-box,.mini-card{
+  transition:transform .22s ease, box-shadow .22s ease, border-color .22s ease;
+}
+.stat-card:hover,.info-box:hover,.reflection-card:hover,.action-item:hover,.mini-card:hover{
+  transform:translateY(-2px);
+  box-shadow:0 20px 44px rgba(6,21,54,.11) !important;
+}
+.stat-icon{
+  box-shadow:0 14px 26px rgba(228,49,125,.18) !important;
+}
+
+/* Navigation and journey */
+.nav-chip{
+  box-shadow:0 12px 26px rgba(6,21,54,.08), inset 0 1px 0 rgba(255,255,255,.75) !important;
+}
+.nav-chip.active{
+  box-shadow:0 16px 34px rgba(228,49,125,.24), inset 0 1px 0 rgba(255,255,255,.22) !important;
+}
+.journey{
+  padding:14px;
+  backdrop-filter:blur(14px) saturate(125%);
+}
+.step{
+  position:relative;
+  overflow:hidden;
+}
+.step::after{
+  content:"";
+  position:absolute;
+  right:-34px;
+  top:-34px;
+  width:88px;
+  height:88px;
+  border-radius:50%;
+  background:radial-gradient(circle,rgba(39,197,229,.18),transparent 70%);
+}
+.step .num,.step b,.step span{
+  position:relative;
+  z-index:1;
+}
+
+/* Infographic and video */
+.infographic-frame{
+  background:linear-gradient(135deg,#27c5e5,#075caf 45%,#e4317d) !important;
+  padding:12px !important;
+  border-radius:30px !important;
+  box-shadow:0 26px 74px rgba(6,21,54,.15) !important;
+}
+.infographic-frame img{
+  border-radius:22px !important;
+  box-shadow:0 14px 34px rgba(0,0,0,.12);
+}
+.video-frame{
+  border:8px solid rgba(255,255,255,.9) !important;
+  box-shadow:0 26px 74px rgba(6,21,54,.15) !important;
+}
+
+/* Buttons */
+.btn{
+  border-radius:18px !important;
+  box-shadow:0 14px 28px rgba(6,21,54,.08), inset 0 1px 0 rgba(255,255,255,.22);
+}
+.btn.primary,.btn.green{
+  box-shadow:0 18px 36px rgba(228,49,125,.20), inset 0 1px 0 rgba(255,255,255,.20) !important;
+}
+.btn.secondary,.btn.ghost{
+  box-shadow:0 14px 28px rgba(6,21,54,.07), inset 0 1px 0 rgba(255,255,255,.75) !important;
+}
+
+/* Motion */
+.section.active{animation:unggulanIn .34s ease both !important}
+@keyframes unggulanIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.bp-b1{animation:bpFloat 5s ease-in-out infinite !important}
+.bp-b2{animation:bpFloat 6s ease-in-out infinite .8s !important}
+.bp-wave{animation:bpPulse 2.5s ease-in-out infinite !important}
+.bp-needle{animation:needle 3.2s ease-in-out infinite !important}
+.stat-card:nth-child(1){animation:cardFloat 6s ease-in-out infinite}
+.stat-card:nth-child(2){animation:cardFloat 6.8s ease-in-out infinite .4s}
+.stat-card:nth-child(3){animation:cardFloat 7.2s ease-in-out infinite .8s}
+@keyframes cardFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+
+/* Dark mode unggulan */
+body.dark-mode .hero{
+  background:
+    linear-gradient(135deg,rgba(16,27,58,.72),rgba(8,19,41,.52)),
+    radial-gradient(circle at 68% 24%,rgba(39,197,229,.12),transparent 34%),
+    radial-gradient(circle at 16% 14%,rgba(228,49,125,.10),transparent 26%) !important;
+  border-color:#26385f !important;
+  box-shadow:0 24px 72px rgba(0,0,0,.26), inset 0 1px 0 rgba(255,255,255,.04) !important;
+}
+body.dark-mode .hero-main,
+body.dark-mode .hero-side,
+body.dark-mode .content-card,
+body.dark-mode .stat-card,
+body.dark-mode .info-box,
+body.dark-mode .reflection-card,
+body.dark-mode .action-item,
+body.dark-mode .summary-box,
+body.dark-mode .mini-card{
+  background:linear-gradient(180deg,#101b3a,#0d1730) !important;
+  border-color:#2a3b66 !important;
+  box-shadow:0 18px 44px rgba(0,0,0,.28), inset 0 1px 0 rgba(255,255,255,.04) !important;
+}
+body.dark-mode .bp-visual-card{
+  background:
+    radial-gradient(circle at 20% 15%,rgba(39,197,229,.10),transparent 26%),
+    radial-gradient(circle at 84% 18%,rgba(228,49,125,.10),transparent 24%),
+    linear-gradient(135deg,#0c1834,#15254a) !important;
+  border-color:#2a3b66 !important;
+}
+body.dark-mode .bp-visual-card::before{
+  background:#101b3a;
+  color:#ffffff;
+  border-color:#2a3b66;
+}
+body.dark-mode .eyebrow{
+  background:#171f3f !important;
+  border-color:#384b78 !important;
+  color:#ffd6e7 !important;
+}
+body.dark-mode .content-card::after{
+  background:radial-gradient(circle,rgba(39,197,229,.07),rgba(39,197,229,0) 70%);
+}
+body.dark-mode .nav-chip,
+body.dark-mode .btn.secondary,
+body.dark-mode .btn.ghost{
+  background:#112647 !important;
+  color:#f4f7ff !important;
+  border-color:#29416d !important;
+}
+body.dark-mode .modal{
+  background:#101b3a !important;
+  border-color:#2a3b66 !important;
+}
+body.dark-mode .modal p,
+body.dark-mode .modal li,
+body.dark-mode .modal span,
+body.dark-mode .summary-box,
+body.dark-mode .summary-box *{
+  color:#e6eeff !important;
+  opacity:1 !important;
+}
+
+/* Release-safe wording and mobile polish */
+.footer{
+  border-top:1px solid #e5f0f6;
+}
+@media(max-width:900px){
+  .hero{padding:16px}
+  .bp-visual-card{min-height:240px !important}
+  .stat-card:nth-child(1),.stat-card:nth-child(2),.stat-card:nth-child(3){animation:none}
+}
+@media(max-width:640px){
+  .hero{border-radius:26px;padding:12px}
+  .bp-visual-card{min-height:220px !important}
+  .bp-visual-card::before{font-size:.78rem;left:12px;top:12px}
+  .content-card{border-radius:24px !important;padding:18px !important}
+  .journey{padding:10px}
+}
+@media(prefers-reduced-motion:reduce){
+  .bp-b1,.bp-b2,.bp-wave,.bp-needle,.stat-card{animation:none !important}
+  .section.active{animation:none !important}
+}
+
+
+/* VIDEO */
+.video-frame{
+  background:linear-gradient(135deg,#0f172a,#1e293b) !important;
+  position:relative;
+}
+
+.video-note{
+  border-color:#27c5e5 !important;
+  background:linear-gradient(180deg,#f1fcff,#ffffff) !important;
+  color:#035591 !important;
+}
+body.dark-mode .video-note{
+  background:#0f1b37 !important;
+  border-color:#2a6c8a !important;
+  color:#e6eeff !important;
+}
+body.dark-mode .video-note *{
+  color:#e6eeff !important;
+}
+
+
+/* SAKTI HIPERTENSI FINAL MICRO AUDIT */
+:root{
+  --safe-radius-lg:30px;
+  --safe-radius-md:22px;
+}
+.topbar{
+  min-height:78px;
+}
+.nav-chip,
+.btn,
+.choice,
+.modal-close{
+  min-height:44px;
+}
+.nav-chip{
+  line-height:1.15;
+}
+.progress-wrap{
+  padding:0 28px;
+  margin:12px 0 18px;
+}
+.progress-track{
+  height:8px;
+  border-radius:999px;
+  overflow:hidden;
+  background:#d9eef7;
+}
+.progress-fill{
+  height:100%;
+  border-radius:999px;
+  background:linear-gradient(90deg,#e4317d,#ff7a55,#27c5e5);
+}
+.progress-label{
+  font-size:.82rem;
+}
+.hero{
+  margin:0 32px 22px;
+}
+.content-card{
+  margin-inline:32px;
+}
+.journey{
+  margin-inline:32px;
+}
+.footer{
+  margin-inline:32px;
+}
+.video-frame{
+  width:min(100%,560px) !important;
+  border-radius:26px !important;
+}
+
+.video-note{
+  font-size:.94rem;
+}
+.infographic-frame{
+  max-width:560px !important;
+}
+.infographic-frame img{
+  image-rendering:auto;
+  filter:contrast(1.02) saturate(1.02);
+}
+.hotspot.show,
+.hotspot:hover{
+  border-width:2px !important;
+}
+textarea{
+  color:#064f91;
+}
+textarea::placeholder{
+  color:#7b9ab0;
+}
+.action-item{
+  min-height:64px;
+}
+.summary-box{
+  font-size:1rem;
+}
+.modal{
+  scrollbar-width:thin;
+}
+body.dark-mode .progress-track{
+  background:#20345d !important;
+}
+body.dark-mode .video-note,
+body.dark-mode .video-note *,
+body.dark-mode .summary-box,
+body.dark-mode .summary-box *,
+body.dark-mode .question-count,
+body.dark-mode .reflection-card label,
+body.dark-mode .action-item,
+body.dark-mode .action-item *,
+body.dark-mode .footer,
+body.dark-mode .footer *{
+  color:#e6eeff !important;
+  opacity:1 !important;
+}
+body.dark-mode textarea::placeholder{
+  color:#b7c4de !important;
+}
+body.dark-mode .progress-label{
+  color:#dce9ff !important;
+}
+body.dark-mode .hotspot.show,
+body.dark-mode .hotspot:hover{
+  border-color:rgba(255,255,255,.88) !important;
+}
+@media(max-width:900px){
+  .hero,.content-card,.journey,.footer{
+    margin-inline:18px;
+  }
+  .progress-wrap{
+    padding:0 18px;
+  }
+}
+@media(max-width:640px){
+  .hero,.content-card,.journey,.footer{
+    margin-inline:10px;
+  }
+  .progress-wrap{
+    padding:0 10px;
+    margin-top:10px;
+  }
+  .topbar{
+    min-height:66px;
+  }
+  .nav-chip{
+    width:100%;
+    justify-content:center;
+  }
+  .hero-main,.hero-side{
+    padding:18px !important;
+  }
+  .content-card{
+    padding:18px !important;
+  }
+  .video-frame{
+    width:min(100%,420px) !important;
+  }
+  .bottom-actions .btn,
+  .cta-row .btn{
+    width:100%;
+  }
+}
+
+
+
+/* VIDEO LOKAL HIPERTENSI: animasi tokoh medis dan pendamping tradisional */
+.local-animation-frame{
+  width:min(100%,760px)!important;
+  aspect-ratio:16/10!important;
+  background:linear-gradient(135deg,#071a38,#0c2b55 58%,#102d5c)!important;
+  border:8px solid rgba(255,255,255,.92)!important;
+  border-radius:30px!important;
+  overflow:hidden!important;
+  margin:22px auto!important;
+  box-shadow:0 28px 80px rgba(6,21,54,.18)!important;
+}
+.care-animation{
+  position:relative;
+  width:100%; height:100%; overflow:hidden; color:#fff; padding:20px; isolation:isolate;
+}
+.care-bg{position:absolute; inset:0; background:
+ radial-gradient(circle at 14% 14%, rgba(39,197,229,.20), transparent 22%),
+ radial-gradient(circle at 88% 12%, rgba(228,49,125,.22), transparent 23%),
+ linear-gradient(135deg,#05132d,#0a2852 55%,#081f47);
+ z-index:-2;}
+.glow{position:absolute; border-radius:50%; background:rgba(255,255,255,.08); animation:glowFloat 8s ease-in-out infinite}
+.g1{width:170px;height:170px;left:-50px;top:38px}
+.g2{width:210px;height:210px;right:-60px;top:-66px;animation-delay:.8s}
+.g3{width:120px;height:120px;right:120px;bottom:-36px;animation-delay:1.4s}
+.story-label{display:inline-flex; align-items:center; gap:8px; background:rgba(255,255,255,.15); border:1px solid rgba(255,255,255,.18); border-radius:999px; padding:9px 14px; font-weight:900; color:#fff; box-shadow:0 12px 30px rgba(0,0,0,.16)}
+.clinic-stage{display:grid; grid-template-columns:1.55fr .9fr; gap:16px; margin-top:14px; align-items:stretch}
+.card-main{position:relative; min-height:286px; overflow:hidden}
+.clinic-card{position:relative; border:1px solid rgba(255,255,255,.18); background:rgba(255,255,255,.10); backdrop-filter:blur(12px); border-radius:26px; box-shadow:0 18px 42px rgba(0,0,0,.20), inset 0 1px 0 rgba(255,255,255,.12)}
+.side-card{padding:16px; min-height:135px}
+.room-tag{position:absolute; left:16px; top:14px; background:#fff; color:#0b5290; font-weight:900; border-radius:999px; padding:8px 12px; box-shadow:0 10px 24px rgba(0,0,0,.12)}
+.window{position:absolute; right:18px; top:18px; width:94px; height:74px; border-radius:20px; background:linear-gradient(180deg,#ddf4ff,#b8d7ff); border:6px solid rgba(255,255,255,.65)}
+.table-surface{position:absolute; left:28px; right:28px; bottom:26px; height:82px; border-radius:24px 24px 18px 18px; background:linear-gradient(90deg,#a96d36,#cc9250); box-shadow:inset 0 1px 0 rgba(255,255,255,.18)}
+.figure{position:absolute; bottom:68px}
+.figure .head{position:absolute; width:42px; height:46px; border-radius:20px 20px 18px 18px; background:#f0c4a8; top:0; left:50%; transform:translateX(-50%); box-shadow:inset 0 -3px 0 rgba(0,0,0,.05)}
+.figure .hair{position:absolute; top:-2px; left:50%; transform:translateX(-50%); width:46px; height:24px; border-radius:20px 20px 10px 10px; background:#25345a}
+.figure .body{position:absolute; top:40px; left:50%; transform:translateX(-50%); width:56px; height:76px; border-radius:18px 18px 14px 14px}
+.figure .arm{position:absolute; top:54px; width:18px; height:58px; border-radius:20px; background:#f0c4a8}
+.figure .leg{position:absolute; top:112px; width:19px; height:70px; border-radius:18px; background:#26395f}
+.figure .leg-left{left:21px}.figure .leg-right{right:21px}
+.doctor{left:72px; width:94px; height:190px; animation:doctorMove 3.8s ease-in-out infinite}
+.doctor .coat{background:#fff; border:2px solid #e2edf4}
+.doctor .arm-left{left:14px; transform:rotate(12deg); transform-origin:top center}
+.doctor .arm-right{right:14px; transform:rotate(-28deg); transform-origin:top center; animation:doctorArm 2.6s ease-in-out infinite}
+.doctor .stetho{position:absolute; left:36px; top:64px; width:24px; height:32px; border:3px solid #2bbbdc; border-top:none; border-radius:0 0 12px 12px}
+.patient{left:222px; width:104px; height:192px; animation:patientBreathe 3.2s ease-in-out infinite}
+.patient .shirt{background:linear-gradient(180deg,#c56f8d,#ad5775)}
+.patient .arm-left{left:16px; transform:rotate(16deg); transform-origin:top center}
+.patient .arm-right{right:10px; transform:rotate(-8deg); transform-origin:top center}
+.patient .cuff-arm::after{content:''; position:absolute; left:-6px; top:18px; width:26px; height:18px; border-radius:10px; background:#2bbbdc; box-shadow:0 0 0 4px rgba(43,187,220,.18)}
+.patient .leg-left,.patient .leg-right{background:#6c7da6}
+.chair{position:absolute; left:205px; bottom:64px; width:124px; height:92px; border-radius:18px; background:linear-gradient(180deg,#dde8f9,#b8c7e0); opacity:.65}
+.bp-device{position:absolute; right:34px; bottom:108px; width:116px; height:92px; border-radius:24px; background:rgba(255,255,255,.92); box-shadow:0 12px 28px rgba(0,0,0,.14); padding:12px}
+.bp-device .screen{font-size:1.3rem; font-weight:1000; color:#ef5c5c; text-align:center; margin-top:6px}
+.bp-device .tube{position:absolute; left:-26px; top:44px; width:30px; height:5px; background:#b7cad7; border-radius:999px}
+.bp-device .cuff{position:absolute; left:-48px; top:34px; width:26px; height:24px; border-radius:12px; background:#2bbbdc; animation:cuffPulse 1.8s ease-in-out infinite}
+.speech{position:absolute; max-width:170px; font-size:.77rem; line-height:1.35; font-weight:700; color:#103d6e; background:rgba(255,255,255,.94); border-radius:18px; padding:10px 12px; box-shadow:0 10px 24px rgba(0,0,0,.12)}
+.speech::after{content:''; position:absolute; width:12px; height:12px; background:inherit; transform:rotate(45deg)}
+.doctor-speech{left:22px; top:78px}
+.doctor-speech::after{left:28px; bottom:-5px}
+.patient-speech{right:20px; top:146px}
+.patient-speech::after{right:24px; bottom:-5px}
+.medicine-card{display:flex; flex-direction:column; justify-content:flex-start}
+.herbal-card{display:flex; flex-direction:column; justify-content:flex-start; margin-top:14px}
+.mini-title{font-weight:1000; color:#fff; margin-bottom:12px}
+.pill-bottle{width:62px; height:84px; border-radius:18px; background:linear-gradient(180deg,#ffffff,#eef8ff); position:relative; box-shadow:0 12px 24px rgba(0,0,0,.14); animation:bottleBounce 3.2s ease-in-out infinite}
+.pill-bottle .cap{position:absolute; top:-8px; left:11px; width:40px; height:16px; border-radius:10px; background:#ff7a55}
+.pill-bottle .label{position:absolute; left:12px; right:12px; top:30px; height:28px; border-radius:10px; background:#2bbbdc; color:#fff; display:grid; place-items:center; font-size:.84rem; font-weight:1000}
+.tablet-strip{display:flex; gap:8px; margin:12px 0 8px}
+.tablet-strip i{display:block; width:28px; height:28px; border-radius:10px; background:linear-gradient(180deg,#fff,#eef1f4); box-shadow:inset 0 0 0 1px #dfe8ef, 0 8px 18px rgba(0,0,0,.08); animation:tabletBlink 3.6s ease-in-out infinite}
+.tablet-strip i:nth-child(2){animation-delay:.4s}.tablet-strip i:nth-child(3){animation-delay:.8s}.tablet-strip i:nth-child(4){animation-delay:1.2s}
+.side-card p{margin:6px 0 0; font-size:.88rem; line-height:1.5; color:#ddf2ff}
+.tea-cup{position:relative; width:74px; height:44px; border-radius:0 0 20px 20px; background:#fff; box-shadow:0 12px 24px rgba(0,0,0,.14); margin-top:2px}
+.tea-cup::after{content:''; position:absolute; right:-14px; top:10px; width:16px; height:18px; border:4px solid #fff; border-left:none; border-radius:0 14px 14px 0}
+.tea-cup .tea{position:absolute; left:7px; right:7px; bottom:7px; height:18px; border-radius:0 0 14px 14px; background:linear-gradient(180deg,#b76e38,#7c4a1e)}
+.steam{position:absolute; width:12px; height:28px; border:2px solid rgba(255,255,255,.72); border-bottom:none; border-radius:14px 14px 0 0; top:-26px; animation:steamRise 2.5s ease-in-out infinite}
+.s1{left:18px}.s2{left:38px; animation-delay:.8s}
+.leaf{position:absolute; width:34px; height:18px; background:linear-gradient(180deg,#4fe09d,#1ba96a); border-radius:34px 0 34px 0; box-shadow:0 10px 18px rgba(0,0,0,.12); animation:leafSwing 3.4s ease-in-out infinite}
+.leaf-1{left:102px; top:48px; transform:rotate(-22deg)}
+.leaf-2{left:118px; top:76px; transform:rotate(14deg); animation-delay:.5s}
+.care-steps{display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-top:14px}
+.step-chip{display:flex; align-items:center; gap:10px; background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.18); border-radius:18px; padding:10px 12px; box-shadow:0 12px 28px rgba(0,0,0,.10); animation:stepGlow 4.2s ease-in-out infinite}
+.step-chip:nth-child(2){animation-delay:.4s}.step-chip:nth-child(3){animation-delay:.8s}
+.step-chip b{width:28px; height:28px; border-radius:50%; display:grid; place-items:center; background:#fff; color:#0c4f89; font-weight:1000; flex:0 0 auto}
+.step-chip span{font-size:.84rem; line-height:1.35; font-weight:800; color:#fff}
+.anim-caption{margin-top:12px; text-align:center; display:flex; flex-direction:column; gap:4px}
+.anim-caption b{font-size:1.02rem; color:#fff}
+.anim-caption span{font-size:.88rem; color:#dceeff; line-height:1.45}
+.care-animation.paused *{animation-play-state:paused!important}
+@keyframes glowFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+@keyframes doctorMove{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes doctorArm{0%,100%{transform:rotate(-28deg)}50%{transform:rotate(-12deg)}}
+@keyframes patientBreathe{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-2px) scale(1.01)}}
+@keyframes cuffPulse{0%,100%{transform:scale(1); box-shadow:0 0 0 0 rgba(43,187,220,.22)}50%{transform:scale(1.08); box-shadow:0 0 0 8px rgba(43,187,220,0)}}
+@keyframes bottleBounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes tabletBlink{0%,100%{opacity:1}50%{opacity:.65}}
+@keyframes steamRise{0%{opacity:0; transform:translateY(8px) scale(.9)}50%{opacity:1}100%{opacity:0; transform:translateY(-12px) scale(1.05)}}
+@keyframes leafSwing{0%,100%{transform:rotate(-18deg)}50%{transform:rotate(6deg)}}
+@keyframes stepGlow{0%,100%{box-shadow:0 12px 28px rgba(0,0,0,.10)}50%{box-shadow:0 16px 36px rgba(39,197,229,.18)}}
+body.dark-mode .local-animation-frame{border-color:#2a3b66!important; box-shadow:0 28px 80px rgba(0,0,0,.34)!important}
+@media(max-width:760px){
+  .local-animation-frame{aspect-ratio:9/13!important; width:min(100%,430px)!important}
+  .care-animation{padding:14px}
+  .clinic-stage{grid-template-columns:1fr; gap:12px}
+  .card-main{min-height:300px}
+  .speech{max-width:146px; font-size:.72rem}
+  .doctor{left:34px; transform:scale(.92)}
+  .patient{left:148px; transform:scale(.92)}
+  .bp-device{right:16px; bottom:116px; transform:scale(.95)}
+  .care-steps{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){
+  .care-animation *{animation:none!important}
+}
+
+.embedded-video-shell{background:linear-gradient(145deg,#f8fbff,#eef6ff);border:1px solid rgba(64,120,190,.16);border-radius:28px;padding:18px;box-shadow:0 18px 38px rgba(11,31,69,.12);margin:18px 0 10px}
+.embedded-video-stage{position:relative;border-radius:24px;overflow:hidden;background:linear-gradient(135deg,#0d2345,#173666);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1),0 18px 42px rgba(14,36,76,.22)}
+.embedded-video-stage video{display:block;width:100%;height:auto;max-height:72vh;background:#081529}
+.video-badge-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.video-badge{padding:8px 12px;border-radius:999px;background:#ffffff;color:#15325f;border:1px solid rgba(21,50,95,.1);font-weight:700;font-size:.88rem;box-shadow:0 10px 24px rgba(18,33,64,.08)}
+.video-control-panel{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:14px}
+.video-help-text{font-size:.96rem;color:#51647f;line-height:1.7;flex:1 1 320px}
+.dark-mode .embedded-video-shell{background:linear-gradient(145deg,#102346,#0e1f3d);border-color:rgba(120,168,255,.2);box-shadow:0 18px 40px rgba(0,0,0,.34)}
+.dark-mode .video-badge{background:rgba(255,255,255,.08);color:#f1f6ff;border-color:rgba(255,255,255,.1)}
+.dark-mode .video-help-text{color:#d8e6ff}
+@media (max-width: 768px){
+  .embedded-video-shell{padding:12px;border-radius:22px}
+  .embedded-video-stage{border-radius:18px}
+  .video-control-panel{align-items:flex-start}
+}
+
+
+/* FINAL VIDEO SECTION MICRO AUDIT */
+#video .content-card{
+  position:relative;
+  overflow:hidden;
+}
+#video .content-card::after{
+  content:"";
+  position:absolute;
+  right:-90px;
+  top:70px;
+  width:240px;
+  height:240px;
+  border-radius:50%;
+  background:radial-gradient(circle,rgba(39,197,229,.10),rgba(39,197,229,0) 70%);
+  pointer-events:none;
+}
+#video .content-card > *{
+  position:relative;
+  z-index:1;
+}
+#video h2{
+  letter-spacing:-.03em;
+}
+#video .grid-2{
+  gap:14px;
+  margin-top:14px;
+}
+#video .info-box{
+  min-height:128px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+}
+.embedded-video-shell{
+  max-width:860px;
+  margin:22px auto 12px !important;
+  padding:18px !important;
+  border-radius:30px !important;
+  background:
+    linear-gradient(145deg,rgba(255,255,255,.96),rgba(244,250,255,.92)),
+    radial-gradient(circle at 12% 12%,rgba(39,197,229,.12),transparent 24%) !important;
+  border:1px solid rgba(220,235,246,.95) !important;
+  box-shadow:0 24px 66px rgba(6,21,54,.13), inset 0 1px 0 rgba(255,255,255,.82) !important;
+}
+.embedded-video-stage{
+  border-radius:24px !important;
+  overflow:hidden !important;
+  border:1px solid rgba(255,255,255,.72) !important;
+  background:#07142b !important;
+  box-shadow:0 22px 58px rgba(6,21,54,.20) !important;
+}
+.embedded-video-stage video{
+  width:100% !important;
+  height:auto !important;
+  display:block !important;
+  aspect-ratio:16/9;
+  object-fit:contain;
+  background:#07142b !important;
+}
+.video-badge-row{
+  display:grid !important;
+  grid-template-columns:repeat(5,minmax(0,1fr));
+  gap:9px !important;
+  margin-top:14px !important;
+}
+.video-badge{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  min-height:46px;
+  padding:8px 10px !important;
+  border-radius:16px !important;
+  background:#ffffff !important;
+  color:#123160 !important;
+  border:1px solid rgba(18,49,96,.10) !important;
+  font-size:.78rem !important;
+  line-height:1.25;
+  font-weight:850 !important;
+  box-shadow:0 10px 24px rgba(18,33,64,.06) !important;
+}
+.video-control-panel{
+  margin-top:14px !important;
+  padding:14px 16px;
+  border-radius:18px;
+  background:linear-gradient(135deg,#f4fbff,#ffffff);
+  border:1px solid #dcecf5;
+}
+.video-help-text{
+  margin:0;
+  color:#315d7e !important;
+  font-size:.94rem !important;
+  line-height:1.65 !important;
+}
+.video-note{
+  max-width:860px;
+  margin:14px auto 0 !important;
+  padding:16px 18px !important;
+  border-radius:22px !important;
+  background:linear-gradient(180deg,#f0fbff,#ffffff) !important;
+  border:1px solid rgba(39,197,229,.28) !important;
+  box-shadow:0 14px 34px rgba(6,21,54,.07) !important;
+  color:#104a78 !important;
+}
+.video-note b{
+  color:#0c3765 !important;
+}
+.video-note .cta-row{
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+}
+#video .reflection-card{
+  max-width:860px;
+  margin:18px auto 0 !important;
+}
+#video .bottom-actions{
+  max-width:860px;
+  margin:18px auto 0 !important;
+}
+
+/* Keep local video usable in dark mode */
+body.dark-mode .embedded-video-shell{
+  background:
+    linear-gradient(145deg,#101b3a,#0d1730),
+    radial-gradient(circle at 12% 12%,rgba(39,197,229,.08),transparent 24%) !important;
+  border-color:#2a3b66 !important;
+  box-shadow:0 24px 66px rgba(0,0,0,.32), inset 0 1px 0 rgba(255,255,255,.05) !important;
+}
+body.dark-mode .embedded-video-stage{
+  border-color:#34486f !important;
+  background:#050c1d !important;
+  box-shadow:0 22px 58px rgba(0,0,0,.38) !important;
+}
+body.dark-mode .video-badge{
+  background:#112647 !important;
+  color:#f4f7ff !important;
+  border-color:#29416d !important;
+}
+body.dark-mode .video-control-panel{
+  background:linear-gradient(135deg,#101b3a,#0d1730) !important;
+  border-color:#2a3b66 !important;
+}
+body.dark-mode .video-help-text,
+body.dark-mode .video-note,
+body.dark-mode .video-note *{
+  color:#e6eeff !important;
+  opacity:1 !important;
+}
+body.dark-mode .video-note{
+  background:linear-gradient(180deg,#101b3a,#0d1730) !important;
+  border-color:#2a3b66 !important;
+}
+body.dark-mode .video-note b{
+  color:#ffffff !important;
+}
+
+/* Mobile refinement */
+@media(max-width:900px){
+  .video-badge-row{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+  .video-badge:last-child{
+    grid-column:1 / -1;
+  }
+}
+@media(max-width:640px){
+  #video .grid-2{
+    grid-template-columns:1fr !important;
+  }
+  #video .info-box{
+    min-height:auto;
+  }
+  .embedded-video-shell{
+    padding:10px !important;
+    border-radius:22px !important;
+    margin-top:16px !important;
+  }
+  .embedded-video-stage{
+    border-radius:18px !important;
+  }
+  .video-badge-row{
+    grid-template-columns:1fr !important;
+    gap:8px !important;
+  }
+  .video-badge{
+    min-height:40px;
+    font-size:.82rem !important;
+  }
+  .video-control-panel{
+    padding:12px;
+  }
+  .video-note{
+    padding:14px !important;
+    border-radius:18px !important;
+  }
+  .video-note .cta-row .btn{
+    width:100%;
+  }
+}
+
+
+/* ===== Premium hero integration and infographic audit ===== */
+:root{
+  --sakti-navy:#153a59 !important;
+  --sakti-navy2:#245f79 !important;
+  --sakti-red:#f06b7d !important;
+  --sakti-red2:#f7a96b !important;
+  --sakti-cyan:#6ec7d4 !important;
+}
+body{
+  background:
+    radial-gradient(circle at 12% 10%, rgba(247,169,107,.18), transparent 18%),
+    radial-gradient(circle at 88% 10%, rgba(110,199,212,.18), transparent 18%),
+    linear-gradient(180deg, #eef5f7 0%, #f8fbfc 100%) !important;
+}
+.topbar{
+  background:linear-gradient(135deg,#163954 0%,#1f4d68 55%,#2f7083 100%) !important;
+}
+.topic-pill{background:linear-gradient(135deg,#f6a56b,#ef6f7b) !important;}
+.progress-label{color:#1b5d76 !important;}
+.progress-track{background:#d9edf1 !important;}
+.progress-fill{background:linear-gradient(90deg,#ef6f7b,#f6a56b,#6ec7d4) !important;}
+.hero{
+  background:
+    radial-gradient(circle at 10% 20%, rgba(246,165,107,.14), transparent 22%),
+    radial-gradient(circle at 88% 12%, rgba(110,199,212,.14), transparent 22%),
+    linear-gradient(180deg,#ffffff,#f6fbfc) !important;
+  border:1px solid #dfecef !important;
+}
+.hero-main{
+  background:linear-gradient(180deg,#ffffff 0%, #f9fcfd 100%) !important;
+}
+.hero-main h1{color:#143953 !important; letter-spacing:-0.02em;}
+.hero-main p{color:#496278 !important;}
+.bp-visual-card{
+  min-height:260px !important;
+  padding:14px !important;
+  background:linear-gradient(180deg,#f8fcfd 0%,#eef5f7 100%) !important;
+  border:1px solid #d9e9ee !important;
+}
+.bp-visual-card img{
+  display:block !important;
+  width:100% !important;
+  height:auto !important;
+  object-fit:contain !important;
+  border-radius:20px !important;
+}
+.stat-card,.journey,.content-card,.info-box,.reflection-card,.action-card,.popup-card,.video-note,.modal{
+  border-color:#dce8ed !important;
+}
+.stat-icon,.num{background:linear-gradient(135deg,#6ec7d4,#ef6f7b) !important;}
+.btn.primary{background:linear-gradient(135deg,#ef6f7b,#f6a56b) !important;}
+.btn.ghost{background:#eff7f9 !important;color:#1d5b74 !important;border-color:#cde2e8 !important;}
+.btn.secondary{border-color:#d8e6eb !important;}
+.infographic-zone{align-items:flex-start !important; gap:18px !important;}
+.infographic-frame{
+  background:linear-gradient(180deg,#ffffff 0%,#f7fbfc 100%) !important;
+  border:1px solid #dce8ed !important;
+  padding:14px !important;
+  overflow:visible !important;
+  box-shadow:0 14px 32px rgba(15,55,84,.08) !important;
+}
+.infographic-frame img{
+  width:100% !important;
+  height:auto !important;
+  object-fit:contain !important;
+  image-rendering:auto !important;
+  -ms-interpolation-mode:bicubic;
+}
+.mini-card{border-color:#dce8ed !important;}
+#modalBody .poster-full{
+  width:100%;
+  height:auto;
+  display:block;
+  border-radius:18px;
+  border:1px solid #d7e4ea;
+  box-shadow:0 10px 30px rgba(12,40,66,.10);
+  background:#fff;
+}
+#modalBody .poster-note{
+  margin-top:12px;
+  font-size:.96rem;
+  color:#496278;
+}
+body.dark-mode{
+  background:linear-gradient(180deg,#061221,#0b1930 100%) !important;
+}
+body.dark-mode .topbar{
+  background:linear-gradient(135deg,#071425 0%,#10233d 55%,#173652 100%) !important;
+}
+body.dark-mode .hero,
+body.dark-mode .hero-main,
+body.dark-mode .hero-side,
+body.dark-mode .bp-visual-card,
+body.dark-mode .infographic-frame{
+  background:linear-gradient(180deg,#0e1d34 0%,#11253f 100%) !important;
+  border-color:#28425f !important;
+}
+body.dark-mode .progress-track{background:#18304a !important;}
+body.dark-mode .progress-fill{background:linear-gradient(90deg,#ef6f7b,#f6a56b,#6ec7d4) !important;}
+body.dark-mode .btn.ghost{background:#122844 !important;color:#edf4ff !important;border-color:#2b4b6c !important;}
+body.dark-mode .btn.secondary{background:#0f223a !important;color:#f4f8ff !important;border-color:#2a4765 !important;}
+body.dark-mode #modalBody .poster-note{color:#dce8f7 !important;}
+@media (max-width: 768px){
+  .bp-visual-card{min-height:auto !important;}
+  .infographic-frame{padding:10px !important;}
+}
+
+
+/* ===== FINAL INFOGRAFIS IMAGE FIX: poster valid, no crop, no hidden overflow ===== */
+#infografis .content-card{overflow:visible !important;}
+#infografis .infographic-zone{display:grid !important;grid-template-columns:minmax(280px,560px) minmax(260px,1fr) !important;align-items:start !important;gap:20px !important;overflow:visible !important;}
+#infografis .infographic-frame{position:relative !important;max-width:560px !important;width:100% !important;height:auto !important;max-height:none !important;overflow:visible !important;padding:14px !important;border-radius:28px !important;background:#ffffff !important;border:1px solid #dce8ed !important;box-shadow:0 16px 38px rgba(15,55,84,.10) !important;}
+#infografis .infographic-frame img{display:block !important;width:100% !important;height:auto !important;max-height:none !important;object-fit:contain !important;object-position:top center !important;border-radius:20px !important;background:#fff !important;}
+#infografis .hotspot{z-index:3 !important;}
+body.dark-mode #infografis .infographic-frame{background:#0e1d34 !important;border-color:#28425f !important;}
+@media(max-width:900px){#infografis .infographic-zone{grid-template-columns:1fr !important;}#infografis .infographic-frame{max-width:640px !important;margin-inline:auto !important;}}
+@media(max-width:520px){#infografis .content-card{padding:14px !important;}#infografis .infographic-frame{padding:8px !important;border-radius:22px !important;}#infografis .infographic-frame img{border-radius:16px !important;}.viewer-tools{display:grid !important;grid-template-columns:1fr !important;gap:8px !important;}.viewer-tools .btn{width:100% !important;}}
+
+
+/* ===== Elegant unggulan theme override ===== */
+:root{
+  --lux-ink:#17364f;
+  --lux-ink-soft:#436178;
+  --lux-teal:#6fb8bb;
+  --lux-teal-soft:#dff1ef;
+  --lux-coral:#ef8f7a;
+  --lux-coral-soft:#fde9e1;
+  --lux-sand:#f7f2eb;
+  --lux-ivory:#fffdfa;
+  --lux-border:#dde8e7;
+  --lux-shadow:0 18px 46px rgba(18,54,79,.10);
+  --lux-shadow-soft:0 10px 26px rgba(18,54,79,.07);
+}
+body{
+  color:var(--lux-ink)!important;
+  background:
+    radial-gradient(900px 480px at -8% -4%, rgba(111,184,187,.20), transparent 60%),
+    radial-gradient(720px 420px at 110% 0%, rgba(239,143,122,.16), transparent 58%),
+    linear-gradient(180deg,#f3f7f6 0%, #fbfcfb 48%, #f2f5f4 100%)!important;
+}
+.app-shell{
+  max-width:1230px!important;
+  padding:0 16px 40px!important;
+}
+.topbar{
+  margin:0 auto 12px!important;
+  padding:14px 18px!important;
+  background:linear-gradient(135deg,#163447 0%, #23546c 52%, #3d7c8e 100%)!important;
+  border:1px solid rgba(255,255,255,.10)!important;
+  border-radius:0 0 30px 30px!important;
+  box-shadow:0 18px 44px rgba(12,35,54,.17)!important;
+}
+.brand strong{color:#ffcc88!important;letter-spacing:.02em;font-size:1.15rem!important}
+.brand span{color:#e8f3f5!important;opacity:.9}
+.brand-mark,.logo{
+  box-shadow:0 14px 30px rgba(0,0,0,.18)!important;
+}
+.topic-pill{
+  background:linear-gradient(135deg,#f6a589,#ea7d88)!important;
+  color:#fff!important;
+  box-shadow:0 12px 24px rgba(239,143,122,.28)!important;
+}
+.topic-copy b{color:#fff!important}
+.topic-copy span{color:#eef8fb!important}
+.nav-chip,
+.icon-btn{
+  background:rgba(255,255,255,.12)!important;
+  color:#ffffff!important;
+  border:1px solid rgba(255,255,255,.18)!important;
+  box-shadow:none!important;
+  backdrop-filter:blur(8px);
+}
+.nav-chip:hover,.icon-btn:hover{transform:translateY(-1px);background:rgba(255,255,255,.18)!important}
+.nav-chip.active{
+  background:linear-gradient(135deg,#f6a589,#ea7d88)!important;
+  border-color:transparent!important;
+  color:#fff!important;
+  box-shadow:0 10px 22px rgba(239,143,122,.26)!important;
+}
+.progress-wrap{margin:10px 4px 18px!important}
+.progress-track{background:#d6e4e5!important;height:8px!important}
+.progress-fill{background:linear-gradient(90deg,#ea7d88,#f2ad76,#7cc5c4)!important}
+.progress-label{color:#4a697b!important}
+.hero{gap:20px!important}
+.panel,.content-card,.info-box,.stat-card,.step,.reflection-card,.summary-box,.modal,.journey{
+  background:linear-gradient(180deg,#fffdfa 0%, #ffffff 100%)!important;
+  border:1px solid var(--lux-border)!important;
+  box-shadow:var(--lux-shadow)!important;
+}
+.hero-main{
+  padding:36px 34px!important;
+  background:
+    radial-gradient(420px 180px at 100% 0%, rgba(239,143,122,.10), transparent 72%),
+    linear-gradient(180deg,#fffdfa 0%, #ffffff 100%)!important;
+}
+.hero-side{
+  background:
+    radial-gradient(300px 140px at 0% 0%, rgba(111,184,187,.10), transparent 70%),
+    linear-gradient(180deg,#fffefd 0%, #ffffff 100%)!important;
+}
+.eyebrow{
+  background:var(--lux-coral-soft)!important;
+  color:#bc5c5e!important;
+  border:1px solid #f3c9bc!important;
+}
+h1,h2,h3,.step b,.mini-card b,.stat-card b,.info-box b,.brand strong{color:var(--lux-ink)!important}
+h1{font-size:clamp(2.5rem,4.6vw,4.35rem)!important;line-height:1.03!important;letter-spacing:-0.04em!important}
+.hero-main p,.stat-card span,.mini-card span,.info-box,.content-card p,.content-card li,p,li{color:var(--lux-ink-soft)!important}
+.cta-row{margin-top:24px!important}
+.btn{border-radius:16px!important}
+.btn.primary{
+  background:linear-gradient(135deg,#f29d84,#e77d89)!important;
+  box-shadow:0 14px 28px rgba(239,143,122,.24)!important;
+}
+.btn.secondary,.btn.ghost{
+  color:var(--lux-ink)!important;
+  border:1px solid #d7e4e4!important;
+  background:linear-gradient(180deg,#ffffff,#f9fbfb)!important;
+  box-shadow:var(--lux-shadow-soft)!important;
+}
+.stat-card{background:linear-gradient(180deg,#fcfefd 0%, #f8fcfc 100%)!important}
+.stat-icon,.num{
+  background:linear-gradient(135deg,#7cc5c4,#f0a174)!important;
+  color:#fff!important;
+  box-shadow:0 8px 18px rgba(111,184,187,.20)!important;
+}
+.bp-visual-card,
+.infographic-frame{
+  background:linear-gradient(180deg,#fcfefe 0%, #f3f7f7 100%)!important;
+  border:1px solid #d9e6e6!important;
+  box-shadow:var(--lux-shadow)!important;
+}
+.bp-visual-card img,.infographic-frame img{border-radius:20px!important}
+.interactive-list{gap:12px!important}
+.mini-card{
+  border:1px solid #dde8e7!important;
+  background:linear-gradient(180deg,#fffdfb 0%, #ffffff 100%)!important;
+  box-shadow:var(--lux-shadow-soft)!important;
+}
+.mini-card:hover{border-color:#7bbebf!important;transform:translateY(-2px)!important}
+.step{
+  border-color:#dbe8e8!important;
+  box-shadow:var(--lux-shadow-soft)!important;
+  background:linear-gradient(180deg,#fffdfa 0%, #ffffff 100%)!important;
+}
+.step.active{background:linear-gradient(180deg,#fffaf7 0%, #fff 100%)!important;border-color:#edb09f!important}
+.notice{background:#fff8f3!important;border-left-color:#ef8f7a!important;color:var(--lux-ink-soft)!important}
+.choice{border-color:#d9e6e6!important;color:var(--lux-ink)!important}
+.choice.selected{background:linear-gradient(135deg,#f29d84,#e77d89)!important;border-color:transparent!important;color:#fff!important}
+.action-item{border-color:#d9e6e6!important;background:linear-gradient(180deg,#fffdfb,#ffffff)!important;box-shadow:var(--lux-shadow-soft)!important}
+.summary-box{background:#fbfdfd!important}
+textarea{border-color:#d6e4e4!important;background:#fdfefe!important;color:var(--lux-ink)!important}
+textarea:focus{border-color:#e58d87!important;box-shadow:0 0 0 4px rgba(239,143,122,.12)!important}
+.modal{background:linear-gradient(180deg,#fffdfa,#ffffff)!important;border-color:#dce7e7!important}
+.modal-stage{background:var(--lux-coral-soft)!important;color:#bc5c5e!important}
+.footer,.footer *{color:#6d8793!important}
+
+/* Section specific polish */
+#beranda .hero-main,
+#beranda .hero-side{min-height:100%!important}
+#beranda .hero-side .stat-card:nth-child(1){border-left:4px solid #7cc5c4!important}
+#beranda .hero-side .stat-card:nth-child(2){border-left:4px solid #f2ad76!important}
+#beranda .hero-side .stat-card:nth-child(3){border-left:4px solid #ea7d88!important}
+#infografis .content-card,
+#video .content-card,
+#sadar .content-card,
+#aktif .content-card,
+#kritis .content-card,
+#terbuka .content-card,
+#imersif .content-card,
+#aksi .content-card,
+#ringkasan .content-card{padding:30px!important;border-radius:28px!important}
+
+/* Dark mode elegant version */
+body.dark-mode{
+  background:
+    radial-gradient(900px 420px at -8% -4%, rgba(111,184,187,.12), transparent 62%),
+    radial-gradient(720px 420px at 110% 0%, rgba(239,143,122,.11), transparent 60%),
+    linear-gradient(180deg,#07121d 0%, #0c1927 45%, #0e1723 100%)!important;
+  color:#eef4f7!important;
+}
+body.dark-mode .topbar{
+  background:linear-gradient(135deg,#0d1d2a 0%, #163447 55%, #23546c 100%)!important;
+  border-color:rgba(255,255,255,.08)!important;
+}
+body.dark-mode .nav-chip,
+body.dark-mode .icon-btn{background:rgba(255,255,255,.08)!important;color:#f6fbfd!important;border-color:rgba(255,255,255,.12)!important}
+body.dark-mode .nav-chip.active{background:linear-gradient(135deg,#f29d84,#e77d89)!important;color:#fff!important}
+body.dark-mode .panel,
+body.dark-mode .content-card,
+body.dark-mode .info-box,
+body.dark-mode .stat-card,
+body.dark-mode .step,
+body.dark-mode .reflection-card,
+body.dark-mode .summary-box,
+body.dark-mode .modal,
+body.dark-mode .journey,
+body.dark-mode .action-item,
+body.dark-mode .mini-card,
+body.dark-mode .bp-visual-card,
+body.dark-mode .infographic-frame{
+  background:linear-gradient(180deg,#122433 0%, #152838 100%)!important;
+  border-color:#264457!important;
+  box-shadow:0 18px 46px rgba(0,0,0,.28)!important;
+}
+body.dark-mode h1,body.dark-mode h2,body.dark-mode h3,body.dark-mode .step b,body.dark-mode .mini-card b,body.dark-mode .stat-card b,body.dark-mode .info-box b{color:#f5fbfe!important}
+body.dark-mode p,body.dark-mode li,body.dark-mode span,body.dark-mode label,body.dark-mode .hero-main p,body.dark-mode .content-card p,body.dark-mode .content-card li{color:#d6e3eb!important}
+body.dark-mode .eyebrow, body.dark-mode .modal-stage{background:rgba(239,143,122,.16)!important;color:#ffcab9!important;border-color:rgba(239,143,122,.28)!important}
+body.dark-mode .btn.secondary,body.dark-mode .btn.ghost{background:linear-gradient(180deg,#122839,#142c40)!important;color:#f4fbfd!important;border-color:#29495d!important}
+body.dark-mode .progress-track{background:#193041!important}
+body.dark-mode .progress-label{color:#d8e4ea!important}
+body.dark-mode textarea{background:#102231!important;color:#eef4f7!important;border-color:#29475c!important}
+body.dark-mode .notice{background:#2b231e!important;color:#f4ddd3!important;border-left-color:#ef8f7a!important}
+body.dark-mode .footer,.footer *{color:#b5c4cc!important}
+@media(max-width:900px){
+  .topbar{border-radius:0 0 26px 26px!important}
+  .hero{gap:16px!important}
+}
+
+
+/* ===== FINAL HP MICRO AUDIT · SAKTI HIPERTENSI ===== */
+html, body{
+  max-width:100%;
+  overflow-x:hidden !important;
+}
+body{
+  -webkit-text-size-adjust:100%;
+}
+button, .btn, .nav-chip, .step, .mini-card, .action-item, .choice, .icon-btn{
+  touch-action:manipulation;
+}
+.btn, .nav-chip, .icon-btn, .choice, .modal-close{
+  min-height:44px;
+}
+main{
+  width:100%;
+}
+#home .hero-main,
+#home .hero-side{
+  min-height:100%;
+}
+#home .hero-side .stat-card:nth-of-type(1){border-left:4px solid #7cc5c4!important}
+#home .hero-side .stat-card:nth-of-type(2){border-left:4px solid #f2ad76!important}
+#home .hero-side .stat-card:nth-of-type(3){border-left:4px solid #ea7d88!important}
+
+/* Infografis tidak boleh crop di layar HP */
+#infografis .infographic-zone{
+  width:100%;
+}
+#infografis .infographic-frame{
+  width:100% !important;
+  max-width:520px !important;
+  margin-inline:auto !important;
+  overflow:visible !important;
+}
+#infografis .infographic-frame img{
+  width:100% !important;
+  max-width:100% !important;
+  height:auto !important;
+  object-fit:contain !important;
+  object-position:top center !important;
+  display:block !important;
+}
+#infografis .interactive-list{
+  min-width:0;
+}
+#modalBody .poster-full{
+  max-width:100%;
+  height:auto;
+  object-fit:contain;
+  display:block;
+}
+
+/* Video aman di HP */
+.embedded-video-shell{
+  width:100%;
+  max-width:860px;
+}
+.embedded-video-stage video{
+  max-width:100%;
+  height:auto;
+}
+
+/* Modal nyaman untuk HP */
+.modal-backdrop.open{
+  padding:12px;
+}
+.modal{
+  overscroll-behavior:contain;
+}
+.modal-close{
+  display:grid;
+  place-items:center;
+}
+
+/* HP portrait: 360 sampai 430 px */
+@media(max-width:640px){
+  .app-shell{
+    width:100% !important;
+    padding:0 10px 26px !important;
+  }
+  .topbar{
+    position:sticky !important;
+    top:0;
+    margin-inline:-10px !important;
+    padding:10px 12px !important;
+    gap:10px !important;
+    border-radius:0 0 22px 22px !important;
+    max-height:none !important;
+  }
+  .brand{
+    min-width:0 !important;
+    flex:1 1 auto !important;
+    gap:8px !important;
+  }
+  .brand-mark,.logo{
+    width:48px !important;
+    height:42px !important;
+    flex:0 0 48px !important;
+    border-radius:14px !important;
+  }
+  .brand strong{
+    font-size:1.02rem !important;
+    line-height:1.1 !important;
+  }
+  .brand span{
+    display:block !important;
+    font-size:.68rem !important;
+    line-height:1.2 !important;
+  }
+  .topic-identity{
+    order:3 !important;
+    flex-basis:100% !important;
+    min-width:0 !important;
+    gap:8px !important;
+    padding-top:2px !important;
+  }
+  .topic-pill{
+    font-size:.86rem !important;
+    padding:7px 11px !important;
+  }
+  .topic-copy b{
+    font-size:.82rem !important;
+    line-height:1.15 !important;
+  }
+  .topic-copy span{
+    font-size:.7rem !important;
+    line-height:1.25 !important;
+  }
+  .nav:not(.open){
+    display:none !important;
+  }
+  .nav.open{
+    order:4 !important;
+    display:grid !important;
+    grid-template-columns:1fr 1fr !important;
+    gap:8px !important;
+    width:100% !important;
+    padding:10px !important;
+    border-radius:18px !important;
+    background:rgba(13,29,42,.96) !important;
+  }
+  .nav.open .nav-chip{
+    width:100% !important;
+    justify-content:center !important;
+    padding:10px 8px !important;
+    font-size:.82rem !important;
+  }
+  .mobile-menu-btn{
+    display:grid !important;
+  }
+  .progress-wrap{
+    margin:10px 0 14px !important;
+    padding:0 !important;
+    gap:8px !important;
+  }
+  .progress-track{
+    height:7px !important;
+  }
+  .progress-label{
+    font-size:.72rem !important;
+    min-width:38px !important;
+  }
+  main{
+    padding:0 !important;
+  }
+  .hero{
+    grid-template-columns:1fr !important;
+    gap:12px !important;
+  }
+  .hero-main,.hero-side,.content-card{
+    padding:18px !important;
+    border-radius:22px !important;
+  }
+  h1{
+    font-size:clamp(2.05rem, 11vw, 2.72rem) !important;
+    line-height:1.03 !important;
+    letter-spacing:-.04em !important;
+  }
+  h2{
+    font-size:1.55rem !important;
+    line-height:1.15 !important;
+  }
+  h3{
+    font-size:1.08rem !important;
+  }
+  p, li{
+    font-size:.96rem !important;
+    line-height:1.65 !important;
+  }
+  .eyebrow{
+    font-size:.78rem !important;
+    padding:7px 10px !important;
+  }
+  .cta-row,.bottom-actions,.viewer-tools{
+    display:grid !important;
+    grid-template-columns:1fr !important;
+    gap:9px !important;
+  }
+  .btn{
+    width:100% !important;
+    padding:12px 14px !important;
+    font-size:.92rem !important;
+  }
+  .bp-visual-card{
+    min-height:auto !important;
+    padding:10px !important;
+    border-radius:20px !important;
+  }
+  .bp-visual-card img{
+    border-radius:16px !important;
+  }
+  .stat-card{
+    padding:13px !important;
+    border-radius:18px !important;
+    gap:10px !important;
+  }
+  .stat-icon{
+    width:36px !important;
+    height:36px !important;
+    border-radius:12px !important;
+  }
+  .journey{
+    grid-template-columns:1fr 1fr !important;
+    gap:8px !important;
+    margin:14px 0 !important;
+    padding:0 !important;
+    background:transparent !important;
+    border:0 !important;
+    box-shadow:none !important;
+  }
+  .step{
+    min-height:82px !important;
+    padding:11px 8px !important;
+    border-radius:16px !important;
+  }
+  .step .num{
+    width:26px !important;
+    height:26px !important;
+    border-radius:9px !important;
+    margin-bottom:6px !important;
+  }
+  .step b{
+    font-size:.82rem !important;
+  }
+  .step span{
+    font-size:.72rem !important;
+  }
+  .grid-2,.grid-3,.action-grid,#infografis .infographic-zone{
+    grid-template-columns:1fr !important;
+  }
+  .info-box,.reflection-card,.summary-box,.action-item,.mini-card{
+    border-radius:18px !important;
+    padding:14px !important;
+  }
+  #infografis .content-card{
+    padding:14px !important;
+  }
+  #infografis .infographic-frame{
+    max-width:100% !important;
+    padding:8px !important;
+    border-radius:20px !important;
+  }
+  #infografis .infographic-frame img{
+    border-radius:14px !important;
+  }
+  .hotspot{
+    border-radius:8px !important;
+  }
+  .hotspot::after{
+    display:none !important;
+  }
+  .interactive-list{
+    gap:8px !important;
+  }
+  .mini-card{
+    min-height:62px !important;
+  }
+  .embedded-video-shell{
+    padding:10px !important;
+    border-radius:20px !important;
+  }
+  .embedded-video-stage{
+    border-radius:16px !important;
+  }
+  .video-badge-row{
+    grid-template-columns:1fr !important;
+  }
+  .video-badge{
+    min-height:38px !important;
+  }
+  .video-control-panel,.video-note{
+    border-radius:16px !important;
+    padding:12px !important;
+  }
+  textarea{
+    min-height:120px !important;
+    border-radius:16px !important;
+    font-size:1rem !important;
+  }
+  .modal-backdrop.open{
+    align-items:flex-end !important;
+    padding:0 !important;
+  }
+  .modal{
+    width:100% !important;
+    max-height:88vh !important;
+    border-radius:24px 24px 0 0 !important;
+    padding:18px !important;
+  }
+  .modal h3{
+    font-size:1.35rem !important;
+    line-height:1.18 !important;
+    margin-right:48px !important;
+  }
+  .modal p,.modal li{
+    font-size:.96rem !important;
+    line-height:1.65 !important;
+  }
+  #modalBody .poster-full{
+    border-radius:14px !important;
+  }
+  .footer{
+    margin-top:20px !important;
+    padding:14px 8px !important;
+    font-size:.76rem !important;
+  }
+}
+
+/* HP kecil 320 sampai 360 px */
+@media(max-width:380px){
+  .app-shell{
+    padding-inline:8px !important;
+  }
+  .topbar{
+    margin-inline:-8px !important;
+  }
+  h1{
+    font-size:2rem !important;
+  }
+  .brand strong{
+    font-size:.95rem !important;
+  }
+  .topic-copy span{
+    display:none !important;
+  }
+  .journey{
+    grid-template-columns:1fr !important;
+  }
+}
+
+/* Landscape HP */
+@media(max-width:900px) and (orientation:landscape){
+  .topbar{
+    position:relative !important;
+  }
+  .hero{
+    grid-template-columns:1fr 1fr !important;
+  }
+  h1{
+    font-size:2.2rem !important;
+  }
+  .bp-visual-card{
+    max-height:260px !important;
+    overflow:hidden !important;
+  }
+  .bp-visual-card img{
+    max-height:240px !important;
+    object-fit:contain !important;
+  }
+}
+
+/* Dark mode HP contrast lock */
+body.dark-mode .nav.open{
+  background:rgba(7,18,29,.98) !important;
+}
+body.dark-mode .journey{
+  color:#f4fbfd !important;
+}
+body.dark-mode .step span,
+body.dark-mode .topic-copy span,
+body.dark-mode .progress-label,
+body.dark-mode .footer,
+body.dark-mode .footer *{
+  color:#d8e6ec !important;
+}
+body.dark-mode #infografis .infographic-frame{
+  background:#102334 !important;
+}
+
+
+/* ===== FINAL COMPREHENSIVE AUDIT LOCK · HP + DESKTOP ===== */
+
+/* Global stability */
+html,body{width:100%;max-width:100%;overflow-x:hidden!important}
+img,video,svg{max-width:100%;height:auto}
+button,a,.btn,.nav-chip,.step,.mini-card,.choice,.action-item{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.section{min-width:0}
+.panel,.content-card,.hero-main,.hero-side,.info-box,.reflection-card,.summary-box,.mini-card,.stat-card{min-width:0}
+
+/* Prevent hidden/cropped key media */
+.bp-visual-card{overflow:hidden!important}
+.bp-visual-card img{
+  display:block!important;
+  width:100%!important;
+  height:auto!important;
+  object-fit:contain!important;
+  object-position:center!important;
+}
+#posterFrame{
+  overflow:visible!important;
+  contain:layout paint;
+}
+#posterFrame img{
+  display:block!important;
+  width:100%!important;
+  height:auto!important;
+  object-fit:contain!important;
+  object-position:top center!important;
+  image-rendering:auto!important;
+}
+#modalBody .poster-full{
+  width:100%!important;
+  max-width:100%!important;
+  height:auto!important;
+  object-fit:contain!important;
+  object-position:top center!important;
+  display:block!important;
+}
+
+/* Active section clarity */
+.section.active{display:block!important}
+.section:not(.active){display:none!important}
+
+/* Typographic resilience */
+h1,h2,h3,p,li,span,b,label,button,.btn,.nav-chip{overflow-wrap:anywhere}
+.hero-main p,.content-card p,.content-card li{max-width:72ch}
+textarea{max-width:100%;line-height:1.65}
+
+/* Button and card comfort */
+.btn,.nav-chip,.icon-btn,.choice,.modal-close{min-height:44px}
+.bottom-actions,.cta-row,.viewer-tools{align-items:center}
+.step,.stat-card,.mini-card,.info-box,.action-item{transition:transform .16s ease, box-shadow .16s ease, border-color .16s ease}
+
+/* Infographic interaction */
+.hotspot{z-index:4}
+.hotspot:focus-visible,.mini-card:focus-visible,.btn:focus-visible,.nav-chip:focus-visible,.step:focus-visible,.choice:focus-visible{
+  outline:3px solid rgba(239,143,122,.52)!important;
+  outline-offset:3px!important;
+}
+.hotspot.show,.hotspot:hover,.hotspot:focus-visible{
+  background:rgba(239,143,122,.18)!important;
+  border-color:rgba(255,255,255,.96)!important;
+}
+
+/* Video stability */
+.embedded-video-shell{max-width:880px!important;margin-left:auto!important;margin-right:auto!important}
+.embedded-video-stage{background:#071421!important}
+.embedded-video-stage video{
+  display:block!important;
+  width:100%!important;
+  max-height:72vh!important;
+  object-fit:contain!important;
+  background:#071421!important;
+}
+.video-badge{overflow-wrap:normal}
+
+/* Modal polish */
+.modal-backdrop{overscroll-behavior:contain}
+.modal{scrollbar-width:thin}
+.modal h3{overflow-wrap:break-word}
+
+/* Correct actual section ids */
+#home .hero-side .stat-card:nth-of-type(1){border-left:4px solid #7cc5c4!important}
+#home .hero-side .stat-card:nth-of-type(2){border-left:4px solid #f2ad76!important}
+#home .hero-side .stat-card:nth-of-type(3){border-left:4px solid #ea7d88!important}
+#sadari .content-card,#aktif .content-card,#kritis .content-card,#terbuka .content-card,#imersif .content-card,#aksi .content-card,#ringkasan .content-card{
+  border-radius:28px!important;
+}
+
+/* HP portrait final lock */
+@media(max-width:640px){
+  body{font-size:16px!important}
+  .app-shell{padding:0 10px 28px!important}
+  .topbar{
+    position:sticky!important;
+    top:0!important;
+    z-index:80!important;
+    margin:0 -10px 10px!important;
+    padding:10px 12px!important;
+    gap:9px!important;
+  }
+  .brand{min-width:0!important;flex:1 1 auto!important}
+  .brand-mark,.logo{width:48px!important;height:42px!important;flex:0 0 48px!important}
+  .brand strong{font-size:1.02rem!important;line-height:1.1!important}
+  .brand span{font-size:.68rem!important;line-height:1.18!important}
+  .topic-identity{order:3!important;flex-basis:100%!important;min-width:0!important;gap:8px!important}
+  .topic-pill{font-size:.86rem!important;padding:7px 10px!important;flex:0 0 auto!important}
+  .topic-copy{min-width:0!important}
+  .topic-copy b{font-size:.82rem!important;line-height:1.15!important}
+  .topic-copy span{font-size:.70rem!important;line-height:1.25!important}
+  .mobile-menu-btn{display:grid!important;place-items:center!important}
+  .nav:not(.open){display:none!important}
+  .nav.open{
+    order:4!important;
+    display:grid!important;
+    grid-template-columns:1fr 1fr!important;
+    gap:8px!important;
+    width:100%!important;
+    padding:10px!important;
+    border-radius:18px!important;
+    background:rgba(13,29,42,.97)!important;
+  }
+  .nav.open .nav-chip,.nav.open .icon-btn{
+    width:100%!important;
+    justify-content:center!important;
+    font-size:.82rem!important;
+    padding:10px 8px!important;
+  }
+  .progress-wrap{margin:10px 0 14px!important;padding:0!important}
+  .progress-track{height:7px!important}
+  .progress-label{font-size:.72rem!important;min-width:38px!important}
+  main{padding:0!important}
+  .hero{grid-template-columns:1fr!important;gap:12px!important}
+  .hero-main,.hero-side,.content-card{padding:18px!important;border-radius:22px!important}
+  .hero-main{min-height:auto!important}
+  h1{font-size:clamp(2.03rem,10.8vw,2.68rem)!important;line-height:1.03!important;letter-spacing:-.04em!important}
+  h2{font-size:1.52rem!important;line-height:1.16!important}
+  h3{font-size:1.07rem!important}
+  p,li{font-size:.96rem!important;line-height:1.65!important}
+  .eyebrow{font-size:.78rem!important;line-height:1.25!important}
+  .cta-row,.bottom-actions,.viewer-tools{display:grid!important;grid-template-columns:1fr!important;gap:9px!important}
+  .btn{width:100%!important;padding:12px 14px!important;font-size:.91rem!important}
+  .bp-visual-card{padding:10px!important;border-radius:20px!important;min-height:auto!important}
+  .stat-card{padding:13px!important;border-radius:18px!important;gap:10px!important}
+  .stat-icon{width:36px!important;height:36px!important;border-radius:12px!important}
+  .journey{
+    display:grid!important;
+    grid-template-columns:1fr 1fr!important;
+    gap:8px!important;
+    margin:14px 0!important;
+    padding:0!important;
+    background:transparent!important;
+    border:0!important;
+    box-shadow:none!important;
+  }
+  .step{min-height:82px!important;padding:11px 8px!important;border-radius:16px!important}
+  .step .num{width:26px!important;height:26px!important;border-radius:9px!important;margin-bottom:6px!important}
+  .step b{font-size:.82rem!important}
+  .step span{font-size:.72rem!important}
+  .grid-2,.grid-3,.action-grid,#infografis .infographic-zone{grid-template-columns:1fr!important}
+  #infografis .content-card{padding:14px!important}
+  #infografis .infographic-zone{gap:14px!important}
+  #infografis .infographic-frame{max-width:100%!important;padding:8px!important;border-radius:20px!important}
+  #infografis .infographic-frame img{border-radius:14px!important}
+  .hotspot{border-radius:8px!important}
+  .hotspot::after{display:none!important}
+  .interactive-list{gap:8px!important}
+  .mini-card,.info-box,.reflection-card,.summary-box,.action-item{border-radius:18px!important;padding:14px!important}
+  .embedded-video-shell{padding:10px!important;border-radius:20px!important}
+  .embedded-video-stage{border-radius:16px!important}
+  .embedded-video-stage video{max-height:58vh!important}
+  .video-badge-row{grid-template-columns:1fr!important;gap:8px!important}
+  .video-badge{min-height:38px!important;font-size:.80rem!important}
+  .video-control-panel,.video-note{border-radius:16px!important;padding:12px!important}
+  textarea{min-height:120px!important;border-radius:16px!important;font-size:1rem!important}
+  .modal-backdrop.open{align-items:flex-end!important;padding:0!important}
+  .modal{width:100%!important;max-height:88vh!important;border-radius:24px 24px 0 0!important;padding:18px!important}
+  .modal h3{font-size:1.35rem!important;line-height:1.18!important;margin-right:48px!important}
+  .modal p,.modal li{font-size:.96rem!important;line-height:1.65!important}
+}
+
+/* Very small HP */
+@media(max-width:380px){
+  .app-shell{padding-inline:8px!important}
+  .topbar{margin-inline:-8px!important}
+  h1{font-size:2rem!important}
+  .brand strong{font-size:.95rem!important}
+  .topic-copy span{display:none!important}
+  .journey{grid-template-columns:1fr!important}
+}
+
+/* Landscape HP */
+@media(max-width:900px) and (orientation:landscape){
+  .topbar{position:relative!important}
+  .hero{grid-template-columns:1fr 1fr!important}
+  h1{font-size:2.25rem!important}
+  .bp-visual-card{max-height:260px!important}
+  .bp-visual-card img{max-height:240px!important;object-fit:contain!important}
+  .embedded-video-stage video{max-height:78vh!important}
+}
+
+/* Dark mode contrast final lock */
+body.dark-mode .nav.open{background:rgba(7,18,29,.98)!important}
+body.dark-mode .topic-copy span,body.dark-mode .step span,body.dark-mode .progress-label,body.dark-mode .footer,body.dark-mode .footer *,body.dark-mode .video-help-text,body.dark-mode .video-note,body.dark-mode .video-note *{
+  color:#dceaf0!important;
+  opacity:1!important;
+}
+body.dark-mode .btn.secondary,body.dark-mode .btn.ghost,body.dark-mode .choice:not(.selected){
+  background:#12283a!important;
+  color:#f5fbfe!important;
+  border-color:#2b4e64!important;
+}
+body.dark-mode #infografis .infographic-frame{background:#102334!important}
+body.dark-mode textarea::placeholder{color:#b9cbd6!important}
+
+
+/* ===== HEADER PREMIUM MODERN FINAL ===== */
+.topbar{
+  position:sticky !important;
+  top:0 !important;
+  z-index:90 !important;
+  display:grid !important;
+  grid-template-columns:auto minmax(180px, 1fr) auto !important;
+  align-items:center !important;
+  gap:18px !important;
+  padding:16px 20px !important;
+  margin:0 auto 18px !important;
+  border-radius:0 0 32px 32px !important;
+  background:
+    radial-gradient(520px 180px at 12% 0%, rgba(105, 209, 218, .16), transparent 58%),
+    radial-gradient(500px 180px at 86% 0%, rgba(255, 170, 128, .16), transparent 55%),
+    linear-gradient(135deg, #10293d 0%, #173e57 46%, #1f5c6e 100%) !important;
+  border:1px solid rgba(255,255,255,.14) !important;
+  box-shadow:0 22px 52px rgba(12,35,54,.22), inset 0 1px 0 rgba(255,255,255,.10) !important;
+  backdrop-filter:blur(18px) saturate(120%) !important;
+}
+.topbar::after{
+  content:"";
+  position:absolute;
+  left:22px;
+  right:22px;
+  bottom:-11px;
+  height:1px;
+  background:linear-gradient(90deg, transparent, rgba(111,184,187,.75), rgba(239,143,122,.75), transparent);
+}
+.brand{
+  min-width:0 !important;
+  display:flex !important;
+  align-items:center !important;
+  gap:12px !important;
+}
+.brand-mark,.logo{
+  width:62px !important;
+  height:52px !important;
+  flex:0 0 62px !important;
+  border-radius:18px !important;
+  background:linear-gradient(135deg, rgba(255,255,255,.16), rgba(255,255,255,.06)) !important;
+  border:1px solid rgba(255,255,255,.16) !important;
+  box-shadow:0 14px 30px rgba(0,0,0,.16) !important;
+  overflow:hidden !important;
+}
+.brand strong{
+  color:#ffffff !important;
+  font-size:1.24rem !important;
+  line-height:1.02 !important;
+  letter-spacing:.02em !important;
+  text-shadow:0 8px 20px rgba(0,0,0,.18) !important;
+}
+.brand span{
+  color:#d7edf1 !important;
+  font-size:.76rem !important;
+  line-height:1.18 !important;
+  font-weight:750 !important;
+  opacity:.96 !important;
+}
+.topic-identity{
+  min-width:0 !important;
+  display:grid !important;
+  grid-template-columns:auto minmax(0, 1fr) !important;
+  align-items:center !important;
+  gap:12px !important;
+  color:#fff !important;
+}
+.topic-pill{
+  white-space:nowrap !important;
+  color:#ffffff !important;
+  background:linear-gradient(135deg,#ffaf87 0%, #f27d8d 100%) !important;
+  padding:11px 22px !important;
+  border-radius:999px !important;
+  font-size:1.05rem !important;
+  font-weight:950 !important;
+  box-shadow:0 14px 28px rgba(242,125,141,.28), inset 0 1px 0 rgba(255,255,255,.20) !important;
+}
+.topic-copy{
+  min-width:0 !important;
+  max-width:280px !important;
+}
+.topic-copy b{
+  display:block !important;
+  color:#ffffff !important;
+  font-size:1.02rem !important;
+  line-height:1.16 !important;
+  letter-spacing:.01em !important;
+}
+.topic-copy span{
+  display:block !important;
+  color:#cfe7ec !important;
+  font-size:.76rem !important;
+  line-height:1.34 !important;
+  margin-top:3px !important;
+  max-width:30ch !important;
+}
+.nav{
+  display:flex !important;
+  align-items:center !important;
+  justify-content:flex-end !important;
+  gap:8px !important;
+  flex-wrap:wrap !important;
+  max-width:610px !important;
+}
+.nav-chip,.icon-btn{
+  min-height:42px !important;
+  padding:9px 14px !important;
+  border-radius:999px !important;
+  color:#f8fcff !important;
+  background:rgba(255,255,255,.10) !important;
+  border:1px solid rgba(255,255,255,.18) !important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.08) !important;
+  backdrop-filter:blur(10px) !important;
+}
+.nav-chip:hover,.icon-btn:hover{
+  background:rgba(255,255,255,.17) !important;
+  transform:translateY(-1px) !important;
+}
+.nav-chip.active{
+  color:#ffffff !important;
+  background:linear-gradient(135deg,#ffaf87 0%, #f27d8d 100%) !important;
+  border-color:rgba(255,255,255,.0) !important;
+  box-shadow:0 12px 24px rgba(242,125,141,.26) !important;
+}
+.progress-wrap{
+  margin:10px 4px 20px !important;
+}
+.progress-track{
+  height:7px !important;
+  background:#d7e8e9 !important;
+  box-shadow:inset 0 1px 2px rgba(12,35,54,.08) !important;
+}
+.progress-fill{
+  background:linear-gradient(90deg,#f27d8d,#ffaf87,#70c7d1) !important;
+}
+.progress-label{
+  color:#345e72 !important;
+}
+
+/* Tablet header */
+@media(max-width:1020px){
+  .topbar{
+    grid-template-columns:1fr auto !important;
+    gap:12px !important;
+  }
+  .topic-identity{
+    order:3 !important;
+    grid-column:1 / -1 !important;
+    grid-template-columns:auto 1fr !important;
+    padding-top:2px !important;
+  }
+  .nav{
+    max-width:none !important;
+  }
+}
+
+/* HP header */
+@media(max-width:640px){
+  .topbar{
+    display:grid !important;
+    grid-template-columns:1fr auto !important;
+    margin:0 -10px 12px !important;
+    padding:10px 12px 12px !important;
+    gap:9px !important;
+    border-radius:0 0 24px 24px !important;
+  }
+  .brand{
+    gap:9px !important;
+  }
+  .brand-mark,.logo{
+    width:48px !important;
+    height:42px !important;
+    flex-basis:48px !important;
+    border-radius:14px !important;
+  }
+  .brand strong{
+    font-size:1rem !important;
+    line-height:1.04 !important;
+  }
+  .brand span{
+    font-size:.66rem !important;
+    line-height:1.18 !important;
+  }
+  .mobile-menu-btn{
+    display:grid !important;
+    place-items:center !important;
+    width:44px !important;
+    height:44px !important;
+  }
+  .topic-identity{
+    order:3 !important;
+    grid-column:1 / -1 !important;
+    display:flex !important;
+    align-items:center !important;
+    gap:8px !important;
+    padding:3px 0 0 !important;
+  }
+  .topic-pill{
+    font-size:.82rem !important;
+    padding:7px 11px !important;
+    flex:0 0 auto !important;
+  }
+  .topic-copy{
+    max-width:none !important;
+    min-width:0 !important;
+  }
+  .topic-copy b{
+    font-size:.82rem !important;
+    line-height:1.14 !important;
+    white-space:nowrap !important;
+    overflow:hidden !important;
+    text-overflow:ellipsis !important;
+  }
+  .topic-copy span{
+    font-size:.68rem !important;
+    line-height:1.18 !important;
+    max-width:none !important;
+    white-space:nowrap !important;
+    overflow:hidden !important;
+    text-overflow:ellipsis !important;
+  }
+  .nav:not(.open){
+    display:none !important;
+  }
+  .nav.open{
+    order:4 !important;
+    grid-column:1 / -1 !important;
+    display:grid !important;
+    grid-template-columns:1fr 1fr !important;
+    gap:8px !important;
+    width:100% !important;
+    max-width:none !important;
+    padding:10px !important;
+    border-radius:18px !important;
+    background:rgba(12,30,45,.98) !important;
+    border:1px solid rgba(255,255,255,.10) !important;
+  }
+  .nav.open .nav-chip,.nav.open .icon-btn{
+    width:100% !important;
+    min-height:42px !important;
+    justify-content:center !important;
+    font-size:.82rem !important;
+    padding:9px 8px !important;
+  }
+}
+
+/* Dark mode header */
+body.dark-mode .topbar{
+  background:
+    radial-gradient(520px 180px at 12% 0%, rgba(105, 209, 218, .12), transparent 58%),
+    radial-gradient(500px 180px at 86% 0%, rgba(255, 170, 128, .11), transparent 55%),
+    linear-gradient(135deg, #071420 0%, #102338 52%, #163b4c 100%) !important;
+  border-color:rgba(255,255,255,.10) !important;
+}
+body.dark-mode .brand strong,
+body.dark-mode .topic-copy b{
+  color:#ffffff !important;
+}
+body.dark-mode .brand span,
+body.dark-mode .topic-copy span{
+  color:#dbeef2 !important;
+}
+body.dark-mode .nav-chip,
+body.dark-mode .icon-btn{
+  color:#f8fcff !important;
+  background:rgba(255,255,255,.08) !important;
+  border-color:rgba(255,255,255,.14) !important;
+}
+body.dark-mode .nav.open{
+  background:rgba(6,18,29,.98) !important;
+}
+
+
+/* ===== HYPERTENSION THEME MATCH KANKER PREMIUM ===== */
+:root{--bg:#f3f4f7;--bg2:#fbfbfd;--card:#ffffff;--text:#06195a;--text2:#10357f;--muted:#58708d;--cyan:#5db7d5;--cyan2:#e7f6ff;--blue:#071b57;--blue2:#0c2d7a;--pink:#7350e6;--pink2:#efe9ff;--mint:#f4f9ff;--green:#229b73;--warning:#fff4cf;--shadow:0 18px 40px rgba(10,28,66,.08);--shadow2:0 8px 22px rgba(10,28,66,.08);--radius:28px;}
+body{background:linear-gradient(180deg,#f6f7fb 0%,#eff3f7 100%)!important;color:var(--text)!important;}
+.app-shell{max-width:1240px!important;padding-top:0!important}
+.topbar{position:sticky!important;top:0!important;z-index:60!important;display:grid!important;grid-template-columns:auto auto minmax(300px,1fr) auto!important;align-items:center!important;gap:16px!important;justify-content:unset!important;padding:12px 18px!important;margin:0 auto 20px!important;background:linear-gradient(180deg,#041750 0%,#081f67 100%)!important;border:none!important;border-radius:0 0 34px 34px!important;box-shadow:0 14px 34px rgba(3,14,52,.16)!important;backdrop-filter:none!important;}
+.topbar::after{display:none!important}
+.brand{min-width:0!important;gap:12px!important}.brand-mark,.logo{width:60px!important;height:60px!important;flex:0 0 60px!important;border-radius:16px!important;background:transparent!important;border:none!important;box-shadow:none!important;}.brand strong{color:#ffb13c!important;font-size:1.02rem!important;line-height:1.02!important;white-space:nowrap}.brand span{color:#ffffff!important;opacity:.96!important;font-size:.68rem!important;font-weight:700!important;line-height:1.2!important;white-space:nowrap}
+.topic-identity{display:flex!important;align-items:center!important;gap:14px!important;min-width:0!important;grid-template-columns:none!important;}
+.topic-pill{background:linear-gradient(135deg,#8e58ff 0%,#6b43dc 100%)!important;color:#fff!important;padding:11px 28px!important;border-radius:999px!important;font-size:1.05rem!important;font-weight:900!important;box-shadow:none!important;white-space:nowrap!important;}
+.topic-copy{display:flex!important;flex-direction:column!important;gap:2px!important;min-width:320px!important;max-width:450px!important}
+.topic-copy b{color:#fff!important;font-size:1rem!important;line-height:1.08!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+.topic-copy span{color:#f0f5ff!important;font-size:.78rem!important;line-height:1.28!important;white-space:normal!important;max-width:34ch!important}
+.nav{display:flex!important;align-items:center!important;justify-content:flex-end!important;gap:8px!important;max-width:none!important;flex-wrap:wrap!important}
+.nav-chip,.icon-btn{min-height:42px!important;padding:10px 16px!important;border-radius:999px!important;color:#fff!important;background:rgba(255,255,255,.08)!important;border:1px solid rgba(255,255,255,.18)!important;box-shadow:none!important;font-weight:850!important;}.nav-chip:hover,.icon-btn:hover{background:rgba(255,255,255,.14)!important;transform:translateY(-1px)!important}.nav-chip.active{background:linear-gradient(135deg,#ffb295 0%,#f48b8f 100%)!important;color:#fff!important;border-color:transparent!important;box-shadow:0 10px 22px rgba(244,139,143,.18)!important}
+.progress-wrap{margin:10px 0 18px!important}.progress-track{height:6px!important;background:#e7edf4!important}.progress-fill{background:linear-gradient(90deg,#7c59ff 0%,#f3a96c 60%,#74d4db 100%)!important}.progress-label{color:#5a6d84!important}
+.panel{background:#fff!important;border:1px solid #e8edf5!important;box-shadow:var(--shadow)!important}
+#home .hero{gap:0!important}#home .hero-main{padding:42px 42px 34px!important;background:linear-gradient(180deg,#f9f0df 0%,#f9f0df 54%,#e7edf8 54%,#e7edf8 100%)!important;border-radius:0!important;border-top-left-radius:28px!important;border-bottom-left-radius:28px!important;}#home .hero-side{padding:20px 24px 24px!important;background:radial-gradient(280px 220px at 40% 72%, rgba(122,102,184,.14), transparent 60%),linear-gradient(180deg,#f9f0df 0%,#f9f0df 54%,#e7edf8 54%,#e7edf8 100%)!important;border-radius:0!important;border-top-right-radius:28px!important;border-bottom-right-radius:28px!important;}
+#home .eyebrow{background:#fff7ea!important;color:#9e6618!important;border:1px solid #e7bc6a!important}#home h1{font-size:clamp(3rem,5.4vw,4.7rem)!important;line-height:0.95!important;letter-spacing:-.05em!important;color:#06195a!important}#home .hero-main p{font-size:1.06rem!important;color:#10357f!important;max-width:24ch!important;margin-top:16px!important}.btn.primary{background:linear-gradient(135deg,#7750e6 0%,#6b44d7 100%)!important;color:#fff!important}.btn.secondary{background:linear-gradient(135deg,#f7b13c 0%,#f1a22b 100%)!important;color:#17224a!important}.btn.ghost{background:#fff!important;color:#5640af!important;border:1px solid #d7ccff!important}
+#home .hero-side .bp-visual-card, #home .hero-side .stat-card:first-child{background:transparent!important;border:none!important;box-shadow:none!important;padding:0!important;}#home .hero-side .stat-card:nth-child(n+2){background:#fff!important;border-color:#e3e9f4!important}#home .hero-side .stat-card b{color:#25406d!important}#home .hero-side .stat-card span{color:#647b98!important}#home .journey{margin-top:18px!important}.step{background:#fff!important;border:1px solid #e6ebf3!important}.step.active{background:linear-gradient(160deg,#f4efff,#fff)!important;border-color:#d5c6ff!important}.step .num{background:#7b58ec!important}.step b{color:#0d2b72!important}
+@media(max-width:1100px){.topbar{grid-template-columns:auto minmax(240px,1fr) auto!important}.topic-copy{min-width:240px!important;max-width:320px!important}}
+@media(max-width:760px){.topbar{display:grid!important;grid-template-columns:1fr auto!important;gap:10px!important;padding:12px 14px!important}.brand strong{font-size:.98rem!important}.brand span{font-size:.66rem!important;white-space:normal!important}.mobile-menu-btn{display:grid!important;place-items:center!important;width:42px!important;height:42px!important}.topic-identity{order:3!important;grid-column:1 / -1!important;display:flex!important;align-items:center!important;gap:8px!important}.topic-pill{padding:8px 14px!important;font-size:.86rem!important}.topic-copy{min-width:0!important;max-width:none!important;flex:1 1 auto!important}.topic-copy b{font-size:.84rem!important;white-space:nowrap!important}.topic-copy span{font-size:.69rem!important;line-height:1.2!important;max-width:none!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}.nav:not(.open){display:none!important}.nav.open{order:4!important;grid-column:1 / -1!important;display:grid!important;grid-template-columns:1fr 1fr!important;background:#0a1e63!important;padding:10px!important;border-radius:18px!important}#home .hero{grid-template-columns:1fr!important}#home .hero-main{border-bottom-left-radius:0!important;border-top-right-radius:28px!important;padding:28px 22px 22px!important}#home .hero-side{border-top-right-radius:0!important;border-bottom-left-radius:28px!important;padding:18px!important}#home h1{font-size:clamp(2.3rem,12vw,3.2rem)!important}#home .hero-main p{max-width:none!important;font-size:1rem!important}}
+body.dark-mode{background:linear-gradient(180deg,#091428 0%,#0c1830 100%)!important;}body.dark-mode .topbar{background:linear-gradient(180deg,#06103f 0%,#07184e 100%)!important}body.dark-mode .panel{background:#0f1d3d!important;border-color:#223c70!important}body.dark-mode #home .hero-main, body.dark-mode #home .hero-side{background:linear-gradient(180deg,#1b2742 0%,#1b2742 54%,#16223b 54%,#16223b 100%)!important;}body.dark-mode #home h1{color:#f8fbff!important}body.dark-mode #home .hero-main p{color:#d8e6ff!important}body.dark-mode #home .eyebrow{background:#182643!important;color:#ffd88f!important;border-color:#5c4b20!important}body.dark-mode .step{background:#132449!important;border-color:#2b4276!important}body.dark-mode .step b, body.dark-mode .nav-chip, body.dark-mode .icon-btn{color:#fff!important}
+
+
+/* ===== Detached navigation dock for cleaner premium header ===== */
+.topbar{
+  grid-template-columns:auto auto minmax(260px,1fr)!important;
+  padding:14px 22px!important;
+}
+.nav-dock{
+  max-width:1180px;
+  margin:14px auto 18px;
+  padding:14px 16px;
+  background:linear-gradient(180deg,#ffffff 0%,#fbfcff 100%);
+  border:1px solid #e7edf6;
+  border-radius:24px;
+  box-shadow:0 10px 28px rgba(9,32,84,.08);
+}
+.nav-dock .nav{
+  display:flex!important;
+  justify-content:center!important;
+  align-items:center!important;
+  gap:10px!important;
+  flex-wrap:wrap!important;
+}
+.nav-dock .nav-chip,
+.nav-dock .icon-btn{
+  background:linear-gradient(180deg,#f7fbff 0%,#eef5fb 100%)!important;
+  color:#15356c!important;
+  border:1px solid #d4e0ef!important;
+  box-shadow:0 4px 12px rgba(16,53,127,.05)!important;
+}
+.nav-dock .nav-chip:hover,
+.nav-dock .icon-btn:hover{
+  background:linear-gradient(180deg,#ffffff 0%,#f3f7fd 100%)!important;
+  border-color:#c6d7eb!important;
+}
+.nav-dock .nav-chip.active{
+  background:linear-gradient(135deg,#ffb295 0%,#f48b8f 100%)!important;
+  color:#ffffff!important;
+  border-color:transparent!important;
+}
+.nav-dock .icon-btn{min-width:46px!important;padding-inline:14px!important}
+
+body.dark-mode .nav-dock{
+  background:linear-gradient(180deg,#102043 0%,#0e1d3f 100%);
+  border-color:#223a68;
+  box-shadow:0 10px 28px rgba(0,0,0,.25);
+}
+body.dark-mode .nav-dock .nav-chip,
+body.dark-mode .nav-dock .icon-btn{
+  background:linear-gradient(180deg,#16284e 0%,#122242 100%)!important;
+  color:#eef5ff!important;
+  border-color:#2b467b!important;
+  box-shadow:none!important;
+}
+body.dark-mode .nav-dock .nav-chip.active{
+  background:linear-gradient(135deg,#ffb295 0%,#f48b8f 100%)!important;
+  color:#fff!important;
+  border-color:transparent!important;
+}
+
+@media(max-width:760px){
+  .topbar{grid-template-columns:1fr!important;gap:12px!important;padding:14px 14px 10px!important}
+  .brand{justify-self:start!important}
+  .topic-identity{grid-column:auto!important;order:2!important}
+  .nav-dock{
+    margin:12px auto 16px;
+    padding:10px 12px;
+    border-radius:20px;
+    overflow:hidden;
+  }
+  .nav-dock .nav{
+    justify-content:flex-start!important;
+    flex-wrap:nowrap!important;
+    overflow-x:auto!important;
+    padding-bottom:4px;
+    scrollbar-width:none;
+  }
+  .nav-dock .nav::-webkit-scrollbar{display:none}
+  .nav-dock .nav-chip,
+  .nav-dock .icon-btn{flex:0 0 auto!important;white-space:nowrap!important}
+}
+
+
+/* ===== FINAL INFOGRAPHIC HOTSPOT PRECISION AUDIT ===== */
+.infographic-frame{
+  position:relative !important;
+  overflow:visible !important;
+}
+.infographic-frame img{
+  display:block !important;
+  width:100% !important;
+  height:auto !important;
+  object-fit:contain !important;
+  object-position:top center !important;
+}
+.hotspot{
+  position:absolute !important;
+  z-index:5 !important;
+  border:2px solid rgba(255,255,255,0) !important;
+  background:rgba(255,255,255,0) !important;
+  border-radius:12px !important;
+  cursor:pointer !important;
+  transition:border-color .18s ease, background .18s ease, box-shadow .18s ease, transform .18s ease !important;
+}
+/* Hilangkan label "Klik" agar tidak tampak meleset atau menutupi teks infografis */
+.hotspot::after{
+  content:"" !important;
+  display:none !important;
+}
+.hotspot.show,
+.hotspot:hover,
+.hotspot:focus-visible{
+  border-color:rgba(255,255,255,.95) !important;
+  background:rgba(255,255,255,.10) !important;
+  box-shadow:0 0 0 3px rgba(124,89,255,.22), 0 10px 24px rgba(0,0,0,.12) !important;
+  transform:scale(1.004) !important;
+  outline:none !important;
+}
+
+/* Koreksi presisi area klik poster 800x2000 agar tidak turun ke area sumber/footer */
+.hotspot.h1{left:3.5% !important;top:25.0% !important;width:57.0% !important;height:5.3% !important;}
+.hotspot.h2{left:44.8% !important;top:35.2% !important;width:50.2% !important;height:9.8% !important;}
+.hotspot.h3{left:4.5% !important;top:49.7% !important;width:42.5% !important;height:13.8% !important;}
+.hotspot.h4{left:50.0% !important;top:49.7% !important;width:44.5% !important;height:13.8% !important;}
+.hotspot.h5{left:6.5% !important;top:76.8% !important;width:40.1% !important;height:5.6% !important;}
+.hotspot.h6{left:50.1% !important;top:77.0% !important;width:40.1% !important;height:5.6% !important;}
+.hotspot.h7{left:6.25% !important;top:83.25% !important;width:40.1% !important;height:5.55% !important;}
+.hotspot.h8{left:50.5% !important;top:83.35% !important;width:40.1% !important;height:5.55% !important;}
+.hotspot.h9{left:6.0% !important;top:89.65% !important;width:40.1% !important;height:5.55% !important;}
+.hotspot.h10{left:50.4% !important;top:89.75% !important;width:40.1% !important;height:5.55% !important;}
+
+@media(max-width:640px){
+  .hotspot{
+    border-radius:8px !important;
+  }
+  .hotspot.show,
+  .hotspot:hover,
+  .hotspot:focus-visible{
+    box-shadow:0 0 0 2px rgba(124,89,255,.20), 0 6px 16px rgba(0,0,0,.10) !important;
+  }
+}
+
+body.dark-mode .hotspot.show,
+body.dark-mode .hotspot:hover,
+body.dark-mode .hotspot:focus-visible{
+  border-color:rgba(255,255,255,.88) !important;
+  background:rgba(111,184,187,.12) !important;
+  box-shadow:0 0 0 3px rgba(111,184,187,.20), 0 10px 24px rgba(0,0,0,.18) !important;
+}
+
+
+/* ===== REMOVE HERO VISUAL BADGE ===== */
+.bp-visual-card::before,
+.bp-visual-card::after{
+  content:none !important;
+  display:none !important;
+}
+
+
+/* ===== HERO TYPOGRAPHY REFINED: PROPORSIONAL & PRESISI ===== */
+#home .hero-main{
+  display:flex !important;
+  flex-direction:column !important;
+  justify-content:flex-start !important;
+}
+#home .hero-main .eyebrow{
+  margin-bottom:18px !important;
+  font-size:.96rem !important;
+  line-height:1.2 !important;
+}
+#home .hero-main h1{
+  font-size:clamp(3rem, 5vw, 4.9rem) !important;
+  line-height:.96 !important;
+  letter-spacing:-.055em !important;
+  max-width:8.8ch !important;
+  text-wrap:balance !important;
+  margin:0 0 18px 0 !important;
+}
+#home .hero-main p{
+  font-size:1.08rem !important;
+  line-height:1.75 !important;
+  max-width:32ch !important;
+  color:#173e84 !important;
+  margin:0 !important;
+  text-wrap:pretty !important;
+}
+#home .cta-row{
+  margin-top:24px !important;
+}
+
+@media (max-width: 1024px){
+  #home .hero-main h1{
+    font-size:clamp(2.6rem, 6vw, 4rem) !important;
+    max-width:9.2ch !important;
+  }
+  #home .hero-main p{
+    max-width:34ch !important;
+  }
+}
+
+@media (max-width: 760px){
+  #home .hero-main{
+    padding:26px 22px 22px !important;
+  }
+  #home .hero-main .eyebrow{
+    font-size:.84rem !important;
+    padding:7px 11px !important;
+    margin-bottom:16px !important;
+    max-width:fit-content !important;
+  }
+  #home .hero-main h1{
+    font-size:clamp(2.35rem, 10.2vw, 3.35rem) !important;
+    line-height:.98 !important;
+    letter-spacing:-.045em !important;
+    max-width:9.4ch !important;
+    margin-bottom:16px !important;
+  }
+  #home .hero-main p{
+    font-size:1rem !important;
+    line-height:1.68 !important;
+    max-width:none !important;
+    width:100% !important;
+  }
+  #home .cta-row{
+    gap:10px !important;
+  }
+  #home .cta-row .btn{
+    padding:12px 16px !important;
+    border-radius:14px !important;
+  }
+}
+
+@media (max-width: 520px){
+  #home .hero-main{
+    padding:24px 18px 20px !important;
+  }
+  #home .hero-main h1{
+    font-size:clamp(2.15rem, 9.3vw, 2.95rem) !important;
+    line-height:1 !important;
+    max-width:9.8ch !important;
+  }
+  #home .hero-main p{
+    font-size:.98rem !important;
+    line-height:1.65 !important;
+  }
+}
+
+body.dark-mode #home .hero-main p{
+  color:#d9e7ff !important;
+}
+
+
+/* ===== GLOBAL TEXT CLARITY & CONTRAST FINAL ===== */
+:root{
+  --text:#06194f !important;
+  --text2:#0b3472 !important;
+  --muted:#294867 !important;
+  --soft-text:#294867 !important;
+}
+
+/* Semua teks utama dibuat lebih tegas */
+body,
+p,
+li,
+span,
+label,
+button,
+textarea,
+input,
+.mini-card,
+.stat-card,
+.info-box,
+.reflection-card,
+.summary-box,
+.action-item,
+.video-note,
+.video-help-text,
+.step,
+.footer{
+  color:#06194f !important;
+  opacity:1 !important;
+  text-shadow:none !important;
+}
+
+/* Judul dan penekanan dibuat paling jelas */
+h1,
+h2,
+h3,
+h4,
+b,
+strong,
+.hero-main h1,
+.content-card h2,
+.content-card h3,
+.mini-card b,
+.stat-card b,
+.info-box b,
+.step b,
+.question-count{
+  color:#06194f !important;
+  opacity:1 !important;
+  font-weight:900 !important;
+}
+
+/* Teks deskriptif, subteks, dan isi kartu tidak boleh pucat */
+.hero-main p,
+.stat-card span,
+.mini-card span,
+.info-box span,
+.step span,
+.content-card p,
+.content-card li,
+.video-note,
+.video-note *,
+.video-help-text,
+.reflection-card label,
+.summary-box,
+.footer,
+.footer *,
+.topic-copy span,
+.brand span{
+  color:#254462 !important;
+  opacity:1 !important;
+  font-weight:650 !important;
+}
+
+/* Kartu panduan/fitur di beranda dibuat lebih terbaca */
+#home .stat-card{
+  background:linear-gradient(180deg,#ffffff 0%,#f9fbff 100%) !important;
+  border:1px solid #d8e3f0 !important;
+  box-shadow:0 12px 30px rgba(8,31,77,.09) !important;
+}
+#home .stat-card b{
+  color:#112f68 !important;
+  font-size:1.04rem !important;
+  line-height:1.22 !important;
+}
+#home .stat-card span{
+  color:#315272 !important;
+  font-size:1rem !important;
+  line-height:1.62 !important;
+  font-weight:650 !important;
+}
+#home .stat-icon{
+  color:#ffffff !important;
+  font-weight:1000 !important;
+}
+
+/* List kartu interaktif */
+.mini-card{
+  background:linear-gradient(180deg,#ffffff 0%,#fbfdff 100%) !important;
+}
+.mini-card b{
+  color:#112f68 !important;
+}
+.mini-card span{
+  color:#315272 !important;
+}
+
+/* Tombol tetap kontras */
+.btn.primary,
+.nav-chip.active,
+.choice.selected{
+  color:#ffffff !important;
+}
+.btn.secondary,
+.btn.ghost,
+.choice,
+.nav-chip,
+.icon-btn{
+  color:#112f68 !important;
+  font-weight:900 !important;
+}
+
+/* Area input */
+textarea,
+input{
+  color:#06194f !important;
+  background:#ffffff !important;
+  border-color:#c7d8ea !important;
+}
+textarea::placeholder,
+input::placeholder{
+  color:#5c7188 !important;
+  opacity:1 !important;
+}
+
+/* Header dan navigasi gelap tetap putih */
+.topbar,
+.topbar *,
+.nav.open,
+.nav.open *,
+body.dark-mode .topbar,
+body.dark-mode .topbar *{
+  color:#ffffff !important;
+}
+.brand strong{
+  color:#ffb13c !important;
+}
+.topic-pill,
+.topic-pill *{
+  color:#ffffff !important;
+}
+
+/* Dock navigasi jika ada */
+.nav-dock .nav-chip,
+.nav-dock .icon-btn{
+  color:#112f68 !important;
+}
+.nav-dock .nav-chip.active{
+  color:#ffffff !important;
+}
+
+/* Modal dan pop-up */
+.modal,
+.modal *,
+#modalBody,
+#modalBody *{
+  color:#06194f !important;
+  opacity:1 !important;
+}
+.modal-stage{
+  color:#8d4c00 !important;
+  font-weight:900 !important;
+}
+
+/* Dark mode contrast lock */
+body.dark-mode,
+body.dark-mode p,
+body.dark-mode li,
+body.dark-mode span,
+body.dark-mode label,
+body.dark-mode button,
+body.dark-mode textarea,
+body.dark-mode input,
+body.dark-mode .mini-card,
+body.dark-mode .stat-card,
+body.dark-mode .info-box,
+body.dark-mode .reflection-card,
+body.dark-mode .summary-box,
+body.dark-mode .action-item,
+body.dark-mode .video-note,
+body.dark-mode .video-help-text,
+body.dark-mode .step,
+body.dark-mode .footer,
+body.dark-mode .footer *{
+  color:#eef6ff !important;
+  opacity:1 !important;
+}
+body.dark-mode h1,
+body.dark-mode h2,
+body.dark-mode h3,
+body.dark-mode b,
+body.dark-mode strong,
+body.dark-mode .mini-card b,
+body.dark-mode .stat-card b,
+body.dark-mode .info-box b,
+body.dark-mode .step b,
+body.dark-mode .question-count{
+  color:#ffffff !important;
+}
+body.dark-mode .hero-main p,
+body.dark-mode .stat-card span,
+body.dark-mode .mini-card span,
+body.dark-mode .info-box span,
+body.dark-mode .step span,
+body.dark-mode .content-card p,
+body.dark-mode .content-card li,
+body.dark-mode .video-note,
+body.dark-mode .video-note *,
+body.dark-mode .video-help-text,
+body.dark-mode .reflection-card label,
+body.dark-mode .summary-box{
+  color:#dcecff !important;
+  font-weight:650 !important;
+}
+body.dark-mode textarea,
+body.dark-mode input{
+  color:#ffffff !important;
+  background:#0f203a !important;
+  border-color:#3a5b84 !important;
+}
+body.dark-mode textarea::placeholder,
+body.dark-mode input::placeholder{
+  color:#b8c9dd !important;
+}
+body.dark-mode .modal,
+body.dark-mode .modal *,
+body.dark-mode #modalBody,
+body.dark-mode #modalBody *{
+  color:#eef6ff !important;
+}
+body.dark-mode .nav-dock .nav-chip,
+body.dark-mode .nav-dock .icon-btn{
+  color:#eef6ff !important;
+}
+body.dark-mode .nav-dock .nav-chip.active{
+  color:#ffffff !important;
+}
+
+/* HP readability */
+@media(max-width:640px){
+  body, p, li, span, label{
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+  }
+  #home .stat-card span,
+  .mini-card span,
+  .content-card p,
+  .content-card li{
+    font-size:.98rem !important;
+    line-height:1.66 !important;
+  }
+  #home .stat-card b,
+  .mini-card b{
+    font-size:1rem !important;
+    line-height:1.22 !important;
+  }
+}
+
+
+/* Quality pass: accessibility, privacy, and clearer interaction states */
+.sr-only{
+  position:absolute!important;
+  width:1px!important;
+  height:1px!important;
+  padding:0!important;
+  margin:-1px!important;
+  overflow:hidden!important;
+  clip:rect(0,0,0,0)!important;
+  white-space:nowrap!important;
+  border:0!important;
+}
+body.modal-open{overflow:hidden}
+.privacy-note{
+  margin:12px 0 16px;
+  padding:14px 16px;
+  border-radius:18px;
+  background:#eef9ff;
+  border:1px solid #bdeefa;
+  color:#214f72;
+  line-height:1.65;
+}
+.emergency-note{
+  border-left-color:#e4317d!important;
+  background:#fff5f7!important;
+  color:#5d2332!important;
+}
+body.dark-mode .privacy-note{
+  background:#102640!important;
+  border-color:#2a4d75!important;
+  color:#e5f2ff!important;
+}
+body.dark-mode .emergency-note{
+  background:#321626!important;
+  color:#ffe6ef!important;
+}
+button:focus-visible,
+.step:focus-visible,
+.choice:focus-visible,
+.action-item:focus-within,
+textarea:focus-visible{
+  outline:3px solid rgba(228,49,125,.62)!important;
+  outline-offset:3px!important;
+}
+.nav-chip[aria-current="page"],
+.step[aria-current="step"]{
+  box-shadow:0 0 0 3px rgba(255,255,255,.8),0 12px 26px rgba(6,21,54,.14)!important;
+}
+@media print{
+  .privacy-note,.emergency-note{break-inside:avoid}
+}
+
+/* Final header polish: premium clinical identity */
+.topbar{
+  isolation:isolate!important;
+  display:grid!important;
+  grid-template-columns:minmax(230px,auto) auto minmax(280px,1fr)!important;
+  align-items:center!important;
+  column-gap:20px!important;
+  min-height:88px!important;
+  padding:14px 28px!important;
+  margin:0 auto 18px!important;
+  background:
+    linear-gradient(135deg,rgba(255,255,255,.08) 0%,rgba(255,255,255,0) 36%),
+    radial-gradient(520px 150px at 15% 0%,rgba(74,211,236,.24),transparent 62%),
+    linear-gradient(135deg,#061a56 0%,#0a2369 52%,#07164c 100%)!important;
+  border:1px solid rgba(255,255,255,.14)!important;
+  border-top:0!important;
+  border-radius:0 0 30px 30px!important;
+  box-shadow:0 18px 42px rgba(5,15,50,.22), inset 0 -1px 0 rgba(255,255,255,.08)!important;
+  overflow:hidden!important;
+}
+.topbar::before{
+  content:""!important;
+  position:absolute!important;
+  left:28px!important;
+  right:28px!important;
+  bottom:0!important;
+  height:1px!important;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.34),transparent)!important;
+  pointer-events:none!important;
+}
+.topbar::after{
+  content:""!important;
+  display:block!important;
+  position:absolute!important;
+  right:-70px!important;
+  top:-130px!important;
+  width:260px!important;
+  height:260px!important;
+  border-radius:50%!important;
+  background:radial-gradient(circle,rgba(137,94,255,.28),transparent 64%)!important;
+  pointer-events:none!important;
+  z-index:-1!important;
+}
+.brand{
+  display:flex!important;
+  align-items:center!important;
+  gap:14px!important;
+  min-width:0!important;
+}
+.brand-mark,.logo{
+  width:62px!important;
+  height:62px!important;
+  flex:0 0 62px!important;
+  padding:5px!important;
+  border-radius:18px!important;
+  background:rgba(255,255,255,.08)!important;
+  border:1px solid rgba(255,255,255,.14)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 10px 24px rgba(0,0,0,.18)!important;
+}
+.brand-mark img{
+  width:100%!important;
+  height:100%!important;
+  object-fit:contain!important;
+  filter:drop-shadow(0 5px 10px rgba(0,0,0,.28))!important;
+}
+.brand strong{
+  color:#ffc36b!important;
+  font-family:Georgia,"Times New Roman",serif!important;
+  font-size:1.18rem!important;
+  line-height:1!important;
+  letter-spacing:.08em!important;
+  font-weight:900!important;
+  text-shadow:0 2px 12px rgba(0,0,0,.24)!important;
+}
+.brand span{
+  display:block!important;
+  margin-top:5px!important;
+  color:rgba(236,245,255,.88)!important;
+  opacity:1!important;
+  font-size:.72rem!important;
+  line-height:1.2!important;
+  font-weight:700!important;
+  letter-spacing:.01em!important;
+  white-space:normal!important;
+  max-width:190px!important;
+}
+.topic-identity{
+  display:flex!important;
+  align-items:center!important;
+  gap:16px!important;
+  min-width:0!important;
+  padding-left:18px!important;
+  border-left:1px solid rgba(255,255,255,.16)!important;
+}
+.topic-pill{
+  position:relative!important;
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  min-width:142px!important;
+  min-height:46px!important;
+  padding:10px 26px!important;
+  border-radius:999px!important;
+  color:#fff!important;
+  background:linear-gradient(135deg,#9b6cff 0%,#7048e8 54%,#5636c8 100%)!important;
+  border:1px solid rgba(255,255,255,.2)!important;
+  box-shadow:0 14px 28px rgba(73,45,169,.34),inset 0 1px 0 rgba(255,255,255,.25)!important;
+  font-size:1.04rem!important;
+  font-weight:950!important;
+  letter-spacing:0!important;
+  white-space:nowrap!important;
+}
+.topic-pill::after{
+  content:""!important;
+  position:absolute!important;
+  inset:1px 1px auto 1px!important;
+  height:42%!important;
+  border-radius:999px!important;
+  background:linear-gradient(180deg,rgba(255,255,255,.24),rgba(255,255,255,0))!important;
+  pointer-events:none!important;
+}
+.topic-copy{
+  display:flex!important;
+  flex-direction:column!important;
+  justify-content:center!important;
+  gap:4px!important;
+  min-width:0!important;
+  max-width:430px!important;
+}
+.topic-copy b{
+  color:#ffffff!important;
+  font-size:1.08rem!important;
+  line-height:1.1!important;
+  font-weight:900!important;
+  letter-spacing:.01em!important;
+  white-space:nowrap!important;
+  overflow:hidden!important;
+  text-overflow:ellipsis!important;
+  text-shadow:0 2px 12px rgba(0,0,0,.18)!important;
+}
+.topic-copy span{
+  color:rgba(218,235,255,.86)!important;
+  font-size:.82rem!important;
+  line-height:1.35!important;
+  font-weight:650!important;
+  max-width:42ch!important;
+  white-space:normal!important;
+}
+body.dark-mode .topbar{
+  background:
+    radial-gradient(520px 150px at 15% 0%,rgba(74,211,236,.14),transparent 62%),
+    linear-gradient(135deg,#04113d 0%,#07194c 56%,#040d2f 100%)!important;
+}
+body.dark-mode .brand span,
+body.dark-mode .topic-copy span{
+  color:rgba(224,238,255,.9)!important;
+}
+@media(max-width:900px){
+  .topbar{
+    grid-template-columns:1fr auto!important;
+    min-height:auto!important;
+    gap:12px!important;
+    padding:13px 16px!important;
+  }
+  .topic-identity{
+    grid-column:1 / -1!important;
+    order:3!important;
+    width:100%!important;
+    padding-left:0!important;
+    border-left:0!important;
+    border-top:1px solid rgba(255,255,255,.14)!important;
+    padding-top:12px!important;
+  }
+  .brand span{max-width:none!important}
+}
+@media(max-width:640px){
+  .topbar{
+    border-radius:0 0 24px 24px!important;
+    padding:12px 14px!important;
+  }
+  .brand-mark,.logo{
+    width:52px!important;
+    height:52px!important;
+    flex-basis:52px!important;
+    border-radius:16px!important;
+  }
+  .brand strong{font-size:1.02rem!important}
+  .brand span{
+    display:block!important;
+    font-size:.66rem!important;
+    max-width:170px!important;
+  }
+  .topic-identity{gap:10px!important}
+  .topic-pill{
+    min-width:0!important;
+    min-height:40px!important;
+    padding:8px 16px!important;
+    font-size:.9rem!important;
+  }
+  .topic-copy b{font-size:.9rem!important}
+  .topic-copy span{
+    font-size:.72rem!important;
+    max-width:none!important;
+    white-space:normal!important;
+  }
+}
+
+/* Header precision pass: locked alignment and professional proportions */
+.topbar{
+  grid-template-columns:286px minmax(0,1fr) auto!important;
+  min-height:88px!important;
+  height:88px!important;
+  padding:12px 28px!important;
+  column-gap:20px!important;
+  row-gap:0!important;
+  align-items:center!important;
+}
+.brand{
+  width:286px!important;
+  height:64px!important;
+  gap:14px!important;
+  align-items:center!important;
+}
+.brand-mark,.logo{
+  width:56px!important;
+  height:56px!important;
+  flex:0 0 56px!important;
+  padding:4px!important;
+  border-radius:17px!important;
+}
+.brand > div:last-child{
+  display:flex!important;
+  flex-direction:column!important;
+  justify-content:center!important;
+  min-width:0!important;
+  height:56px!important;
+}
+.brand strong{
+  font-size:1.22rem!important;
+  line-height:1!important;
+  letter-spacing:.075em!important;
+}
+.brand span{
+  margin-top:6px!important;
+  max-width:185px!important;
+  font-size:.72rem!important;
+  line-height:1.18!important;
+  font-weight:750!important;
+}
+.topic-identity{
+  display:grid!important;
+  grid-template-columns:142px minmax(260px,440px)!important;
+  align-items:center!important;
+  justify-content:start!important;
+  gap:16px!important;
+  height:56px!important;
+  padding-left:20px!important;
+  border-left:1px solid rgba(255,255,255,.18)!important;
+}
+.topic-pill{
+  width:142px!important;
+  min-width:142px!important;
+  height:44px!important;
+  min-height:44px!important;
+  padding:0 20px!important;
+  font-size:1rem!important;
+  line-height:44px!important;
+}
+.topic-copy{
+  height:44px!important;
+  justify-content:center!important;
+  gap:5px!important;
+  max-width:440px!important;
+}
+.topic-copy b{
+  font-size:1.08rem!important;
+  line-height:1!important;
+  font-weight:950!important;
+}
+.topic-copy span{
+  font-size:.8rem!important;
+  line-height:1.22!important;
+  font-weight:750!important;
+  max-width:43ch!important;
+}
+.mobile-menu-btn{
+  align-self:center!important;
+  justify-self:end!important;
+}
+@media(max-width:900px){
+  .topbar{
+    grid-template-columns:minmax(0,1fr) auto!important;
+    height:auto!important;
+    min-height:0!important;
+    padding:12px 16px!important;
+    row-gap:12px!important;
+  }
+  .brand{
+    width:auto!important;
+    max-width:100%!important;
+  }
+  .topic-identity{
+    grid-column:1 / -1!important;
+    grid-template-columns:142px minmax(0,1fr)!important;
+    height:auto!important;
+    min-height:52px!important;
+    padding-left:0!important;
+    padding-top:12px!important;
+  }
+}
+@media(max-width:640px){
+  .brand{
+    height:56px!important;
+    gap:12px!important;
+  }
+  .brand-mark,.logo{
+    width:50px!important;
+    height:50px!important;
+    flex-basis:50px!important;
+  }
+  .brand > div:last-child{
+    height:50px!important;
+  }
+  .brand strong{
+    font-size:1.05rem!important;
+  }
+  .brand span{
+    max-width:180px!important;
+    margin-top:5px!important;
+  }
+  .topic-identity{
+    grid-template-columns:118px minmax(0,1fr)!important;
+    gap:10px!important;
+  }
+  .topic-pill{
+    width:118px!important;
+    min-width:118px!important;
+    height:38px!important;
+    min-height:38px!important;
+    line-height:38px!important;
+    padding:0 12px!important;
+    font-size:.88rem!important;
+  }
+  .topic-copy{
+    height:auto!important;
+    min-height:38px!important;
+    gap:4px!important;
+  }
+  .topic-copy b{
+    font-size:.9rem!important;
+  }
+  .topic-copy span{
+    font-size:.7rem!important;
+    line-height:1.18!important;
+  }
+}
+</style>
+<style id="sakti-home-return-style">
+.sakti-home-return{position:fixed;right:18px;bottom:18px;z-index:2147483000;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:11px 16px;border-radius:8px;background:#153f84;color:#fff!important;text-decoration:none!important;font-family:Arial,Helvetica,sans-serif;font-size:14px;font-weight:900;line-height:1;box-shadow:0 16px 34px rgba(21,63,132,.24);border:1px solid rgba(255,255,255,.28)}
+.sakti-home-return:hover,.sakti-home-return:focus-visible{transform:translateY(-2px);outline:3px solid rgba(39,100,216,.28);outline-offset:3px}
+@media(max-width:640px){.sakti-home-return{left:10px;right:10px;bottom:10px;width:auto;min-height:48px;border-radius:8px}.sakti-home-return span{white-space:nowrap}}
+@media print{.sakti-home-return{display:none!important}}
+</style>
+<link href="sakti_assets/premium.css" rel="stylesheet"/>
+</head>
+<body>
+<a aria-label="Kembali ke Katalog" class="sakti-home-return" href="index.html#katalog"><span>Kembali ke Katalog</span></a>
+<a class="skip-link" href="#main">Lewati navigasi</a><div aria-live="polite" class="sr-only" id="appStatus"></div>
+<div class="app-shell">
+<header class="topbar" role="banner">
+<div aria-label="Identitas aplikasi" class="brand">
+<div class="brand-mark"><img alt="Logo SAKTI" src="hipertensi_assets/asset-001-sakti-logo.png"/></div>
+<div>
+<strong>SAKTI</strong>
+<span>Platform Literasi Kesehatan Interaktif</span>
+</div>
+</div>
+<div aria-label="Topik aplikasi" class="topic-identity">
+<div class="topic-pill">Hipertensi</div>
+<div class="topic-copy"><b>Modul Edukasi Klinis</b><span>Hipertensi, risiko, pemantauan, dan aksi kendali.</span></div>
+</div>
+<button aria-controls="topNav" aria-expanded="false" aria-label="Buka menu" class="icon-btn mobile-menu-btn" id="menuBtn" type="button">☰</button>
+</header>
+<div aria-label="Navigasi cepat" class="nav-dock">
+<nav aria-label="Navigasi utama" class="nav" id="topNav">
+<button class="nav-chip active" data-target="home" type="button">Awal Materi</button>
+<button class="nav-chip" data-target="infografis" type="button">Infografis</button>
+<button class="nav-chip" data-target="video" type="button">Video</button>
+<button class="nav-chip" data-target="sadari" type="button">Sadari</button>
+<button class="nav-chip" data-target="aktif" type="button">Aktif</button>
+<button class="nav-chip" data-target="kritis" type="button">Kritis</button>
+<button class="nav-chip" data-target="terbuka" type="button">Terbuka</button>
+<button class="nav-chip" data-target="imersif" type="button">Imersif</button>
+<button class="nav-chip" data-target="aksi" type="button">Aksi</button>
+<button aria-label="Aktifkan atau nonaktifkan mode gelap" aria-pressed="false" class="icon-btn" id="darkMode" title="Mode gelap" type="button">🌙</button>
+<button aria-label="Aktifkan atau nonaktifkan mode baca nyaman" aria-pressed="false" class="icon-btn" id="readingMode" title="Mode baca nyaman" type="button">A+</button>
+</nav>
+</div>
+<div aria-label="Progres belajar" class="progress-wrap">
+<div aria-label="Progres belajar" aria-valuemax="100" aria-valuemin="0" aria-valuenow="0" class="progress-track" id="learningProgress" role="progressbar"><div class="progress-fill" id="progressFill"></div></div>
+<div class="progress-label" id="progressLabel">0%</div>
+</div>
+<main id="main" tabindex="-1">
+<section class="section active" id="home">
+<div class="hero">
+<div class="panel hero-main">
+<span class="eyebrow">🩺 SAKTI Interaktif · Infografis Kesehatan</span>
+<h1>Hipertensi: Kenali, Cegah, dan Kendalikan dengan Tepat</h1>
+<p>
+            Aplikasi SAKTI ini membantu pengguna memahami hipertensi melalui infografis interaktif, video visual, refleksi bertahap, dan rencana aksi sederhana. Pengguna diajak mengenali tekanan darah, memahami faktor risiko, meninjau kebiasaan harian, lalu memilih langkah kecil yang realistis untuk menjaga kesehatan.
+          </p>
+<div class="cta-row">
+<button class="btn primary" data-target="infografis" type="button">Mulai Belajar</button>
+<button class="btn secondary" data-target="panduan" type="button">Petunjuk Penggunaan</button>
+<button class="btn ghost" id="resetAll" type="button">Reset Jawaban</button>
+</div>
+</div>
+<div class="panel hero-side">
+<div aria-label="Ilustrasi suasana edukasi hipertensi unggulan" class="bp-visual-card">
+<img alt="Ilustrasi unggulan edukasi hipertensi di klinik" src="hipertensi_assets/hipertensi-hero-edukasi.webp"/>
+</div>
+<div class="stat-card">
+<div class="stat-icon">1</div>
+<div><b>Infografis Interaktif</b><span>Klik kotak informasi untuk membaca poin penting secara lebih jelas.</span></div>
+</div>
+<div class="stat-card">
+<div class="stat-icon">2</div>
+<div><b>Video Multimoda</b><span>Video menjadi pengantar visual sebelum masuk ke tahap SAKTI.</span></div>
+</div>
+<div class="stat-card">
+<div class="stat-icon">3</div>
+<div><b>Refleksi dan Aksi</b><span>Jawaban tersimpan di browser dan dapat diringkas sebagai catatan belajar.</span></div>
+</div>
+</div>
+</div>
+<div aria-label="Alur belajar" class="journey">
+<div class="step active" data-target="infografis"><div class="num">1</div><b>Mengenal</b><span>Infografis</span></div>
+<div class="step" data-target="video"><div class="num">2</div><b>Menonton</b><span>Video</span></div>
+<div class="step" data-target="sadari"><div class="num">3</div><b>Menyadari</b><span>Sadari</span></div>
+<div class="step" data-target="aktif"><div class="num">4</div><b>Memahami</b><span>Aktif</span></div>
+<div class="step" data-target="kritis"><div class="num">5</div><b>Merefleksi</b><span>Kritis</span></div>
+<div class="step" data-target="aksi"><div class="num">6</div><b>Bertindak</b><span>Aksi 7 Hari</span></div>
+</div>
+</section>
+<section class="section" id="panduan">
+<article class="panel content-card">
+<h2>Petunjuk Penggunaan Media</h2>
+<div class="grid-2">
+<div class="info-box">
+<h3>Cara menggunakan</h3>
+<ol>
+<li>Mulai dari infografis dan klik kotak informasi yang ingin diperbesar.</li>
+<li>Tonton video untuk memperoleh gambaran visual tentang hipertensi.</li>
+<li>Ikuti tahap Sadari, Aktif, Kritis, Terbuka, dan Imersif secara berurutan.</li>
+<li>Tulis refleksi dengan jujur, tidak perlu panjang, yang penting bermakna.</li>
+<li>Pilih rencana aksi 7 hari sebagai komitmen kecil menjaga tekanan darah.</li>
+</ol>
+</div>
+<div class="info-box mint">
+<h3>Mode baca nyaman</h3>
+<p>
+              Gunakan tombol <b>A+</b> di pojok kanan atas untuk memperbesar teks dan membuat jarak baca lebih lega.
+              Fitur ini disiapkan agar aplikasi ramah bagi pengguna umum dan pengguna lanjut usia.
+            </p>
+</div>
+</div>
+<div class="notice">
+          Informasi dalam aplikasi ini bersifat edukatif dan tidak menggantikan diagnosis atau terapi medis.
+          Konsultasikan kondisi kesehatan kepada tenaga kesehatan.
+        </div>
+<div class="bottom-actions">
+<button class="btn secondary" data-target="home" type="button">Kembali</button>
+<button class="btn primary" data-target="infografis" type="button">Mulai dari Infografis</button>
+</div>
+</article>
+</section>
+<section class="section" id="infografis">
+<article class="panel content-card">
+<h2>Infografis Interaktif Hipertensi</h2>
+<p>
+          Klik kotak biru muda pada infografis untuk memperbesar informasi. Fitur ini membantu pengguna membaca
+          teks kecil pada poster, terutama saat aplikasi dibuka melalui HP.
+        </p>
+<div class="viewer-tools">
+<button class="btn ghost" id="toggleHotspots" type="button">Tampilkan Area Interaktif</button>
+<button class="btn ghost" id="openFullPoster" type="button">Perbesar Poster</button>
+</div>
+<div class="infographic-zone">
+<div class="infographic-frame" id="posterFrame">
+<img alt="Infografis cegah dan hindari hipertensi sejak dini" loading="lazy" src="hipertensi_assets/hipertensi-infografis-poster.webp"/>
+<button aria-label="Apa itu hipertensi" class="hotspot h1" data-popup="apa" type="button"></button>
+<button aria-label="Mengapa hipertensi bisa terjadi" class="hotspot h2" data-popup="mengapa" type="button"></button>
+<button aria-label="Pengobatan hipertensi" class="hotspot h3" data-popup="pengobatan" type="button"></button>
+<button aria-label="Pahami gejala hipertensi" class="hotspot h4" data-popup="gejala" type="button"></button>
+<button aria-label="Batasi konsumsi garam" class="hotspot h5" data-popup="garam" type="button"></button>
+<button aria-label="Rutin olahraga" class="hotspot h6" data-popup="olahraga" type="button"></button>
+<button aria-label="Perbanyak makan sayur dan buah" class="hotspot h7" data-popup="sayur" type="button"></button>
+<button aria-label="Kurangi makanan berlemak" class="hotspot h8" data-popup="lemak" type="button"></button>
+<button aria-label="Kelola stres" class="hotspot h9" data-popup="stres" type="button"></button>
+<button aria-label="Cek tekanan darah secara berkala" class="hotspot h10" data-popup="cek" type="button"></button>
+</div>
+<div class="interactive-list">
+<button class="mini-card" data-popup="apa" type="button"><b>Apa Itu Hipertensi?</b><span>Definisi, batas tekanan darah, dan alasan perlu waspada.</span></button>
+<button class="mini-card" data-popup="mengapa" type="button"><b>Mengapa Bisa Terjadi?</b><span>Kesadaran, gaya hidup, genetik, dan stres.</span></button>
+<button class="mini-card" data-popup="gejala" type="button"><b>Pahami Gejala</b><span>Sakit kepala, pandangan kabur, sesak napas, dan tanda lain.</span></button>
+<button class="mini-card" data-popup="pengobatan" type="button"><b>Pengobatan</b><span>Obat, pola hidup, pemantauan, dan konsultasi.</span></button>
+<button class="mini-card" data-popup="garam" type="button"><b>Batasi Garam</b><span>Langkah kecil untuk mengendalikan tekanan darah.</span></button>
+<button class="mini-card" data-popup="olahraga" type="button"><b>Rutin Olahraga</b><span>Aktivitas fisik aman dan bertahap.</span></button>
+<button class="mini-card" data-popup="sayur" type="button"><b>Makan Lebih Sehat</b><span>Sayur, buah, dan biji-bijian.</span></button>
+<button class="mini-card" data-popup="stres" type="button"><b>Kelola Stres</b><span>Relaksasi, meditasi, ibadah, dan istirahat.</span></button>
+</div>
+</div>
+<div class="bottom-actions">
+<button class="btn secondary" data-target="home" type="button">Kembali</button>
+<button class="btn primary" data-target="video" type="button">Lanjut ke Video</button>
+</div>
+</article>
+</section>
+<section class="section" id="video">
+<article class="panel content-card">
+<h2>Video Animasi Edukatif Hipertensi</h2>
+<p>
+          Video ini menjadi jembatan multimoda. Sebelum masuk ke tahap SAKTI, pengguna diajak memahami hipertensi
+          melalui visual bergerak.
+        </p>
+<div class="grid-2">
+<div class="info-box">
+<h3>Sebelum Menonton</h3>
+<p>Perhatikan tiga hal: pengertian hipertensi, gejala yang perlu diwaspadai, dan tindakan kecil yang bisa dilakukan.</p>
+</div>
+<div class="info-box mint">
+<h3>Setelah Menonton</h3>
+<p>Tanyakan kepada diri sendiri: informasi apa yang paling menyadarkan saya, dan kebiasaan apa yang perlu saya ubah?</p>
+</div>
+</div>
+<div class="embedded-video-shell" id="localVideoFrame">
+<div class="embedded-video-stage">
+<video aria-label="Video animasi bergerak dengan musik latar tentang hipertensi, pengobatan medis, dan pendamping tradisional yang aman" controls="" id="localEduVideo" playsinline="" preload="metadata">
+<source src="hipertensi_assets/hipertensi-video-edukasi.mp4" type="video/mp4"/>
+<track default="" kind="captions" label="Bahasa Indonesia" src="hipertensi_assets/hipertensi-video-edukasi-id.vtt" srclang="id"/>
+              Browser Anda belum mendukung pemutaran video.
+            </video>
+</div>
+<div class="video-badge-row">
+<span class="video-badge">Adegan 1 · Cek tekanan darah</span>
+<span class="video-badge">Adegan 2 · Konsultasi medis</span>
+<span class="video-badge">Adegan 3 · Obat &amp; pemantauan</span>
+<span class="video-badge">Adegan 4 · Gaya hidup sehat</span>
+<span class="video-badge">Adegan 5 · Pendamping tradisional aman</span>
+</div>
+<div class="video-control-panel">
+<div class="video-help-text"><b>Video animasi dapat diputar langsung di aplikasi.</b> Pengguna dapat memutar, menjeda, dan mengulang video tanpa berpindah halaman.</div>
+</div>
+</div>
+<div class="video-note">
+<b>Catatan menonton:</b> Video ini menampilkan rangkaian edukasi hipertensi melalui adegan visual yang lebih bersih, lebih nyaman dibaca, dan didukung musik latar. Gunakan tombol berikut untuk memutar ulang atau menjeda video secara langsung di dalam aplikasi.
+          <div class="cta-row" style="margin-top:10px">
+<button class="btn ghost" id="loadVideoBtn" type="button">Putar Ulang Video</button>
+<button class="btn secondary" id="pauseAnimBtn" type="button">Jeda Video</button>
+</div>
+</div>
+<div class="reflection-card" style="margin-top:18px">
+<div class="question-count">Refleksi setelah menonton</div>
+<label for="videoReflection"><b>Apa satu informasi dari video yang paling menyadarkan Anda?</b></label>
+<textarea data-save="videoReflection" id="videoReflection" placeholder="Tuliskan jawaban Anda di sini..."></textarea>
+</div>
+<div class="bottom-actions">
+<button class="btn secondary" data-target="infografis" type="button">Kembali ke Infografis</button>
+<button class="btn primary" data-target="sadari" type="button">Lanjut ke Tahap Sadari</button>
+</div>
+</article>
+</section>
+<section class="section" id="sadari">
+<article class="panel content-card">
+<h2>Tahap Sadari — Pernyataan Niat Membaca</h2>
+<p>
+          Pada tahap ini, pengguna diajak menyadari bahwa membaca informasi kesehatan adalah bentuk penjagaan diri.
+          Informasi yang valid dapat menjadi pintu pertama sebelum tindakan kesehatan berikutnya.
+        </p>
+<div class="info-box pink">
+<h3>Pernyataan niat</h3>
+<p>
+            “Sebelum saya membaca tentang hipertensi, saya membuka hati dan pikiran saya dengan tenang.
+            Informasi ini akan membantu saya merawat diri dengan lebih baik.”
+          </p>
+<div class="choice-row" data-choice="sadariChoice">
+<button class="choice" type="button">Setuju!</button>
+<button class="choice" type="button">Siap!</button>
+<button class="choice" type="button">Oke!</button>
+<button class="choice" type="button">Bismillah</button>
+</div>
+</div>
+<div class="notice">Saya membaca informasi ini dengan niat menjaga diri dan keluarga dari hipertensi.</div>
+<div class="bottom-actions">
+<button class="btn secondary" data-target="video" type="button">Kembali</button>
+<button class="btn primary" data-target="aktif" type="button">Lanjut ke Tahap Aktif</button>
+</div>
+</article>
+</section>
+<section class="section" id="aktif">
+<article class="panel content-card">
+<h2>Tahap Aktif — Memahami Hipertensi</h2>
+<div class="grid-2">
+<div class="info-box">
+<h3>Apa Itu Hipertensi?</h3>
+<p>
+              Hipertensi atau tekanan darah tinggi adalah kondisi ketika tekanan darah pada dinding pembuluh darah
+              arteri terlalu tinggi secara menetap. Seseorang perlu waspada apabila tekanan darahnya mencapai
+              140/90 mmHg atau lebih.
+            </p>
+</div>
+<div class="info-box warning">
+<h3>Mengapa Disebut Pembunuh Diam-diam?</h3>
+<p>
+              Pada awalnya hipertensi sering tidak menimbulkan gejala yang jelas. Namun, bila tidak dikendalikan,
+              risiko penyakit jantung, stroke, gangguan ginjal, dan gangguan kognitif dapat meningkat.
+            </p>
+</div>
+</div>
+<div class="grid-3" style="margin-top:18px">
+<div class="info-box"><b>Gejala</b><p>Sakit kepala berat, tengkuk kaku, pandangan kabur, jantung berdebar, sesak napas, atau mimisan tanpa sebab jelas.</p></div>
+<div class="info-box"><b>Penanganan</b><p>Obat sesuai resep, pembatasan garam, olahraga, pola makan sehat, pengelolaan stres, dan pemantauan rutin.</p></div>
+<div class="info-box"><b>Catatan</b><p>Informasi ini edukatif. Diagnosis dan terapi harus tetap dikonsultasikan kepada tenaga kesehatan.</p></div>
+</div>
+<div class="notice emergency-note" role="note"><b>Tanda bahaya:</b> segera hubungi tenaga kesehatan atau fasilitas darurat bila muncul nyeri dada, sesak berat, kelemahan satu sisi tubuh, bicara pelo, kebingungan, atau sakit kepala sangat berat mendadak.</div>
+<div class="reflection-card" style="margin-top:18px">
+<label for="aktifReflection"><b>Menurutmu penyebab utama hipertensi adalah…</b></label>
+<textarea data-save="aktifReflection" id="aktifReflection" placeholder="Tuliskan jawaban Anda di sini..."></textarea>
+</div>
+<div class="bottom-actions">
+<button class="btn secondary" data-target="sadari" type="button">Kembali</button>
+<button class="btn primary" data-target="kritis" type="button">Lanjut ke Tahap Kritis</button>
+</div>
+</article>
+</section>
+<section class="section" id="kritis">
+<article class="panel content-card">
+<h2>Tahap Kritis — Refleksi Diri</h2>
+<p>
+          Pada tahap ini, pengguna diajak menemukan informasi yang paling penting secara pribadi dan membandingkan
+          informasi baru dengan pengalaman atau pengetahuan sebelumnya.
+        </p>
+<div class="reflection-card" id="reflectionCard">
+<div class="question-count" id="qCounter">Pertanyaan 1 dari 6</div>
+<h3 id="qText">Informasi apa yang serupa dengan situasi yang pernah saya alami berkaitan dengan hipertensi?</h3>
+<textarea aria-label="Tuliskan jawaban Anda di sini" id="qAnswer" placeholder="Tuliskan jawaban Anda di sini..."></textarea>
+<div class="bottom-actions">
+<button class="btn secondary" id="prevQ" type="button">Sebelumnya</button>
+<button class="btn primary" id="nextQ" type="button">Simpan &amp; Lanjut</button>
+</div>
+</div>
+<div class="bottom-actions">
+<button class="btn secondary" data-target="aktif" type="button">Kembali</button>
+<button class="btn primary" data-target="terbuka" type="button">Lanjut ke Tahap Terbuka</button>
+</div>
+</article>
+</section>
+<section class="section" id="terbuka">
+<article class="panel content-card">
+<h2>Tahap Terbuka — Menerima Informasi Baru</h2>
+<p>
+          Hipertensi kerap tidak terdeteksi karena kurangnya kesadaran memeriksa tekanan darah, rendahnya akses
+          layanan, kesenjangan pengobatan, dan kebiasaan hidup yang dianggap biasa.
+        </p>
+<div class="info-box mint">
+<h3>Pernyataan keterbukaan</h3>
+<p>“Saya ingin terus memahami kondisi hipertensi saya karena saya ingin hidup lebih sehat dan bermakna.”</p>
+<div class="choice-row" data-choice="terbukaChoice">
+<button class="choice" type="button">Setuju!</button>
+<button class="choice" type="button">Siap!</button>
+<button class="choice" type="button">Oke!</button>
+<button class="choice" type="button">Bismillah</button>
+</div>
+</div>
+<div class="reflection-card" style="margin-top:18px">
+<label for="openReflection"><b>Kebiasaan apa yang paling ingin Anda tinjau kembali setelah membaca informasi ini?</b></label>
+<textarea data-save="openReflection" id="openReflection" placeholder="Misalnya pola makan, konsumsi garam, olahraga, stres, atau cek tekanan darah..."></textarea>
+</div>
+<div class="bottom-actions">
+<button class="btn secondary" data-target="kritis" type="button">Kembali</button>
+<button class="btn primary" data-target="imersif" type="button">Lanjut ke Tahap Imersif</button>
+</div>
+</article>
+</section>
+<section class="section" id="imersif">
+<article class="panel content-card">
+<h2>Tahap Imersif — Menghayati dan Mengambil Makna</h2>
+<p>
+          Pada tahap ini, pengguna menginternalisasi seluruh informasi tentang hipertensi dan menyadari pentingnya
+          menjaga kesehatan diri sendiri serta keluarga.
+        </p>
+<div class="info-box pink">
+<h3>Pernyataan penghayatan</h3>
+<p>“Saya izinkan diri saya untuk terhubung dengan setiap informasi tentang hipertensi ini dengan pikiran yang jernih.”</p>
+<div class="choice-row" data-choice="imersiChoice">
+<button class="choice" type="button">Setuju!</button>
+<button class="choice" type="button">Siap!</button>
+<button class="choice" type="button">Oke!</button>
+<button class="choice" type="button">Bismillah</button>
+</div>
+</div>
+<div class="reflection-card" style="margin-top:18px">
+<label for="meaningReflection"><b>Setelah membaca tentang hipertensi, hal penting apa yang paling Anda pahami?</b></label>
+<textarea data-save="meaningReflection" id="meaningReflection" placeholder="Tuliskan makna atau pelajaran yang Anda dapatkan..."></textarea>
+</div>
+<div class="bottom-actions">
+<button class="btn secondary" data-target="terbuka" type="button">Kembali</button>
+<button class="btn primary" data-target="aksi" type="button">Susun Rencana Aksi</button>
+</div>
+</article>
+</section>
+<section class="section" id="aksi">
+<article class="panel content-card">
+<h2>Rencana Aksi 7 Hari</h2>
+<p>
+          Pilih beberapa langkah kecil yang realistis. Tidak perlu banyak, yang penting dapat dimulai dan dijaga secara konsisten.
+        </p>
+<div class="action-grid" id="actionGrid">
+<label class="action-item"><input type="checkbox" value="Mengurangi konsumsi garam dan makanan terlalu asin."/><span>Mengurangi konsumsi garam dan makanan terlalu asin.</span></label>
+<label class="action-item"><input type="checkbox" value="Berjalan kaki atau bergerak ringan minimal 15–30 menit."/><span>Berjalan kaki atau bergerak ringan minimal 15–30 menit.</span></label>
+<label class="action-item"><input type="checkbox" value="Memperbanyak sayur, buah, dan biji-bijian."/><span>Memperbanyak sayur, buah, dan biji-bijian.</span></label>
+<label class="action-item"><input type="checkbox" value="Mengurangi makanan berlemak dan tinggi garam."/><span>Mengurangi makanan berlemak dan tinggi garam.</span></label>
+<label class="action-item"><input type="checkbox" value="Melatih relaksasi, ibadah, atau napas perlahan saat stres."/><span>Melatih relaksasi, ibadah, atau napas perlahan saat stres.</span></label>
+<label class="action-item"><input type="checkbox" value="Mengecek tekanan darah secara berkala."/><span>Mengecek tekanan darah secara berkala.</span></label>
+<label class="action-item"><input type="checkbox" value="Minum obat sesuai anjuran dokter bila sedang menjalani terapi."/><span>Minum obat sesuai anjuran dokter bila sedang menjalani terapi.</span></label>
+<label class="action-item"><input type="checkbox" value="Berkonsultasi kepada tenaga kesehatan bila muncul gejala."/><span>Berkonsultasi kepada tenaga kesehatan bila muncul gejala.</span></label>
+</div>
+<div class="bottom-actions">
+<button class="btn secondary" data-target="imersif" type="button">Kembali</button>
+<button class="btn primary" data-target="ringkasan" id="makeSummary" type="button">Lihat Ringkasan Saya</button>
+</div>
+</article>
+</section>
+<section class="section" id="ringkasan">
+<article class="panel content-card">
+<h2>Ringkasan Catatan Saya</h2>
+<p>
+          Ringkasan ini dibuat dari refleksi dan rencana aksi yang Bapak/Ibu isi di aplikasi. Data tersimpan di browser perangkat ini.
+        </p>
+<div class="privacy-note" role="note"><b>Privasi:</b> jawaban refleksi tersimpan hanya di browser perangkat ini. Jika memakai perangkat bersama, gunakan tombol Reset Jawaban setelah selesai.</div>
+<div aria-live="polite" class="summary-box" id="summaryBox"></div>
+<div class="notice">
+          Hipertensi memang menantang, tetapi dapat dikendalikan melalui deteksi dini, kepatuhan pengobatan,
+          pola hidup sehat, dukungan keluarga, serta konsultasi kepada tenaga kesehatan.
+        </div>
+<div class="bottom-actions">
+<button class="btn secondary" data-target="aksi" type="button">Kembali ke Aksi</button>
+<button class="btn green" id="copySummary" type="button">Salin Ringkasan</button>
+<button class="btn primary" id="printSummary" type="button">Cetak / Simpan PDF</button>
+</div>
+<!-- SOURCE_ALIGNMENT_BEGIN -->
+<details class="source-alignment" style="margin-top:20px;border:1px solid rgba(21,63,132,.18);border-radius:12px;background:#f8fbff;padding:0;overflow:hidden;box-shadow:0 12px 30px rgba(15,35,70,.08)">
+<summary style="cursor:pointer;list-style:none;padding:18px 20px;background:linear-gradient(135deg,#e9f6ff,#f4fff8);font-weight:900;color:#153f84;display:flex;align-items:center;justify-content:space-between;gap:12px">
+<span>Naskah Sumber Lengkap - Hipertensi</span>
+<span style="font-size:.82rem;color:#37606f;font-weight:800">Teks informatif</span>
+</summary>
+<div style="padding:18px 20px;color:#1d3444;background:#ffffff">
+<p style="margin:0 0 12px;color:#5b6b78"><b>Sumber:</b> SAKTI_Interaktif_Hipertensi.docx. Bagian ini ditambahkan agar aplikasi setia terhadap cakupan naskah sumber.</p>
+<p style="margin:8px 0;line-height:1.72">SAKTI INTERAKTIF</p>
+<p style="margin:8px 0;line-height:1.72">Aplikasi Literasi Kesehatan Interaktif</p>
+<h3 style="margin:22px 0 8px;color:#153f84;font-size:1.05rem">Apa Itu Hipertensi?</h3>
+<p style="margin:8px 0;line-height:1.72">Sadari · Aktif · Kritis · Terbuka · Imersif</p>
+<h3 style="margin:22px 0 8px;color:#153f84;font-size:1.05rem">Petunjuk Penggunaan Media</h3>
+<p style="margin:8px 0;line-height:1.72">Anda akan membaca teks berjudul "Apa Itu Hipertensi?" secara bertahap mengikuti pola SAKTI.</p>
+<p style="margin:8px 0;line-height:1.72">Setiap tahap (Sadari, Aktif, Kritis, Terbuka, Imersif) diikuti teks informatif dan stimulasi interaktif.</p>
+<p style="margin:8px 0;line-height:1.72">Isi tabel refleksi dan pilih respons pernyataan dengan jujur sesuai pemahaman Anda sendiri.</p>
+<p style="margin:8px 0;line-height:1.72">Bacalah perlahan dan dengan penuh kesadaran. Tidak perlu terburu-buru.</p>
+<p style="margin:8px 0;line-height:1.72">Selamat membaca dan semoga bermanfaat!</p>
+<p style="margin:8px 0;line-height:1.72">Pembuka — Salam Sehat untuk Anda</p>
+<p style="margin:8px 0;line-height:1.72">Assalamualaikum warahmatullahi wabarakatuh. Salam sehat untuk Anda semua. Semoga Allah melindungi kita dari penyakit dan memberi ilmu yang bermanfaat. Amin.</p>
+<p style="margin:8px 0;line-height:1.72">Selamat datang di ruang membaca SAKTI. Media ini dirancang untuk membantu Anda memahami hipertensi secara mendalam melalui pendekatan membaca yang penuh kesadaran, aktif, kritis, terbuka, dan imersif.</p>
+<p style="margin:8px 0;line-height:1.72">Hipertensi atau tekanan darah tinggi adalah salah satu penyakit tidak menular yang paling umum di dunia. Dengan memahaminya, Anda dapat mengambil langkah nyata untuk menjaga kesehatan diri dan keluarga.</p>
+<p style="margin:18px 0 6px;font-weight:900;color:#153f84;letter-spacing:.18em">S</p>
+<h3 style="margin:22px 0 8px;color:#153f84;font-size:1.05rem">TAHAP SADARI</h3>
+<h3 style="margin:22px 0 8px;color:#153f84;font-size:1.05rem">Pernyataan Niat Membaca</h3>
+<p style="margin:8px 0;line-height:1.72">Pada tahap ini, Anda diajak untuk menyadari bahwa membaca informasi kesehatan adalah salah satu bentuk upaya penyembuhan dan penjagaan diri. Informasi yang valid adalah obat pertama sebelum obat yang lain.</p>
+<p style="margin:8px 0;line-height:1.72">Silakan pilih respons Anda untuk setiap pernyataan berikut:</p>
+<p style="margin:8px 0;line-height:1.72">"Sebelum saya membaca tentang hipertensi, saya membuka hati dan pikiran saya dengan tenang. Informasi ini akan membantu saya merawat diri dengan lebih baik."</p>
+<p style="margin:7px 0;padding-left:12px;border-left:3px solid rgba(21,63,132,.22)">[ ] Setuju!     [ ] Siap!     [ ] Oke!     [ ] Bismillah</p>
+<p style="margin:8px 0;line-height:1.72">♥  Saya membaca informasi ini dengan niat menjaga diri dan keluarga dari hipertensi, dan ingin menjadi pribadi yang sadar akan kesehatan.</p>
+<p style="margin:18px 0 6px;font-weight:900;color:#153f84;letter-spacing:.18em">A</p>
+<h3 style="margin:22px 0 8px;color:#153f84;font-size:1.05rem">TAHAP AKTIF</h3>
+<h3 style="margin:22px 0 8px;color:#153f84;font-size:1.05rem">Apa Itu Hipertensi?</h3>
+<p style="margin:8px 0;line-height:1.72">Pada tahap ini, Anda diajak untuk terlibat aktif membaca informasi dengan saksama untuk menemukan informasi yang penting tentang hipertensi.</p>
+<p style="margin:8px 0;line-height:1.72">Hipertensi atau tekanan darah tinggi adalah kondisi ketika tekanan darah pada dinding pembuluh darah arteri terlalu tinggi secara menetap. Seseorang dikatakan menderita hipertensi apabila tekanan darahnya mencapai 140/90 mmHg atau lebih sesuai panduan ESC 2018. Kondisi ini sering disebut "pembunuh diam-diam" karena jarang menimbulkan gejala yang jelas pada awalnya.</p>
+<p style="margin:8px 0;line-height:1.72">Hipertensi menjadi salah satu faktor risiko utama yang dapat dimodifikasi untuk kejadian kardiovaskular, termasuk serangan jantung dan stroke. Penelitian meta-analisis dengan 489.814 peserta menunjukkan bahwa hipertensi diastolik terisolasi secara bermakna meningkatkan risiko kejadian kardiovaskular gabungan (HR 1,28), kematian akibat kardiovaskular (HR 1,45), serta seluruh jenis stroke (HR 1,44).</p>
+<p style="margin:8px 0;line-height:1.72">Hipertensi juga merupakan faktor risiko penting untuk gangguan kognitif dan demensia. Hipertensi pada usia pertengahan meningkatkan risiko demensia seumur hidup sebesar 20 hingga 54 persen. Kerusakan yang ditimbulkan meliputi iskemia serebral, penyusutan otak, disfungsi endotel pembuluh darah kecil otak, serta gangguan sawar darah-otak yang memengaruhi patologi amiloid.</p>
+<h3 style="margin:22px 0 8px;color:#153f84;font-size:1.05rem">Gejala yang perlu diwaspadai:</h3>
+<p style="margin:8px 0;line-height:1.72">● Sakit kepala berat</p>
+<p style="margin:8px 0;line-height:1.72">● Tengkuk terasa kaku</p>
+<p style="margin:8px 0;line-height:1.72">● Pandangan kabur</p>
+<p style="margin:8px 0;line-height:1.72">● Detak jantung tidak teratur</p>
+<p style="margin:8px 0;line-height:1.72">● Sesak napas</p>
+<p style="margin:8px 0;line-height:1.72">● Mimisan tanpa sebab jelas</p>
+<h3 style="margin:22px 0 8px;color:#153f84;font-size:1.05rem">Cara menangani hipertensi:</h3>
+<p style="margin:7px 0;font-weight:800;color:#153f84">1</p>
+<p style="margin:8px 0;line-height:1.72">Farmakologis: Penggunaan obat antihipertensi sesuai resep dan pengawasan tenaga kesehatan. Terapi penurunan tekanan darah terbukti mengurangi risiko demensia 7–11 persen dan risiko kejadian kardiovaskular besar secara bermakna.</p>
+<p style="margin:7px 0;font-weight:800;color:#153f84">2</p>
+<p style="margin:8px 0;line-height:1.72">Pembatasan garam: Kurangi konsumsi natrium harian di bawah 2.000 mg per hari untuk membantu menurunkan tekanan darah secara alami.</p>
+<p style="margin:7px 0;font-weight:800;color:#153f84">3</p>
+<p style="margin:8px 0;line-height:1.72">Aktivitas fisik: Olahraga aerobik sedang seperti jalan kaki 30 menit per hari, minimal 5 hari seminggu, terbukti membantu mengontrol tekanan darah.</p>
+<p style="margin:7px 0;font-weight:800;color:#153f84">4</p>
+<p style="margin:8px 0;line-height:1.72">Pola makan sehat: Perbanyak sayur, buah, dan biji-bijian utuh. Kurangi makanan berlemak jenuh serta makanan dengan kadar garam tinggi.</p>
+<p style="margin:7px 0;font-weight:800;color:#153f84">5</p>
+<p style="margin:8px 0;line-height:1.72">Pengelolaan stres: Praktikkan teknik relaksasi seperti pernapasan dalam, meditasi, atau ibadah yang menenangkan jiwa dan pikiran.</p>
+<p style="margin:7px 0;font-weight:800;color:#153f84">6</p>
+<p style="margin:8px 0;line-height:1.72">Pemantauan rutin: Ukur tekanan darah secara berkala dan konsultasikan hasilnya kepada tenaga kesehatan di fasilitas terdekat.</p>
+<p style="margin:8px 0;line-height:1.72">Catatan: Informasi ini bersifat edukatif dan tidak menggantikan diagnosis atau terapi medis. Konsultasikan kepada tenaga kesehatan bila Anda bergejala.</p>
+<p style="margin:18px 0 6px;font-weight:900;color:#153f84;letter-spacing:.18em">K</p>
+<h3 style="margin:22px 0 8px;color:#153f84;font-size:1.05rem">TAHAP KRITIS</h3>
+<h3 style="margin:22px 0 8px;color:#153f84;font-size:1.05rem">Refleksi Diri atas Informasi</h3>
+<p style="margin:8px 0;line-height:1.72">Pada tahap ini, Anda diajak untuk berpikir kritis: menemukan informasi yang paling penting bagi Anda secara pribadi, serta membandingkan informasi baru dengan pengetahuan yang sudah Anda miliki sebelumnya.</p>
+<p style="margin:8px 0;line-height:1.72">Isi tabel refleksi berikut sesuai pemahaman Anda (saat membaca):</p>
+<p style="margin:8px 0;line-height:1.72">Ketika Saya Baca</p>
+<p style="margin:8px 0;line-height:1.72">Apa Kata Saya</p>
+<p style="margin:8px 0;line-height:1.72">Informasi apa yang serupa dengan situasi yang pernah saya alami berkaitan dengan hipertensi?</p>
+<p style="margin:8px 0;line-height:1.72">Bagian informasi mana yang paling saya anggap penting dalam menjaga tekanan darah saya? Mengapa?</p>
+<p style="margin:8px 0;line-height:1.72">Informasi apa yang sudah saya ketahui sebelumnya tentang hipertensi?</p>
+<p style="margin:8px 0;line-height:1.72">Ada informasi tentang hipertensi yang sesuai dengan pengalaman saya, yaitu ...</p>
+<p style="margin:8px 0;line-height:1.72">Ada informasi yang agak berbeda dari yang saya ketahui sebelumnya, yaitu ...</p>
+<p style="margin:8px 0;line-height:1.72">Informasi yang memperkuat keyakinan saya untuk menjaga kesehatan adalah ...</p>
+<p style="margin:8px 0;line-height:1.72">Isi tabel refleksi berikut setelah selesai membaca:</p>
+<p style="margin:8px 0;line-height:1.72">Ketika Saya Baca</p>
+<p style="margin:8px 0;line-height:1.72">Apa Kata Saya</p>
+<p style="margin:8px 0;line-height:1.72">Informasi yang paling penting tentang hipertensi bagi saya adalah ...</p>
+<p style="margin:8px 0;line-height:1.72">Informasi penting yang akan saya terapkan untuk menjaga tekanan darah saya adalah ...</p>
+<p style="margin:8px 0;line-height:1.72">Ada informasi tentang hipertensi yang sudah saya lakukan, yaitu ...</p>
+<p style="margin:8px 0;line-height:1.72">Informasi yang memperluas pengetahuan saya tentang hipertensi adalah ...</p>
+<p style="margin:8px 0;line-height:1.72">Saya ingin menerapkan gagasan dari informasi ini, yaitu ...</p>
+<p style="margin:8px 0;line-height:1.72">Setelah membaca teks ini, saya merasa sadar bahwa ...</p>
+<p style="margin:18px 0 6px;font-weight:900;color:#153f84;letter-spacing:.18em">T</p>
+<h3 style="margin:22px 0 8px;color:#153f84;font-size:1.05rem">TAHAP TERBUKA</h3>
+<h3 style="margin:22px 0 8px;color:#153f84;font-size:1.05rem">Mengapa Hipertensi Masih Ada di Sekitar Kita?</h3>
+<p style="margin:8px 0;line-height:1.72">Pada tahap ini, Anda diajak untuk menerima informasi dengan pikiran terbuka, termasuk fakta-fakta yang mungkin baru atau berbeda dari anggapan Anda sebelumnya.</p>
+<p style="margin:8px 0;line-height:1.72">Hipertensi kerap tidak terdeteksi karena kurangnya kesadaran dan rendahnya akses ke layanan kesehatan. Kesenjangan akses terhadap obat, layanan kesehatan universal, dan rendahnya penerapan program kesehatan publik turut menyumbang rendahnya angka pengendalian hipertensi. Hal ini pada akhirnya meningkatkan beban penyakit jantung iskemik, gagal jantung, penyakit ginjal kronis, dan demensia.</p>
+<p style="margin:8px 0;line-height:1.72">Di Asia, termasuk Indonesia, kesadaran terhadap hipertensi diastolik terisolasi masih sangat rendah. Penelitian menunjukkan bahwa di China hanya 10,3 persen pasien dengan kondisi ini yang menyadari dirinya menderita hipertensi, dan 86,1 persen dari mereka tidak mendapat pengobatan. Perbedaan genetik dan gaya hidup antarpopulasi juga turut berperan dalam perbedaan risiko antardaerah.</p>
+<p style="margin:8px 0;line-height:1.72">Pernyataan keterbukaan (pilih respons Anda):</p>
+<p style="margin:8px 0;line-height:1.72">"Saya ingin terus memahami kondisi hipertensi saya karena saya ingin hidup lebih sehat dan bermakna."</p>
+<p style="margin:7px 0;padding-left:12px;border-left:3px solid rgba(21,63,132,.22)">[ ] Setuju!     [ ] Siap!     [ ] Oke!     [ ] Bismillah</p>
+<p style="margin:18px 0 6px;font-weight:900;color:#153f84;letter-spacing:.18em">I</p>
+<h3 style="margin:22px 0 8px;color:#153f84;font-size:1.05rem">TAHAP IMERSIF</h3>
+<h3 style="margin:22px 0 8px;color:#153f84;font-size:1.05rem">Menghayati dan Mengambil Langkah Nyata</h3>
+<p style="margin:8px 0;line-height:1.72">Pada tahap ini, Anda diajak untuk menghayati dan menginternalisasi seluruh informasi tentang hipertensi yang telah dibaca, serta menyadari pentingnya menjaga kesehatan diri sendiri.</p>
+<p style="margin:8px 0;line-height:1.72">Pernyataan penghayatan (pilih respons Anda):</p>
+<p style="margin:8px 0;line-height:1.72">"Saya izinkan diri saya untuk terhubung dengan setiap informasi tentang hipertensi ini dengan pikiran yang jernih."</p>
+<p style="margin:7px 0;padding-left:12px;border-left:3px solid rgba(21,63,132,.22)">[ ] Setuju!     [ ] Siap!     [ ] Oke!     [ ] Bismillah</p>
+<p style="margin:8px 0;line-height:1.72">Pernyataan pascabaca (pilih respons Anda):</p>
+<p style="margin:8px 0;line-height:1.72">"Saya bersyukur atas kesempatan untuk mengenal dan menjaga tekanan darah saya dengan lebih baik."</p>
+<p style="margin:7px 0;padding-left:12px;border-left:3px solid rgba(21,63,132,.22)">[ ] Setuju!     [ ] Siap!     [ ] Oke!     [ ] Bismillah</p>
+<p style="margin:8px 0;line-height:1.72">♥  Silakan resapi kalimat berikut: "Saya mengizinkan diri saya untuk terhubung dengan setiap informasi tentang hipertensi ini dengan pikiran yang jernih."</p>
+<h3 style="margin:22px 0 8px;color:#153f84;font-size:1.05rem">Penutup</h3>
+<p style="margin:8px 0;line-height:1.72">Hipertensi memang menantang, tetapi bukan tanpa solusi. Dengan deteksi dini, kepatuhan pengobatan, pola hidup sehat, dukungan keluarga, serta lingkungan yang kondusif, hipertensi dapat dikendalikan dan risiko komplikasinya ditekan secara signifikan. Jangan tunda untuk memeriksa tekanan darah Anda; cegah dan tangani sekarang.</p>
+<p style="margin:8px 0;line-height:1.72">Refleksi akhir:</p>
+<p style="margin:8px 0;line-height:1.72">"Ternyata hal penting yang saya pahami dari teks tentang hipertensi ini adalah ..."</p>
+<p style="margin:8px 0;line-height:1.72">Ketika Saya Baca</p>
+<p style="margin:8px 0;line-height:1.72">Apa Kata Saya</p>
+<p style="margin:8px 0;line-height:1.72">Langkah kecil yang siap saya mulai hari ini untuk menjaga tekanan darah saya adalah ...</p>
+<p style="margin:8px 0;line-height:1.72">♥  Setelah membaca tentang hipertensi, saya merasa lebih terhubung dengan tubuh saya dan lebih peduli terhadap kesehatan saya.</p>
+<p style="margin:8px 0;line-height:1.72">♥  Saya merasa lebih sadar, lebih sehat, dan lebih peduli setelah memahami informasi tentang hipertensi.</p>
+<h3 style="margin:22px 0 8px;color:#153f84;font-size:1.05rem">Daftar Referensi</h3>
+<p style="margin:7px 0;padding-left:12px;border-left:3px solid rgba(21,63,132,.22)">1.  Huang M, Long L, Tan L, et al. (2022). Isolated Diastolic Hypertension and Risk of Cardiovascular Events: A Systematic Review and Meta-Analysis of Cohort Studies With 489,814 Participants. Frontiers in Cardiovascular Medicine. 8:810105. doi:10.3389/fcvm.2021.810105</p>
+<p style="margin:7px 0;padding-left:12px;border-left:3px solid rgba(21,63,132,.22)">2.  Canavan M &amp; O'Donnell MJ. (2022). Hypertension and Cognitive Impairment: A Review of Mechanisms and Key Concepts. Frontiers in Neurology. 13:821135. doi:10.3389/fneur.2022.821135</p>
+<p style="margin:7px 0;padding-left:12px;border-left:3px solid rgba(21,63,132,.22)">3.  Kementerian Kesehatan Republik Indonesia. (2023). Pedoman Nasional Pengendalian Hipertensi. https://p2ptm.kemkes.go.id</p>
+<p style="margin:7px 0;padding-left:12px;border-left:3px solid rgba(21,63,132,.22)">4.  Williams B, Mancia G, Spiering W, et al. (2018). ESC/ESH Guidelines for the management of arterial hypertension. European Heart Journal. 39:3021-3104. doi:10.1093/eurheartj/ehy339</p>
+<p style="margin:7px 0;padding-left:12px;border-left:3px solid rgba(21,63,132,.22)">5.  Hughes D, Judge C, Murphy R, et al. (2020). Association of blood pressure lowering with incident dementia or cognitive impairment. JAMA. 323(19):1934-1944. doi:10.1001/jama.2020.4249</p>
+<p style="margin:7px 0;padding-left:12px;border-left:3px solid rgba(21,63,132,.22)">6.  Ettehad D, Emdin CA, Kiran A, et al. (2016). Blood pressure lowering for prevention of cardiovascular disease and death. Lancet. 387:957-967. doi:10.1016/S0140-6736(15)01225-8</p>
+<p style="margin:7px 0;padding-left:12px;border-left:3px solid rgba(21,63,132,.22)">7.  Forouzanfar MH, Liu P, Roth GA, et al. (2017). Global burden of hypertension and systolic blood pressure of at least 110 to 115 mm Hg, 1990-2015. JAMA. 317:165-182. doi:10.1001/jama.2016.19043</p>
+<p style="margin:8px 0;line-height:1.72">Terima kasih, mari bersama jaga kesehatan dan cegah hipertensi!</p>
+</div>
+</details>
+<!-- SOURCE_ALIGNMENT_END -->
+</article>
+<article class="panel content-card">
+<h2>Daftar Referensi</h2>
+<ol>
+<li><a href="https://www.who.int/news-room/fact-sheets/detail/hypertension" rel="noopener" target="_blank">World Health Organization. Hypertension fact sheet.</a></li>
+<li><a href="https://www.who.int/publications/i/item/9789240033986/" rel="noopener" target="_blank">World Health Organization. Guideline for the pharmacological treatment of hypertension in adults.</a></li>
+<li><a href="https://keslan.kemkes.go.id/view_artikel/2254/hipertensi-the-silent-killer" rel="noopener" target="_blank">Kementerian Kesehatan Republik Indonesia. Hipertensi: the silent killer.</a></li>
+<li>Huang M., Long L., Tan L., et al. (2022). Isolated Diastolic Hypertension and Risk of Cardiovascular Events. <i>Frontiers in Cardiovascular Medicine</i>.</li>
+<li>Canavan M., &amp; O'Donnell M. J. (2022). Hypertension and Cognitive Impairment. <i>Frontiers in Neurology</i>.</li>
+<li>Hughes D., Judge C., Murphy R., et al. (2020). Association of blood pressure lowering with incident dementia or cognitive impairment. <i>JAMA</i>.</li>
+<li>Ettehad D., Emdin C. A., Kiran A., et al. (2016). Blood pressure lowering for prevention of cardiovascular disease and death. <i>Lancet</i>.</li>
+</ol>
+</article>
+</section>
+</main>
+<footer class="footer">
+    SAKTI Interaktif — Sadari · Aktif · Kritis · Terbuka · Imersif
+  </footer>
+</div>
+<div aria-describedby="modalBody" aria-labelledby="modalTitle" aria-modal="true" class="modal-backdrop" id="modalBackdrop" role="dialog">
+<div class="modal" tabindex="-1">
+<button aria-label="Tutup pop-up" class="modal-close" id="modalClose" type="button">×</button>
+<span class="modal-stage" id="modalStage">Infografis</span>
+<h3 id="modalTitle">Judul</h3>
+<div id="modalBody"></div>
+</div>
+</div>
+<script>
+const sections = ["home","panduan","infografis","video","sadari","aktif","kritis","terbuka","imersif","aksi","ringkasan"];
+const progressMap = {home:0,panduan:5,infografis:18,video:30,sadari:42,aktif:54,kritis:66,terbuka:78,imersif:88,aksi:96,ringkasan:100};
+const popupData = {
+  apa:{
+    stage:"Aktif",
+    title:"Apa Itu Hipertensi?",
+    body:`<p>Hipertensi adalah kondisi ketika tekanan darah pada dinding pembuluh darah arteri terlalu tinggi secara menetap. Seseorang perlu waspada bila tekanan darah mencapai 140/90 mmHg atau lebih, terutama bila hasil tersebut berulang.</p>
+    <ul><li>Sering tidak menimbulkan gejala jelas pada awalnya.</li><li>Dapat meningkatkan risiko penyakit jantung, stroke, gangguan ginjal, dan gangguan kognitif.</li></ul>
+    <p><b>Langkah kecil:</b> mulai biasakan cek tekanan darah secara berkala.</p>`
+  },
+  mengapa:{
+    stage:"Kritis",
+    title:"Mengapa Hipertensi Bisa Terjadi?",
+    body:`<p>Hipertensi dapat berkaitan dengan rendahnya kesadaran memeriksa tekanan darah, pola makan tinggi garam dan lemak, kurang aktivitas fisik, faktor genetik, serta stres yang tidak terkelola.</p>
+    <p><b>Mengapa penting?</b> Banyak orang baru sadar setelah muncul keluhan atau komplikasi. Padahal, pengendalian bisa dimulai lebih awal.</p>`
+  },
+  gejala:{
+    stage:"Kritis",
+    title:"Pahami Gejala Hipertensi",
+    body:`<p>Sebagian orang tidak merasakan gejala. Namun, beberapa tanda perlu diwaspadai, seperti gelisah, sakit kepala, pandangan kabur, mudah lelah, jantung berdebar, sesak napas, nyeri dada, dan mimisan tanpa sebab jelas.</p>
+    <p><b>Langkah kecil:</b> bila gejala berulang atau terasa berat, segera konsultasikan ke tenaga kesehatan.</p>`
+  },
+  pengobatan:{
+    stage:"Aktif",
+    title:"Pengobatan Hipertensi",
+    body:`<p>Pengobatan hipertensi mencakup penggunaan obat antihipertensi sesuai resep dokter, pemantauan tekanan darah, konsultasi berkala, dan perubahan gaya hidup.</p>
+    <ul><li>Jangan menghentikan obat tanpa arahan tenaga kesehatan.</li><li>Catat hasil tekanan darah jika memungkinkan.</li><li>Kombinasikan pengobatan dengan pola makan dan aktivitas sehat.</li></ul>`
+  },
+  garam:{
+    stage:"Terbuka",
+    title:"Batasi Konsumsi Garam",
+    body:`<p>Mengurangi konsumsi natrium dapat membantu mengendalikan tekanan darah. Perhatikan makanan kemasan, makanan cepat saji, dan makanan yang terlalu asin.</p><p><b>Langkah kecil:</b> kurangi garam sedikit demi sedikit agar lidah beradaptasi.</p>`
+  },
+  olahraga:{
+    stage:"Terbuka",
+    title:"Rutin Olahraga",
+    body:`<p>Aktivitas fisik membantu tubuh mengontrol tekanan darah. Olahraga ringan seperti jalan kaki dapat dimulai secara bertahap sesuai kondisi tubuh.</p><p><b>Langkah kecil:</b> mulai dari 15 menit per hari, lalu tingkatkan perlahan.</p>`
+  },
+  sayur:{
+    stage:"Terbuka",
+    title:"Perbanyak Sayur, Buah, dan Biji-bijian",
+    body:`<p>Pola makan sehat membantu tekanan darah lebih terkendali. Sayur, buah, dan biji-bijian mendukung asupan serat dan zat gizi yang baik bagi tubuh.</p><p><b>Langkah kecil:</b> tambahkan satu porsi sayur atau buah pada menu harian.</p>`
+  },
+  lemak:{
+    stage:"Terbuka",
+    title:"Kurangi Makanan Berlemak dan Tinggi Garam",
+    body:`<p>Makanan tinggi lemak jenuh dan garam dapat memperberat risiko tekanan darah tinggi. Pilihan makanan yang lebih segar dan sederhana sering kali lebih aman.</p><p><b>Langkah kecil:</b> batasi gorengan dan makanan olahan.</p>`
+  },
+  stres:{
+    stage:"Imersif",
+    title:"Kelola Stres",
+    body:`<p>Stres yang tidak terkelola dapat memengaruhi tekanan darah. Relaksasi, meditasi, ibadah, istirahat, dan dukungan keluarga dapat membantu tubuh lebih tenang.</p><p><b>Langkah kecil:</b> luangkan 5 menit untuk bernapas perlahan saat tubuh mulai tegang.</p>`
+  },
+  cek:{
+    stage:"Aksi",
+    title:"Cek Tekanan Darah Secara Berkala",
+    body:`<p>Pemeriksaan tekanan darah membantu pengguna mengenali kondisi tubuh sebelum keluhan menjadi berat. Catatan hasil pemeriksaan juga berguna saat berkonsultasi.</p><p><b>Langkah kecil:</b> tentukan satu jadwal rutin untuk cek tekanan darah.</p>`
+  }
+};
+const questions = [
+  "Informasi apa yang serupa dengan situasi yang pernah saya alami berkaitan dengan hipertensi?",
+  "Bagian informasi mana yang paling saya anggap penting dalam menjaga tekanan darah saya? Mengapa?",
+  "Informasi apa yang sudah saya ketahui sebelumnya tentang hipertensi?",
+  "Ada informasi tentang hipertensi yang sesuai dengan pengalaman saya, yaitu ...",
+  "Ada informasi yang agak berbeda dari yang saya ketahui sebelumnya, yaitu ...",
+  "Informasi yang memperkuat keyakinan saya untuk menjaga kesehatan adalah ..."
+];
+let qIndex = 0;
+let lastFocus = null;
+
+function save(key,val){
+  try{ localStorage.setItem("saktiHipertensi_"+key, val); }
+  catch(e){ setStatus("Penyimpanan lokal tidak tersedia pada browser ini."); }
+}
+function load(key){
+  try{ return localStorage.getItem("saktiHipertensi_"+key) || ""; }
+  catch(e){ return ""; }
+}
+function setStatus(message){
+  const status = document.getElementById("appStatus");
+  if(status) status.textContent = message;
+}
+function setTogglePressed(id, active){
+  const btn = document.getElementById(id);
+  if(btn) btn.setAttribute("aria-pressed", active ? "true" : "false");
+}
+
+function showSection(id, options = {}){
+  if(!sections.includes(id)) id = "home";
+  sections.forEach(s => {
+    const el = document.getElementById(s);
+    if(el) el.classList.toggle("active", s===id);
+  });
+  document.querySelectorAll("[data-target]").forEach(btn=>{
+    const active = btn.dataset.target===id;
+    btn.classList.toggle("active", active);
+    if(btn.classList.contains("nav-chip")) btn.setAttribute("aria-current", active ? "page" : "false");
+    if(btn.classList.contains("step")) btn.setAttribute("aria-current", active ? "step" : "false");
+  });
+  const p = progressMap[id] ?? 0;
+  const progressFill = document.getElementById("progressFill");
+  const progressLabel = document.getElementById("progressLabel");
+  const progressTrack = document.getElementById("learningProgress");
+  if(progressFill) progressFill.style.width = p + "%";
+  if(progressLabel) progressLabel.textContent = p + "%";
+  if(progressTrack) progressTrack.setAttribute("aria-valuenow", String(p));
+  const topNav = document.getElementById("topNav");
+  const menuBtn = document.getElementById("menuBtn");
+  if(topNav) topNav.classList.remove("open");
+  if(menuBtn) menuBtn.setAttribute("aria-expanded", "false");
+  const vid = document.getElementById("localEduVideo");
+  if(vid && id !== "video") vid.pause();
+  save("lastSection", id);
+  if(!options.skipHash && location.hash.slice(1) !== id) history.replaceState(null, "", "#" + id);
+  window.scrollTo({top:0, behavior:"smooth"});
+  setStatus("Membuka bagian " + id + ".");
+  if(id === "video") setTimeout(loadVideo, 220);
+  if(id === "ringkasan") buildSummary();
+}
+function loadVideo(){
+  const vid = document.getElementById("localEduVideo");
+  if(vid){
+    const promise = vid.play();
+    if(promise && typeof promise.catch === "function") promise.catch(()=>{});
+  }
+}
+function reloadVideo(){
+  const vid = document.getElementById("localEduVideo");
+  if(vid){
+    vid.pause();
+    vid.currentTime = 0;
+    const promise = vid.play();
+    if(promise && typeof promise.catch === "function") promise.catch(()=>{});
+  }
+  const pauseBtn = document.getElementById("pauseAnimBtn");
+  if(pauseBtn) pauseBtn.textContent = "Jeda Video";
+}
+function showModal(stage, title, bodyHtml){
+  lastFocus = document.activeElement;
+  document.getElementById("modalStage").textContent = stage;
+  document.getElementById("modalTitle").textContent = title;
+  document.getElementById("modalBody").innerHTML = bodyHtml;
+  document.getElementById("modalBackdrop").classList.add("open");
+  document.body.classList.add("modal-open");
+  document.querySelector(".modal")?.focus();
+}
+function openPopup(key){
+  const data = popupData[key];
+  if(!data) return;
+  showModal(data.stage, data.title, data.body);
+}
+function closePopup(){
+  document.getElementById("modalBackdrop").classList.remove("open");
+  document.body.classList.remove("modal-open");
+  if(lastFocus && typeof lastFocus.focus === "function") lastFocus.focus();
+}
+
+function updateQuestion(){
+  document.getElementById("qCounter").textContent = `Pertanyaan ${qIndex+1} dari ${questions.length}`;
+  document.getElementById("qText").textContent = questions[qIndex];
+  document.getElementById("qAnswer").value = load("q"+qIndex);
+  document.getElementById("prevQ").disabled = qIndex===0;
+  document.getElementById("nextQ").textContent = qIndex === questions.length-1 ? "Simpan Jawaban" : "Simpan & Lanjut";
+}
+function nextQuestion(){
+  save("q"+qIndex, document.getElementById("qAnswer").value);
+  if(qIndex < questions.length-1){ qIndex++; updateQuestion(); }
+}
+function prevQuestion(){
+  save("q"+qIndex, document.getElementById("qAnswer").value);
+  if(qIndex > 0){ qIndex--; updateQuestion(); }
+}
+function buildSummary(){
+  const video = load("videoReflection");
+  const aktif = load("aktifReflection");
+  const open = load("openReflection");
+  const meaning = load("meaningReflection");
+  const qs = questions.map((q,i)=>`• ${q}\n  ${load("q"+i) || "-"}`).join("\n\n");
+  const actions = Array.from(document.querySelectorAll("#actionGrid input:checked")).map(x=>"• "+x.value);
+  save("actions", JSON.stringify(actions));
+  const text =
+`CATATAN REFLEKSI SAKTI HIPERTENSI
+
+1. Menurut saya, penyebab utama hipertensi:
+${aktif || "-"}
+
+2. Setelah menonton video, informasi yang paling menyadarkan saya:
+${video || "-"}
+
+3. Refleksi kritis saya:
+${qs}
+
+4. Kebiasaan yang ingin saya tinjau kembali:
+${open || "-"}
+
+5. Makna penting setelah membaca:
+${meaning || "-"}
+
+6. Rencana aksi 7 hari:
+${actions.length ? actions.join("\n") : "-"}
+
+Pernyataan akhir:
+Saya memilih untuk lebih sadar, lebih sehat, dan lebih peduli setelah memahami informasi tentang hipertensi.`;
+  document.getElementById("summaryBox").textContent = text;
+}
+document.addEventListener("DOMContentLoaded", ()=>{
+  document.querySelectorAll("[data-target]").forEach(el=>{
+    el.addEventListener("click", e=> showSection(el.dataset.target));
+  });
+  const menuBtn = document.getElementById("menuBtn");
+  if(menuBtn) menuBtn.addEventListener("click", ()=> {
+    const topNav = document.getElementById("topNav");
+    if(topNav) topNav.classList.toggle("open");
+    menuBtn.setAttribute("aria-expanded", topNav?.classList.contains("open") ? "true" : "false");
+  });
+  document.getElementById("darkMode")?.addEventListener("click", ()=>{
+    document.body.classList.toggle("dark-mode");
+    localStorage.setItem("saktiHipertensi_dark", document.body.classList.contains("dark-mode") ? "1" : "0");
+    setTogglePressed("darkMode", document.body.classList.contains("dark-mode"));
+  });
+  if(localStorage.getItem("saktiHipertensi_dark")==="1") document.body.classList.add("dark-mode");
+  setTogglePressed("darkMode", document.body.classList.contains("dark-mode"));
+  const readingBtn = document.getElementById("readingMode");
+  if(readingBtn) readingBtn.addEventListener("click", ()=>{
+    document.body.classList.toggle("reading-mode");
+    localStorage.setItem("saktiHipertensi_reading", document.body.classList.contains("reading-mode") ? "1" : "0");
+    setTogglePressed("readingMode", document.body.classList.contains("reading-mode"));
+  });
+  if(localStorage.getItem("saktiHipertensi_reading")==="1") document.body.classList.add("reading-mode");
+  setTogglePressed("readingMode", document.body.classList.contains("reading-mode"));
+  const toggleHotspots = document.getElementById("toggleHotspots");
+  if(toggleHotspots) toggleHotspots.addEventListener("click", ()=>{
+    document.querySelectorAll(".hotspot").forEach(h=>h.classList.toggle("show"));
+  });
+  const openFullPosterBtn = document.getElementById("openFullPoster");
+  if(openFullPosterBtn) openFullPosterBtn.addEventListener("click", ()=> {
+    const poster = document.querySelector("#posterFrame img");
+    if(!poster) return;
+    const fullPosterHtml = `<img class="poster-full" src="${poster.src}" alt="Poster hipertensi ukuran penuh" loading="lazy"><div class="poster-note">Poster ditampilkan penuh agar tidak terpotong dan lebih mudah dibaca, terutama saat aplikasi dibuka melalui HP.</div>`;
+    showModal("Infografis Penuh", "Poster Hipertensi Ukuran Penuh", fullPosterHtml);
+    return;
+    document.getElementById("modalBackdrop").classList.add("open");
+  });
+  document.querySelectorAll("[data-popup]").forEach(el=> el.addEventListener("click", ()=>openPopup(el.dataset.popup)));
+  document.getElementById("modalClose").addEventListener("click", closePopup);
+  document.getElementById("modalBackdrop").addEventListener("click", e=>{ if(e.target.id==="modalBackdrop") closePopup(); });
+  document.addEventListener("keydown", e=>{ if(e.key==="Escape") closePopup(); });
+  document.getElementById("loadVideoBtn").addEventListener("click", reloadVideo);
+  document.querySelectorAll("[data-save]").forEach(el=>{
+    el.value = load(el.dataset.save);
+    el.addEventListener("input", ()=>save(el.dataset.save, el.value));
+  });
+  document.querySelectorAll(".choice-row").forEach(row=>{
+    const key = row.dataset.choice;
+    const saved = load(key);
+    row.querySelectorAll(".choice").forEach(btn=>{
+      btn.setAttribute("aria-pressed", btn.textContent.trim()===saved ? "true" : "false");
+      if(btn.textContent.trim()===saved) btn.classList.add("selected");
+      btn.addEventListener("click", ()=>{
+        row.querySelectorAll(".choice").forEach(b=>{
+          b.classList.remove("selected");
+          b.setAttribute("aria-pressed", "false");
+        });
+        btn.classList.add("selected");
+        btn.setAttribute("aria-pressed", "true");
+        save(key, btn.textContent.trim());
+      });
+    });
+  });
+  document.getElementById("nextQ").addEventListener("click", nextQuestion);
+  document.getElementById("prevQ").addEventListener("click", prevQuestion);
+  updateQuestion();
+  let savedActions = [];
+  try{ savedActions = JSON.parse(load("actions") || "[]"); } catch(e){ savedActions = []; save("actions", "[]"); }
+  document.querySelectorAll("#actionGrid input").forEach(input=>{
+    input.checked = savedActions.some(v=>v.replace(/^• /,"")===input.value);
+    input.addEventListener("change", ()=>{
+      const actions = Array.from(document.querySelectorAll("#actionGrid input:checked")).map(x=>"• "+x.value);
+      save("actions", JSON.stringify(actions));
+    });
+  });
+  document.getElementById("makeSummary").addEventListener("click", buildSummary);
+  document.getElementById("printSummary")?.addEventListener("click", ()=>window.print());
+  document.querySelectorAll(".step[data-target]").forEach(step=>{
+    step.setAttribute("role", "button");
+    step.setAttribute("tabindex", "0");
+    step.addEventListener("keydown", e=>{
+      if(e.key === "Enter" || e.key === " "){
+        e.preventDefault();
+        showSection(step.dataset.target);
+      }
+    });
+  });
+  window.addEventListener("hashchange", ()=>{
+    const id = location.hash.slice(1);
+    if(sections.includes(id)) showSection(id, {skipHash:true});
+  });
+  document.getElementById("copySummary").addEventListener("click", async ()=>{
+    buildSummary();
+    const text = document.getElementById("summaryBox").textContent;
+    try{ await navigator.clipboard.writeText(text); alert("Ringkasan berhasil disalin."); }
+    catch(e){ alert("Silakan blok dan salin ringkasan secara manual."); }
+  });
+  document.getElementById("resetAll").addEventListener("click", ()=>{
+    if(confirm("Hapus semua jawaban dan progres pada perangkat ini?")){
+      Object.keys(localStorage).filter(k=>k.startsWith("saktiHipertensi_")).forEach(k=>localStorage.removeItem(k));
+      history.replaceState(null, "", location.href.split("#")[0]);
+      location.reload();
+    }
+  });
+  const initialSection = sections.includes(location.hash.slice(1)) ? location.hash.slice(1) : (sections.includes(load("lastSection")) ? load("lastSection") : "home");
+  showSection(initialSection, {skipHash: Boolean(location.hash)});
+});
+</script>
+<script>
+(function(){
+  function bindLocalHipertensiVideo(){
+    const vid = document.getElementById("localEduVideo");
+    const replay = document.getElementById("loadVideoBtn");
+    const pause = document.getElementById("pauseAnimBtn");
+    if(!vid) return;
+    if(replay){
+      replay.setAttribute("aria-label", "Putar ulang video edukasi hipertensi");
+    }
+    if(pause){
+      pause.setAttribute("aria-label", "Jeda atau lanjutkan video edukasi hipertensi");
+      pause.setAttribute("aria-pressed", "false");
+      pause.addEventListener("click", function(){
+        if(vid.paused){
+          const promise = vid.play();
+          if(promise && typeof promise.catch === "function") promise.catch(()=>{});
+          pause.textContent = "Jeda Video";
+          pause.setAttribute("aria-pressed", "false");
+        } else {
+          vid.pause();
+          pause.textContent = "Lanjutkan Video";
+          pause.setAttribute("aria-pressed", "true");
+        }
+      });
+    }
+    vid.addEventListener("play", function(){ if(pause){ pause.textContent = "Jeda Video"; pause.setAttribute("aria-pressed", "false"); } });
+    vid.addEventListener("pause", function(){ if(pause && vid.currentTime < vid.duration){ pause.textContent = "Lanjutkan Video"; pause.setAttribute("aria-pressed", "true"); } });
+    vid.addEventListener("ended", function(){ if(pause){ pause.textContent = "Putar Lagi"; pause.setAttribute("aria-pressed", "true"); } });
+    vid.addEventListener("error", function(){ 
+      const note = document.querySelector(".video-help-text");
+      if(note) note.innerHTML = "<b>Video belum dapat diputar pada perangkat ini.</b> Coba tekan Putar Ulang Video atau buka kembali aplikasi melalui browser terbaru.";
+    });
+  }
+  if(document.readyState === "loading"){
+    document.addEventListener("DOMContentLoaded", bindLocalHipertensiVideo);
+  } else {
+    bindLocalHipertensiVideo();
+  }
+})();
+</script>
+<script src="sakti_assets/premium.js"></script>
+</body>
+</html>

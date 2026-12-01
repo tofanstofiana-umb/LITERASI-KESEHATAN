@@ -1,0 +1,2811 @@
+﻿<!DOCTYPE html>
+
+<html lang="id">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SAKTI Interaktif · Diabetes Mellitus</title>
+<meta content="Aplikasi SAKTI Interaktif Diabetes Mellitus berbasis teks informatif dan teks eksposisi kesehatan." name="description"/>
+<style>
+:root{
+  --navy:#061536;--navy2:#0b1f4a;--purple:#6732c9;--purple2:#8b5cf6;--orange:#f7a22a;--blue:#1f75d6;--teal:#12998f;--green:#21b765;--rose:#ef4c61;
+  --ink:#0c1737;--muted:#667085;--line:#e8ecf5;--card:#fff;--bg:#f5f7ff;--shadow:0 18px 42px rgba(9,25,58,.14);--shadow2:0 10px 28px rgba(9,25,58,.09);
+  --font:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:var(--font);background:linear-gradient(180deg,#edf5ff,#fff 52%,#f6f8ff);color:var(--ink);overflow-x:hidden}button,input,textarea{font-family:inherit}button{cursor:pointer}
+body.dark{--bg:#071126;--ink:#f3f7ff;--muted:#c6cedd;--card:#111c35;--line:rgba(255,255,255,.12);background:#071126;color:#f3f7ff}body.reading{font-size:18px}
+.app{max-width:1180px;margin:0 auto;background:#fff;min-height:100vh;box-shadow:0 30px 80px rgba(6,21,54,.14);overflow:hidden}body.dark .app{background:#071126}
+.top{position:sticky;top:0;z-index:80;background:linear-gradient(135deg,var(--navy),#071b45 70%,#0b1c48);color:#fff;border-radius:0 0 42px 42px;padding:18px 30px;display:flex;align-items:center;justify-content:space-between;gap:18px;box-shadow:0 18px 40px rgba(6,21,54,.25)}
+.brand{display:flex;align-items:center;gap:14px;min-width:270px}.brand-mark{width:86px;height:58px;display:grid;place-items:center;overflow:hidden;border-radius:18px}.brand-mark img{width:86px;height:58px;object-fit:contain}.brand-title b{display:block;font-size:2rem;letter-spacing:.05em;color:#f7a22a;font-family:Georgia,serif;line-height:1}.brand-title span{display:block;font-size:.72rem;color:#e9eefc;font-weight:800;margin-top:4px}
+.topic{display:flex;align-items:center;gap:14px;flex:1}.pill{background:linear-gradient(135deg,#9158ff,#5a32bf);border-radius:999px;padding:10px 28px;font-weight:1000;font-size:1.25rem;min-width:160px;text-align:center}.topic strong{font-size:1.28rem}.topic span{display:block;color:#f2f4ff;font-size:.9rem;font-weight:800;margin-top:3px}
+.top-actions{display:flex;gap:10px}.mode-btn,.menu-btn{border:1px solid rgba(255,255,255,.24);background:rgba(255,255,255,.07);color:#fff;border-radius:999px;min-height:48px;padding:0 16px;font-weight:900}.menu-btn{display:none;width:52px;font-size:1.25rem}
+.hero{position:relative;margin:22px 18px 0;min-height:430px;overflow:hidden;background:
+  radial-gradient(circle at 74% 18%,rgba(255,255,255,.84) 0 8%,transparent 9%),
+  radial-gradient(circle at 88% 24%,rgba(247,162,42,.22) 0 12%,transparent 13%),
+  linear-gradient(135deg,#fff5e8 0%,#eef7ff 48%,#d6e5fb 100%);display:grid;grid-template-columns:minmax(0,52%) minmax(0,48%);align-items:stretch}
+.hero:after{content:"Informatif · Teks Eksposisi Kesehatan";position:absolute;right:32px;top:28px;background:#fff6df;border:1px solid #f1d59c;color:#8a4b00;border-radius:999px;padding:12px 18px;font-weight:1000;box-shadow:0 16px 26px rgba(141,78,10,.13);z-index:6}
+.hero-copy{position:relative;z-index:5;padding:58px 24px 44px 48px}.eyebrow{display:inline-flex;background:#fff8ea;border:1px solid #eab867;color:#8a4b00;border-radius:999px;padding:9px 15px;font-weight:1000;margin-bottom:14px}h1{margin:0;color:#061536;font-size:clamp(3.2rem,5.8vw,5.4rem);line-height:.96;letter-spacing:-.065em}.hero-copy p{font-size:1.13rem;line-height:1.68;color:#0b2a5d;max-width:620px}
+.btn{border:0;border-radius:15px;padding:12px 16px;font-weight:1000;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;margin:4px;transition:.18s}.btn:hover{transform:translateY(-2px)}.primary{background:linear-gradient(135deg,var(--purple),var(--purple2));color:#fff;box-shadow:0 14px 24px rgba(103,50,201,.22)}.orange{background:linear-gradient(135deg,#f7a22a,#ffbe5d);color:#211000}.secondary{background:#fff;color:#37147b;border:1px solid #ded3ff}.greenbtn{background:linear-gradient(135deg,#179a58,#32bf7a);color:#fff}
+.visual-panel{position:relative;min-height:430px;overflow:hidden}.glucose-visual{position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.22),rgba(255,255,255,.04)),linear-gradient(180deg,#fff2db 0 52%,#dbe8f8 52% 100%)}.glucose-card{position:absolute;right:8%;top:22%;width:310px;border-radius:32px;background:rgba(255,255,255,.88);border:1px solid rgba(255,255,255,.82);box-shadow:var(--shadow);padding:22px;backdrop-filter:blur(10px)}.glucose-card h3{margin:0 0 6px;color:#0a1840}.glucose-number{font-size:3.2rem;font-weight:1000;color:#ef4c61;letter-spacing:-.04em}.glucose-unit{font-weight:900;color:#667085}.meter{height:16px;border-radius:999px;background:linear-gradient(90deg,#21b765 0 40%,#f7a22a 40% 70%,#ef4c61 70% 100%);margin:16px 0 10px;position:relative}.meter::after{content:"";position:absolute;left:67%;top:50%;transform:translate(-50%,-50%);width:26px;height:26px;border-radius:50%;background:#fff;border:6px solid #ef4c61;box-shadow:0 8px 18px rgba(239,76,97,.25)}.drop{position:absolute;border-radius:60% 60% 60% 0;transform:rotate(-45deg);opacity:.9}.d1{width:100px;height:100px;right:42%;top:20%;background:#ef4c61}.d2{width:58px;height:58px;right:14%;bottom:20%;background:#8b5cf6}.d3{width:44px;height:44px;right:58%;bottom:24%;background:#21b765}.pancreas{position:absolute;right:28%;bottom:15%;width:190px;height:88px;background:linear-gradient(135deg,#f7a22a,#ffce78);border-radius:60px 70px 60px 30px;box-shadow:0 18px 32px rgba(247,162,42,.25);transform:rotate(-8deg)}.pancreas::after{content:"Insulin";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);color:#6e3e00;font-weight:1000}
+.tabs{display:grid;grid-template-columns:repeat(9,1fr);gap:8px;position:relative;z-index:30;margin:-38px 34px 16px;padding:12px 14px;border-radius:22px;box-shadow:var(--shadow);border:1px solid rgba(226,232,246,.95);background:rgba(255,255,255,.96);backdrop-filter:blur(10px)}.tab{min-height:72px;border:0;border-radius:16px;background:transparent;color:#06245a;font-weight:1000;display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 6px}.tab .ico{font-size:1.35rem}.tab.active{background:linear-gradient(135deg,#6d37d8,#8b5cf6);color:#fff}
+.section{display:none;padding:0 34px 24px;animation:fade .25s ease}.section.active{display:block}@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.card,.panel,.widget,.info-card,.choicebox,.action-item{background:#fff;border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow2);padding:16px;overflow:hidden}.head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}.head span{background:#efe5ff;color:#47229a;border-radius:10px;padding:8px 12px;font-weight:1000;font-size:.82rem;letter-spacing:.02em}.head b{background:#f3edff;color:#47229a;border-radius:999px;padding:8px 12px}h2{margin:0 0 12px;color:#0a1840;font-size:clamp(1.55rem,3vw,2.35rem)}h3{margin:0 0 9px;color:#17244a}p,li{line-height:1.68;color:#34405f}.muted,.mini{color:var(--muted);line-height:1.55}
+.dashboard-grid{display:grid;grid-template-columns:1fr .95fr;gap:16px}.info-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:14px}.info-card{min-height:230px}.info-icon{width:48px;height:48px;border-radius:16px;display:grid;place-items:center;font-size:1.55rem;margin-bottom:10px}.info-card.blue .info-icon{background:#e8f2ff}.info-card.purple .info-icon{background:#efe5ff}.info-card.rose .info-icon{background:#ffe8ec}.info-card.green .info-icon{background:#e8fff2}.info-card.teal .info-icon{background:#e5fffb}
+.widget-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:14px}.widget.wide{grid-column:span 2}.widget-title{display:flex;gap:8px;align-items:center;font-weight:1000;font-size:.86rem}.widget-title i{font-style:normal;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#efe5ff}.ring{margin:12px auto;width:104px;height:104px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(#21b765 0deg,#eaf3f0 0deg);border:9px solid #eef8f3;color:#083b29}.ring strong{font-size:1.2rem}.ring small{margin-top:-32px;color:#667085}.checks{display:grid;gap:8px;font-size:.82rem}.checks label{display:flex;gap:8px;align-items:flex-start;cursor:pointer}input[type=checkbox]{accent-color:#21b765}.lifestyle-list{display:grid;gap:8px}.lifestyle-list div{border:1px solid #f2dfaf;border-radius:12px;padding:9px;background:#fffaf0}.lifestyle-list b{display:block;color:#8a4b00;font-size:.8rem}.lifestyle-list span{font-size:.82rem;color:#4c566d}
+.visual-mini{position:relative;min-height:230px;border-radius:22px;background:linear-gradient(180deg,#fff2df 0 50%,#dfe8f6 50% 100%);overflow:hidden;border:1px solid #dce6f4}.visual-mini .pancreas{right:18%;bottom:18%;width:150px;height:70px}.visual-mini .drop{position:absolute}.visual-mini .d1{right:50%;top:20%;width:60px;height:60px}.visual-mini .d2{right:14%;bottom:22%;width:42px;height:42px}.visual-mini .d3{right:62%;bottom:22%;width:36px;height:36px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}.three{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.reflect{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.actions-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.action-item{display:flex;gap:10px;align-items:flex-start}.choice-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}.choice{border:2px solid #ded3ff;border-radius:999px;background:#fff;color:#37147b;font-weight:1000;padding:10px 14px}.choice.selected{background:linear-gradient(135deg,var(--purple),var(--purple2));color:#fff;border-color:transparent}textarea{width:100%;min-height:130px;resize:vertical;border:2px solid #deddf2;border-radius:18px;padding:14px;font-size:1rem;line-height:1.6}textarea:focus{outline:0;border-color:var(--purple);box-shadow:0 0 0 4px rgba(103,50,201,.12)}.summary{white-space:pre-wrap;background:#fbfaff;border:1px solid var(--line);border-radius:22px;padding:18px;min-height:180px;line-height:1.7}.notice{background:#fff9ed;border-left:6px solid var(--orange);border-radius:18px;padding:14px 16px;color:#4b371b;margin:14px 0}
+.embedded-video-shell{background:linear-gradient(145deg,#fff,#f8fbff);border:1px solid var(--line);border-radius:26px;padding:18px;box-shadow:var(--shadow2);margin:18px 0 10px}
+.embedded-video-stage{position:relative;border-radius:22px;overflow:hidden;background:linear-gradient(135deg,var(--navy),var(--navy2));box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}
+.embedded-video-stage video{display:block;width:100%;height:auto;max-height:70vh;background:#081529}
+.video-badge-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.video-badge{padding:8px 12px;border-radius:999px;background:#f3edff;color:#3d2480;border:1px solid rgba(103,50,201,.12);font-weight:800;font-size:.86rem}
+.video-control-panel{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:14px}
+.video-help-text{font-size:.94rem;color:var(--muted);line-height:1.7;flex:1 1 300px}
+body.dark .embedded-video-shell{background:linear-gradient(145deg,#111c35,#0d1730);border-color:rgba(255,255,255,.14)}
+body.dark .video-badge{background:rgba(255,255,255,.08);color:#fff;border-color:rgba(255,255,255,.14)}
+body.dark .video-help-text{color:#d5def0}
+@media(max-width:640px){.embedded-video-shell{padding:12px;border-radius:20px}.embedded-video-stage{border-radius:16px}.embedded-video-stage video{max-height:44vh}}.footer{text-align:center;color:#667085;padding:22px;font-size:.9rem}
+body.not-home .hero{display:none!important}body.not-home .tabs{margin:14px 34px 18px;position:sticky;top:86px;z-index:70}
+body.dark .hero{background:radial-gradient(circle at 74% 18%,rgba(255,255,255,.12) 0 8%,transparent 9%),radial-gradient(circle at 88% 24%,rgba(247,162,42,.14) 0 12%,transparent 13%),linear-gradient(135deg,#10275b 0%,#132950 48%,#0f1d3d 100%)}body.dark h1{color:#f3f7ff}body.dark .hero-copy p{color:#deebff}body.dark .eyebrow{background:#fff8ea;color:#8a4b00}body.dark .visual-panel .glucose-visual,body.dark .visual-mini{background:linear-gradient(180deg,#18356f 0 52%,#16274f 52% 100%)}body.dark .glucose-card,body.dark .card,body.dark .panel,body.dark .widget,body.dark .info-card,body.dark .choicebox,body.dark .action-item{background:#111c35;color:#f3f7ff;border-color:rgba(255,255,255,.12)}body.dark h2,body.dark h3{color:#f3f7ff}body.dark p,body.dark li,body.dark .mini,body.dark .muted{color:#d7e0f5}body.dark .tabs{background:rgba(17,28,53,.96);border-color:rgba(255,255,255,.12)}body.dark .tab{color:#dbe4ff}body.dark .tab.active{background:linear-gradient(135deg,#5a32bf,#8b5cf6);color:#fff}body.dark textarea{background:#111c35;color:#f3f7ff;border-color:rgba(255,255,255,.14)}body.dark textarea::placeholder{color:#bfc9df}body.dark .summary{background:#111c35;color:#f3f7ff;border-color:rgba(255,255,255,.14)}body.dark .notice{background:#1a2544;color:#f3f7ff}body.dark .lifestyle-list div{background:#16274f;border-color:rgba(255,255,255,.12)}body.dark .lifestyle-list span{color:#d7e0f5}body.dark .ring{background:conic-gradient(#21b765 0deg,#1b2d5e 0deg);border-color:#234174;color:#e9f5ff}body.dark .btn.secondary,body.dark .choice{background:#0d1b3b;color:#f3f7ff;border-color:rgba(255,255,255,.16)}
+@media(max-width:1050px){.tabs{grid-template-columns:repeat(5,1fr)}.info-grid{grid-template-columns:repeat(2,1fr)}.widget-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:900px){.topic{display:none}.menu-btn{display:block}.hero{grid-template-columns:1fr;min-height:auto}.hero-copy{padding:34px 24px 12px}.visual-panel{min-height:330px}.tabs{grid-template-columns:repeat(4,1fr);margin:-22px 18px 16px}.dashboard-grid,.two,.three{grid-template-columns:1fr}.section{padding:0 18px 24px}}
+@media(max-width:720px){.top{padding:12px 14px}.brand{min-width:0}.brand-mark,.brand-mark img{width:74px;height:52px}.brand-title b{font-size:1.55rem}.brand-title span{font-size:.64rem}.top-actions .mode-btn{display:none}.hero{margin:10px 8px 0}.hero:after{display:none}h1{font-size:2.75rem}.hero-copy{padding:26px 18px 12px}.hero-copy p{font-size:1rem}.visual-panel{min-height:285px}.glucose-card{right:6%;top:18%;width:240px;padding:16px}.glucose-number{font-size:2.4rem}.pancreas{right:22%;bottom:12%;width:135px;height:62px}.tabs{display:none;position:fixed;top:74px;left:10px;right:10px;margin:0;grid-template-columns:repeat(2,1fr);max-height:75vh;overflow:auto;z-index:99}.tabs.open{display:grid}.section{padding:0 10px 20px}.info-grid,.widget-grid,.reflect,.actions-grid{grid-template-columns:1fr}.widget.wide{grid-column:span 1}.btn{width:100%}body{padding-bottom:70px}body.not-home .tabs{display:none;position:fixed;top:74px;left:10px;right:10px;margin:0}body.not-home .tabs.open{display:grid}}
+@media print{.top,.tabs,.footer,.choice-row,.btn{display:none!important}.section{display:block!important}body,.app{background:#fff;box-shadow:none}.card,.panel,.widget,.info-card{box-shadow:none;border:1px solid #ddd}}
+
+/* =========================================================
+   PREMIUM UI LOCK — Diabetes Mellitus
+   Tampilan dibuat lebih premium, sinematik, rapi, dan setara dashboard edukasi modern.
+   ========================================================= */
+
+body{
+  background:
+    radial-gradient(circle at 12% 8%, rgba(34,199,217,.16), transparent 28%),
+    radial-gradient(circle at 86% 14%, rgba(247,162,42,.18), transparent 26%),
+    linear-gradient(180deg,#eef6ff 0%,#ffffff 46%,#f5f8ff 100%)!important;
+}
+.app{
+  max-width:1210px!important;
+  border-radius:0 0 34px 34px!important;
+  background:rgba(255,255,255,.96)!important;
+}
+.top{
+  padding:18px 32px!important;
+  border-radius:0 0 38px 38px!important;
+  background:
+    radial-gradient(circle at 12% 0%, rgba(34,199,217,.22), transparent 28%),
+    linear-gradient(135deg,#061536 0%,#082157 56%,#111a48 100%)!important;
+}
+.brand-mark{
+  background:rgba(255,255,255,.04)!important;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.09),0 12px 26px rgba(0,0,0,.18)!important;
+}
+.pill{
+  background:linear-gradient(135deg,#0ea5e9,#14b8a6)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 14px 24px rgba(20,184,166,.20)!important;
+}
+.mode-btn,.menu-btn{
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.14)!important;
+}
+.hero{
+  min-height:500px!important;
+  margin:24px 18px 0!important;
+  border-radius:32px!important;
+  box-shadow:0 24px 60px rgba(9,25,58,.16)!important;
+  border:1px solid rgba(255,255,255,.78)!important;
+  background:
+    linear-gradient(90deg,rgba(255,255,255,.92) 0%,rgba(255,255,255,.82) 38%,rgba(255,255,255,.18) 62%,rgba(255,255,255,0) 82%),
+    radial-gradient(circle at 74% 18%,rgba(255,255,255,.72) 0 8%,transparent 9%),
+    radial-gradient(circle at 86% 28%,rgba(247,162,42,.28) 0 12%,transparent 13%),
+    linear-gradient(135deg,#eaf7ff 0%,#f4fbff 42%,#d7eff6 66%,#c7ddfb 100%)!important;
+}
+.hero:before{
+  content:"";
+  position:absolute;
+  inset:auto 0 0 0;
+  height:46%;
+  background:
+    linear-gradient(180deg,transparent,rgba(255,255,255,.20)),
+    linear-gradient(90deg,rgba(34,199,217,.18),rgba(139,92,246,.12),rgba(247,162,42,.14));
+  pointer-events:none;
+}
+.hero:after{
+  right:30px!important;
+  top:26px!important;
+  background:rgba(255,255,255,.78)!important;
+  backdrop-filter:blur(12px)!important;
+  color:#0d4b64!important;
+  border:1px solid rgba(255,255,255,.82)!important;
+  box-shadow:0 18px 34px rgba(9,25,58,.12)!important;
+}
+.hero-copy{
+  padding:66px 30px 56px 56px!important;
+}
+.eyebrow{
+  background:rgba(255,255,255,.86)!important;
+  border:1px solid rgba(13,148,136,.20)!important;
+  color:#0d766e!important;
+  box-shadow:0 10px 24px rgba(9,25,58,.08)!important;
+}
+.hero-copy h1{
+  color:#071b45!important;
+  text-shadow:0 1px 0 rgba(255,255,255,.45)!important;
+}
+.hero-copy p{
+  color:#24415f!important;
+  max-width:610px!important;
+}
+.visual-panel{
+  min-height:500px!important;
+}
+.glucose-visual{
+  background:
+    radial-gradient(circle at 68% 16%, rgba(255,255,255,.75) 0 8%, transparent 9%),
+    radial-gradient(circle at 78% 38%, rgba(34,199,217,.18), transparent 28%),
+    linear-gradient(180deg,#e6f5ff 0%,#f8fbff 49%,#d7e5f5 49%,#cbd9ea 100%)!important;
+}
+.glucose-card{
+  width:340px!important;
+  right:7%!important;
+  top:21%!important;
+  background:rgba(255,255,255,.82)!important;
+  border:1px solid rgba(255,255,255,.88)!important;
+  border-radius:34px!important;
+  box-shadow:0 24px 60px rgba(9,25,58,.16)!important;
+}
+.glucose-card h3{
+  font-size:1.25rem!important;
+}
+.glucose-number{
+  font-size:3.75rem!important;
+  background:linear-gradient(135deg,#ef4c61,#f7a22a);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent!important;
+}
+.meter{
+  height:18px!important;
+  box-shadow:inset 0 1px 2px rgba(0,0,0,.12)!important;
+}
+.drop{
+  box-shadow:0 18px 34px rgba(9,25,58,.14)!important;
+}
+.d1{
+  width:120px!important;
+  height:120px!important;
+  right:45%!important;
+  top:19%!important;
+  background:linear-gradient(135deg,#ef4c61,#ff8997)!important;
+}
+.d2{
+  width:68px!important;
+  height:68px!important;
+  background:linear-gradient(135deg,#8b5cf6,#c4b5fd)!important;
+}
+.d3{
+  width:54px!important;
+  height:54px!important;
+  background:linear-gradient(135deg,#21b765,#8df0bd)!important;
+}
+.pancreas{
+  width:220px!important;
+  height:98px!important;
+  right:27%!important;
+  bottom:13%!important;
+  background:linear-gradient(135deg,#f7a22a,#ffd18a)!important;
+  border:1px solid rgba(255,255,255,.58)!important;
+}
+.pancreas::after{
+  color:#663a00!important;
+  font-size:1.08rem!important;
+}
+
+.tabs{
+  margin:-40px 40px 18px!important;
+  padding:13px 14px!important;
+  border-radius:24px!important;
+  box-shadow:0 22px 52px rgba(9,25,58,.18)!important;
+  background:rgba(255,255,255,.91)!important;
+  border:1px solid rgba(255,255,255,.82)!important;
+}
+.tab{
+  border-radius:18px!important;
+}
+.tab.active{
+  background:linear-gradient(135deg,#0ea5e9,#14b8a6)!important;
+  box-shadow:0 12px 22px rgba(20,184,166,.22)!important;
+}
+
+.section{
+  padding:0 40px 28px!important;
+}
+.card,.panel,.widget,.info-card,.choicebox,.action-item{
+  border-radius:26px!important;
+  border:1px solid rgba(226,232,246,.92)!important;
+  background:rgba(255,255,255,.92)!important;
+  box-shadow:0 16px 38px rgba(9,25,58,.09)!important;
+}
+.card:hover,.widget:hover,.info-card:hover{
+  transform:translateY(-2px);
+  transition:.18s ease;
+  box-shadow:0 22px 48px rgba(9,25,58,.12)!important;
+}
+.head span{
+  background:linear-gradient(135deg,#e0f7ff,#e8fff8)!important;
+  color:#075985!important;
+}
+.head b{
+  background:#fff3df!important;
+  color:#8a4b00!important;
+}
+.dashboard-grid{
+  gap:18px!important;
+}
+.info-grid{
+  grid-template-columns:repeat(5,minmax(0,1fr))!important;
+  gap:16px!important;
+}
+.info-card{
+  position:relative;
+}
+.info-card::after{
+  content:"";
+  position:absolute;
+  left:16px;
+  right:16px;
+  top:0;
+  height:4px;
+  border-radius:0 0 999px 999px;
+  background:linear-gradient(90deg,#0ea5e9,#14b8a6,#f7a22a);
+  opacity:.72;
+}
+.info-icon{
+  width:56px!important;
+  height:56px!important;
+  border-radius:18px!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.72),0 10px 22px rgba(9,25,58,.08)!important;
+}
+.widget-title i{
+  background:linear-gradient(135deg,#e0f7ff,#e8fff8)!important;
+  box-shadow:0 10px 20px rgba(9,25,58,.08)!important;
+}
+.visual-mini{
+  min-height:270px!important;
+  border-radius:26px!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 16px 34px rgba(9,25,58,.10)!important;
+  background:
+    radial-gradient(circle at 76% 20%, rgba(255,255,255,.55), transparent 18%),
+    linear-gradient(180deg,#e8f7ff 0 50%, #d9e7f7 50% 100%)!important;
+}
+.visual-mini .pancreas{
+  right:20%!important;
+  bottom:16%!important;
+  width:168px!important;
+  height:76px!important;
+}
+.visual-mini .d1{
+  right:50%!important;
+  top:20%!important;
+  width:70px!important;
+  height:70px!important;
+}
+.visual-mini .d2{
+  right:14%!important;
+  bottom:22%!important;
+  width:48px!important;
+  height:48px!important;
+}
+.visual-mini .d3{
+  right:62%!important;
+  bottom:22%!important;
+  width:42px!important;
+  height:42px!important;
+}
+.ring{
+  width:112px!important;
+  height:112px!important;
+  box-shadow:0 14px 26px rgba(33,183,101,.14)!important;
+}
+.action-item{
+  transition:.18s ease;
+}
+.action-item:has(input:checked){
+  border-color:rgba(33,183,101,.45)!important;
+  background:linear-gradient(180deg,#f4fff8,#ffffff)!important;
+}
+.action-item span{
+  color:#34405f!important;
+}
+.summary{
+  border-radius:26px!important;
+}
+.notice{
+  border-radius:22px!important;
+}
+.btn{
+  border-radius:16px!important;
+}
+.primary{
+  background:linear-gradient(135deg,#0ea5e9,#14b8a6)!important;
+  box-shadow:0 14px 26px rgba(20,184,166,.22)!important;
+}
+.orange{
+  background:linear-gradient(135deg,#f7a22a,#ffc46a)!important;
+}
+.greenbtn{
+  background:linear-gradient(135deg,#14b8a6,#21b765)!important;
+}
+
+/* Dark Mode Premium */
+body.dark{
+  background:
+    radial-gradient(circle at 15% 10%, rgba(34,199,217,.12), transparent 28%),
+    radial-gradient(circle at 88% 14%, rgba(247,162,42,.12), transparent 24%),
+    linear-gradient(180deg,#061022,#09142b 60%,#071126)!important;
+}
+body.dark .app{
+  background:#071126!important;
+}
+body.dark .top{
+  background:
+    radial-gradient(circle at 12% 0%, rgba(34,199,217,.16), transparent 28%),
+    linear-gradient(135deg,#061022,#071b45 72%,#0b1531)!important;
+}
+body.dark .hero{
+  background:
+    linear-gradient(90deg,rgba(7,17,38,.92) 0%,rgba(7,17,38,.84) 38%,rgba(7,17,38,.20) 62%,rgba(7,17,38,0) 82%),
+    radial-gradient(circle at 78% 18%,rgba(255,255,255,.11) 0 8%,transparent 9%),
+    radial-gradient(circle at 88% 28%,rgba(247,162,42,.16) 0 12%,transparent 13%),
+    linear-gradient(135deg,#10275b,#132950 55%,#10213e)!important;
+  border-color:rgba(255,255,255,.10)!important;
+}
+body.dark .hero:after{
+  background:rgba(17,28,53,.82)!important;
+  color:#dffbff!important;
+  border-color:rgba(255,255,255,.14)!important;
+}
+body.dark .hero-copy h1{
+  color:#f3f7ff!important;
+}
+body.dark .hero-copy p{
+  color:#deebff!important;
+}
+body.dark .eyebrow{
+  background:rgba(17,28,53,.88)!important;
+  color:#a7f3d0!important;
+  border-color:rgba(255,255,255,.14)!important;
+}
+body.dark .glucose-visual,
+body.dark .visual-mini{
+  background:
+    radial-gradient(circle at 76% 20%, rgba(255,255,255,.10), transparent 18%),
+    linear-gradient(180deg,#18356f 0 50%, #16274f 50% 100%)!important;
+}
+body.dark .glucose-card{
+  background:rgba(17,28,53,.84)!important;
+  border-color:rgba(255,255,255,.14)!important;
+}
+body.dark .glucose-card h3,
+body.dark .glucose-unit{
+  color:#f3f7ff!important;
+}
+body.dark .card,
+body.dark .panel,
+body.dark .widget,
+body.dark .info-card,
+body.dark .choicebox,
+body.dark .action-item{
+  background:#111c35!important;
+  border-color:rgba(255,255,255,.12)!important;
+  box-shadow:0 16px 38px rgba(0,0,0,.18)!important;
+}
+body.dark .action-item:has(input:checked){
+  background:linear-gradient(180deg,#123a35,#111c35)!important;
+  border-color:rgba(45,212,191,.42)!important;
+}
+body.dark .action-item span,
+body.dark .checks label{
+  color:#f3f7ff!important;
+}
+body.dark .head span{
+  background:#12344a!important;
+  color:#dffbff!important;
+}
+body.dark .head b{
+  background:#3a2710!important;
+  color:#ffd89b!important;
+}
+body.dark .info-card::after{
+  opacity:.9;
+}
+body.dark .tabs{
+  background:rgba(17,28,53,.92)!important;
+  border-color:rgba(255,255,255,.12)!important;
+}
+body.dark .tab{
+  color:#dbe4ff!important;
+}
+body.dark .tab.active{
+  background:linear-gradient(135deg,#0ea5e9,#14b8a6)!important;
+}
+body.dark .summary{
+  background:#111c35!important;
+}
+body.dark .notice{
+  background:#1a2544!important;
+  color:#f3f7ff!important;
+}
+body.dark textarea{
+  background:#0d1b3b!important;
+}
+
+/* Mobile premium */
+@media(max-width:1050px){
+  .info-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+@media(max-width:900px){
+  .hero{
+    grid-template-columns:1fr!important;
+    border-radius:26px!important;
+  }
+  .hero-copy{
+    padding:38px 26px 10px!important;
+  }
+  .visual-panel{
+    min-height:340px!important;
+  }
+  .glucose-card{
+    right:8%!important;
+    top:17%!important;
+  }
+  .section{
+    padding:0 18px 24px!important;
+  }
+}
+@media(max-width:720px){
+  .hero{
+    margin:10px 8px 0!important;
+    border-radius:22px!important;
+  }
+  .hero-copy{
+    padding:28px 18px 8px!important;
+  }
+  .hero-copy h1{
+    font-size:2.7rem!important;
+  }
+  .visual-panel{
+    min-height:300px!important;
+  }
+  .glucose-card{
+    right:5%!important;
+    top:15%!important;
+    width:248px!important;
+  }
+  .glucose-number{
+    font-size:2.4rem!important;
+  }
+  .tabs{
+    margin:0!important;
+    border-radius:20px!important;
+  }
+  .info-grid{grid-template-columns:1fr!important}
+  .section{
+    padding:0 10px 20px!important;
+  }
+}
+
+
+/* =========================================================
+   PREMIUM UI LEVEL-UP v2 — Diabetes Mellitus
+   Lebih hidup, lebih modern, dan lebih stabil lintas mode.
+   ========================================================= */
+.app{
+  position:relative;
+}
+.app:before{
+  content:"";
+  position:absolute;
+  inset:0 0 auto 0;
+  height:360px;
+  background:linear-gradient(180deg,rgba(34,199,217,.08),transparent);
+  pointer-events:none;
+}
+.top,.hero,.tabs,.section,.sakti-progress{
+  position:relative;
+}
+.hero{
+  isolation:isolate;
+}
+.hero-copy h1{
+  max-width:720px!important;
+}
+.hero-stats{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:10px;
+  max-width:640px;
+  margin:18px 0 14px;
+}
+.hero-stats div{
+  background:rgba(255,255,255,.74);
+  border:1px solid rgba(255,255,255,.86);
+  border-radius:18px;
+  padding:12px 13px;
+  box-shadow:0 12px 26px rgba(9,25,58,.08);
+  backdrop-filter:blur(10px);
+}
+.hero-stats b{
+  display:block;
+  font-size:1.35rem;
+  color:#075985;
+  line-height:1.05;
+}
+.hero-stats span{
+  display:block;
+  margin-top:4px;
+  color:#44546f;
+  font-size:.76rem;
+  line-height:1.35;
+  font-weight:750;
+}
+.glucose-card{
+  overflow:hidden;
+}
+.glucose-card:before{
+  content:"";
+  position:absolute;
+  inset:0 0 auto 0;
+  height:5px;
+  background:linear-gradient(90deg,#21b765,#f7a22a,#ef4c61);
+}
+.status-pills{
+  display:flex;
+  gap:6px;
+  flex-wrap:wrap;
+  margin:8px 0 10px;
+}
+.status-pills span{
+  border-radius:999px;
+  padding:6px 10px;
+  font-size:.74rem;
+  font-weight:1000;
+}
+.status-pills .ok{background:#e8fff2;color:#0e7a45}
+.status-pills .warn{background:#fff4d8;color:#8a4b00}
+.status-pills .high{background:#ffe8ec;color:#ad1f34}
+.sakti-progress{
+  margin:-2px 40px 18px;
+  background:rgba(255,255,255,.78);
+  border:1px solid rgba(226,232,246,.92);
+  border-radius:24px;
+  padding:12px 14px 18px;
+  display:grid;
+  grid-template-columns:repeat(6,1fr);
+  gap:10px;
+  box-shadow:0 14px 34px rgba(9,25,58,.08);
+  backdrop-filter:blur(10px);
+  overflow:hidden;
+}
+.progress-item{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  min-height:46px;
+  border-radius:16px;
+  color:#52627a;
+  font-weight:900;
+  background:#f8fbff;
+  border:1px solid #edf2fb;
+  transition:.18s ease;
+}
+.progress-item b{
+  display:grid;
+  place-items:center;
+  width:28px;
+  height:28px;
+  border-radius:50%;
+  background:#e8f2ff;
+  color:#075985;
+}
+.progress-item.active{
+  background:linear-gradient(135deg,#0ea5e9,#14b8a6);
+  color:#fff;
+  transform:translateY(-1px);
+  box-shadow:0 12px 24px rgba(20,184,166,.22);
+}
+.progress-item.active b{
+  background:rgba(255,255,255,.24);
+  color:#fff;
+}
+.progress-line{
+  position:absolute;
+  left:18px;
+  right:18px;
+  bottom:8px;
+  height:6px;
+  background:#edf2fb;
+  border-radius:999px;
+  overflow:hidden;
+}
+.progress-line i{
+  display:block;
+  height:100%;
+  width:16%;
+  border-radius:999px;
+  background:linear-gradient(90deg,#0ea5e9,#14b8a6,#21b765);
+  transition:.25s ease;
+}
+.insight-strip{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:14px;
+  margin:14px 0 0;
+}
+.insight-strip article{
+  border-radius:24px;
+  padding:16px;
+  background:linear-gradient(180deg,#ffffff,#f8fbff);
+  border:1px solid rgba(226,232,246,.92);
+  box-shadow:0 12px 28px rgba(9,25,58,.08);
+}
+.insight-strip b{
+  display:block;
+  color:#075985;
+  margin-bottom:6px;
+  font-size:1rem;
+}
+.insight-strip span{
+  color:#44546f;
+  line-height:1.55;
+  font-size:.92rem;
+}
+.target-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:12px;
+  margin:14px 0;
+}
+.target-grid div{
+  background:linear-gradient(180deg,#ffffff,#f8fbff);
+  border:1px solid rgba(226,232,246,.92);
+  border-radius:20px;
+  padding:14px;
+  box-shadow:0 10px 24px rgba(9,25,58,.08);
+}
+.target-grid b{
+  display:block;
+  color:#075985;
+  margin-bottom:4px;
+}
+.target-grid span{
+  color:#52627a;
+  font-size:.88rem;
+  line-height:1.4;
+}
+.info-card h3{
+  min-height:2.4em;
+}
+.info-grid .info-card{
+  display:flex;
+  flex-direction:column;
+}
+.info-grid .info-card p{
+  margin-top:auto;
+}
+.widget{
+  position:relative;
+}
+.widget:after{
+  content:"";
+  position:absolute;
+  right:14px;
+  top:14px;
+  width:8px;
+  height:8px;
+  border-radius:50%;
+  background:#14b8a6;
+  box-shadow:0 0 0 6px rgba(20,184,166,.12);
+}
+.checks label{
+  border-radius:12px;
+  padding:8px 9px;
+  background:#f8fbff;
+  border:1px solid #edf2fb;
+}
+.checks label:has(input:checked){
+  background:#f2fff7;
+  border-color:rgba(33,183,101,.36);
+  color:#0d7d4a;
+  font-weight:850;
+}
+textarea{
+  background:linear-gradient(180deg,#ffffff,#fbfdff);
+}
+.summary{
+  background:linear-gradient(180deg,#ffffff,#fbfaff)!important;
+}
+body.dark .hero-stats div,
+body.dark .sakti-progress,
+body.dark .insight-strip article,
+body.dark .target-grid div{
+  background:#111c35!important;
+  border-color:rgba(255,255,255,.12)!important;
+  box-shadow:0 16px 38px rgba(0,0,0,.20)!important;
+}
+body.dark .hero-stats b,
+body.dark .insight-strip b,
+body.dark .target-grid b{
+  color:#67e8f9!important;
+}
+body.dark .hero-stats span,
+body.dark .insight-strip span,
+body.dark .target-grid span{
+  color:#d7e0f5!important;
+}
+body.dark .progress-item{
+  background:#0d1b3b!important;
+  color:#dbe4ff!important;
+  border-color:rgba(255,255,255,.12)!important;
+}
+body.dark .progress-item b{
+  background:#12344a!important;
+  color:#dffbff!important;
+}
+body.dark .progress-line{
+  background:#0d1b3b!important;
+}
+body.dark .status-pills .ok{background:#123a35;color:#8df0bd}
+body.dark .status-pills .warn{background:#3a2710;color:#ffd89b}
+body.dark .status-pills .high{background:#461922;color:#ffb3bf}
+body.dark .checks label{
+  background:#0d1b3b!important;
+  border-color:rgba(255,255,255,.10)!important;
+  color:#eaf1ff!important;
+}
+body.dark .checks label:has(input:checked){
+  background:#123a35!important;
+  border-color:rgba(33,183,101,.34)!important;
+  color:#8df0bd!important;
+}
+body.dark .summary{
+  background:#111c35!important;
+}
+@media(max-width:1050px){
+  .hero-stats{grid-template-columns:1fr 1fr}
+  .sakti-progress{grid-template-columns:repeat(3,1fr);margin-left:18px;margin-right:18px}
+  .target-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:720px){
+  .hero-stats{grid-template-columns:1fr}
+  .sakti-progress{
+    grid-template-columns:repeat(2,1fr);
+    margin:8px 10px 16px;
+    padding:10px 10px 16px;
+  }
+  .progress-item{
+    min-height:42px;
+    font-size:.86rem;
+  }
+  .insight-strip,
+  .target-grid{
+    grid-template-columns:1fr;
+  }
+}
+
+
+/* === FINAL FIX: logo TBC dan teks utama lengkap === */
+.brand-mark{
+  background:transparent!important;
+  box-shadow:none!important;
+}
+.brand-mark img{
+  width:86px!important;
+  height:58px!important;
+  object-fit:contain!important;
+  filter:none!important;
+}
+.full-text-card{
+  background:linear-gradient(180deg,#ffffff,#fbfdff);
+  border:1px solid rgba(226,232,246,.96);
+  border-radius:28px;
+  padding:22px;
+  box-shadow:0 18px 42px rgba(9,25,58,.09);
+  margin:14px 0 18px;
+}
+.full-text-card h3{
+  margin-top:18px;
+  padding-left:12px;
+  border-left:5px solid #14b8a6;
+}
+.full-text-card p{
+  font-size:1rem;
+  line-height:1.78;
+}
+body.dark .full-text-card{
+  background:#111c35!important;
+  border-color:rgba(255,255,255,.12)!important;
+}
+body.dark .full-text-card h3{
+  color:#f3f7ff!important;
+  border-left-color:#67e8f9!important;
+}
+body.dark .full-text-card p{
+  color:#d7e0f5!important;
+}
+@media(max-width:720px){
+  .full-text-card{
+    padding:16px;
+    border-radius:22px;
+  }
+}
+
+
+/* =========================================================
+   HERO UPGRADE — Diabetes Mellitus
+   Dibuat lebih premium, lebih menyatu, dan lebih hidup.
+   ========================================================= */
+.hero{
+  min-height:560px!important;
+  grid-template-columns:minmax(0,52%) minmax(0,48%)!important;
+  border-radius:34px!important;
+  overflow:hidden!important;
+  background:
+    linear-gradient(95deg,rgba(255,255,255,.96) 0%,rgba(255,255,255,.88) 36%,rgba(255,255,255,.16) 63%,rgba(255,255,255,0) 82%),
+    radial-gradient(circle at 76% 18%,rgba(255,255,255,.72) 0 8%,transparent 9%),
+    radial-gradient(circle at 86% 28%,rgba(34,199,217,.16) 0 12%,transparent 13%),
+    radial-gradient(circle at 92% 24%,rgba(247,162,42,.24) 0 12%,transparent 13%),
+    linear-gradient(135deg,#eefaff 0%,#f9fcff 38%,#dff2f7 62%,#c8ddf9 100%)!important;
+}
+.hero:before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:
+    radial-gradient(circle at 12% 16%, rgba(20,184,166,.08), transparent 30%),
+    linear-gradient(180deg,transparent 0%, rgba(255,255,255,.12) 100%);
+  pointer-events:none;
+}
+.hero:after{
+  right:32px!important;
+  top:24px!important;
+  font-size:.88rem!important;
+}
+.hero-copy{
+  padding:64px 28px 52px 56px!important;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+}
+.hero-kicker{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  width:max-content;
+  max-width:100%;
+  padding:10px 14px;
+  margin:0 0 12px;
+  border-radius:999px;
+  background:rgba(255,255,255,.80);
+  border:1px solid rgba(20,184,166,.18);
+  color:#0d766e;
+  font-weight:900;
+  font-size:.82rem;
+  letter-spacing:.02em;
+  box-shadow:0 10px 22px rgba(9,25,58,.06);
+}
+.hero-copy h1{
+  margin-bottom:10px!important;
+  max-width:700px!important;
+}
+.hero-copy p{
+  max-width:640px!important;
+  font-size:1.08rem!important;
+}
+.hero-chips{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  margin:4px 0 14px;
+}
+.hero-chips span{
+  padding:8px 12px;
+  border-radius:999px;
+  background:rgba(255,255,255,.84);
+  border:1px solid rgba(226,232,246,.92);
+  color:#075985;
+  font-weight:850;
+  font-size:.82rem;
+  box-shadow:0 8px 18px rgba(9,25,58,.05);
+}
+.hero-stats{
+  margin-top:6px!important;
+  max-width:680px!important;
+}
+.hero-stats div{
+  border-radius:20px!important;
+}
+.hero-actions{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-top:12px;
+}
+.hero-actions .btn{
+  margin:0!important;
+  min-height:50px;
+  padding-left:18px!important;
+  padding-right:18px!important;
+}
+.hero-mini-note{
+  margin-top:14px;
+  max-width:620px;
+  padding:14px 16px;
+  border-radius:18px;
+  background:rgba(255,255,255,.72);
+  border:1px solid rgba(226,232,246,.92);
+  color:#44546f;
+  line-height:1.6;
+  box-shadow:0 12px 22px rgba(9,25,58,.05);
+}
+.hero-mini-note b{
+  color:#075985;
+}
+.visual-panel{
+  min-height:560px!important;
+}
+.glucose-visual{
+  position:relative;
+  min-height:560px!important;
+  background:
+    radial-gradient(circle at 70% 18%, rgba(255,255,255,.78) 0 8%, transparent 9%),
+    radial-gradient(circle at 80% 36%, rgba(20,184,166,.18), transparent 26%),
+    linear-gradient(180deg,#e6f6ff 0%,#f8fbff 50%,#d8e5f5 50%,#c9d8ea 100%)!important;
+}
+.hero-orbit{
+  position:absolute;
+  border-radius:50%;
+  border:1px dashed rgba(7,89,133,.14);
+  pointer-events:none;
+}
+.orbit-a{
+  width:300px;
+  height:300px;
+  right:14%;
+  top:11%;
+}
+.orbit-b{
+  width:200px;
+  height:200px;
+  right:31%;
+  top:24%;
+}
+.glucose-card{
+  z-index:4;
+}
+.hero-float-card{
+  position:absolute;
+  z-index:3;
+  width:180px;
+  padding:14px 14px 12px;
+  border-radius:20px;
+  background:rgba(255,255,255,.82);
+  border:1px solid rgba(255,255,255,.88);
+  box-shadow:0 16px 34px rgba(9,25,58,.12);
+  backdrop-filter:blur(10px);
+}
+.hero-float-card b{
+  display:block;
+  color:#075985;
+  margin-bottom:4px;
+}
+.hero-float-card span{
+  color:#52627a;
+  font-size:.84rem;
+  line-height:1.45;
+}
+.hero-float-a{
+  left:8%;
+  top:18%;
+}
+.hero-float-b{
+  left:14%;
+  bottom:24%;
+}
+.hero-feature-bar{
+  position:absolute;
+  left:8%;
+  right:8%;
+  bottom:7%;
+  z-index:4;
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:12px;
+}
+.hero-feature-bar div{
+  padding:14px 14px 12px;
+  border-radius:22px;
+  background:rgba(255,255,255,.78);
+  border:1px solid rgba(255,255,255,.86);
+  box-shadow:0 16px 32px rgba(9,25,58,.10);
+  backdrop-filter:blur(10px);
+}
+.hero-feature-bar b{
+  display:block;
+  color:#075985;
+  margin-bottom:4px;
+}
+.hero-feature-bar span{
+  color:#52627a;
+  font-size:.84rem;
+  line-height:1.45;
+}
+body.dark .hero{
+  background:
+    linear-gradient(95deg,rgba(7,17,38,.96) 0%,rgba(7,17,38,.90) 36%,rgba(7,17,38,.22) 63%,rgba(7,17,38,0) 82%),
+    radial-gradient(circle at 76% 18%,rgba(255,255,255,.11) 0 8%,transparent 9%),
+    radial-gradient(circle at 86% 28%,rgba(20,184,166,.16) 0 12%,transparent 13%),
+    radial-gradient(circle at 92% 24%,rgba(247,162,42,.12) 0 12%,transparent 13%),
+    linear-gradient(135deg,#10275b,#132950 54%,#10213e)!important;
+}
+body.dark .hero-kicker,
+body.dark .hero-chips span,
+body.dark .hero-mini-note,
+body.dark .hero-float-card,
+body.dark .hero-feature-bar div{
+  background:#111c35!important;
+  border-color:rgba(255,255,255,.12)!important;
+  box-shadow:0 16px 34px rgba(0,0,0,.18)!important;
+}
+body.dark .hero-kicker{
+  color:#8df0bd!important;
+}
+body.dark .hero-chips span{
+  color:#dffbff!important;
+}
+body.dark .hero-mini-note,
+body.dark .hero-float-card span,
+body.dark .hero-feature-bar span{
+  color:#d7e0f5!important;
+}
+body.dark .hero-mini-note b,
+body.dark .hero-float-card b,
+body.dark .hero-feature-bar b{
+  color:#67e8f9!important;
+}
+body.dark .glucose-visual{
+  background:
+    radial-gradient(circle at 70% 18%, rgba(255,255,255,.10) 0 8%, transparent 9%),
+    radial-gradient(circle at 80% 36%, rgba(20,184,166,.14), transparent 26%),
+    linear-gradient(180deg,#18356f 0%,#16274f 50%,#12213d 50%,#101c33 100%)!important;
+}
+body.dark .hero-orbit{
+  border-color:rgba(103,232,249,.18)!important;
+}
+@media(max-width:1050px){
+  .hero{
+    grid-template-columns:1fr!important;
+    min-height:auto!important;
+  }
+  .hero-copy{
+    padding:40px 26px 14px!important;
+  }
+  .visual-panel,
+  .glucose-visual{
+    min-height:420px!important;
+  }
+  .hero-feature-bar{
+    left:6%;
+    right:6%;
+    bottom:6%;
+  }
+}
+@media(max-width:720px){
+  .hero{
+    margin:10px 8px 0!important;
+    min-height:auto!important;
+    border-radius:24px!important;
+  }
+  .hero-copy{
+    padding:28px 16px 10px!important;
+  }
+  .hero-kicker{
+    font-size:.74rem;
+    padding:8px 12px;
+  }
+  .hero-chips{
+    gap:6px;
+  }
+  .hero-chips span{
+    font-size:.76rem;
+    padding:7px 10px;
+  }
+  .hero-actions{
+    gap:8px;
+  }
+  .hero-actions .btn{
+    width:100%;
+  }
+  .visual-panel,
+  .glucose-visual{
+    min-height:370px!important;
+  }
+  .glucose-card{
+    width:238px!important;
+    right:4%!important;
+    top:14%!important;
+  }
+  .hero-float-card{
+    width:145px;
+    padding:12px;
+  }
+  .hero-float-a{
+    left:6%;
+    top:16%;
+  }
+  .hero-float-b{
+    left:8%;
+    bottom:28%;
+  }
+  .hero-feature-bar{
+    grid-template-columns:1fr;
+    gap:8px;
+    left:5%;
+    right:5%;
+    bottom:5%;
+  }
+}
+
+
+/* =========================================================
+   FINAL PREMIUM LOCK — Diabetes Mellitus
+   Lebih kuat secara visual, teks lengkap eksplisit, dan navigasi lengkap.
+   ========================================================= */
+.tabs{grid-template-columns:repeat(11,1fr)!important}
+.hero{
+  min-height:600px!important;
+  background:
+    linear-gradient(100deg,rgba(255,255,255,.96) 0%,rgba(255,255,255,.86) 34%,rgba(255,255,255,.15) 62%,rgba(255,255,255,0) 82%),
+    radial-gradient(circle at 70% 16%,rgba(255,255,255,.86) 0 8%,transparent 9%),
+    radial-gradient(circle at 86% 28%,rgba(20,184,166,.22) 0 12%,transparent 13%),
+    radial-gradient(circle at 92% 24%,rgba(247,162,42,.26) 0 12%,transparent 13%),
+    linear-gradient(135deg,#f5fdff 0%,#eaf9ff 38%,#d8eff7 62%,#c6ddfb 100%)!important;
+  border:1px solid rgba(255,255,255,.86)!important;
+  box-shadow:0 30px 80px rgba(9,25,58,.18)!important;
+}
+.hero-copy h1{
+  font-size:clamp(3.8rem,7vw,6.4rem)!important;
+  letter-spacing:-.075em!important;
+}
+.hero-copy p{
+  font-size:1.18rem!important;
+}
+.visual-panel,.glucose-visual{min-height:600px!important}
+.glucose-card{
+  width:360px!important;
+  top:17%!important;
+  right:6%!important;
+  border-radius:36px!important;
+  padding:26px!important;
+}
+.glucose-number{font-size:4.15rem!important}
+.hero-float-a{left:6%!important;top:18%!important}
+.hero-float-b{left:10%!important;bottom:29%!important}
+.hero-feature-bar{bottom:7%!important}
+.source-text-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:16px;
+  margin:16px 0;
+}
+.source-paragraph{
+  position:relative;
+  border-radius:26px;
+  padding:20px 18px 18px;
+  background:linear-gradient(180deg,#ffffff,#fbfdff);
+  border:1px solid rgba(226,232,246,.96);
+  box-shadow:0 16px 38px rgba(9,25,58,.08);
+  overflow:hidden;
+}
+.source-paragraph:nth-child(1){
+  grid-column:span 2;
+  background:
+    radial-gradient(circle at 92% 10%, rgba(34,199,217,.16), transparent 22%),
+    linear-gradient(180deg,#ffffff,#f7fdff);
+}
+.source-paragraph .para-no{
+  position:absolute;
+  right:18px;
+  top:14px;
+  width:42px;
+  height:42px;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  color:#075985;
+  background:#e0f7ff;
+  font-weight:1000;
+}
+.source-paragraph h3{
+  padding-right:54px;
+  color:#071b45;
+}
+.source-paragraph p{
+  font-size:1.02rem;
+  line-height:1.82;
+}
+.reading-panel{
+  background:
+    radial-gradient(circle at 94% 0%, rgba(34,199,217,.08), transparent 22%),
+    linear-gradient(180deg,#ffffff,#fbfdff)!important;
+}
+.lead{
+  font-size:1.08rem;
+  color:#3a4c69;
+}
+.premium-callout{
+  border-radius:26px;
+  padding:18px;
+  background:
+    radial-gradient(circle at 96% 0%, rgba(247,162,42,.12), transparent 22%),
+    linear-gradient(180deg,#ffffff,#fbfdff);
+  border:1px solid rgba(226,232,246,.96);
+  box-shadow:0 14px 32px rgba(9,25,58,.08);
+  margin:14px 0;
+}
+.focus-grid{
+  display:grid;
+  grid-template-columns:repeat(5,1fr);
+  gap:12px;
+  margin:16px 0;
+}
+.focus-grid div{
+  border-radius:22px;
+  padding:15px;
+  background:linear-gradient(180deg,#ffffff,#f8fbff);
+  border:1px solid rgba(226,232,246,.96);
+  box-shadow:0 12px 26px rgba(9,25,58,.07);
+}
+.focus-grid b{
+  color:#075985;
+  display:block;
+  margin-bottom:6px;
+}
+.focus-grid span{
+  color:#52627a;
+  font-size:.88rem;
+  line-height:1.45;
+}
+.compact-info{
+  grid-template-columns:repeat(5,minmax(0,1fr))!important;
+}
+body.dark .hero{
+  background:
+    linear-gradient(100deg,rgba(7,17,38,.97) 0%,rgba(7,17,38,.90) 34%,rgba(7,17,38,.22) 62%,rgba(7,17,38,0) 82%),
+    radial-gradient(circle at 70% 16%,rgba(255,255,255,.12) 0 8%,transparent 9%),
+    radial-gradient(circle at 86% 28%,rgba(20,184,166,.16) 0 12%,transparent 13%),
+    radial-gradient(circle at 92% 24%,rgba(247,162,42,.14) 0 12%,transparent 13%),
+    linear-gradient(135deg,#10275b,#132950 54%,#10213e)!important;
+}
+body.dark .reading-panel,
+body.dark .source-paragraph,
+body.dark .premium-callout,
+body.dark .focus-grid div{
+  background:#111c35!important;
+  border-color:rgba(255,255,255,.12)!important;
+  box-shadow:0 16px 38px rgba(0,0,0,.22)!important;
+}
+body.dark .source-paragraph h3,
+body.dark .source-paragraph p,
+body.dark .lead{
+  color:#f3f7ff!important;
+}
+body.dark .source-paragraph .para-no{
+  background:#12344a!important;
+  color:#dffbff!important;
+}
+body.dark .focus-grid b{
+  color:#67e8f9!important;
+}
+body.dark .focus-grid span{
+  color:#d7e0f5!important;
+}
+@media(max-width:1050px){
+  .tabs{grid-template-columns:repeat(6,1fr)!important}
+  .source-text-grid{grid-template-columns:1fr}
+  .source-paragraph:nth-child(1){grid-column:span 1}
+  .focus-grid,.compact-info{grid-template-columns:repeat(2,1fr)!important}
+}
+@media(max-width:720px){
+  .tabs{grid-template-columns:repeat(2,1fr)!important}
+  .hero{min-height:auto!important}
+  .hero-copy h1{font-size:3rem!important}
+  .visual-panel,.glucose-visual{min-height:430px!important}
+  .source-paragraph{padding:17px 15px}
+  .focus-grid,.compact-info{grid-template-columns:1fr!important}
+}
+
+
+/* =========================================================
+   FINAL AUDIT FIX — Hero tidak saling menutupi + layout terkunci
+   ========================================================= */
+
+/* Hero kanan dibuat sebagai kanvas visual yang lebih terkendali */
+.hero{
+  min-height:610px!important;
+}
+.visual-panel,
+.glucose-visual{
+  min-height:610px!important;
+  overflow:hidden!important;
+}
+
+/* Kartu utama gula darah: lebih ramping dan tidak menimpa kartu kecil */
+.glucose-card{
+  width:300px!important;
+  min-height:auto!important;
+  right:34px!important;
+  top:108px!important;
+  padding:22px!important;
+  z-index:12!important;
+  border-radius:30px!important;
+}
+.glucose-card h3{
+  font-size:1.15rem!important;
+  margin-bottom:8px!important;
+}
+.glucose-number{
+  font-size:3.45rem!important;
+}
+.glucose-unit{
+  font-size:1rem!important;
+}
+.glucose-card .mini{
+  font-size:.9rem!important;
+  line-height:1.5!important;
+}
+
+/* Kartu terapung diberi ruang sendiri agar tidak tertutup */
+.hero-float-card{
+  z-index:9!important;
+  width:164px!important;
+  padding:13px!important;
+  border-radius:20px!important;
+}
+.hero-float-a{
+  left:30px!important;
+  top:110px!important;
+}
+.hero-float-b{
+  left:30px!important;
+  bottom:220px!important;
+}
+.hero-float-card b{
+  font-size:.98rem!important;
+}
+.hero-float-card span{
+  font-size:.78rem!important;
+}
+
+/* Feature bar bawah diturunkan dan dibuat tidak menabrak kartu visual */
+.hero-feature-bar{
+  left:30px!important;
+  right:30px!important;
+  bottom:30px!important;
+  z-index:10!important;
+  grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  gap:12px!important;
+}
+.hero-feature-bar div{
+  min-height:104px!important;
+  padding:14px!important;
+}
+.hero-feature-bar b{
+  font-size:.98rem!important;
+}
+.hero-feature-bar span{
+  font-size:.78rem!important;
+}
+
+/* Objek ilustratif dipindah agar tidak berkompetisi dengan kartu teks */
+.pancreas{
+  right:34%!important;
+  bottom:21%!important;
+  width:190px!important;
+  height:86px!important;
+  z-index:3!important;
+}
+.d1{
+  right:42%!important;
+  top:20%!important;
+  width:100px!important;
+  height:100px!important;
+  z-index:2!important;
+}
+.d2{
+  right:10%!important;
+  bottom:26%!important;
+  width:58px!important;
+  height:58px!important;
+  z-index:2!important;
+}
+.d3{
+  right:58%!important;
+  bottom:26%!important;
+  width:46px!important;
+  height:46px!important;
+  z-index:2!important;
+}
+.orbit-a{
+  right:12%!important;
+  top:9%!important;
+  width:250px!important;
+  height:250px!important;
+}
+.orbit-b{
+  right:29%!important;
+  top:25%!important;
+  width:160px!important;
+  height:160px!important;
+}
+
+/* Pastikan teks utama dan dashboard tidak terganggu */
+.source-paragraph,
+.info-card,
+.widget,
+.card,
+.panel{
+  overflow:visible!important;
+}
+
+/* Dark mode tetap kontras */
+body.dark .glucose-card,
+body.dark .hero-float-card,
+body.dark .hero-feature-bar div{
+  background:#111c35!important;
+  border-color:rgba(255,255,255,.14)!important;
+}
+
+/* Tablet: hero kanan disusun ulang */
+@media(max-width:1050px){
+  .hero{
+    min-height:auto!important;
+  }
+  .visual-panel,
+  .glucose-visual{
+    min-height:500px!important;
+  }
+  .glucose-card{
+    width:300px!important;
+    right:36px!important;
+    top:70px!important;
+  }
+  .hero-float-a{
+    left:34px!important;
+    top:78px!important;
+  }
+  .hero-float-b{
+    left:34px!important;
+    bottom:180px!important;
+  }
+  .hero-feature-bar{
+    bottom:24px!important;
+  }
+}
+
+/* HP: elemen dekoratif yang berpotensi menutup disederhanakan */
+@media(max-width:720px){
+  .visual-panel,
+  .glucose-visual{
+    min-height:430px!important;
+  }
+  .glucose-card{
+    width:250px!important;
+    right:14px!important;
+    top:54px!important;
+    padding:17px!important;
+  }
+  .glucose-number{
+    font-size:2.55rem!important;
+  }
+  .hero-float-card{
+    display:none!important;
+  }
+  .hero-feature-bar{
+    left:14px!important;
+    right:14px!important;
+    bottom:18px!important;
+    grid-template-columns:1fr!important;
+    gap:8px!important;
+  }
+  .hero-feature-bar div{
+    min-height:auto!important;
+    padding:10px 12px!important;
+  }
+  .hero-feature-bar div:nth-child(2),
+  .hero-feature-bar div:nth-child(3){
+    display:none!important;
+  }
+  .pancreas{
+    right:42%!important;
+    bottom:28%!important;
+    width:130px!important;
+    height:60px!important;
+  }
+  .d1{
+    right:42%!important;
+    top:18%!important;
+    width:70px!important;
+    height:70px!important;
+  }
+}
+
+
+
+/* ===== CODEX FINAL PROFESSIONAL PATCH ===== */
+:root{
+  --focus-ring:0 0 0 4px rgba(20,184,166,.18),0 0 0 1px rgba(20,184,166,.72);
+}
+html{scroll-padding-top:112px;}
+.app-progress{
+  position:fixed;left:0;top:0;height:4px;width:0;z-index:300;
+  background:linear-gradient(90deg,#14b8a6,#1f75d6,#f7a22a);
+  box-shadow:0 4px 14px rgba(31,117,214,.24);
+}
+button,.btn,.choice,.tab,.mode-btn,.menu-btn{
+  touch-action:manipulation;
+  transition:transform .16s ease,box-shadow .16s ease,background-color .16s ease,border-color .16s ease,color .16s ease;
+}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,[tabindex]:focus-visible{
+  outline:none !important;box-shadow:var(--focus-ring) !important;
+}
+button:hover,.btn:hover,.choice:hover,.tab:hover{transform:translateY(-1px);}
+button:active,.btn:active,.choice:active,.tab:active{transform:translateY(0) scale(.99);}
+.panel,.card,.widget,.info-card,.choicebox,.action-item{
+  transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease,background-color .18s ease;
+}
+.panel:hover,.card:hover,.widget:hover,.info-card:hover,.choicebox:hover,.action-item:hover{
+  border-color:#d9e2f2;box-shadow:0 18px 42px rgba(9,25,58,.12);
+}
+.summary,textarea,.choicebox,.action-item{overflow-wrap:anywhere;word-break:break-word;}
+.choice:not(.selected){
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.72),0 8px 18px rgba(9,25,58,.06);
+}
+body.dark .choice:not(.selected),
+body.dark .btn.secondary,
+body.dark .btn:not(.primary):not(.orange):not(.greenbtn),
+body.dark .mode-btn,
+body.dark .menu-btn{
+  background:linear-gradient(180deg,#24385f,#162744) !important;
+  color:#f8fbff !important;
+  border-color:rgba(203,213,225,.28) !important;
+  text-shadow:none !important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 8px 18px rgba(0,0,0,.18) !important;
+}
+body.dark .choice:not(.selected):hover,
+body.dark .btn.secondary:hover,
+body.dark .btn:not(.primary):not(.orange):not(.greenbtn):hover{
+  background:linear-gradient(180deg,#2d4470,#203357) !important;
+  border-color:rgba(216,226,242,.42) !important;
+}
+body.dark .choice.selected,
+body.dark .btn.primary{
+  background:linear-gradient(135deg,#8b5cf6,#5b35c8) !important;
+  color:#fff !important;
+  border-color:rgba(255,255,255,.18) !important;
+  text-shadow:0 1px 2px rgba(0,0,0,.22) !important;
+}
+body.dark .orange{color:#211000 !important;}
+body.dark .greenbtn{color:#fff !important;}
+body.dark .choice *,body.dark .btn *,body.dark .mode-btn *,body.dark .menu-btn *{color:inherit !important;}
+body.dark .panel:hover,body.dark .card:hover,body.dark .widget:hover,body.dark .info-card:hover,body.dark .choicebox:hover,body.dark .action-item:hover{
+  border-color:rgba(255,255,255,.24);box-shadow:0 18px 42px rgba(0,0,0,.28);
+}
+.premium-toast{
+  position:fixed;left:50%;bottom:96px;transform:translate(-50%,18px);opacity:0;pointer-events:none;z-index:320;
+  max-width:min(520px,calc(100% - 28px));padding:12px 16px;border-radius:16px;
+  background:#102044;color:#fff;border:1px solid rgba(255,255,255,.16);box-shadow:0 18px 46px rgba(6,21,54,.24);
+  font-weight:850;text-align:center;transition:opacity .18s ease,transform .18s ease;
+}
+.premium-toast.show{opacity:1;transform:translate(-50%,0);}
+body.dark .premium-toast{background:#f8fbff;color:#102044;border-color:rgba(255,255,255,.24);}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms !important;animation-iteration-count:1 !important;scroll-behavior:auto !important;transition-duration:.001ms !important;}
+}
+@media print{
+  .top,.tabs,.footer,.choice-row,.btn,.app-progress,.premium-toast{display:none !important;}
+  body,.app{background:#fff !important;color:#111827 !important;box-shadow:none !important;}
+  .section{display:block !important;padding:0 !important;}
+  .section:not(#ringkasan){display:none !important;}
+  .panel,.summary{box-shadow:none !important;border:1px solid #d0d5dd !important;color:#111827 !important;background:#fff !important;}
+}
+
+
+
+/* ===== CODEX ANIMATED INTERACTIVE DIABETES VISUALS ===== */
+.glucose-visual,
+.visual-mini{
+  --glucose-pos:67%;
+  --glucose-accent:#ef4c61;
+  --glucose-soft:rgba(239,76,97,.18);
+}
+.glucose-visual{
+  cursor:default;
+}
+.glucose-visual::before,
+.visual-mini::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  background:
+    linear-gradient(90deg,rgba(255,255,255,.18) 1px,transparent 1px),
+    linear-gradient(180deg,rgba(255,255,255,.18) 1px,transparent 1px);
+  background-size:42px 42px;
+  mask-image:linear-gradient(180deg,transparent,black 18%,black 76%,transparent);
+  opacity:.42;
+  animation:glucoseGridDrift 16s linear infinite;
+}
+.glucose-visual::after,
+.visual-mini::after{
+  content:"";
+  position:absolute;
+  left:-20%;
+  right:-20%;
+  top:50%;
+  height:2px;
+  pointer-events:none;
+  background:linear-gradient(90deg,transparent,rgba(20,184,166,.0),rgba(20,184,166,.42),rgba(139,92,246,.34),transparent);
+  filter:blur(.2px);
+  transform:translateY(-50%);
+  animation:insulinWave 4.6s ease-in-out infinite;
+}
+.glucose-particle{
+  position:absolute;
+  width:16px;
+  height:16px;
+  border-radius:50% 50% 50% 8px;
+  background:linear-gradient(135deg,var(--glucose-accent),#ff9aac);
+  box-shadow:0 10px 22px var(--glucose-soft);
+  transform:rotate(-45deg);
+  opacity:.82;
+  pointer-events:none;
+  animation:glucoseParticleFlow var(--dur,7s) ease-in-out infinite;
+  animation-delay:var(--delay,0s);
+}
+.visual-mini .glucose-particle{
+  width:13px;
+  height:13px;
+  animation-name:glucoseParticleFlowMini;
+}
+.drop{
+  transform-origin:50% 70%;
+  animation:dropFloat 5.8s ease-in-out infinite;
+}
+.d2{animation-delay:-1.4s;}
+.d3{animation-delay:-2.7s;}
+.pancreas{
+  transform-origin:center center;
+  animation:pancreasPulse 4.8s ease-in-out infinite;
+}
+.pancreas::before{
+  content:"";
+  position:absolute;
+  left:16%;
+  right:16%;
+  top:50%;
+  height:8px;
+  border-radius:999px;
+  background:linear-gradient(90deg,rgba(255,255,255,.0),rgba(255,255,255,.72),rgba(255,255,255,.0));
+  transform:translateY(-50%);
+  opacity:.0;
+  animation:insulinShine 3.4s ease-in-out infinite;
+}
+.glucose-card{
+  transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease;
+}
+.glucose-card:hover{
+  transform:translateY(-4px);
+  border-color:rgba(20,184,166,.36) !important;
+  box-shadow:0 28px 70px rgba(9,25,58,.20) !important;
+}
+.glucose-number{
+  transition:filter .2s ease,transform .2s ease;
+}
+.glucose-card.is-updating .glucose-number{
+  transform:scale(1.05);
+  filter:saturate(1.2);
+}
+.meter::after{
+  left:var(--glucose-pos,67%) !important;
+  border-color:var(--glucose-accent,#ef4c61) !important;
+  transition:left .38s ease,border-color .28s ease,box-shadow .28s ease;
+  box-shadow:0 8px 18px var(--glucose-soft,rgba(239,76,97,.25)) !important;
+}
+.status-pills span{
+  cursor:pointer;
+  user-select:none;
+  border:1px solid transparent;
+  transition:transform .16s ease,box-shadow .16s ease,border-color .16s ease,background-color .16s ease;
+}
+.status-pills span:hover,
+.status-pills span.active{
+  transform:translateY(-1px);
+  border-color:rgba(31,117,214,.18);
+  box-shadow:0 8px 18px rgba(9,25,58,.10);
+}
+.glucose-visual[data-level="normal"],
+.visual-mini[data-level="normal"]{
+  --glucose-pos:26%;
+  --glucose-accent:#21b765;
+  --glucose-soft:rgba(33,183,101,.20);
+}
+.glucose-visual[data-level="warn"],
+.visual-mini[data-level="warn"]{
+  --glucose-pos:52%;
+  --glucose-accent:#f7a22a;
+  --glucose-soft:rgba(247,162,42,.22);
+}
+.glucose-visual[data-level="high"],
+.visual-mini[data-level="high"]{
+  --glucose-pos:78%;
+  --glucose-accent:#ef4c61;
+  --glucose-soft:rgba(239,76,97,.22);
+}
+.glucose-visual[data-level="normal"] .glucose-number{background:linear-gradient(135deg,#179a58,#38d98a);-webkit-background-clip:text;background-clip:text;color:transparent!important;}
+.glucose-visual[data-level="warn"] .glucose-number{background:linear-gradient(135deg,#f59e0b,#f7c45c);-webkit-background-clip:text;background-clip:text;color:transparent!important;}
+.glucose-visual[data-level="high"] .glucose-number{background:linear-gradient(135deg,#ef4c61,#ff8b71);-webkit-background-clip:text;background-clip:text;color:transparent!important;}
+.visual-mini:hover .drop,
+.visual-mini:focus-within .drop,
+.glucose-visual:hover .drop{
+  animation-duration:3.9s;
+}
+.visual-mini:hover .pancreas,
+.glucose-visual:hover .pancreas{
+  animation-duration:3.2s;
+}
+@keyframes glucoseGridDrift{
+  from{background-position:0 0,0 0;}
+  to{background-position:84px 42px,84px 42px;}
+}
+@keyframes insulinWave{
+  0%,100%{transform:translateY(-50%) scaleX(.76);opacity:.30;}
+  45%{transform:translateY(-50%) scaleX(1);opacity:.78;}
+}
+@keyframes glucoseParticleFlow{
+  0%{left:8%;top:30%;opacity:0;transform:translate3d(0,0,0) rotate(-45deg) scale(.75);}
+  12%{opacity:.82;}
+  48%{left:48%;top:62%;transform:translate3d(0,-18px,0) rotate(-45deg) scale(1);}
+  78%{left:78%;top:42%;opacity:.78;transform:translate3d(0,12px,0) rotate(-45deg) scale(.92);}
+  100%{left:92%;top:28%;opacity:0;transform:translate3d(0,0,0) rotate(-45deg) scale(.72);}
+}
+@keyframes glucoseParticleFlowMini{
+  0%{left:10%;top:30%;opacity:0;transform:translate3d(0,0,0) rotate(-45deg) scale(.72);}
+  18%{opacity:.74;}
+  50%{left:50%;top:66%;transform:translate3d(0,-10px,0) rotate(-45deg) scale(.95);}
+  84%{left:78%;top:48%;opacity:.62;}
+  100%{left:90%;top:34%;opacity:0;transform:translate3d(0,0,0) rotate(-45deg) scale(.70);}
+}
+@keyframes dropFloat{
+  0%,100%{translate:0 0;filter:saturate(1);}
+  50%{translate:0 -12px;filter:saturate(1.08);}
+}
+@keyframes pancreasPulse{
+  0%,100%{scale:1;filter:saturate(1);}
+  45%{scale:1.035;filter:saturate(1.12);}
+}
+@keyframes insulinShine{
+  0%,100%{opacity:0;transform:translate(-40%,-50%) scaleX(.4);}
+  45%{opacity:.78;transform:translate(24%,-50%) scaleX(1);}
+}
+body.dark .glucose-visual::before,
+body.dark .visual-mini::before{
+  background:
+    linear-gradient(90deg,rgba(255,255,255,.08) 1px,transparent 1px),
+    linear-gradient(180deg,rgba(255,255,255,.08) 1px,transparent 1px);
+}
+@media(max-width:720px){
+  .glucose-particle{width:12px;height:12px;}
+}
+@media (prefers-reduced-motion:reduce){
+  .glucose-particle,.drop,.pancreas,.pancreas::before,.glucose-visual::before,.visual-mini::before,.glucose-visual::after,.visual-mini::after{
+    animation:none !important;
+  }
+}
+
+
+
+/* ===== CODEX REAL IMAGE VISUAL REPLACEMENT ===== */
+.image-visual-panel{
+  display:flex;
+  align-items:stretch;
+  justify-content:center;
+  padding:18px!important;
+  min-height:560px!important;
+}
+.image-hero-visual{
+  position:relative!important;
+  inset:auto!important;
+  width:100%;
+  min-height:520px!important;
+  border-radius:34px;
+  background:
+    radial-gradient(circle at 20% 18%,rgba(255,255,255,.96),transparent 34%),
+    linear-gradient(135deg,#eaf7ff,#f8fbff 48%,#eaf2ff)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.86),0 24px 54px rgba(25,73,128,.18);
+  overflow:hidden;
+}
+.visual-image-frame{
+  position:relative;
+  display:block;
+  margin:0;
+  width:100%;
+  overflow:hidden;
+  isolation:isolate;
+  border:1px solid rgba(126,178,235,.62)!important;
+  background:#f8fbff!important;
+  box-shadow:0 20px 46px rgba(28,76,133,.16),inset 0 1px 0 rgba(255,255,255,.9)!important;
+  cursor:pointer;
+  transform:translateZ(0);
+}
+.visual-image-large{
+  height:100%;
+  min-height:520px;
+  border-radius:30px;
+}
+.visual-mini.visual-image-frame{
+  min-height:310px!important;
+  border-radius:24px!important;
+  padding:0!important;
+}
+#visual .visual-mini.visual-image-frame{
+  min-height:390px!important;
+}
+.visual-image-frame::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:2;
+  pointer-events:none;
+  background:
+    linear-gradient(120deg,transparent 0 35%,rgba(255,255,255,.48) 46%,transparent 58%),
+    radial-gradient(circle at var(--mx,68%) var(--my,38%),rgba(255,255,255,.36),transparent 22%);
+  opacity:.55;
+  mix-blend-mode:screen;
+  transform:translateX(-35%);
+  animation:realImageSheen 7s ease-in-out infinite;
+}
+.visual-image-frame::after{
+  content:"";
+  position:absolute;
+  inset:10px;
+  z-index:3;
+  border-radius:inherit;
+  pointer-events:none;
+  border:1px solid rgba(255,255,255,.68);
+  opacity:.72;
+}
+.diabetes-art{
+  display:block;
+  width:100%;
+  height:100%;
+  min-height:inherit;
+  object-fit:cover;
+  object-position:center;
+  transition:transform .55s ease,filter .55s ease;
+}
+.visual-image-frame:hover .diabetes-art,
+.visual-image-frame:focus-visible .diabetes-art,
+.visual-image-frame.is-active .diabetes-art{
+  transform:scale(1.035);
+  filter:saturate(1.08) contrast(1.03);
+}
+.visual-image-frame:focus-visible{
+  outline:4px solid rgba(45,137,255,.26);
+  outline-offset:4px;
+}
+.visual-image-frame figcaption{
+  position:absolute;
+  left:18px;
+  right:18px;
+  bottom:16px;
+  z-index:5;
+  width:max-content;
+  max-width:calc(100% - 36px);
+  border-radius:999px;
+  padding:10px 14px;
+  background:rgba(255,255,255,.88);
+  color:#08245a;
+  font-weight:1000;
+  box-shadow:0 12px 28px rgba(10,38,86,.12);
+  backdrop-filter:blur(12px);
+}
+.interactive-hotspot{
+  position:absolute;
+  z-index:4;
+  width:18px;
+  height:18px;
+  border-radius:50%;
+  background:#fff;
+  border:5px solid #40b6ff;
+  box-shadow:0 0 0 0 rgba(64,182,255,.34),0 12px 22px rgba(9,63,123,.18);
+  animation:hotspotPulse 2.6s ease-out infinite;
+  pointer-events:none;
+}
+.hotspot-a{left:18%;top:28%;}
+.hotspot-b{right:22%;top:42%;animation-delay:.55s;}
+.hotspot-c{left:52%;bottom:28%;animation-delay:1.1s;}
+.image-card-visual .hotspot-a{left:44%;top:31%;}
+.image-card-visual .hotspot-b{right:24%;bottom:30%;}
+.image-wide-visual .hotspot-a{left:31%;top:33%;}
+.image-wide-visual .hotspot-b{right:26%;top:34%;}
+.image-hero-visual .glucose-particle{
+  display:none!important;
+}
+body.dark .image-hero-visual,
+body.dark .visual-image-frame{
+  background:#111c35!important;
+  border-color:rgba(125,181,255,.34)!important;
+  box-shadow:0 22px 52px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.10)!important;
+}
+body.dark .visual-image-frame figcaption{
+  background:rgba(11,24,52,.82);
+  color:#f2f7ff;
+}
+@keyframes realImageSheen{
+  0%,100%{transform:translateX(-42%);opacity:.18;}
+  45%{transform:translateX(42%);opacity:.72;}
+}
+@keyframes hotspotPulse{
+  0%{box-shadow:0 0 0 0 rgba(64,182,255,.38),0 12px 22px rgba(9,63,123,.18);}
+  70%{box-shadow:0 0 0 18px rgba(64,182,255,0),0 12px 22px rgba(9,63,123,.18);}
+  100%{box-shadow:0 0 0 0 rgba(64,182,255,0),0 12px 22px rgba(9,63,123,.18);}
+}
+@media(max-width:900px){
+  .image-visual-panel{min-height:380px!important;padding:12px!important;}
+  .image-hero-visual,.visual-image-large{min-height:350px!important;}
+  #visual .visual-mini.visual-image-frame{min-height:300px!important;}
+}
+@media(max-width:560px){
+  .visual-image-frame figcaption{left:12px;right:12px;bottom:12px;max-width:calc(100% - 24px);font-size:.78rem;}
+  .image-hero-visual,.visual-image-large{min-height:300px!important;}
+  .visual-mini.visual-image-frame{min-height:240px!important;}
+}
+@media(prefers-reduced-motion:reduce){
+  .visual-image-frame::before,.interactive-hotspot{animation:none!important;}
+  .diabetes-art{transition:none!important;}
+}
+
+
+
+/* ===== CODEX IMAGE READABILITY FIX ===== */
+.image-visual-panel{
+  min-height:620px!important;
+  padding:20px!important;
+}
+.image-hero-visual{
+  min-height:580px!important;
+  padding:14px;
+}
+.visual-image-frame{
+  display:flex!important;
+  flex-direction:column;
+  gap:10px;
+  padding:10px!important;
+  overflow:visible!important;
+  background:linear-gradient(180deg,#f8fcff,#edf7ff)!important;
+}
+.visual-image-large{
+  min-height:540px!important;
+}
+.diabetes-art{
+  flex:1 1 auto;
+  min-height:0!important;
+  height:auto!important;
+  max-height:100%;
+  object-fit:contain!important;
+  object-position:center!important;
+  border-radius:20px;
+  background:#eef8ff;
+}
+.visual-image-frame:hover .diabetes-art,
+.visual-image-frame:focus-visible .diabetes-art,
+.visual-image-frame.is-active .diabetes-art{
+  transform:scale(1.012)!important;
+}
+.visual-image-frame figcaption{
+  position:static!important;
+  z-index:5;
+  align-self:flex-start;
+  width:auto!important;
+  max-width:100%!important;
+  margin:0!important;
+  padding:8px 12px!important;
+  font-size:.86rem;
+  line-height:1.25;
+  border:1px solid rgba(120,176,238,.42);
+  box-shadow:0 8px 20px rgba(10,38,86,.10)!important;
+}
+#beranda .visual-mini.visual-image-frame{
+  min-height:430px!important;
+}
+#visual .dashboard-grid{
+  grid-template-columns:1fr!important;
+}
+#visual .image-wide-visual{
+  min-height:clamp(520px,72vw,920px)!important;
+}
+#visual .image-wide-visual .diabetes-art{
+  width:100%;
+}
+#visual .info-card{
+  max-width:980px;
+  margin:0 auto;
+}
+.visual-image-frame::before{
+  inset:10px!important;
+  border-radius:22px;
+}
+.visual-image-frame::after{
+  display:none!important;
+}
+.interactive-hotspot{
+  width:14px!important;
+  height:14px!important;
+  border-width:4px!important;
+}
+@media(max-width:900px){
+  .image-visual-panel{min-height:460px!important;}
+  .image-hero-visual,.visual-image-large{min-height:420px!important;}
+  #beranda .visual-mini.visual-image-frame{min-height:360px!important;}
+  #visual .image-wide-visual{min-height:clamp(420px,94vw,760px)!important;}
+}
+@media(max-width:560px){
+  .image-visual-panel{min-height:360px!important;padding:10px!important;}
+  .image-hero-visual,.visual-image-large{min-height:330px!important;}
+  #beranda .visual-mini.visual-image-frame{min-height:300px!important;}
+  #visual .image-wide-visual{min-height:360px!important;}
+  .visual-image-frame{padding:8px!important;}
+  .visual-image-frame figcaption{font-size:.76rem!important;}
+}
+
+
+
+/* ===== CODEX PROFESSIONAL IMAGE SWAP ===== */
+.hero{
+  grid-template-columns:minmax(320px,.82fr) minmax(520px,1.18fr)!important;
+}
+.hero-copy{
+  padding-right:18px!important;
+}
+.image-visual-panel{
+  min-height:700px!important;
+}
+.image-hero-visual{
+  min-height:660px!important;
+}
+.visual-image-large{
+  min-height:620px!important;
+}
+.visual-image-large .diabetes-art{
+  object-fit:contain!important;
+  background:linear-gradient(180deg,#f7fbff,#eaf5ff);
+}
+#beranda .visual-mini.visual-image-frame{
+  min-height:520px!important;
+}
+#visual .image-wide-visual{
+  min-height:clamp(620px,64vw,980px)!important;
+}
+#visual .image-wide-visual .diabetes-art{
+  object-fit:contain!important;
+}
+.visual-image-frame figcaption{
+  font-size:.9rem!important;
+}
+@media(max-width:1100px){
+  .hero{
+    grid-template-columns:1fr!important;
+  }
+  .image-visual-panel{
+    min-height:620px!important;
+  }
+  .image-hero-visual,.visual-image-large{
+    min-height:580px!important;
+  }
+}
+@media(max-width:720px){
+  .image-visual-panel{
+    min-height:440px!important;
+  }
+  .image-hero-visual,.visual-image-large{
+    min-height:400px!important;
+  }
+  #beranda .visual-mini.visual-image-frame{
+    min-height:360px!important;
+  }
+  #visual .image-wide-visual{
+    min-height:390px!important;
+  }
+}
+
+</style>
+<style id="sakti-home-return-style">
+.sakti-home-return{position:fixed;right:18px;bottom:18px;z-index:2147483000;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:11px 16px;border-radius:8px;background:#153f84;color:#fff!important;text-decoration:none!important;font-family:Arial,Helvetica,sans-serif;font-size:14px;font-weight:900;line-height:1;box-shadow:0 16px 34px rgba(21,63,132,.24);border:1px solid rgba(255,255,255,.28)}
+.sakti-home-return:hover,.sakti-home-return:focus-visible{transform:translateY(-2px);outline:3px solid rgba(39,100,216,.28);outline-offset:3px}
+@media(max-width:640px){.sakti-home-return{left:10px;right:10px;bottom:10px;width:auto;min-height:48px;border-radius:8px}.sakti-home-return span{white-space:nowrap}}
+@media print{.sakti-home-return{display:none!important}}
+</style>
+<link href="sakti_assets/premium.css" rel="stylesheet"/>
+</head>
+<body>
+<a aria-label="Kembali ke Katalog" class="sakti-home-return" href="index.html#katalog"><span>Kembali ke Katalog</span></a>
+<div class="app">
+<header class="top">
+<div class="brand">
+<div class="brand-mark"><img alt="Logo SAKTI" src="diabetes_assets/asset-001-d1d00421fc3c.png"/></div>
+<div class="brand-title"><b>SAKTI</b><span>Platform Literasi Kesehatan Interaktif</span></div>
+</div>
+<div class="topic"><div class="pill">Diabetes</div><div><strong>Informatif · Teks Eksposisi Kesehatan</strong><span>Apa Itu Diabetes?</span></div></div>
+<div class="top-actions"><button class="mode-btn" id="readBtn" type="button">A+ Mode Baca</button><button class="mode-btn" id="darkBtn" type="button">🌙 Dark</button><button class="menu-btn" id="menuBtn" type="button">☰</button></div>
+</header>
+<section class="hero">
+<div class="hero-copy">
+<span class="eyebrow">SAKTI Interaktif · Diabetes Mellitus</span>
+<div class="hero-kicker">Dashboard Edukasi Premium · Informatif · Teks Eksposisi Kesehatan</div>
+<h1>Apa Itu Diabetes?</h1>
+<p>Media edukasi interaktif untuk memahami Diabetes Mellitus melalui teks utama lengkap, visual gula darah, refleksi SAKTI, pelacak gaya hidup sehat, dan rencana aksi yang lebih aplikatif.</p>
+<div class="hero-chips">
+<span>Definisi</span>
+<span>Faktor Risiko</span>
+<span>Komplikasi</span>
+<span>Pengendalian</span>
+<span>Pencegahan</span>
+</div>
+<div class="hero-stats">
+<div><b>529 juta</b><span>orang hidup dengan diabetes pada 2021</span></div>
+<div><b>96%</b><span>kasus dunia didominasi Diabetes Tipe 2</span></div>
+<div><b>2050</b><span>proyeksi melampaui 1,31 miliar jiwa</span></div>
+</div>
+<div class="hero-actions">
+<button class="btn primary" data-nav="edukasi" type="button">Mulai Membaca</button>
+<button class="btn orange" data-nav="visual" type="button">Visual Gula Darah</button>
+<button class="btn secondary" data-nav="petunjuk" type="button">Petunjuk</button>
+</div>
+<div class="hero-mini-note">
+<b>Fokus hero:</b> pahami penyakitnya, kenali risikonya, dan mulai langkah kecil untuk hidup lebih sehat.
+      </div>
+</div>
+<div class="visual-panel image-visual-panel">
+<div aria-label="Galeri visual edukasi diabetes" class="glucose-visual image-hero-visual">
+<figure aria-label="Klik untuk mengganti gambar visual edukasi diabetes" class="visual-image-frame visual-image-large" data-caption="Dashboard edukasi profesional|Dashboard edukasi profesional|Visual gula darah lengkap" data-gallery="diabetes_assets/diabetes-pro-dashboard-portrait.webp|diabetes_assets/diabetes-pro-dashboard-square.webp|diabetes_assets/diabetes-pro-visual-wide.webp" role="button" tabindex="0">
+<img alt="Dashboard edukasi profesional Diabetes Mellitus dengan visual gula darah 180 mg/dL dan ilustrasi edukatif" class="diabetes-art" loading="eager" src="diabetes_assets/diabetes-pro-dashboard-portrait.webp"/>
+<span aria-hidden="true" class="interactive-hotspot hotspot-a"></span>
+<span aria-hidden="true" class="interactive-hotspot hotspot-b"></span>
+<span aria-hidden="true" class="interactive-hotspot hotspot-c"></span>
+<figcaption>Dashboard edukasi profesional</figcaption>
+</figure>
+</div>
+</div>
+</section>
+<nav class="tabs" id="tabs">
+<button class="tab active" data-nav="awal materi" type="button"><span class="ico">🏠</span><span>Awal Materi</span></button>
+<button class="tab" data-nav="petunjuk" type="button"><span class="ico">📌</span><span>Petunjuk</span></button>
+<button class="tab" data-nav="edukasi" type="button"><span class="ico">📘</span><span>Edukasi</span></button>
+<button class="tab" data-nav="visual" type="button"><span class="ico">🩸</span><span>Visual</span></button>
+<button class="tab" data-nav="video" type="button"><span class="ico">🎬</span><span>Video</span></button>
+<button class="tab" data-nav="sadari" type="button"><span class="ico">S</span><span>Sadari</span></button>
+<button class="tab" data-nav="aktif" type="button"><span class="ico">A</span><span>Aktif</span></button>
+<button class="tab" data-nav="kritis" type="button"><span class="ico">K</span><span>Kritis</span></button>
+<button class="tab" data-nav="terbuka" type="button"><span class="ico">T</span><span>Terbuka</span></button>
+<button class="tab" data-nav="imersif" type="button"><span class="ico">I</span><span>Imersif</span></button>
+<button class="tab" data-nav="aksi" type="button"><span class="ico">✓</span><span>Aksi</span></button>
+<button class="tab" data-nav="ringkasan" type="button"><span class="ico">📝</span><span>Ringkasan</span></button>
+</nav>
+<div aria-label="Progres membaca SAKTI" class="sakti-progress">
+<div class="progress-item active" data-step-target="beranda"><b>🏠</b><span>Beranda</span></div>
+<div class="progress-item" data-step-target="sadari"><b>S</b><span>Sadari</span></div>
+<div class="progress-item" data-step-target="aktif"><b>A</b><span>Aktif</span></div>
+<div class="progress-item" data-step-target="kritis"><b>K</b><span>Kritis</span></div>
+<div class="progress-item" data-step-target="terbuka"><b>T</b><span>Terbuka</span></div>
+<div class="progress-item" data-step-target="imersif"><b>I</b><span>Imersif</span></div>
+<div class="progress-line"><i id="progressLine"></i></div>
+</div>
+<main>
+<section class="section active" id="beranda">
+<div class="dashboard-grid">
+<article class="card">
+<div class="head"><span>DASHBOARD EDUKASI</span><b>Diabetes Mellitus</b></div>
+<p>Diabetes Mellitus perlu dipahami dengan pengetahuan yang valid, tenang, dan dapat ditindaklanjuti. Aplikasi ini tidak memakai tokoh drama karena jenis teksnya adalah <b>Informatif · Teks Eksposisi Kesehatan</b>.</p>
+<figure aria-label="Pratinjau visual meter gula darah" class="visual-mini visual-image-frame image-card-visual" role="button" tabindex="0">
+<img alt="Dashboard edukasi profesional Diabetes Mellitus dengan kartu insulin, gula darah, visual, dan aksi sehat" class="diabetes-art" loading="lazy" src="diabetes_assets/diabetes-pro-dashboard-square.webp"/>
+<span aria-hidden="true" class="interactive-hotspot hotspot-a"></span>
+<span aria-hidden="true" class="interactive-hotspot hotspot-b"></span>
+<figcaption>Sentuh untuk menyorot visual</figcaption>
+</figure>
+<button class="btn primary" data-nav="edukasi" type="button">Baca Teks Utama →</button>
+</article>
+<article class="card">
+<div class="head"><span>RINGKAS CEPAT</span><b>5 pokok</b></div>
+<ul>
+<li>Diabetes ditandai gula darah tinggi yang menetap.</li>
+<li>Diabetes Tipe 2 merupakan jenis paling umum.</li>
+<li>Komplikasi dapat menyerang jantung, ginjal, saraf, dan mata.</li>
+<li>Pengendalian memerlukan obat, pemantauan, dan gaya hidup sehat.</li>
+<li>Diabetes Tipe 2 dapat dicegah atau ditunda melalui perubahan gaya hidup.</li>
+</ul>
+<button class="btn secondary" data-nav="visual" type="button">Lihat Visual Gula Darah →</button>
+</article>
+</div>
+<div class="insight-strip">
+<article><b>🧠 Pahami</b><span>Diabetes bukan sekadar soal gula, tetapi juga insulin, organ tubuh, dan gaya hidup.</span></article>
+<article><b>🩺 Pantau</b><span>Pemeriksaan gula darah membantu deteksi dan pengendalian lebih dini.</span></article>
+<article><b>🥗 Ubah</b><span>Langkah kecil seperti mengurangi minuman manis dapat menjadi awal perubahan besar.</span></article>
+</div>
+<div class="widget-grid">
+<article class="widget">
+<div class="widget-title"><i>✅</i>PELACAK GAYA HIDUP</div>
+<p class="mini">Pantau langkah kecil hari ini.</p>
+<div class="ring" id="lifeRing"><strong id="lifeCount">0/5</strong><small>langkah</small></div>
+<div class="checks" id="lifeChecks">
+<label><input data-life="" type="checkbox"/> Minum air putih cukup</label>
+<label><input data-life="" type="checkbox"/> Mengurangi minuman berpemanis</label>
+<label><input data-life="" type="checkbox"/> Aktivitas fisik hari ini</label>
+<label><input data-life="" type="checkbox"/> Makan lebih seimbang</label>
+<label><input data-life="" type="checkbox"/> Cek atau catat gula darah</label>
+</div>
+</article>
+<article class="widget">
+<div class="widget-title"><i>⏰</i>PENGINGAT</div>
+<div class="lifestyle-list">
+<div><b>Pagi</b><span>Sarapan seimbang dan kurangi gula tambahan.</span></div>
+<div><b>Siang</b><span>Bergerak ringan, minum air, dan hindari minuman manis.</span></div>
+<div><b>Malam</b><span>Catat makanan, aktivitas, dan keluhan.</span></div>
+</div>
+</article>
+<article class="widget">
+<div class="widget-title"><i>🧭</i>FAKTOR RISIKO</div>
+<ul><li>Indeks massa tubuh tinggi.</li><li>Pola makan tidak sehat.</li><li>Kurang aktivitas fisik.</li><li>Riwayat keluarga atau faktor genetik tertentu.</li></ul>
+</article>
+<article class="widget">
+<div class="widget-title"><i>💬</i>DUKUNGAN</div>
+<p>Dukungan keluarga dan komunitas membantu menjaga motivasi, terutama saat harus mengubah kebiasaan makan, aktivitas, dan pemantauan kesehatan.</p>
+<button class="btn secondary" data-nav="aksi" type="button">Buat Rencana Aksi</button>
+</article>
+</div>
+</section>
+<section class="section" id="petunjuk">
+<article class="panel reading-panel">
+<h2>Petunjuk Penggunaan Media</h2>
+<p>Selamat datang! Ini media interaktif. Silakan baca dan ikuti setiap petunjuk hingga selesai:</p>
+<ol>
+<li>Anda akan membaca teks berjudul <b>“Apa Itu Diabetes?”</b>.</li>
+<li>Anda akan mendapatkan informasi penting tentang Diabetes. Ikuti instruksi dari awal sampai akhir.</li>
+</ol>
+<p><b>Selamat membaca dan semoga bermanfaat!</b></p>
+<div class="premium-callout">
+<h3>Pembuka</h3>
+<p>Assalamualaikum warahmatullahi wabarakatuh. Salam sehat untuk Anda semua. Semoga Allah melindungi kita dari penyakit dan memberi ilmu yang bermanfaat. Amin.</p>
+<p>Selamat datang di ruang membaca SAKTI. Yuk, pahami tentang Diabetes agar bisa mencegah dan menanganinya dengan bijak!</p>
+</div>
+<p class="notice">Materi edukasi ini tidak menggantikan diagnosis atau terapi medis. Konsultasikan ke fasilitas kesehatan bila bergejala.</p>
+<button class="btn primary" data-nav="sadari" type="button">Mulai Tahap SAKTI</button>
+</article>
+</section>
+<section class="section" id="edukasi">
+<article class="panel reading-panel">
+<div class="head"><span>TEKS UTAMA LENGKAP</span><b>Informatif · Eksposisi</b></div>
+<h2>Apa Itu Diabetes?</h2>
+<p class="lead">Bacalah teks lengkap berikut dengan saksama. Teks ini disusun sebagai teks eksposisi kesehatan karena menjelaskan pengertian, jenis, dampak, penanganan, pencegahan, dan harapan pengendalian Diabetes Mellitus secara faktual.</p>
+<div class="source-text-grid">
+<article class="source-paragraph">
+<span class="para-no">01</span>
+<h3>Paragraf 1 — Definisi &amp; Skala Global</h3>
+<p>Diabetes adalah penyakit kronis yang ditandai kadar gula darah tinggi secara menetap. Penyakit ini terjadi karena tubuh tidak mampu memproduksi atau menggunakan insulin secara optimal. Pada tahun 2021, tercatat sekitar 529 juta orang di seluruh dunia hidup dengan diabetes. Proyeksi menunjukkan angka tersebut akan melampaui 1,31 miliar jiwa pada tahun 2050.</p>
+</article>
+<article class="source-paragraph">
+<span class="para-no">02</span>
+<h3>Paragraf 2 — Jenis Diabetes</h3>
+<p>Diabetes terbagi menjadi dua jenis utama, yaitu Diabetes Tipe 1 dan Diabetes Tipe 2. Diabetes Tipe 1 umumnya berkembang sejak masa kanak-kanak akibat kerusakan sel penghasil insulin. Diabetes Tipe 2 merupakan jenis yang paling umum, menyumbang sekitar 96% dari seluruh kasus diabetes di dunia. Faktor risiko utama Tipe 2 meliputi indeks massa tubuh tinggi, pola makan tidak sehat, dan kurangnya aktivitas fisik.</p>
+</article>
+<article class="source-paragraph">
+<span class="para-no">03</span>
+<h3>Paragraf 3 — Dampak Kesehatan</h3>
+<p>Diabetes tidak hanya memengaruhi gula darah, tetapi juga mengancam organ vital tubuh. Komplikasi yang dapat timbul meliputi gangguan jantung, gagal ginjal, kerusakan saraf, serta gangguan penglihatan akibat retinopati. Pada pasien dengan gagal jantung, lebih dari 40% di antaranya juga terdiagnosis diabetes, yang memperburuk kondisi secara bermakna. Oleh karena itu, pengendalian diabetes sangat penting untuk mencegah komplikasi yang mengancam jiwa.</p>
+</article>
+<article class="source-paragraph">
+<span class="para-no">04</span>
+<h3>Paragraf 4 — Penanganan Diabetes</h3>
+<p>Penanganan diabetes mencakup pendekatan farmakologis dan nonfarmakologis. Obat antidiabetes seperti metformin merupakan lini pertama yang direkomendasikan karena terbukti aman dan efektif. Selain obat, perubahan gaya hidup sangat berperan, meliputi pola makan sehat, aktivitas fisik teratur, dan pemantauan gula darah secara rutin. Kolaborasi antara pasien, keluarga, dan tenaga kesehatan sangat menentukan keberhasilan pengendalian penyakit ini.</p>
+</article>
+<article class="source-paragraph">
+<span class="para-no">05</span>
+<h3>Paragraf 5 — Pencegahan &amp; Harapan</h3>
+<p>Diabetes Tipe 2 sebagian besar dapat dicegah dan bahkan berpotensi reversibel bila terdeteksi dini dan dikelola dengan tepat. Strategi pencegahan yang terbukti efektif mencakup pengurangan berat badan, peningkatan aktivitas fisik, dan perbaikan pola makan. Intervensi dini di China, Finlandia, dan Amerika Serikat menunjukkan bahwa perubahan gaya hidup mampu mencegah atau menunda awitan Diabetes Tipe 2. Dengan kesadaran, kemauan, dan dukungan, diabetes bisa dikendalikan untuk kualitas hidup yang lebih baik.</p>
+</article>
+</div>
+<p class="notice">⚠ Catatan: Materi edukasi ini tidak menggantikan diagnosis atau terapi medis. Konsultasikan ke fasilitas kesehatan bila bergejala.</p>
+<div class="info-grid compact-info">
+<article class="info-card blue"><div class="info-icon">🩸</div><h3>Definisi</h3><p>Kadar gula darah tinggi secara menetap karena gangguan produksi atau penggunaan insulin.</p></article>
+<article class="info-card purple"><div class="info-icon">🔬</div><h3>Jenis</h3><p>Tipe 1 berkaitan dengan kerusakan sel penghasil insulin, sedangkan Tipe 2 paling umum dan kuat dipengaruhi gaya hidup.</p></article>
+<article class="info-card rose"><div class="info-icon">❤️</div><h3>Dampak</h3><p>Komplikasi dapat menyerang jantung, ginjal, saraf, dan mata.</p></article>
+<article class="info-card green"><div class="info-icon">💊</div><h3>Penanganan</h3><p>Pengobatan, pola makan sehat, aktivitas fisik, dan pemantauan gula darah saling melengkapi.</p></article>
+<article class="info-card teal"><div class="info-icon">🌱</div><h3>Harapan</h3><p>Deteksi dini dan perubahan gaya hidup dapat membantu mencegah atau menunda Diabetes Tipe 2.</p></article>
+</div>
+<button class="btn primary" data-nav="visual" type="button">Lanjut ke Visual Gula Darah</button>
+</article>
+</section>
+<section class="section" id="visual">
+<article class="panel">
+<h2>Visual Gula Darah</h2>
+<div class="dashboard-grid">
+<figure aria-label="Visual lengkap hubungan gula darah, insulin, sel tubuh, dan gaya hidup sehat" class="visual-mini visual-image-frame image-wide-visual" role="button" tabindex="0">
+<img alt="Visual lengkap profesional tentang hubungan gula darah, insulin, gaya hidup sehat, dan pembacaan visual" class="diabetes-art" loading="lazy" src="diabetes_assets/diabetes-pro-visual-wide.webp"/>
+<span aria-hidden="true" class="interactive-hotspot hotspot-a"></span>
+<span aria-hidden="true" class="interactive-hotspot hotspot-b"></span>
+<figcaption>Visual edukasi utama</figcaption>
+</figure>
+<div class="info-card">
+<h3>Membaca Visual</h3>
+<p>Ilustrasi ini menunjukkan hubungan antara gula darah, insulin, dan pengendalian gaya hidup. Ketika tubuh tidak mampu memproduksi atau menggunakan insulin secara optimal, gula darah dapat meningkat secara menetap.</p>
+<ul>
+<li><b>Hijau:</b> kebiasaan sehat dan pemantauan rutin.</li>
+<li><b>Kuning:</b> waspada, perlu memperbaiki pola makan dan aktivitas.</li>
+<li><b>Merah:</b> perlu perhatian medis dan pengendalian lebih ketat.</li>
+</ul>
+</div>
+</div>
+<div class="target-grid">
+<div><b>Target 1</b><span>Kenali faktor risiko pribadi</span></div>
+<div><b>Target 2</b><span>Kurangi asupan gula tambahan</span></div>
+<div><b>Target 3</b><span>Bergerak aktif secara teratur</span></div>
+<div><b>Target 4</b><span>Konsultasi bila bergejala</span></div>
+</div>
+<button class="btn primary" data-nav="video" type="button">Lanjut ke Video</button>
+</article>
+</section>
+<section class="section" id="video">
+<article class="panel">
+<h2>Video Animasi Edukatif Diabetes</h2>
+<p>Video ini menjadi jembatan multimoda. Sebelum masuk ke tahap SAKTI, Anda diajak memahami diabetes dan pengendalian gula darah melalui visual bergerak.</p>
+<div class="two">
+<div class="premium-callout"><h3>Sebelum Menonton</h3><p>Perhatikan tiga hal: bagaimana tubuh mengatur gula darah dan insulin, tanda diabetes yang perlu diwaspadai, dan langkah kecil yang bisa dilakukan sehari-hari.</p></div>
+<div class="premium-callout"><h3>Setelah Menonton</h3><p>Tanyakan kepada diri sendiri: informasi apa yang paling menyadarkan saya, dan kebiasaan apa yang perlu saya ubah untuk mengendalikan gula darah?</p></div>
+</div>
+<div class="embedded-video-shell" id="localVideoFrame">
+<div class="embedded-video-stage">
+<video aria-label="Video animasi edukatif tentang diabetes mellitus" controls="" id="diabetesEduVideo" playsinline="" preload="metadata">
+<source src="diabetes_assets/Diabetes%20Animation.mp4" type="video/mp4"/>
+              Browser Anda belum mendukung pemutaran video.
+            </video>
+</div>
+<div class="video-badge-row">
+<span class="video-badge">Bagaimana insulin bekerja</span>
+<span class="video-badge">Gula darah &amp; sel tubuh</span>
+<span class="video-badge">Tanda diabetes</span>
+<span class="video-badge">Komplikasi bila tidak terkontrol</span>
+<span class="video-badge">Gaya hidup sehat gula darah</span>
+</div>
+<div class="video-control-panel">
+<div class="video-help-text"><b>Video animasi dapat diputar langsung di aplikasi.</b> Anda dapat memutar, menjeda, dan mengulang video tanpa berpindah halaman.</div>
+</div>
+</div>
+<div class="notice">
+<b>Catatan menonton:</b> Video ini menampilkan animasi tentang diabetes secara visual. Gunakan tombol berikut untuk memutar ulang atau menjeda video secara langsung di dalam aplikasi.
+<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px"><button class="btn secondary" id="loadVideoBtn" type="button">Putar Ulang Video</button><button class="btn secondary" id="pauseAnimBtn" type="button">Jeda Video</button></div>
+</div>
+<div class="reflect" style="margin-top:16px"><div class="choicebox"><label><b>Apa satu informasi dari video yang paling menyadarkan Anda?</b></label><textarea aria-label="Tuliskan jawaban Anda" data-save="rVideo" placeholder="Tuliskan jawaban Anda..."></textarea></div></div>
+<button class="btn primary" data-nav="sadari" type="button">Lanjut ke Sadari</button>
+</article>
+</section>
+<section class="section" id="sadari">
+<article class="panel">
+<h2>S — Sadari — Pernyataan Niat</h2>
+<p>Sebelum membaca, sadari bahwa informasi ini adalah upaya menjaga kesehatan diri melalui pengetahuan yang valid. Ucapkan pernyataan niat berikut dengan tenang:</p>
+<div class="choicebox"><b>♥ Saya membaca informasi ini dengan niat menjaga diri dan keluarga dari Diabetes, dan ingin menjadi pribadi yang sadar akan kesehatan.</b><div class="choice-row" data-choice="sadari1"><button class="choice" type="button">SETUJU</button><button class="choice" type="button">SIAP</button><button class="choice" type="button">OKE</button><button class="choice" type="button">BISMILLAH</button></div></div>
+<div class="choicebox"><b>Saya percaya bahwa saya mampu memahami dan menghadapi informasi tentang Diabetes ini dengan bijak tanpa rasa khawatir.</b><div class="choice-row" data-choice="sadari2"><button class="choice" type="button">SETUJU</button><button class="choice" type="button">SIAP</button><button class="choice" type="button">OKE</button><button class="choice" type="button">BISMILLAH</button></div></div>
+<button class="btn primary" data-nav="aktif" type="button">Lanjut ke Aktif</button>
+</article>
+</section>
+<section class="section" id="aktif">
+<article class="panel reading-panel">
+<h2>A — Aktif — Membaca Teks Utama</h2>
+<p>Bacalah judul dan teks di bawah ini dengan saksama untuk menemukan informasi penting tentang Diabetes.</p>
+<div class="premium-callout">
+<h3>Apa Itu Diabetes?</h3>
+<p>Teks utama lengkap tersedia pada menu <b>Edukasi</b>. Fokuskan perhatian pada lima gagasan pokok: definisi dan skala global, jenis diabetes, dampak kesehatan, penanganan diabetes, serta pencegahan dan harapan.</p>
+</div>
+<div class="focus-grid">
+<div><b>1. Definisi</b><span>Gula darah tinggi menetap karena insulin tidak diproduksi atau tidak digunakan optimal.</span></div>
+<div><b>2. Jenis</b><span>Tipe 1 dan Tipe 2 memiliki karakteristik berbeda.</span></div>
+<div><b>3. Dampak</b><span>Komplikasi dapat mengancam organ vital.</span></div>
+<div><b>4. Penanganan</b><span>Obat, pola makan, aktivitas fisik, dan pemantauan bekerja bersama.</span></div>
+<div><b>5. Harapan</b><span>Diabetes Tipe 2 bisa dicegah atau ditunda melalui perubahan gaya hidup.</span></div>
+</div>
+<div class="reflect"><div class="choicebox"><label><b>Menurutmu penyebab utama diabetes adalah…</b></label><textarea aria-label="Tuliskan jawaban Anda" data-save="rAktif" placeholder="Tuliskan jawaban Anda..."></textarea></div></div>
+<button class="btn primary" data-nav="kritis" type="button">Lanjut ke Kritis</button>
+</article>
+</section>
+<section class="section" id="kritis">
+<article class="panel reading-panel">
+<h2>K — Kritis — Refleksi Diri</h2>
+<p>Saatnya refleksi diri! Temukan informasi yang paling penting dan informasi yang sudah Anda ketahui sebelumnya. Silakan isi tabel berikut:</p>
+<div class="reflect">
+<div class="choicebox"><label><b>1. Hal paling penting yang saya pelajari tentang Diabetes adalah…</b></label><textarea aria-label="Tuliskan jawaban Anda" data-save="r1" placeholder="Tuliskan jawaban Anda..."></textarea></div>
+<div class="choicebox"><label><b>2. Informasi yang sudah saya ketahui sebelumnya tentang Diabetes adalah…</b></label><textarea aria-label="Tuliskan jawaban Anda" data-save="r2" placeholder="Tuliskan jawaban Anda..."></textarea></div>
+<div class="choicebox"><label><b>3. Informasi baru yang mengubah pandangan saya tentang Diabetes adalah…</b></label><textarea aria-label="Tuliskan jawaban Anda" data-save="r3" placeholder="Tuliskan jawaban Anda..."></textarea></div>
+</div>
+<button class="btn primary" data-nav="terbuka" type="button">Lanjut ke Terbuka</button>
+</article>
+</section>
+<section class="section" id="terbuka">
+<article class="panel reading-panel">
+<h2>T — Terbuka — Pernyataan Keterbukaan</h2>
+<p>Terima setiap informasi dengan pikiran terbuka. Ucapkan pernyataan berikut:</p>
+<div class="choicebox"><b>♥ Saya ingin memahami pencegahan dan penanganan Diabetes agar bisa melindungi diri dan orang-orang yang saya sayangi.</b><div class="choice-row" data-choice="terbuka1"><button class="choice" type="button">SETUJU</button><button class="choice" type="button">SIAP</button><button class="choice" type="button">OKE</button><button class="choice" type="button">BISMILLAH</button></div></div>
+<div class="choicebox"><b>Dengan memahami Diabetes, saya sedang belajar mencintai diri sendiri dan keluarga saya.</b><div class="choice-row" data-choice="terbuka2"><button class="choice" type="button">SETUJU</button><button class="choice" type="button">SIAP</button><button class="choice" type="button">OKE</button><button class="choice" type="button">BISMILLAH</button></div></div>
+<div class="two">
+<div class="premium-callout">
+<h3>Mengapa Diabetes Terus Meningkat di Sekitar Kita?</h3>
+<p>Peningkatan prevalensi diabetes di seluruh dunia, termasuk Indonesia, didorong oleh kombinasi perubahan gaya hidup modern. Pola makan tinggi kalori, konsumsi makanan ultra-proses, kurangnya aktivitas fisik, serta pergeseran dari pola makan tradisional ke pola industrialisasi menjadi pemicunya. Di negara berkembang, perubahan ini terjadi sangat cepat dan berkontribusi pada lonjakan kasus Diabetes Tipe 2. Faktor genetik tertentu juga meningkatkan kerentanan seseorang.</p>
+</div>
+<div class="premium-callout">
+<h3>Langkah Pencegahan dan Pengendalian Diabetes</h3>
+<ol>
+<li>Periksa gula darah secara rutin, terutama jika memiliki faktor risiko.</li>
+<li>Jaga berat badan ideal dengan pola makan sehat dan aktivitas fisik.</li>
+<li>Kurangi konsumsi makanan manis, berlemak tinggi, dan minuman berpemanis.</li>
+<li>Patuhi terapi obat sesuai anjuran tenaga kesehatan jika sudah didiagnosis.</li>
+<li>Hentikan kebiasaan merokok dan batasi konsumsi alkohol.</li>
+<li>Dapatkan dukungan keluarga dan komunitas untuk menjaga motivasi.</li>
+</ol>
+</div>
+</div>
+<button class="btn primary" data-nav="imersif" type="button">Lanjut ke Imersif</button>
+</article>
+</section>
+<section class="section" id="imersif">
+<article class="panel reading-panel">
+<h2>I — Imersif — Penghayatan</h2>
+<div class="choicebox"><b>♥ Setiap informasi yang saya baca membawa saya lebih memahami tubuh saya dan kehidupan saya sendiri.</b><div class="choice-row" data-choice="imersif1"><button class="choice" type="button">SETUJU</button><button class="choice" type="button">SIAP</button><button class="choice" type="button">OKE</button><button class="choice" type="button">BISMILLAH</button></div></div>
+<div class="choicebox"><b>Saya mengizinkan diri saya untuk terhubung dengan setiap informasi tentang Diabetes ini dengan pikiran yang jernih.</b><div class="choice-row" data-choice="imersif2"><button class="choice" type="button">SETUJU</button><button class="choice" type="button">SIAP</button><button class="choice" type="button">OKE</button><button class="choice" type="button">BISMILLAH</button></div></div>
+<div class="choicebox"><b>Pengetahuan tentang Diabetes ini adalah anugerah dan saya siap menghadapi segala tantangan untuk hidup lebih sehat.</b><div class="choice-row" data-choice="imersif3"><button class="choice" type="button">SETUJU</button><button class="choice" type="button">SIAP</button><button class="choice" type="button">OKE</button><button class="choice" type="button">BISMILLAH</button></div></div>
+<div class="premium-callout">
+<h3>Penutup</h3>
+<p>Diabetes memang menantang, tetapi bukan tanpa solusi. Dengan deteksi dini, kepatuhan terapi, perubahan gaya hidup, serta dukungan keluarga dan lingkungan, Diabetes Tipe 2 dapat dikendalikan bahkan dicegah. Jangan tunda untuk memeriksakan diri. Mulailah langkah kecil hari ini demi kesehatan yang lebih baik.</p>
+</div>
+<div class="reflect">
+<div class="choicebox"><label><b>1. Langkah kecil yang siap saya mulai hari ini untuk mencegah atau mengendalikan Diabetes adalah…</b></label><textarea aria-label="Tuliskan langkah Anda" data-save="r4" placeholder="Tuliskan langkah Anda..."></textarea></div>
+<div class="choicebox"><label><b>2. Orang terdekat yang ingin saya ajak untuk hidup lebih sehat adalah…</b></label><textarea aria-label="Tuliskan nama atau hubungan orang tersebut" data-save="r5" placeholder="Tuliskan nama atau hubungan orang tersebut..."></textarea></div>
+</div>
+<button class="btn primary" data-nav="aksi" type="button">Lanjut ke Rencana Aksi</button>
+</article>
+</section>
+<section class="section" id="aksi">
+<article class="panel">
+<h2>Rencana Aksi Gaya Hidup Sehat</h2>
+<p>Pilih langkah konkret yang siap Anda mulai. Pilihan ini akan masuk ke ringkasan pribadi Anda.</p>
+<div class="actions-grid" id="actionGrid">
+<label class="action-item"><input type="checkbox" value="Periksa gula darah secara rutin, terutama jika memiliki faktor risiko."/><span>Periksa gula darah secara rutin, terutama jika memiliki faktor risiko.</span></label>
+<label class="action-item"><input type="checkbox" value="Menjaga berat badan ideal dengan pola makan sehat dan aktivitas fisik."/><span>Menjaga berat badan ideal dengan pola makan sehat dan aktivitas fisik.</span></label>
+<label class="action-item"><input type="checkbox" value="Mengurangi makanan manis, makanan berlemak tinggi, dan minuman berpemanis."/><span>Mengurangi makanan manis, makanan berlemak tinggi, dan minuman berpemanis.</span></label>
+<label class="action-item"><input type="checkbox" value="Mematuhi terapi obat sesuai anjuran tenaga kesehatan jika sudah didiagnosis."/><span>Mematuhi terapi obat sesuai anjuran tenaga kesehatan jika sudah didiagnosis.</span></label>
+<label class="action-item"><input type="checkbox" value="Menghentikan kebiasaan merokok dan membatasi konsumsi alkohol."/><span>Menghentikan kebiasaan merokok dan membatasi konsumsi alkohol.</span></label>
+<label class="action-item"><input type="checkbox" value="Mengajak keluarga atau komunitas untuk mendukung gaya hidup sehat."/><span>Mengajak keluarga atau komunitas untuk mendukung gaya hidup sehat.</span></label>
+</div>
+<button class="btn primary" data-nav="ringkasan" id="makeSummary" type="button">Lihat Ringkasan</button>
+</article>
+</section>
+<section class="section" id="ringkasan">
+<article class="panel reading-panel">
+<h2>Ringkasan Catatan Saya</h2>
+<p>Ringkasan ini disusun dari refleksi dan rencana aksi yang Anda isi.</p>
+<div class="summary" id="summaryBox"></div>
+<div class="choicebox"><b>♥ Setelah membaca tentang Diabetes, saya merasa lebih terhubung dengan tubuh saya dan lebih peduli terhadap kesehatan saya.</b><div class="choice-row" data-choice="akhir1"><button class="choice" type="button">SETUJU</button><button class="choice" type="button">SIAP</button><button class="choice" type="button">OKE</button><button class="choice" type="button">BISMILLAH</button></div></div>
+<div class="choicebox"><b>♥ Saya merasa lebih sadar, lebih sehat, dan lebih peduli setelah memahami informasi tentang Diabetes.</b><div class="choice-row" data-choice="akhir2"><button class="choice" type="button">SETUJU</button><button class="choice" type="button">SIAP</button><button class="choice" type="button">OKE</button><button class="choice" type="button">BISMILLAH</button></div></div>
+<p class="notice">Informasi &amp; Bantuan: Jika Anda memerlukan informasi lebih lanjut atau bantuan kesehatan, silakan hubungi fasilitas kesehatan terdekat atau WhatsApp: +62 821-1999-1197.</p>
+<p>🌱 Terima kasih, mari bersama cegah dan kendalikan Diabetes! 🌿</p>
+<button class="btn greenbtn" id="copySummary" type="button">Salin Ringkasan</button><button class="btn orange" id="downloadSummary" type="button">Unduh TXT</button><button class="btn primary" id="printSummary" type="button">Cetak / Simpan PDF</button>
+</article>
+<article class="panel reading-panel" style="margin-top:16px">
+<h2>Daftar Referensi</h2>
+<ol>
+<li>GBD 2021 Diabetes Collaborators. (2023). Global, regional, and national burden of diabetes from 1990 to 2021, with projections of prevalence to 2050: a systematic analysis for the Global Burden of Disease Study 2021. <i>The Lancet, 402</i>, 203–234. https://doi.org/10.1016/S0140-6736(23)01301-6</li>
+<li>Lin, S. N., Phang, K. K., Toh, S. H., Chee, K. H., &amp; Zaman Huri, H. (2020). Heart failure with type 2 diabetes mellitus: association between antihyperglycemic agents, glycemic control, and ejection fraction. <i>Frontiers in Endocrinology, 11</i>, 448. https://doi.org/10.3389/fendo.2020.00448</li>
+<li>World Health Organization. (2023). Diabetes — Key facts. https://www.who.int/news-room/fact-sheets/detail/diabetes</li>
+<li>Kementerian Kesehatan Republik Indonesia. (2023). Pedoman Nasional Pengendalian Penyakit Tidak Menular: Diabetes Mellitus. https://p2ptm.kemkes.go.id</li>
+<li>International Diabetes Federation. (2021). IDF Diabetes Atlas (10th ed.). Brussels: IDF. https://www.diabetesatlas.org</li>
+<li>Sun, H., Saeedi, P., Karuranga, S., et al. (2022). IDF Diabetes Atlas: Global, regional and country-level diabetes prevalence estimates for 2021 and projections for 2045. <i>Diabetes Research and Clinical Practice, 183</i>, 109119. https://doi.org/10.1016/j.diabres.2021.109119</li>
+<li>Chan, J. C. N., Lim, L. L., Wareham, N. J., et al. (2021). The Lancet Commission on diabetes: using data to transform diabetes care and patient lives. <i>The Lancet, 396</i>, 2019–2082.</li>
+<li>Perkeni. (2021). Pedoman Pengelolaan dan Pencegahan Diabetes Melitus Tipe 2 Dewasa di Indonesia. Jakarta: PB Perkeni.</li>
+</ol>
+</article>
+</section>
+</main>
+<footer class="footer">SAKTI Interaktif — Diabetes Mellitus · Informatif · Teks Eksposisi Kesehatan</footer>
+</div>
+<script>
+function save(k,v){try{localStorage.setItem('sakti_diabetes_'+k,v)}catch(e){}}
+function load(k){try{return localStorage.getItem('sakti_diabetes_'+k)||''}catch(e){return''}}
+
+function updateSaktiProgress(id){
+  const order=['beranda','sadari','aktif','kritis','terbuka','imersif'];
+  const current = order.includes(id) ? id : (id==='ringkasan'||id==='aksi' ? 'imersif' : 'beranda');
+  const idx = Math.max(0, order.indexOf(current));
+  document.querySelectorAll('.progress-item').forEach(el=>{
+    el.classList.toggle('active', el.dataset.stepTarget===current);
+  });
+  const line=document.getElementById('progressLine');
+  if(line){ line.style.width = ((idx+1)/order.length*100)+'%'; }
+}
+
+function nav(id){updateSaktiProgress(id);document.body.classList.toggle('not-home',id!=='beranda');document.querySelectorAll('.section').forEach(s=>s.classList.toggle('active',s.id===id));document.querySelectorAll('[data-nav]').forEach(b=>b.classList.toggle('active',b.dataset.nav===id));tabs.classList.remove('open');scrollTo({top:0,behavior:'smooth'});if(id==='ringkasan')summary();const vid=document.getElementById('diabetesEduVideo');if(vid){if(id==='video'){setTimeout(()=>{const p=vid.play();if(p&&p.catch)p.catch(()=>{})},200)}else{vid.pause()}}}
+function lifeTracker(){let boxes=[...document.querySelectorAll('[data-life]')];let done=boxes.filter(x=>x.checked).length;lifeCount.textContent=done+'/'+boxes.length;lifeRing.style.background='conic-gradient(#21b765 '+Math.round(done/boxes.length*360)+'deg,#eaf3f0 0deg)';save('life',JSON.stringify(boxes.map(x=>x.checked)))}
+function selectedActions(){return [...document.querySelectorAll('#actionGrid input:checked')].map(x=>'• '+x.value)}
+function saveActions(){save('actions',JSON.stringify(selectedActions()))}
+function summary(){saveActions();let a=selectedActions();let t=`RINGKASAN SAKTI DIABETES MELLITUS
+
+Jenis teks: Informatif · Teks Eksposisi Kesehatan
+Judul teks: Apa Itu Diabetes?
+
+1. Menurut saya, penyebab utama diabetes:
+${load('rAktif')||'-'}
+
+2. Hal paling penting yang saya pelajari tentang Diabetes:
+${load('r1')||'-'}
+
+3. Informasi yang sudah saya ketahui sebelumnya:
+${load('r2')||'-'}
+
+4. Informasi baru yang mengubah pandangan saya:
+${load('r3')||'-'}
+
+5. Langkah kecil yang siap saya mulai hari ini:
+${load('r4')||'-'}
+
+6. Orang terdekat yang ingin saya ajak hidup lebih sehat:
+${load('r5')||'-'}
+
+7. Refleksi setelah menonton video:
+${load('rVideo')||'-'}
+
+8. Rencana aksi:
+${a.length?a.join('\\n'):'-'}
+
+Pernyataan akhir:
+Diabetes adalah penyakit kronis yang ditandai kadar gula darah tinggi secara menetap. Dengan deteksi dini, kepatuhan terapi, perubahan gaya hidup, dan dukungan keluarga, Diabetes Tipe 2 dapat dikendalikan bahkan dicegah.`;summaryBox.textContent=t;return t}
+
+document.addEventListener('DOMContentLoaded',()=>{updateSaktiProgress('beranda');
+  document.querySelectorAll('[data-nav]').forEach(b=>b.onclick=()=>nav(b.dataset.nav));
+  menuBtn.onclick=()=>tabs.classList.toggle('open');
+  darkBtn.onclick=()=>{document.body.classList.toggle('dark');save('dark',document.body.classList.contains('dark')?'1':'0')};
+  if(load('dark')==='1')document.body.classList.add('dark');
+  readBtn.onclick=()=>{document.body.classList.toggle('reading');save('read',document.body.classList.contains('reading')?'1':'0')};
+  if(load('read')==='1')document.body.classList.add('reading');
+  document.querySelectorAll('textarea[data-save]').forEach(t=>{t.value=load(t.dataset.save);t.oninput=()=>save(t.dataset.save,t.value)});
+  document.querySelectorAll('.choice-row').forEach(r=>{let key=r.dataset.choice,s=load(key);r.querySelectorAll('.choice').forEach(b=>{if(b.textContent.trim()===s)b.classList.add('selected');b.onclick=()=>{r.querySelectorAll('.choice').forEach(x=>x.classList.remove('selected'));b.classList.add('selected');save(key,b.textContent.trim())}})});
+  let lifeSaved=[];try{lifeSaved=JSON.parse(load('life')||'[]')}catch(e){lifeSaved=[]};document.querySelectorAll('[data-life]').forEach((b,i)=>{b.checked=!!lifeSaved[i];b.onchange=lifeTracker});lifeTracker();
+  let savedActions=[];try{savedActions=JSON.parse(load('actions')||'[]')}catch(e){savedActions=[]};document.querySelectorAll('#actionGrid input').forEach(i=>{i.checked=savedActions.some(v=>v.replace(/^• /,'')===i.value);i.onchange=saveActions});
+  makeSummary.onclick=summary;
+  copySummary.onclick=async()=>{try{await navigator.clipboard.writeText(summary());alert('Ringkasan berhasil disalin.')}catch(e){alert('Silakan salin manual.')}};
+  downloadSummary.onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([summary()],{type:'text/plain;charset=utf-8'}));a.download='Ringkasan_SAKTI_Diabetes_Mellitus.txt';a.click();URL.revokeObjectURL(a.href)};
+});
+
+(function(){
+  function bindDiabetesVideo(){
+    const vid = document.getElementById('diabetesEduVideo');
+    const replay = document.getElementById('loadVideoBtn');
+    const pause = document.getElementById('pauseAnimBtn');
+    if(!vid) return;
+    if(replay){
+      replay.setAttribute('aria-label','Putar ulang video edukasi diabetes');
+      replay.addEventListener('click', function(){
+        vid.pause();
+        vid.currentTime = 0;
+        const p = vid.play();
+        if(p && typeof p.catch === 'function') p.catch(()=>{});
+        if(pause){ pause.textContent = 'Jeda Video'; pause.setAttribute('aria-pressed','false'); }
+      });
+    }
+    if(pause){
+      pause.setAttribute('aria-label','Jeda atau lanjutkan video edukasi diabetes');
+      pause.setAttribute('aria-pressed','false');
+      pause.addEventListener('click', function(){
+        if(vid.paused){
+          const p = vid.play();
+          if(p && typeof p.catch === 'function') p.catch(()=>{});
+          pause.textContent = 'Jeda Video';
+          pause.setAttribute('aria-pressed','false');
+        } else {
+          vid.pause();
+          pause.textContent = 'Lanjutkan Video';
+          pause.setAttribute('aria-pressed','true');
+        }
+      });
+    }
+    vid.addEventListener('play', function(){ if(pause){ pause.textContent = 'Jeda Video'; pause.setAttribute('aria-pressed','false'); } });
+    vid.addEventListener('pause', function(){ if(pause && vid.currentTime < vid.duration){ pause.textContent = 'Lanjutkan Video'; pause.setAttribute('aria-pressed','true'); } });
+    vid.addEventListener('ended', function(){ if(pause){ pause.textContent = 'Putar Lagi'; pause.setAttribute('aria-pressed','true'); } });
+    vid.addEventListener('error', function(){
+      const note = document.querySelector('#video .video-help-text');
+      if(note) note.innerHTML = '<b>Video belum dapat diputar pada perangkat ini.</b> Coba tekan Putar Ulang Video atau buka kembali aplikasi melalui browser terbaru.';
+    });
+  }
+  if(document.readyState === 'loading'){
+    document.addEventListener('DOMContentLoaded', bindDiabetesVideo);
+  } else {
+    bindDiabetesVideo();
+  }
+})();
+
+
+/* ===== CODEX FINAL INTERACTION PATCH ===== */
+(function(){
+  const ready=(fn)=>document.readyState==="loading"?document.addEventListener("DOMContentLoaded",fn):fn();
+  const toast=(message)=>{
+    let el=document.getElementById("premiumToast");
+    if(!el){
+      el=document.createElement("div");
+      el.id="premiumToast";
+      el.className="premium-toast";
+      el.setAttribute("role","status");
+      el.setAttribute("aria-live","polite");
+      document.body.appendChild(el);
+    }
+    el.textContent=message;
+    el.classList.add("show");
+    clearTimeout(el._timer);
+    el._timer=setTimeout(()=>el.classList.remove("show"),2600);
+  };
+  ready(()=>{
+    let bar=document.querySelector(".app-progress");
+    if(!bar){bar=document.createElement("div");bar.className="app-progress";document.body.prepend(bar);}
+    const updateProgress=()=>{
+      const max=Math.max(1,document.documentElement.scrollHeight-window.innerHeight);
+      bar.style.width=Math.min(100,Math.max(0,(window.scrollY/max)*100))+"%";
+    };
+    updateProgress();
+    window.addEventListener("scroll",updateProgress,{passive:true});
+    window.addEventListener("resize",updateProgress);
+    document.querySelectorAll("button:not([type])").forEach(btn=>btn.type="button");
+    document.querySelectorAll("[data-nav]").forEach(btn=>{
+      btn.setAttribute("aria-controls",btn.dataset.nav);
+      btn.setAttribute("aria-label",btn.textContent.trim()||("Buka "+btn.dataset.nav));
+      btn.addEventListener("click",()=>setTimeout(()=>{
+        document.querySelectorAll("[data-nav]").forEach(x=>{
+          const active=x.dataset.nav===btn.dataset.nav;
+          x.setAttribute("aria-current",active?"page":"false");
+          x.setAttribute("aria-selected",active?"true":"false");
+        });
+      },0));
+    });
+    ["summaryBox","lifeCount","lifeRing"].forEach(id=>{
+      const el=document.getElementById(id);
+      if(el)el.setAttribute("aria-live","polite");
+    });
+    const print=document.getElementById("printSummary");
+    if(print){print.addEventListener("click",()=>{if(window.summary)window.summary();window.print();});}
+    const copy=document.getElementById("copySummary");
+    if(copy){copy.addEventListener("click",()=>setTimeout(()=>toast("Ringkasan siap digunakan."),50));}
+    const download=document.getElementById("downloadSummary");
+    if(download){download.addEventListener("click",()=>setTimeout(()=>toast("File ringkasan TXT dibuat."),50));}
+  });
+})();
+
+
+
+/* ===== CODEX ANIMATED DIABETES VISUALS PATCH ===== */
+(function(){
+  const ready=(fn)=>document.readyState==="loading"?document.addEventListener("DOMContentLoaded",fn):fn();
+  const levels={
+    normal:{value:"112",label:"Normal",level:"normal"},
+    warn:{value:"145",label:"Waspada",level:"warn"},
+    high:{value:"180",label:"Tinggi",level:"high"}
+  };
+  function addParticles(container,count){
+    if(!container || container.dataset.animatedVisual==="1") return;
+    container.dataset.animatedVisual="1";
+    const mini=container.classList.contains("visual-mini");
+    container.dataset.level=container.dataset.level || (mini?"warn":"high");
+    for(let i=0;i<count;i++){
+      const dot=document.createElement("span");
+      dot.className="glucose-particle";
+      dot.style.setProperty("--delay",(-i*0.86)+"s");
+      dot.style.setProperty("--dur",(mini?5.8+i*.32:6.6+i*.28)+"s");
+      container.appendChild(dot);
+    }
+  }
+  function setLevel(root,levelKey){
+    const config=levels[levelKey]||levels.high;
+    const visual=root.closest(".glucose-visual")||document.querySelector(".glucose-visual");
+    if(visual) visual.dataset.level=config.level;
+    document.querySelectorAll(".visual-mini").forEach((mini,index)=>{
+      mini.dataset.level=index%2===0?config.level:(config.level==="high"?"warn":config.level);
+    });
+    const card=visual&&visual.querySelector(".glucose-card");
+    if(card){
+      card.classList.add("is-updating");
+      const number=card.querySelector(".glucose-number");
+      if(number) number.textContent=config.value;
+      const mini=card.querySelector(".mini");
+      if(mini) mini.textContent=config.level==="normal"
+        ? "Rentang terkendali: pertahankan kebiasaan sehat dan pemantauan rutin."
+        : config.level==="warn"
+          ? "Mulai waspada: perbaiki pola makan, aktivitas, dan pantau gula darah."
+          : "Perlu perhatian: konsultasi dan pengendalian bersama tenaga kesehatan.";
+      card.querySelectorAll(".status-pills span").forEach(span=>{
+        const text=span.textContent.trim().toLowerCase();
+        span.classList.toggle("active",text===config.label.toLowerCase());
+      });
+      setTimeout(()=>card.classList.remove("is-updating"),260);
+    }
+  }
+  ready(()=>{
+    document.querySelectorAll(".glucose-visual").forEach(visual=>addParticles(visual,10));
+    document.querySelectorAll(".visual-mini").forEach(mini=>addParticles(mini,7));
+    document.querySelectorAll(".status-pills span").forEach(span=>{
+      const text=span.textContent.trim().toLowerCase();
+      const key=text.includes("normal")?"normal":text.includes("waspada")?"warn":"high";
+      span.setAttribute("role","button");
+      span.setAttribute("tabindex","0");
+      span.setAttribute("aria-label","Atur visual gula darah ke "+span.textContent.trim());
+      span.addEventListener("click",()=>setLevel(span,key));
+      span.addEventListener("keydown",(event)=>{
+        if(event.key==="Enter"||event.key===" "){
+          event.preventDefault();
+          setLevel(span,key);
+        }
+      });
+    });
+    const visual=document.querySelector(".glucose-visual");
+    if(visual){
+      visual.dataset.level="high";
+      const high=visual.querySelector(".status-pills .high");
+      if(high) high.classList.add("active");
+      visual.setAttribute("aria-label","Animasi interaktif gula darah dan insulin. Klik label Normal, Waspada, atau Tinggi untuk mengubah kondisi visual.");
+    }
+  });
+})();
+
+
+
+/* ===== CODEX REAL IMAGE VISUAL INTERACTION ===== */
+(function(){
+  const ready=(fn)=>document.readyState==="loading"?document.addEventListener("DOMContentLoaded",fn):fn();
+  ready(()=>{
+    document.querySelectorAll(".visual-image-frame").forEach((frame)=>{
+      const img=frame.querySelector(".diabetes-art");
+      const caption=frame.querySelector("figcaption");
+      const gallery=(frame.dataset.gallery||"").split("|").filter(Boolean);
+      const captions=(frame.dataset.caption||"").split("|");
+      let index=0;
+      const activate=()=>{
+        frame.classList.add("is-active");
+        window.setTimeout(()=>frame.classList.remove("is-active"),720);
+        if(img && gallery.length>1){
+          index=(index+1)%gallery.length;
+          img.src=gallery[index];
+          if(caption && captions[index]) caption.textContent=captions[index];
+        }
+      };
+      frame.addEventListener("click",activate);
+      frame.addEventListener("keydown",(event)=>{
+        if(event.key==="Enter"||event.key===" "){
+          event.preventDefault();
+          activate();
+        }
+      });
+      frame.addEventListener("pointermove",(event)=>{
+        const rect=frame.getBoundingClientRect();
+        const x=((event.clientX-rect.left)/rect.width*100).toFixed(2)+"%";
+        const y=((event.clientY-rect.top)/rect.height*100).toFixed(2)+"%";
+        frame.style.setProperty("--mx",x);
+        frame.style.setProperty("--my",y);
+      });
+    });
+  });
+})();
+
+</script>
+<script src="sakti_assets/premium.js"></script>
+</body>
+</html>

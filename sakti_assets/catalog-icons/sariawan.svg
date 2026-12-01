@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" role="img" aria-label="Ikon Sariawan">
+<defs><linearGradient id="bg" x1="18" y1="18" x2="142" y2="142" gradientUnits="userSpaceOnUse"><stop stop-color="#fdeef6"/><stop offset="1" stop-color="#eaf3ff"/></linearGradient></defs>
+<rect width="160" height="160" rx="34" fill="url(#bg)"/><circle cx="126" cy="34" r="18" fill="#fff" opacity=".55"/>
+<path d="M40 78c0-22 18-34 40-34s40 12 40 34c0 24-18 44-40 44S40 102 40 78Z" fill="#eb8fa0"/>
+<path d="M50 82c8 6 18 9 30 9s22-3 30-9" fill="none" stroke="#c9536b" stroke-width="5" stroke-linecap="round"/>
+<circle cx="80" cy="80" r="14" fill="#c9425c"/><circle cx="80" cy="80" r="8" fill="#fff6ea"/>
+</svg>

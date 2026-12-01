@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" role="img" aria-label="Ikon Kutil">
+<defs><linearGradient id="bg" x1="18" y1="18" x2="142" y2="142" gradientUnits="userSpaceOnUse"><stop stop-color="#eefaf0"/><stop offset="1" stop-color="#eaf3ff"/></linearGradient></defs>
+<rect width="160" height="160" rx="34" fill="url(#bg)"/><circle cx="126" cy="34" r="18" fill="#fff" opacity=".55"/>
+<ellipse cx="80" cy="112" rx="46" ry="14" fill="#f4d9b8" opacity=".6"/>
+<circle cx="80" cy="86" r="30" fill="#e3b78a"/>
+<circle cx="68" cy="76" r="5" fill="#c99968"/><circle cx="90" cy="78" r="4.5" fill="#c99968"/><circle cx="78" cy="94" r="5.5" fill="#c99968"/><circle cx="94" cy="92" r="4" fill="#c99968"/><circle cx="66" cy="94" r="4" fill="#c99968"/>
+<circle cx="112" cy="46" r="14" fill="#5fbf6b"/><path d="M112 38v16M104 46h16M106.3 39.7l11.4 12.6M106.3 52.3l11.4-12.6" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>
+</svg>

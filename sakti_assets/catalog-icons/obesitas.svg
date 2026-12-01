@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" role="img" aria-label="Ikon obesitas dan kebiasaan sehat">
+<defs><linearGradient id="bg" x1="18" y1="18" x2="142" y2="142" gradientUnits="userSpaceOnUse"><stop stop-color="#effbf3"/><stop offset="1" stop-color="#fff7df"/></linearGradient></defs>
+<rect width="160" height="160" rx="34" fill="url(#bg)"/><circle cx="126" cy="34" r="18" fill="#fff" opacity=".55"/><circle cx="80" cy="58" r="22" fill="#48b58a"/><path d="M47 125c2-30 13-47 33-47s31 17 33 47H47Z" fill="#48b58a"/><path d="M38 75h26m32 0h26" stroke="#f0a532" stroke-width="8" stroke-linecap="round"/><path d="M80 92v25" stroke="#fff" stroke-width="7" stroke-linecap="round"/>
+</svg>

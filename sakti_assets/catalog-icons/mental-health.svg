@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" role="img" aria-label="Ikon kesehatan mental remaja">
+<defs><linearGradient id="bg" x1="18" y1="18" x2="142" y2="142" gradientUnits="userSpaceOnUse"><stop stop-color="#f1edff"/><stop offset="1" stop-color="#e8f8ff"/></linearGradient></defs>
+<rect width="160" height="160" rx="34" fill="url(#bg)"/><circle cx="126" cy="34" r="18" fill="#fff" opacity=".55"/><path d="M79 35c-25 0-42 17-42 39 0 15 7 25 17 32v20h42v-13c18-6 27-20 27-38 0-23-19-40-44-40Z" fill="#7a63d8"/><path d="M61 67c5-11 16-11 20-2 4-9 15-9 20 2 6 13-20 29-20 29S55 80 61 67Z" fill="#fff"/><path d="M57 114h31" stroke="#31b6c8" stroke-width="7" stroke-linecap="round"/>
+</svg>

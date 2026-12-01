@@ -1,0 +1,876 @@
+<!DOCTYPE html>
+
+<html lang="id">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SAKTI Typus · Infografis Kesehatan</title>
+<meta content="Aplikasi SAKTI Interaktif Typus/Demam Tifoid dengan tema mengikuti contoh aplikasi Hipertensi: infografis interaktif, hotspot, kuis, refleksi, dark mode, dan tampilan HP." name="description"/>
+<style>
+:root{--navy:#061536;--navy2:#0b1f4a;--purple:#6732c9;--purple2:#8b5cf6;--green:#27ae60;--teal:#12998f;--blue:#1f75d6;--orange:#f7a22a;--red:#ef4c61;--pink:#fff3f8;--ink:#0c1737;--muted:#667085;--card:#ffffff;--bg:#f5f7ff;--line:#e8ecf5;--shadow:0 20px 55px rgba(9,25,58,.12);--shadow2:0 10px 28px rgba(9,25,58,.10);--radius:26px;--font:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:var(--font);color:var(--ink);background:linear-gradient(180deg,#eef5ff 0%,#ffffff 52%,#f6f8ff 100%);min-height:100vh;overflow-x:hidden}button,input,textarea{font-family:inherit}button{cursor:pointer}.app{max-width:1180px;margin:0 auto;background:#fff;border-radius:0 0 34px 34px;box-shadow:0 30px 80px rgba(6,21,54,.14);overflow:hidden;position:relative;min-height:100vh}
+.top{background:linear-gradient(135deg,var(--navy),#071b45 70%,#0b1c48);color:#fff;border-radius:0 0 42px 42px;padding:18px 30px;display:flex;align-items:center;justify-content:space-between;gap:18px;position:sticky;top:0;z-index:80;box-shadow:0 18px 40px rgba(6,21,54,.25)}
+.brand{display:flex;align-items:center;gap:16px;min-width:270px}.brand-mark{width:88px;height:70px;flex:0 0 88px;display:flex;align-items:center;justify-content:center;background:transparent;border:none;border-radius:0;box-shadow:none;overflow:visible;padding:0}.brand-mark img{width:100%;height:100%;object-fit:contain;display:block;filter:drop-shadow(0 4px 8px rgba(0,0,0,.24)) drop-shadow(0 0 3px rgba(255,255,255,.58))}
+.brand-title b{display:block;font-size:1.95rem;letter-spacing:.05em;color:#f6a53b;font-family:Georgia,serif;line-height:1;text-shadow:0 2px 8px rgba(0,0,0,.22)}.brand-title span{display:block;font-size:.72rem;color:#fff;font-weight:700;line-height:1.2;margin-top:3px;text-shadow:0 2px 6px rgba(0,0,0,.28)}
+.topic{display:flex;align-items:center;gap:14px;flex:1;justify-content:flex-start}.topic .pill{background:linear-gradient(135deg,#9158ff,#5a32bf);padding:9px 26px;border-radius:999px;font-size:1.45rem;font-weight:900;box-shadow:inset 0 1px 0 rgba(255,255,255,.25)}.topic .txt b{font-size:1.35rem;font-weight:800}.topic .txt span{display:block;font-size:1rem;color:#f2f4ff;margin-top:3px}.top-actions{display:flex;align-items:center;gap:12px}.icon-btn,.mode-btn,.theme-btn{border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.06);color:#fff;border-radius:999px;min-height:52px;padding:0 18px;font-weight:800;display:flex;align-items:center;gap:10px;backdrop-filter:blur(10px);white-space:nowrap}.icon-btn{width:54px;justify-content:center;padding:0;font-size:1.3rem}.menu-btn{display:none}
+.hero{position:relative;min-height:430px;background:linear-gradient(90deg,#fff8ed 0%,#fff3df 42%,#e9f1ff 100%);overflow:hidden;padding:42px 40px}.hero:after{content:"";position:absolute;right:-70px;top:28px;width:440px;height:440px;background:radial-gradient(circle at 45% 45%,rgba(145,88,255,.20),transparent 62%);border-radius:50%;z-index:0}.hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:1.05fr .95fr;gap:28px;align-items:center}.eyebrow{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid #f2d6a3;color:#a66400;padding:9px 14px;border-radius:999px;font-weight:900;box-shadow:var(--shadow2)}.hero h1{font-size:clamp(2.25rem,5vw,4.55rem);line-height:.96;margin:18px 0 12px;color:#09173b;letter-spacing:-.05em}.hero h1 span{color:var(--purple)}.hero p{font-size:1.08rem;line-height:1.75;color:#3b4863;max-width:66ch}.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}.btn{border:0;border-radius:999px;min-height:50px;padding:0 22px;font-weight:900;display:inline-flex;align-items:center;justify-content:center;gap:9px;transition:.18s}.btn:hover{transform:translateY(-2px)}.btn.primary{background:linear-gradient(135deg,var(--orange),#ffbf4d);color:#2a1700;box-shadow:0 14px 28px rgba(247,162,42,.28)}.btn.secondary{background:#fff;color:var(--navy);border:1px solid #ece3d4;box-shadow:var(--shadow2)}.btn.green{background:linear-gradient(135deg,#27ae60,#12998f);color:#fff}
+.hero-card{background:#fff;border:1px solid #edf0f7;border-radius:30px;padding:20px;box-shadow:var(--shadow);position:relative}.typhus-visual{height:268px;border-radius:24px;background:linear-gradient(135deg,#fff7ea,#ffffff 55%,#eef6ff);border:1px solid #e9edf8;display:grid;place-items:center;overflow:hidden;position:relative}.typhus-visual svg{width:92%;height:92%}.pulse{position:absolute;inset:auto 26px 22px 26px;height:42px;border-radius:999px;background:linear-gradient(90deg,#ef4c61,#f7a22a,#27ae60);opacity:.13}.stat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}.stat{background:#f7f9ff;border:1px solid #edf0f8;border-radius:18px;padding:13px}.stat b{display:block;font-size:1.4rem;color:var(--purple)}.stat span{font-size:.82rem;color:var(--muted);font-weight:700}
+.nav-dock{padding:22px 32px;background:#fff;display:grid;grid-template-columns:repeat(6,1fr);gap:12px;border-bottom:1px solid var(--line)}.nav-dock button{border:1px solid #e8ecf5;background:#fff;border-radius:20px;padding:14px 10px;font-weight:900;color:#23304d;box-shadow:var(--shadow2);transition:.18s}.nav-dock button.active,.nav-dock button:hover{background:linear-gradient(135deg,#6732c9,#8b5cf6);color:#fff;transform:translateY(-2px)}.nav-dock small{display:block;margin-top:4px;font-weight:700;color:inherit;opacity:.78}
+.content{padding:30px 32px 42px}.section{display:none;animation:fade .25s ease}.section.active{display:block}@keyframes fade{from{opacity:.3;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}.section-head{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:20px}.section-title{display:flex;align-items:center;gap:14px}.letter{width:62px;height:62px;border-radius:22px;display:grid;place-items:center;color:#fff;font-size:2rem;font-weight:1000;background:linear-gradient(135deg,#6732c9,#8b5cf6);box-shadow:0 14px 28px rgba(103,50,201,.24)}.section-title h2{margin:0;font-size:2rem;letter-spacing:-.03em}.section-title p{margin:2px 0 0;color:var(--muted);font-weight:700}.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow2)}.lead{font-size:1.05rem;line-height:1.78;color:#35405b}.notice{background:#fff9eb;border:1px solid #ffe0a6;border-left:7px solid var(--orange);border-radius:20px;padding:15px 17px;line-height:1.62;color:#4c3504}.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:16px}.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.mini{background:#f7f9ff;border:1px solid #e8ecf5;border-radius:22px;padding:18px}.mini h3{margin:0 0 8px;color:#162450}.mini p,.mini li{line-height:1.62;color:#4c5874}.mini .tag{display:inline-flex;align-items:center;gap:6px;background:#eef2ff;color:#4c2eb0;border-radius:999px;padding:6px 10px;font-weight:900;font-size:.82rem}
+.infographic-shell{background:linear-gradient(135deg,#061536,#0b1f4a 55%,#6732c9);border-radius:30px;padding:18px;box-shadow:var(--shadow);margin-top:18px}.infographic-note{color:#fff;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:18px;padding:13px 15px;line-height:1.55;margin-bottom:14px}.hotspot-stage{position:relative;max-width:760px;margin:0 auto;border-radius:24px;overflow:hidden;background:#fff;box-shadow:0 24px 60px rgba(0,0,0,.26)}.hotspot-stage img{display:block;width:100%;height:auto}.hotspot{position:absolute;border:0;background:transparent;border-radius:0;cursor:pointer;opacity:0}.hotspot:focus{outline:3px solid rgba(255,255,255,.35);outline-offset:2px}.zoombar{display:flex;justify-content:center;gap:10px;margin-top:14px;flex-wrap:wrap}.infographic-scale{transform-origin:top center;transition:.2s ease}
+.choice-row{display:flex;gap:10px;flex-wrap:wrap}.choice-row button{border:1px solid #e5e9f3;background:#fff;border-radius:999px;padding:10px 14px;font-weight:900;color:#1e2b48}.choice-row button.selected{background:linear-gradient(135deg,#27ae60,#12998f);color:#fff}.quiz-card{border:1px solid #e8ecf5;border-radius:22px;padding:16px;margin:13px 0;background:#fff}.quiz-card p{font-weight:800}.quiz-card label{display:block;margin:8px 0;padding:10px;border-radius:14px;background:#f7f9ff;cursor:pointer}.quiz-result{display:none;margin-top:16px;border-radius:20px;padding:16px;background:#eaf8ef;color:#135d32;font-weight:900}.reflection-table{width:100%;border-collapse:separate;border-spacing:0 12px}.reflection-table th{text-align:left;color:#fff;background:var(--navy2);padding:13px}.reflection-table th:first-child{border-radius:16px 0 0 16px}.reflection-table th:last-child{border-radius:0 16px 16px 0}.reflection-table td{background:#f7f9ff;border-top:1px solid #e8ecf5;border-bottom:1px solid #e8ecf5;padding:13px;vertical-align:top}.reflection-table td:first-child{border-left:1px solid #e8ecf5;border-radius:16px 0 0 16px;font-weight:800}.reflection-table td:last-child{border-right:1px solid #e8ecf5;border-radius:0 16px 16px 0}textarea{width:100%;min-height:84px;border:1px solid #d9e1ef;border-radius:16px;padding:12px;font:inherit;resize:vertical;background:#fff;color:#0c1737}.actions{display:flex;gap:12px;justify-content:space-between;flex-wrap:wrap;margin-top:20px}.footer{padding:28px;text-align:center;background:#061536;color:#dce6ff}.footer b{color:#f6a53b}.modal{position:fixed;inset:0;display:none;place-items:center;background:rgba(4,14,38,.72);backdrop-filter:blur(9px);z-index:200;padding:18px}.modal.show{display:grid}.modal-card{width:min(720px,96vw);max-height:90vh;overflow:auto;background:#fff;border-radius:30px;padding:24px;border:4px solid #8b5cf6;box-shadow:0 40px 100px rgba(0,0,0,.35);animation:pop .2s ease}@keyframes pop{from{opacity:.35;transform:scale(.95)}to{opacity:1;transform:scale(1)}}.modal-card h3{margin:0 0 10px;color:#6732c9;font-size:1.65rem}.modal-card p,.modal-card li{font-size:1.06rem;line-height:1.7;color:#263451}.close-row{display:flex;justify-content:flex-end;position:sticky;top:0}.close{border:0;background:#061536;color:#fff;border-radius:999px;padding:9px 14px;font-weight:900}.summary-box{white-space:pre-wrap;background:#f7f9ff;border:1px dashed #cfd8ea;border-radius:22px;padding:16px;line-height:1.62;color:#24324f}.checklist{display:grid;gap:10px}.checklist label{display:flex;gap:10px;align-items:flex-start;background:#f7f9ff;border:1px solid #e8ecf5;border-radius:16px;padding:12px;font-weight:750}.checklist input{accent-color:#27ae60;margin-top:3px}
+body.dark-mode{--ink:#f4f7ff;--muted:#b9c3d8;--card:#111d3f;--bg:#071126;--line:#26355f;background:linear-gradient(180deg,#050b1d 0%,#071126 52%,#0b1734 100%);color:#f4f7ff}body.dark-mode .app{background:#071126;box-shadow:0 30px 80px rgba(0,0,0,.42)}body.dark-mode .top{background:linear-gradient(135deg,#020817,#061536 72%,#111d3f)}body.dark-mode .hero{background:linear-gradient(90deg,#12101e 0%,#171b3a 44%,#081b33 100%)}body.dark-mode .eyebrow{background:#111d3f;border-color:#33446f;color:#ffd18a}body.dark-mode .hero h1{color:#ffffff}body.dark-mode .hero h1 span{color:#b69cff}body.dark-mode .hero p,body.dark-mode .lead{color:#d7dff2}body.dark-mode .hero-card,body.dark-mode .card,body.dark-mode .quiz-card,body.dark-mode .modal-card{background:#111d3f;border-color:#26355f;color:#f4f7ff}body.dark-mode .typhus-visual{background:linear-gradient(135deg,#0b1734,#111d3f);border-color:#26355f}body.dark-mode .stat,body.dark-mode .mini,body.dark-mode .summary-box,body.dark-mode .quiz-card label,body.dark-mode .reflection-table td,body.dark-mode .checklist label{background:#0b1734;border-color:#26355f;color:#d7dff2}body.dark-mode .stat b,body.dark-mode .mini h3,body.dark-mode .section-title h2{color:#ffffff}body.dark-mode .notice{background:#261d08;border-color:#6d4c10;border-left-color:#f7a22a;color:#ffe3aa}body.dark-mode .nav-dock{background:#071126;border-color:#26355f}body.dark-mode .nav-dock button,body.dark-mode .btn.secondary,body.dark-mode .choice-row button{background:#111d3f;color:#f4f7ff;border-color:#26355f;box-shadow:none}body.dark-mode textarea{background:#071126;color:#f4f7ff;border-color:#33446f}body.dark-mode .modal-card p,body.dark-mode .modal-card li{color:#d7dff2}body.dark-mode .modal-card h3{color:#b69cff}
+@media(max-width:900px){.top{padding:14px 16px;border-radius:0 0 28px 28px;flex-wrap:wrap}.brand{min-width:0}.brand-mark{width:70px;height:56px;flex-basis:70px}.brand-title b{font-size:1.35rem}.topic{order:3;width:100%}.topic .pill{font-size:1.05rem;padding:8px 16px}.topic .txt b{font-size:1rem}.topic .txt span{font-size:.82rem}.mode-btn.print-btn{display:none}.menu-btn{display:flex}.hero{padding:28px 18px}.hero-grid{grid-template-columns:1fr}.nav-dock{grid-template-columns:repeat(3,1fr);padding:16px;gap:9px}.content{padding:22px 16px 34px}.grid-2,.grid-3{grid-template-columns:1fr}.section-head{align-items:flex-start;flex-direction:column}.reflection-table,.reflection-table tbody,.reflection-table tr,.reflection-table th,.reflection-table td{display:block;width:100%}.reflection-table th:last-child{display:none}.reflection-table th:first-child,.reflection-table td:first-child,.reflection-table td:last-child{border-radius:16px}.stat-row{grid-template-columns:1fr}.typhus-visual{height:220px}.hotspot-stage{max-width:100%}}
+@media(max-width:640px){body{background:#fff}body.dark-mode{background:#050b1d}.app{width:100%;border-radius:0;box-shadow:none}.top{gap:10px}.brand-title span{display:none!important}.topic{gap:8px}.topic .pill{font-size:.95rem!important;padding:7px 13px!important}.topic .txt b{font-size:.92rem!important}.topic .txt span{font-size:.76rem!important}.theme-btn{min-height:42px;padding:0 12px;font-size:0}.theme-btn:before{content:"🌙";font-size:1.1rem}.icon-btn{min-height:42px;width:44px}.hero{padding:24px 14px!important}.hero p{font-size:.98rem;line-height:1.68}.hero-actions .btn{width:100%;min-height:48px}.nav-dock{grid-template-columns:repeat(2,1fr)!important;padding:12px!important;gap:8px!important}.nav-dock button{padding:12px 8px;border-radius:16px;font-size:.86rem}.nav-dock small{font-size:.72rem}.content{padding:18px 12px 30px!important}.section-title h2{font-size:1.55rem}.letter{width:52px;height:52px;border-radius:18px;font-size:1.65rem}.card{padding:16px;border-radius:20px}.infographic-shell{padding:10px;border-radius:22px}.infographic-note{font-size:.9rem}.modal-card{padding:18px;border-radius:22px}.modal-card h3{font-size:1.35rem}.modal-card p,.modal-card li{font-size:.98rem}.footer{padding:22px 12px}}
+@media print{.top,.nav-dock,.hero-actions,.actions,.modal,.zoombar{display:none!important}.app{box-shadow:none}.section{display:block!important;page-break-inside:avoid}.hero{min-height:auto}.content{padding:0}.card{box-shadow:none}}
+
+/* =========================================================
+   PREMIUM FINAL AUDIT PATCH · TYPUS INFOGRAFIS
+   Fokus: premium UI, mobile-first, modal aman, hotspot stabil,
+   aksesibilitas tombol, tidak overflow, dan fungsi tetap berjalan.
+   ========================================================= */
+
+/* Global polish */
+html, body{max-width:100%;overflow-x:hidden}
+.app{isolation:isolate}
+button, .btn, .nav-dock button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+img{max-width:100%}
+:focus-visible{outline:3px solid rgba(247,162,42,.55);outline-offset:3px}
+
+/* Premium hero glow and card refinement */
+.hero{
+  border-bottom:1px solid rgba(232,236,245,.85);
+  background:
+    radial-gradient(circle at 8% 14%,rgba(247,162,42,.16),transparent 28%),
+    radial-gradient(circle at 88% 18%,rgba(103,50,201,.16),transparent 26%),
+    linear-gradient(90deg,#fff8ed 0%,#fff3df 42%,#e9f1ff 100%)!important;
+}
+.hero-card{
+  transform:translateZ(0);
+  border:1px solid rgba(255,255,255,.86)!important;
+  background:rgba(255,255,255,.88)!important;
+  backdrop-filter:blur(14px);
+}
+.hero-card::before{
+  content:"";
+  position:absolute;
+  inset:-1px;
+  border-radius:30px;
+  padding:1px;
+  background:linear-gradient(135deg,rgba(247,162,42,.75),rgba(103,50,201,.52),rgba(39,174,96,.48));
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor;
+  mask-composite:exclude;
+  pointer-events:none;
+}
+.typhus-visual{
+  min-height:268px;
+  background:
+    radial-gradient(circle at 25% 20%,rgba(247,162,42,.20),transparent 30%),
+    radial-gradient(circle at 75% 75%,rgba(103,50,201,.13),transparent 26%),
+    linear-gradient(135deg,#fff7ea,#ffffff 55%,#eef6ff)!important;
+}
+.pulse{animation:softPulse 3.2s ease-in-out infinite}
+@keyframes softPulse{0%,100%{transform:scaleX(.96);opacity:.10}50%{transform:scaleX(1.02);opacity:.18}}
+
+/* Nav premium and safer layout */
+.nav-dock{
+  position:sticky;
+  top:106px;
+  z-index:60;
+  backdrop-filter:blur(16px);
+  background:rgba(255,255,255,.90)!important;
+}
+.nav-dock button{
+  min-height:72px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+}
+body.dark-mode .nav-dock{
+  background:rgba(7,17,38,.88)!important;
+}
+
+/* Infographic area optimization */
+.infographic-shell{
+  position:relative;
+  overflow:hidden;
+}
+.infographic-shell::after{
+  content:"";
+  position:absolute;
+  right:-90px;
+  top:-90px;
+  width:220px;
+  height:220px;
+  border-radius:50%;
+  background:rgba(255,255,255,.08);
+  pointer-events:none;
+}
+.hotspot-stage{
+  width:min(760px,100%);
+  max-height:none;
+}
+.hotspot-stage img{
+  user-select:none;
+  -webkit-user-drag:none;
+}
+.hotspot{
+  min-width:44px;
+  min-height:44px;
+}
+.hotspot::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  border-radius:18px;
+  border:2px solid rgba(255,255,255,0);
+  transition:.18s;
+}
+.hotspot:hover::after,
+.hotspot:focus-visible::after{
+  border-color:rgba(255,255,255,.72);
+  background:rgba(103,50,201,.12);
+}
+
+/* Modal premium and mobile-safe */
+.modal{
+  overscroll-behavior:contain;
+}
+.modal-card{
+  position:relative;
+  border:1px solid rgba(255,255,255,.86)!important;
+  box-shadow:0 42px 100px rgba(0,0,0,.36), inset 0 1px 0 rgba(255,255,255,.50)!important;
+}
+.modal-card::before{
+  content:"";
+  position:absolute;
+  inset:0 0 auto 0;
+  height:7px;
+  border-radius:30px 30px 0 0;
+  background:linear-gradient(90deg,#6732c9,#8b5cf6,#f7a22a,#27ae60);
+}
+.close-row{
+  z-index:5;
+  background:linear-gradient(180deg,rgba(255,255,255,.98),rgba(255,255,255,.90));
+  padding-bottom:8px;
+  margin-top:-4px;
+}
+body.dark-mode .close-row{
+  background:linear-gradient(180deg,rgba(17,29,63,.98),rgba(17,29,63,.90));
+}
+.modal-card .grid-3,
+.modal-card .grid-2{
+  margin-top:10px;
+}
+
+/* Cards premium */
+.card,.mini,.quiz-card,.checklist label,.summary-box{
+  transition:transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+}
+.card:hover{
+  transform:translateY(-2px);
+  box-shadow:0 18px 44px rgba(9,25,58,.12);
+}
+.mini:hover{
+  border-color:rgba(103,50,201,.24);
+}
+.notice{
+  box-shadow:0 10px 24px rgba(247,162,42,.08);
+}
+
+/* Mobile menu becomes slide-down panel */
+@media(max-width:900px){
+  .top{top:0}
+  .nav-dock{
+    top:86px;
+  }
+}
+
+/* HP optimization */
+@media(max-width:640px){
+  .top{
+    position:sticky;
+    top:0;
+    z-index:100;
+    border-radius:0 0 22px 22px!important;
+  }
+  .brand-mark{
+    width:60px!important;
+    height:48px!important;
+    flex-basis:60px!important;
+  }
+  .brand-title b{
+    font-size:1.22rem!important;
+  }
+  .topic{
+    display:flex!important;
+    align-items:center!important;
+  }
+  .topic .pill{
+    flex:0 0 auto;
+  }
+  .topic .txt{
+    min-width:0;
+  }
+  .topic .txt span{
+    white-space:normal;
+    line-height:1.25;
+  }
+
+  .hero{
+    border-radius:0 0 26px 26px;
+    margin:0!important;
+    padding:22px 12px 16px!important;
+  }
+  .hero-grid{
+    gap:16px!important;
+  }
+  .eyebrow{
+    font-size:.82rem;
+    padding:8px 11px;
+  }
+  .hero h1{
+    font-size:2.55rem!important;
+    letter-spacing:-.055em;
+    margin:14px 0 10px;
+  }
+  .hero p{
+    font-size:.96rem!important;
+    line-height:1.62!important;
+  }
+  .hero-card{
+    border-radius:24px!important;
+    padding:14px!important;
+  }
+  .typhus-visual{
+    height:205px!important;
+    min-height:205px!important;
+    border-radius:20px!important;
+  }
+  .stat-row{
+    display:grid!important;
+    grid-template-columns:1fr!important;
+    gap:8px!important;
+  }
+  .stat{
+    display:grid;
+    grid-template-columns:88px 1fr;
+    align-items:center;
+    gap:8px;
+    padding:10px 12px!important;
+  }
+  .stat b{
+    font-size:1.08rem!important;
+  }
+  .stat span{
+    font-size:.78rem!important;
+  }
+
+  .nav-dock{
+    display:none;
+    position:fixed!important;
+    left:10px;
+    right:10px;
+    top:74px!important;
+    z-index:120;
+    border:1px solid rgba(232,236,245,.95);
+    border-radius:22px;
+    grid-template-columns:1fr 1fr!important;
+    max-height:72vh;
+    overflow:auto;
+    box-shadow:0 24px 70px rgba(6,21,54,.28);
+  }
+  .nav-dock.open{
+    display:grid!important;
+  }
+  .nav-dock button{
+    min-height:64px!important;
+  }
+
+  .content{
+    padding:16px 10px 28px!important;
+  }
+  .section-head{
+    margin-bottom:14px!important;
+  }
+  .section-title{
+    gap:10px!important;
+  }
+  .letter{
+    width:48px!important;
+    height:48px!important;
+    border-radius:16px!important;
+    font-size:1.45rem!important;
+  }
+  .section-title h2{
+    font-size:1.32rem!important;
+    line-height:1.1;
+  }
+  .section-title p{
+    font-size:.84rem;
+  }
+  .card,.mini,.quiz-card{
+    border-radius:20px!important;
+    padding:14px!important;
+  }
+
+  .infographic-shell{
+    padding:9px!important;
+    border-radius:20px!important;
+  }
+  .infographic-note{
+    font-size:.84rem!important;
+    border-radius:15px!important;
+    padding:11px 12px!important;
+  }
+  .hotspot-stage{
+    border-radius:18px!important;
+    overflow:hidden!important;
+  }
+  .zoombar .btn{
+    width:100%;
+    min-height:44px;
+  }
+
+  .modal{
+    padding:8px!important;
+    align-items:end!important;
+  }
+  .modal-card{
+    width:100%!important;
+    max-height:88vh!important;
+    border-radius:24px 24px 0 0!important;
+    padding:16px!important;
+    border-width:1px!important;
+  }
+  .modal-card h3{
+    font-size:1.22rem!important;
+    line-height:1.25;
+  }
+  .modal-card p,
+  .modal-card li{
+    font-size:.94rem!important;
+    line-height:1.62!important;
+  }
+  .modal-card .grid-3,
+  .modal-card .grid-2{
+    grid-template-columns:1fr!important;
+  }
+  .close{
+    min-height:40px;
+    padding:8px 13px;
+  }
+
+  .reflection-table textarea{
+    min-height:105px;
+  }
+  .actions .btn{
+    width:100%;
+  }
+}
+
+/* Extra small phones */
+@media(max-width:380px){
+  .hero h1{font-size:2.25rem!important}
+  .topic .txt b{font-size:.84rem!important}
+  .topic .txt span{font-size:.7rem!important}
+  .nav-dock{grid-template-columns:1fr!important}
+}
+
+/* Reduced motion */
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+
+
+/* INTEGRATION PATCH · HERO ANIMASI + DARK MODE READABILITY */
+.typhus-visual{padding:0!important;overflow:hidden!important}
+.typhus-visual .hero-anim{
+  width:100%;
+  height:100%;
+  display:block;
+  object-fit:cover;
+  object-position:center;
+  border-radius:24px;
+  background:#fff;
+}
+@media(max-width:900px){
+  .typhus-visual .hero-anim{border-radius:20px}
+}
+@media(max-width:640px){
+  .typhus-visual .hero-anim{
+    object-fit:contain;
+    background:linear-gradient(135deg,#fff7ea,#eef6ff);
+    padding:4px;
+    border-radius:18px;
+  }
+}
+
+body.dark-mode .top,
+body.dark-mode .hero,
+body.dark-mode .nav-dock,
+body.dark-mode .content,
+body.dark-mode .footer{
+  color:#f4f7ff;
+}
+body.dark-mode .topic .txt b,
+body.dark-mode .topic .txt span,
+body.dark-mode .brand-title span{
+  color:#f4f7ff!important;
+}
+body.dark-mode .section-title p,
+body.dark-mode .lead,
+body.dark-mode .mini p,
+body.dark-mode .mini li,
+body.dark-mode .stat span,
+body.dark-mode .summary-box,
+body.dark-mode .checklist label,
+body.dark-mode .reflection-table td,
+body.dark-mode .reflection-table td:first-child,
+body.dark-mode .reflection-table td:last-child,
+body.dark-mode .modal-card p,
+body.dark-mode .modal-card li,
+body.dark-mode .quiz-card p,
+body.dark-mode .quiz-card label,
+body.dark-mode .infographic-note,
+body.dark-mode .footer,
+body.dark-mode .notice,
+body.dark-mode .card p,
+body.dark-mode .card li{
+  color:#e6ecff!important;
+}
+body.dark-mode .mini h3,
+body.dark-mode .card h3,
+body.dark-mode .section-title h2,
+body.dark-mode .stat b,
+body.dark-mode .summary-box b,
+body.dark-mode .quiz-result,
+body.dark-mode .reflection-table th,
+body.dark-mode .modal-card h3,
+body.dark-mode .hero h1,
+body.dark-mode .hero h1 span{
+  color:#ffffff!important;
+}
+body.dark-mode .reflection-table th{
+  background:#0d2257!important;
+}
+body.dark-mode .quiz-result{
+  background:#143625!important;
+  border:1px solid #2c8450!important;
+}
+body.dark-mode textarea{
+  background:#081329!important;
+  color:#f4f7ff!important;
+  border-color:#33446f!important;
+}
+body.dark-mode textarea::placeholder{
+  color:#aeb9d2!important;
+}
+body.dark-mode .btn.secondary,
+body.dark-mode .choice-row button,
+body.dark-mode .nav-dock button{
+  color:#f4f7ff!important;
+}
+body.dark-mode .theme-btn,
+body.dark-mode .mode-btn,
+body.dark-mode .icon-btn{
+  color:#f4f7ff!important;
+  border-color:rgba(255,255,255,.24)!important;
+}
+body.dark-mode .notice{
+  background:#35260c!important;
+  border-color:#8d6318!important;
+  border-left-color:#ffbf4d!important;
+}
+body.dark-mode .summary-box{
+  background:#0a1834!important;
+  border-color:#375085!important;
+}
+body.dark-mode .hero-card,
+body.dark-mode .card,
+body.dark-mode .quiz-card,
+body.dark-mode .modal-card{
+  background:#101b3a!important;
+  border-color:#2a3b67!important;
+}
+body.dark-mode .stat,
+body.dark-mode .mini,
+body.dark-mode .quiz-card label,
+body.dark-mode .checklist label,
+body.dark-mode .reflection-table td,
+body.dark-mode .summary-box{
+  background:#0b1732!important;
+  border-color:#26385f!important;
+}
+body.dark-mode .typhus-visual{
+  background:linear-gradient(135deg,#0c1834,#15254a)!important;
+  border-color:#2a3b67!important;
+}
+body.dark-mode .typhus-visual .hero-anim{
+  background:linear-gradient(135deg,#0c1834,#15254a)!important;
+  filter:brightness(0.97) contrast(1.02);
+}
+
+
+/* PATCH SAKTI T · TERBUKA */
+.nav-dock{grid-template-columns:repeat(7,1fr)!important}
+@media(max-width:900px){.nav-dock{grid-template-columns:repeat(3,1fr)!important}}
+@media(max-width:640px){.nav-dock{grid-template-columns:repeat(2,1fr)!important}}
+body.dark-mode #terbuka .lead,
+body.dark-mode #terbuka .notice,
+body.dark-mode #terbuka td,
+body.dark-mode #terbuka .mini p{
+  color:#e6ecff!important;
+}
+body.dark-mode #terbuka .mini h3{
+  color:#ffffff!important;
+}
+
+</style>
+<style id="sakti-home-return-style">
+.sakti-home-return{position:fixed;right:18px;bottom:18px;z-index:2147483000;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:11px 16px;border-radius:8px;background:#153f84;color:#fff!important;text-decoration:none!important;font-family:Arial,Helvetica,sans-serif;font-size:14px;font-weight:900;line-height:1;box-shadow:0 16px 34px rgba(21,63,132,.24);border:1px solid rgba(255,255,255,.28)}
+.sakti-home-return:hover,.sakti-home-return:focus-visible{transform:translateY(-2px);outline:3px solid rgba(39,100,216,.28);outline-offset:3px}
+@media(max-width:640px){.sakti-home-return{left:10px;right:10px;bottom:10px;width:auto;min-height:48px;border-radius:8px}.sakti-home-return span{white-space:nowrap}}
+@media print{.sakti-home-return{display:none!important}}
+</style>
+<link href="sakti_assets/premium.css" rel="stylesheet"/>
+</head>
+<body>
+<a aria-label="Kembali ke Katalog" class="sakti-home-return" href="index.html#katalog"><span>Kembali ke Katalog</span></a>
+<div class="app">
+<header class="top">
+<div class="brand">
+<div class="brand-mark"><img alt="Logo SAKTI" src="typus_assets/asset-001-3e75db2045.png"/></div>
+<div class="brand-title"><b>SAKTI</b><span>Platform Literasi Kesehatan Interaktif</span></div>
+</div>
+<div class="topic">
+<div class="pill">Typus</div>
+<div class="txt"><b>Infografis Kesehatan</b><span>Demam Tifoid · Kenali Gejalanya, Cegah Sejak Dini</span></div>
+</div>
+<div class="top-actions">
+<button class="theme-btn" id="darkBtn" type="button">🌙 Dark</button>
+<button class="mode-btn print-btn" onclick="window.print()" type="button">🖨️ Cetak</button>
+<button class="icon-btn menu-btn" id="menuBtn" type="button">☰</button>
+</div>
+</header>
+<section class="hero">
+<div class="hero-grid">
+<div>
+<span class="eyebrow">🖼️ Jenis Teks · Infografis</span>
+<h1>Typus <span>Demam Tifoid</span></h1>
+<p>Media SAKTI ini dibuat mengikuti gaya aplikasi Hipertensi: beranda premium, infografis interaktif, hotspot penjelas, kuis cepat, refleksi, rencana aksi, dark mode, dan tampilan HP.</p>
+<div class="hero-actions">
+<button class="btn primary" data-target="infografis" type="button">Mulai dari Infografis</button>
+<button class="btn secondary" data-target="sadari" type="button">Masuk SAKTI</button>
+</div>
+</div>
+<div class="hero-card">
+<div class="typhus-visual"><img alt="Ilustrasi animasi edukasi typus: kenali gejala, cegah sejak dini" class="hero-anim" src="typus_assets/asset-002-2f04a32726.webp"/></div><div class="stat-row">
+<div class="stat"><b>38–40°C</b><span>demam yang perlu diwaspadai</span></div>
+<div class="stat"><b>15–20%</b><span>risiko komplikasi berat bila tidak diobati</span></div>
+<div class="stat"><b>1–4%</b><span>angka kematian tanpa pengobatan</span></div>
+</div>
+</div>
+</div>
+</section>
+<nav aria-label="Navigasi utama aplikasi" class="nav-dock" id="navDock">
+<button class="active" data-target="awal materi" type="button">🏠 Awal Materi<small>Ringkasan</small></button>
+<button data-target="infografis" type="button">🖼️ Infografis<small>Hotspot</small></button>
+<button data-target="sadari" type="button">S · Sadari<small>Niat baca</small></button>
+<button data-target="aktif" type="button">A · Aktif<small>Poin kunci</small></button>
+<button data-target="kritis" type="button">K · Kritis<small>Kuis &amp; risiko</small></button>
+<button data-target="terbuka" type="button">T · Terbuka<small>Pencegahan</small></button>
+<button data-target="imersif" type="button">I · Imersif<small>Penghayatan</small></button>
+<button data-target="aksi" type="button">✓ Aksi<small>Rencana</small></button>
+</nav>
+<main class="content">
+<section class="section active" id="beranda">
+<div class="section-head">
+<div class="section-title"><div class="letter">T</div><div><h2>Dashboard Infografis Typus</h2><p>Memahami isi infografis secara cepat, visual, dan interaktif.</p></div></div>
+</div>
+<div class="grid-2">
+<article class="card">
+<p class="lead">Aplikasi ini menggunakan <b>jenis teks infografis kesehatan</b>. Informasi utama disajikan melalui visual, ringkasan, ikon, kartu risiko, kuis, dan refleksi singkat. Fokusnya bukan alur cerita, melainkan pemahaman visual tentang penyebab, proses infeksi, gejala, tanda bahaya, pencegahan, dan penanganan demam tifoid.</p>
+<div class="notice"><b>Pesan utama:</b> Typus dapat dicegah melalui kebersihan tangan, makanan matang, air bersih, sanitasi lingkungan, dan kewaspadaan terhadap tanda bahaya.</div>
+<div class="hero-actions"><button class="btn primary" data-target="infografis" type="button">Lihat Infografis Interaktif</button><button class="btn secondary" data-target="kritis" type="button">Coba Kuis</button></div>
+</article>
+<article class="card">
+<div class="grid-3">
+<div class="mini"><span class="tag">Penyebab</span><h3>Salmonella</h3><p>Bakteri <i>Salmonella typhi</i> atau <i>paratyphi</i> masuk lewat makanan dan minuman tercemar.</p></div>
+<div class="mini"><span class="tag">Gejala</span><h3>Demam</h3><p>Demam naik bertahap, nyeri kepala, lemas, gangguan pencernaan, dan lidah kotor.</p></div>
+<div class="mini"><span class="tag">Cegah</span><h3>Higienis</h3><p>Cuci tangan, air matang, makanan bersih, vaksinasi, dan sanitasi lingkungan.</p></div>
+</div>
+</article>
+</div>
+</section>
+<section class="section" id="infografis">
+<div class="section-head"><div class="section-title"><div class="letter">🖼️</div><div><h2>Infografis Interaktif</h2><p>Klik area pada infografis untuk membuka penjelasan.</p></div></div></div>
+<article class="card">
+<p class="lead">Infografis di bawah adalah sumber visual utama aplikasi. Area klik dibuat transparan agar tampilan tetap bersih seperti contoh aplikasi Hipertensi, tetapi tetap interaktif.</p>
+<div class="infographic-shell">
+<div class="infographic-note">Klik bagian: <b>judul</b>, <b>penyebab</b>, <b>proses terjadinya typus</b>, <b>perkembangan gejala</b>, <b>tanda bahaya</b>, <b>pencegahan</b>, atau <b>pendukung alami</b>.</div>
+<div class="hotspot-stage">
+<div class="infographic-scale" id="scaleWrap"><img alt="Infografis Demam Tifoid" loading="lazy" src="typus_assets/asset-003-3b4e1a3ce9.png"/></div>
+<button aria-label="Judul dan ringkasan" class="hotspot" data-hotspot="judul" style="left:0%;top:0%;width:100%;height:16%" type="button"></button>
+<button aria-label="Penyebab typus" class="hotspot" data-hotspot="penyebab" style="left:4%;top:17%;width:92%;height:17%" type="button"></button>
+<button aria-label="Bagaimana typus terjadi" class="hotspot" data-hotspot="proses" style="left:4%;top:34%;width:92%;height:21%" type="button"></button>
+<button aria-label="Tanda bahaya" class="hotspot" data-hotspot="bahaya" style="left:3%;top:55%;width:94%;height:18%" type="button"></button>
+<button aria-label="Pencegahan dan penanganan" class="hotspot" data-hotspot="pencegahan" style="left:4%;top:73%;width:92%;height:17%" type="button"></button>
+<button aria-label="Pendukung herbal dan alami" class="hotspot" data-hotspot="alami" style="left:4%;top:90%;width:92%;height:8%" type="button"></button>
+</div>
+<div class="zoombar"><button class="btn secondary" id="zoomOut" type="button">− Perkecil</button><button class="btn primary" id="zoomReset" type="button">Reset</button><button class="btn secondary" id="zoomIn" type="button">+ Perbesar</button></div>
+</div>
+</article>
+</section>
+<section class="section" id="sadari">
+<div class="section-head"><div class="section-title"><div class="letter">S</div><div><h2>Sadari</h2><p>Membaca infografis dengan niat menjaga kesehatan.</p></div></div></div>
+<article class="card">
+<p class="lead">Sadari bahwa typus berkaitan erat dengan kebersihan makanan, air, tangan, dan sanitasi. Membaca infografis ini adalah langkah awal untuk memahami risiko yang dekat dengan kehidupan sehari-hari.</p>
+<div class="notice"><b>Pernyataan niat:</b> Saya membaca infografis ini untuk mengenali gejala typus, memahami tanda bahaya, dan mencegah penularan melalui kebiasaan hidup bersih.</div>
+<div class="choice-row" data-choice="niat"><button type="button">SETUJU</button><button type="button">SIAP</button><button type="button">OKE</button><button type="button">BISMILLAH</button></div>
+<div class="actions"><button class="btn primary" data-target="aktif" type="button">Lanjut ke Aktif</button></div>
+</article>
+</section>
+<section class="section" id="aktif">
+<div class="section-head"><div class="section-title"><div class="letter">A</div><div><h2>Aktif</h2><p>Membaca dan mengurai poin kunci infografis.</p></div></div></div>
+<div class="grid-2">
+<article class="card"><h3>Bagaimana Typus Terjadi?</h3><div class="grid-2"><div class="mini"><span class="tag">1</span><h3>Bakteri masuk lewat mulut</h3><p>Melalui makanan atau air yang tercemar.</p></div><div class="mini"><span class="tag">2</span><h3>Menembus dinding usus</h3><p>Bakteri melewati asam lambung menuju ileum.</p></div><div class="mini"><span class="tag">3</span><h3>Masuk aliran darah</h3><p>Terjadi bakteremia atau bakteri beredar dalam darah.</p></div><div class="mini"><span class="tag">4</span><h3>Infeksi sistemik</h3><p>Dapat menyebar ke limpa, hati, dan sumsum tulang.</p></div></div></article>
+<article class="card"><h3>Perkembangan Gejala</h3><ul><li><b>Minggu 1:</b> demam naik bertahap, nyeri kepala, badan lemas, perut tidak nyaman, lidah kotor berbulu.</li><li><b>Minggu 2:</b> demam tinggi menetap, rose spots, limpa membesar, diare atau konstipasi, bradikardi relatif.</li><li><b>Minggu 3+:</b> risiko perdarahan usus, perforasi usus, hepatitis tifoid, ensefalopati, dan miokarditis.</li></ul><div class="notice"><b>Catatan:</b> demam tinggi menetap dan penurunan kondisi perlu dikonsultasikan kepada tenaga kesehatan.</div></article>
+</div>
+<div class="reflection-table-wrap" style="margin-top:16px">
+<table class="reflection-table">
+<tr><th>Ketika Saya Baca</th><th>Apa Kata Saya</th></tr>
+<tr><td>Menurutmu penyebab penyakit tifes yang sering terjadi adalah...</td><td><textarea aria-label="Tuliskan jawaban Anda" data-save="r5" placeholder="Tuliskan jawaban Anda..."></textarea></td></tr>
+</table>
+</div>
+<div class="actions"><button class="btn primary" data-target="kritis" type="button">Lanjut ke Kritis</button></div>
+</section>
+<section class="section" id="kritis">
+<div class="section-head"><div class="section-title"><div class="letter">K</div><div><h2>Kritis</h2><p>Menguji pemahaman dan mengenali tanda bahaya.</p></div></div></div>
+<div class="grid-2">
+<article class="card"><h3>Kuis Cepat</h3><div class="quiz-card"><p>1. Penularan typus paling sering terjadi melalui...</p><label><input name="q1" type="radio" value="0"/> Udara dingin</label><label><input name="q1" type="radio" value="1"/> Makanan atau minuman tercemar</label><label><input name="q1" type="radio" value="0"/> Keturunan</label></div><div class="quiz-card"><p>2. Tanda bahaya yang perlu segera dibawa ke rumah sakit adalah...</p><label><input name="q2" type="radio" value="1"/> Demam &gt;40°C tidak turun</label><label><input name="q2" type="radio" value="0"/> Mengantuk setelah belajar</label><label><input name="q2" type="radio" value="0"/> Nafsu makan meningkat</label></div><div class="quiz-card"><p>3. Pencegahan yang paling tepat adalah...</p><label><input name="q3" type="radio" value="1"/> Cuci tangan, air matang, dan makanan higienis</label><label><input name="q3" type="radio" value="0"/> Menghindari olahraga sepenuhnya</label><label><input name="q3" type="radio" value="0"/> Tidak perlu vaksin atau sanitasi</label></div><button class="btn primary" id="checkQuiz" type="button">Periksa Jawaban</button><div class="quiz-result" id="quizResult"></div></article>
+<article class="card"><h3>Tanda Bahaya</h3><ul><li>Demam lebih dari 40°C tidak turun dalam 3 hari.</li><li>Perut kaku seperti papan atau nyeri hebat.</li><li>Buang air besar berdarah atau berwarna hitam.</li><li>Penurunan kesadaran, kejang, syok, atau perdarahan tidak berhenti.</li><li>Kuning pada mata dan kulit.</li></ul><div class="notice">Segera ke IGD bila muncul tanda bahaya. Aplikasi ini bersifat edukatif dan tidak menggantikan pemeriksaan dokter.</div></article>
+</div>
+<div class="actions"><button class="btn primary" data-target="terbuka" type="button">Lanjut ke Terbuka</button></div>
+</section>
+<section class="section" id="terbuka">
+<div class="section-head"><div class="section-title"><div class="letter">T</div><div><h2>Terbuka</h2><p>Menerima pesan pencegahan dan penanganan secara lebih sadar.</p></div></div></div>
+<article class="card">
+<p class="lead">Pada tahap <b>Terbuka</b>, pembaca diajak menerima bahwa pencegahan typus tidak cukup hanya diketahui, tetapi perlu dibuka sebagai kebiasaan baru. Infografis menegaskan bahwa cuci tangan, air matang, makanan higienis, vaksinasi, dan sanitasi lingkungan merupakan bagian penting dari perlindungan diri dan keluarga.</p>
+<div class="grid-3">
+<div class="mini"><span class="tag">T</span><h3>Cuci Tangan Pakai Sabun</h3><p>Sebelum dan sesudah makan, serta setelah dari toilet.</p></div>
+<div class="mini"><span class="tag">T</span><h3>Air Bersih &amp; Dimasak</h3><p>Rebus air hingga matang atau gunakan air kemasan yang aman.</p></div>
+<div class="mini"><span class="tag">T</span><h3>Makanan Higienis &amp; Matang</h3><p>Hindari makanan yang tidak bersih, mentah, atau disajikan di lingkungan kurang higienis.</p></div>
+<div class="mini"><span class="tag">T</span><h3>Vaksin Tifoid</h3><p>Vaksinasi dapat menjadi salah satu perlindungan sesuai anjuran tenaga kesehatan.</p></div>
+<div class="mini"><span class="tag">T</span><h3>Sanitasi Lingkungan</h3><p>Gunakan toilet yang bersih dan kelola limbah rumah dengan aman.</p></div>
+<div class="mini"><span class="tag">T</span><h3>Antibiotik Tepat</h3><p>Pengobatan antibiotik harus mengikuti resep dokter dan tidak dihentikan sebelum waktunya.</p></div>
+</div>
+<div class="notice"><b>Pernyataan keterbukaan:</b> Saya terbuka untuk memperbaiki kebiasaan kecil yang berisiko, terutama yang berkaitan dengan makanan, air, tangan, dan sanitasi lingkungan.</div>
+<div class="choice-row" data-choice="terbuka"><button type="button">SETUJU</button><button type="button">SIAP</button><button type="button">OKE</button><button type="button">BISMILLAH</button></div>
+<div class="reflection-table-wrap" style="margin-top:16px">
+<table class="reflection-table">
+<tr><th>Ketika Saya Baca</th><th>Apa Kata Saya</th></tr>
+<tr><td>Kebiasaan pencegahan typus yang paling perlu saya buka dan ubah adalah...</td><td><textarea aria-label="Tuliskan refleksi Anda" data-save="r4" placeholder="Tuliskan refleksi Anda..."></textarea></td></tr>
+</table>
+</div>
+<div class="actions"><button class="btn primary" data-target="imersif" type="button">Lanjut ke Imersif</button></div>
+</article>
+</section>
+<section class="section" id="imersif">
+<div class="section-head"><div class="section-title"><div class="letter">I</div><div><h2>Imersif</h2><p>Menghayati pentingnya kebersihan sebagai bentuk perlindungan diri dan keluarga.</p></div></div></div>
+<article class="card">
+<p class="lead">Tahap <b>Imersif</b> mengajak Anda meresapi bahwa kebiasaan bersih sehari-hari, seperti mencuci tangan dan memastikan air serta makanan aman, adalah bentuk nyata menjaga diri dan orang-orang terdekat dari typus.</p>
+<div class="notice"><b>Pernyataan penghayatan:</b> Saya menyadari bahwa kebersihan kecil yang saya jaga setiap hari turut melindungi kesehatan keluarga saya, dan saya siap menjalankannya secara konsisten.</div>
+<div class="choice-row" data-choice="imersif"><button type="button">SETUJU</button><button type="button">SIAP</button><button type="button">OKE</button><button type="button">BISMILLAH</button></div>
+<div class="reflection-table-wrap" style="margin-top:16px">
+<table class="reflection-table">
+<tr><th>Ketika Saya Baca</th><th>Apa Kata Saya</th></tr>
+<tr><td>Makna penting yang saya bawa pulang dari infografis typus ini adalah...</td><td><textarea aria-label="Tuliskan refleksi Anda" data-save="r6" placeholder="Tuliskan refleksi Anda..."></textarea></td></tr>
+</table>
+</div>
+<div class="actions"><button class="btn primary" data-target="aksi" type="button">Lanjut ke Aksi</button></div>
+</article>
+</section>
+<section class="section" id="aksi">
+<div class="section-head"><div class="section-title"><div class="letter">✓</div><div><h2>Aksi dan Refleksi</h2><p>Susun langkah pencegahan yang realistis.</p></div></div></div>
+<div class="grid-2">
+<article class="card"><h3>Pelacak Pencegahan</h3><div class="checklist" id="checklist"><label><input type="checkbox" value="Mencuci tangan pakai sabun sebelum makan dan setelah dari toilet."/> Mencuci tangan pakai sabun sebelum makan dan setelah dari toilet.</label><label><input type="checkbox" value="Memastikan air minum dimasak atau berasal dari sumber aman."/> Memastikan air minum dimasak atau berasal dari sumber aman.</label><label><input type="checkbox" value="Mengonsumsi makanan matang dan menghindari jajanan tidak higienis."/> Mengonsumsi makanan matang dan menghindari jajanan tidak higienis.</label><label><input type="checkbox" value="Menjaga kebersihan toilet dan sanitasi lingkungan."/> Menjaga kebersihan toilet dan sanitasi lingkungan.</label><label><input type="checkbox" value="Berkonsultasi kepada tenaga kesehatan bila demam tinggi tidak membaik."/> Berkonsultasi kepada tenaga kesehatan bila demam tinggi tidak membaik.</label></div></article>
+<article class="card"><h3>Refleksi SAKTI</h3><table class="reflection-table"><tr><th>Ketika Saya Baca</th><th>Apa Kata Saya</th></tr><tr><td>Informasi paling penting dari infografis ini adalah...</td><td><textarea aria-label="Kolom isian refleksi r1" data-save="r1"></textarea></td></tr><tr><td>Tanda bahaya yang harus saya ingat adalah...</td><td><textarea aria-label="Kolom isian refleksi r2" data-save="r2"></textarea></td></tr><tr><td>Langkah kecil yang bisa saya mulai hari ini adalah...</td><td><textarea aria-label="Kolom isian refleksi r3" data-save="r3"></textarea></td></tr></table><div class="actions"><button class="btn green" id="makeSummary" type="button">Buat Ringkasan</button><button class="btn secondary" data-target="ringkasan" type="button">Lihat Ringkasan</button></div></article>
+</div>
+</section>
+<section class="section" id="ringkasan">
+<div class="section-head"><div class="section-title"><div class="letter">📝</div><div><h2>Ringkasan Saya</h2><p>Catatan belajar dari aplikasi infografis.</p></div></div></div>
+<article class="card"><div class="summary-box" id="summaryBox"></div><div class="actions"><button class="btn primary" id="copySummary" type="button">Salin</button><button class="btn secondary" id="downloadSummary" type="button">Unduh TXT</button></div></article>
+</section>
+</main>
+<footer class="footer"><b>SAKTI Interaktif</b> · Typus / Demam Tifoid · Jenis Teks Infografis</footer>
+</div>
+<div aria-labelledby="modalTitle" aria-modal="true" class="modal" id="modal" role="dialog"><div class="modal-card"><div class="close-row"><button class="close" id="closeModal" type="button">Tutup</button></div><h3 id="modalTitle"></h3><div id="modalBody"></div></div></div>
+<script>
+const modalData = {
+  judul: [
+    'TYPUS · Demam Tifoid',
+    `<p><b>Demam tifoid</b> adalah penyakit infeksi akibat bakteri <i>Salmonella typhi</i>. Penyakit infeksi ini umumnya menular melalui makanan atau minuman yang tercemar feses atau urine penderita. Jika tidak ditangani secara tepat, penyakit ini bisa menimbulkan komplikasi yang berakibat fatal.</p>
+    <div class="notice"><b>Pesan utama infografis:</b> Kenali gejalanya, cegah sejak dini.</div>`
+  ],
+  penyebab: [
+    'Penyebab Typus',
+    `<div class="grid-3">
+      <div class="mini"><h3>Salmonella Typhi / Paratyphi</h3><p>Bakteri gram negatif penyebab utama, bertahan di air dan makanan tercemar.</p></div>
+      <div class="mini"><h3>Makanan & Minuman Tercemar</h3><p>Air minum tidak dimasak, sayuran mentah, es batu dari sumber kotor.</p></div>
+      <div class="mini"><h3>Tangan Kotor & Sanitasi Buruk</h3><p>Tidak cuci tangan sebelum makan, BAB sembarangan, sanitasi lingkungan rendah.</p></div>
+    </div>`
+  ],
+  proses: [
+    'Bagaimana Typus Terjadi?',
+    `<div class="grid-2">
+      <div class="mini"><span class="tag">1</span><h3>Bakteri Masuk Lewat Mulut</h3><p>Via makanan / air tercemar <i>S. Typhi</i>.</p></div>
+      <div class="mini"><span class="tag">2</span><h3>Menembus Dinding Usus</h3><p>Melewati asam lambung ke ileum.</p></div>
+      <div class="mini"><span class="tag">3</span><h3>Masuk ke Aliran Darah</h3><p>Bakteremia: bakteri beredar di darah.</p></div>
+      <div class="mini"><span class="tag">4</span><h3>Infeksi Sistemik & Demam Tinggi</h3><p>Menyebar ke limpa, hati, sumsum tulang.</p></div>
+    </div>
+    <h3 style="margin-top:16px">Perkembangan Gejala per Minggu</h3>
+    <div class="grid-3">
+      <div class="mini"><h3>Minggu 1 · Onset Perlahan</h3><ul><li>Demam naik bertahap.</li><li>Nyeri kepala.</li><li>Badan lemas & lesu.</li><li>Perut tidak nyaman.</li><li>Lidah kotor berbulu.</li></ul><p><b>Suhu 38–39°C</b></p></div>
+      <div class="mini"><h3>Minggu 2 · Puncak Gejala</h3><ul><li>Demam plateau tinggi.</li><li>Rose spots di perut.</li><li>Limpa membesar.</li><li>Diare atau konstipasi.</li><li>Bradikardi relatif.</li></ul><p><b>Suhu 39–40°C</b></p></div>
+      <div class="mini"><h3>Minggu 3+ · Komplikasi Berat</h3><ul><li>Perdarahan usus.</li><li>Perforasi usus.</li><li>Hepatitis tifoid.</li><li>Ensefalopati.</li><li>Miokarditis.</li></ul><p><b>Perlu rawat inap segera</b></p></div>
+    </div>`
+  ],
+  bahaya: [
+    'Tanda Bahaya — Segera ke Rumah Sakit',
+    `<div class="grid-2">
+      <div class="mini">
+        <h3>Skala Suhu Tubuh</h3>
+        <ul>
+          <li><b>&lt;37°C:</b> Normal.</li>
+          <li><b>37–38°C:</b> Subfebris.</li>
+          <li><b>38–40°C:</b> Demam Typus.</li>
+          <li><b>&gt;40°C:</b> Kritis.</li>
+        </ul>
+        <h3>Segera ke IGD bila:</h3>
+        <ul>
+          <li>Demam &gt;40°C tidak turun 3 hari.</li>
+          <li>Perut kaku seperti papan atau peritonitis.</li>
+          <li>Buang air besar berdarah hitam.</li>
+          <li>Penurunan kesadaran / kejang.</li>
+          <li>Kuning pada mata dan kulit atau ikterus.</li>
+          <li>Syok: tekanan darah sangat rendah.</li>
+          <li>Perdarahan yang tidak berhenti.</li>
+        </ul>
+      </div>
+      <div class="mini">
+        <h3>Data Risiko Global</h3>
+        <p><b>1–4%</b> angka kematian tanpa pengobatan.</p>
+        <p><b>15–20%</b> bila tidak diobati, risiko komplikasi berat.</p>
+        <h3>Diagnosis & Pemeriksaan</h3>
+        <ul>
+          <li><b>Widal Test:</b> titer antibodi O & H.</li>
+          <li><b>Blood Culture:</b> standar emas diagnosis.</li>
+          <li><b>Typhidot / NS1:</b> deteksi antigen cepat.</li>
+          <li><b>PCR:</b> akurasi tinggi, mahal.</li>
+          <li><b>Antibiotik:</b> sesuai resep dokter.</li>
+        </ul>
+      </div>
+    </div>`
+  ],
+  pencegahan: [
+    'Pencegahan & Penanganan',
+    `<h3>Pencegahan</h3>
+    <div class="grid-3">
+      <div class="mini"><h3>Cuci Tangan Pakai Sabun</h3><p>Sebelum & sesudah makan / ke toilet.</p></div>
+      <div class="mini"><h3>Air Bersih & Dimasak</h3><p>Rebus air 100°C, gunakan air kemasan.</p></div>
+      <div class="mini"><h3>Makanan Higienis & Matang</h3><p>Hindari makanan kaki lima tidak bersih.</p></div>
+      <div class="mini"><h3>Vaksin Tifoid</h3><p>Vaksin oral Ty21a / Vi polysaccharide.</p></div>
+      <div class="mini"><h3>Sanitasi Lingkungan</h3><p>BAB di toilet, bersih air limbah rumah.</p></div>
+    </div>
+    <h3 style="margin-top:16px">Penanganan di Rumah (Typus Ringan)</h3>
+    <div class="grid-3">
+      <div class="mini"><h3>Istirahat Total</h3><p>Bedrest, hindari aktivitas fisik berat, tidur cukup 8–10 jam per hari.</p></div>
+      <div class="mini"><h3>Diet Lunak Bergizi</h3><p>Bubur, sup, hindari makanan pedas & keras, perbanyak cairan.</p></div>
+      <div class="mini"><h3>Antibiotik Tepat</h3><p>Hanya dengan resep dokter. Jangan hentikan antibiotik sebelum selesai.</p></div>
+    </div>`
+  ],
+  alami: [
+    'Pendukung Herbal & Alami',
+    `<div class="grid-3">
+      <div class="mini"><h3>Daun Sambiloto</h3><p>Antibakteri alami, turunkan demam.</p></div>
+      <div class="mini"><h3>Kunyit & Jahe</h3><p>Anti-inflamasi, dukung imunitas.</p></div>
+      <div class="mini"><h3>Madu & Lemon</h3><p>Antioksidan tinggi, dukung pemulihan.</p></div>
+      <div class="mini"><h3>Daun Pepaya</h3><p>Tingkatkan trombosit, stimulasi imun.</p></div>
+      <div class="mini"><h3>Air Kelapa Muda</h3><p>Elektrolit alami, cegah dehidrasi.</p></div>
+    </div>
+    <div class="notice"><b>Catatan:</b> Pendukung herbal dan alami hanya bersifat pendamping. Pengobatan utama tetap mengikuti anjuran tenaga kesehatan dan resep dokter.</div>`
+  ]
+};
+let current = 'beranda', zoom = 1;
+function save(k,v){try{localStorage.setItem('sakti_typus_'+k,v)}catch(e){}}
+function load(k){try{return localStorage.getItem('sakti_typus_'+k)||''}catch(e){return''}}
+function show(id){current=id;document.querySelectorAll('.section').forEach(s=>s.classList.toggle('active',s.id===id));document.querySelectorAll('[data-target]').forEach(b=>b.classList.toggle('active',b.dataset.target===id));navDock.classList.remove('open');if(id==='ringkasan')makeSummaryText();window.scrollTo({top:0,behavior:'smooth'});}
+function makeSummaryText(){const checks=[...document.querySelectorAll('#checklist input:checked')].map(x=>'• '+x.value);const txt=`RINGKASAN SAKTI TYPOUS / DEMAM TIFOID
+
+Jenis teks: Infografis Kesehatan
+Gaya aplikasi: mengikuti pola aplikasi Hipertensi
+
+1. Menurut saya, penyebab penyakit tifes yang sering terjadi:
+${load('r5') || '-'}
+
+2. Informasi paling penting:
+${load('r1') || '-'}
+
+3. Tanda bahaya yang harus saya ingat:
+${load('r2') || '-'}
+
+4. Langkah kecil yang bisa saya mulai:
+${load('r3') || '-'}
+
+5. Kebiasaan pencegahan yang perlu saya buka dan ubah:
+${load('r4') || '-'}
+
+6. Makna penting yang saya bawa pulang:
+${load('r6') || '-'}
+
+7. Rencana aksi:
+${checks.length ? checks.join('\n') : '-'}
+
+Catatan:
+Typus dapat dicegah melalui cuci tangan, air matang, makanan higienis, vaksinasi, dan sanitasi lingkungan. Segera cari bantuan medis bila muncul tanda bahaya.`;summaryBox.textContent=txt;return txt;}
+function applyZoom(){scaleWrap.style.transform='scale('+zoom+')'}
+document.addEventListener('DOMContentLoaded',()=>{
+  document.querySelectorAll('[data-target]').forEach(b=>b.addEventListener('click',()=>show(b.dataset.target)));
+  menuBtn.addEventListener('click',()=>navDock.classList.toggle('open'));
+  darkBtn.addEventListener('click',()=>{document.body.classList.toggle('dark-mode');save('dark',document.body.classList.contains('dark-mode')?'1':'0')});
+  if(load('dark')==='1')document.body.classList.add('dark-mode');
+  document.querySelectorAll('textarea[data-save]').forEach(t=>{t.value=load(t.dataset.save);t.addEventListener('input',()=>save(t.dataset.save,t.value))});
+  document.querySelectorAll('.choice-row button').forEach(b=>b.addEventListener('click',()=>{const row=b.parentElement;row.querySelectorAll('button').forEach(x=>x.classList.remove('selected'));b.classList.add('selected');save(row.dataset.choice,b.textContent.trim())}));
+  document.querySelectorAll('[data-hotspot]').forEach(h=>h.addEventListener('click',()=>{const d=modalData[h.dataset.hotspot];modalTitle.textContent=d[0];modalBody.innerHTML=d[1];modal.classList.add('show')}));
+  closeModal.addEventListener('click',()=>modal.classList.remove('show'));
+  modal.addEventListener('click',e=>{if(e.target===modal)modal.classList.remove('show')});
+  zoomIn.addEventListener('click',()=>{zoom=Math.min(1.75,zoom+.1);applyZoom()});
+  zoomOut.addEventListener('click',()=>{zoom=Math.max(.75,zoom-.1);applyZoom()});
+  zoomReset.addEventListener('click',()=>{zoom=1;applyZoom()});
+  checkQuiz.addEventListener('click',()=>{let score=0;for(let i=1;i<=3;i++){const checked=document.querySelector('input[name=q'+i+']:checked');if(checked&&checked.value==='1')score++;}quizResult.style.display='block';quizResult.textContent='Skor Anda: '+score+'/3. '+(score===3?'Pemahaman sangat baik.':'Baca kembali bagian infografis tentang penularan, tanda bahaya, dan pencegahan.');});
+  makeSummary.addEventListener('click',()=>{makeSummaryText();show('ringkasan')});
+  copySummary.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(makeSummaryText());alert('Ringkasan berhasil disalin.')}catch(e){alert('Silakan salin manual.')}});
+  downloadSummary.addEventListener('click',()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([makeSummaryText()],{type:'text/plain;charset=utf-8'}));a.download='Ringkasan_SAKTI_Typus_Infografis.txt';a.click();URL.revokeObjectURL(a.href)});
+});
+
+/* Final robustness patch */
+document.addEventListener('keydown', e => {
+  if(e.key === 'Escape' && modal.classList.contains('show')) modal.classList.remove('show');
+});
+document.addEventListener('DOMContentLoaded', () => {
+  const savedChecks = (() => { try { return JSON.parse(load('checks') || '[]') } catch(e) { return [] } })();
+  document.querySelectorAll('#checklist input').forEach((c,i) => {
+    c.checked = !!savedChecks[i];
+    c.addEventListener('change', () => {
+      save('checks', JSON.stringify([...document.querySelectorAll('#checklist input')].map(x => x.checked)));
+    });
+  });
+});
+
+</script>
+<script src="sakti_assets/premium.js"></script>
+</body>
+</html>

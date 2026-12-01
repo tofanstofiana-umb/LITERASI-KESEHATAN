@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+
+<html lang="id">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SAKTI Interaktif · Karies Gigi · Infografis Premium</title>
+<meta content="Aplikasi SAKTI Interaktif Karies Gigi berbasis infografis kesehatan, premium, responsif, dan dark mode." name="description"/>
+<style>
+:root {
+  --navy:#071a38; --navy-2:#0c2852; --green:#0e6d5b; --green-2:#1ba27f; --mint:#eef9f5; --mint-2:#f6fcfa;
+  --gold:#f2b64a; --red:#df5a58; --ink:#0f2631; --muted:#5f7680; --line:#dceee7; --card:#fff;
+  --shadow:0 18px 44px rgba(8,24,46,.08); --shadow-lg:0 28px 72px rgba(8,24,46,.12); --radius:28px;
+  --bg:linear-gradient(180deg,#eef8f4 0%,#ffffff 48%,#f7fbfa 100%);
+  --font:Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+}
+*{box-sizing:border-box} html{scroll-behavior:smooth} body{margin:0;font-family:var(--font);background:var(--bg);color:var(--ink);overflow-x:hidden} img{max-width:100%;display:block} button,input,textarea{font:inherit} button{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent} :focus-visible{outline:3px solid rgba(242,182,74,.6);outline-offset:3px}
+.app{max-width:1180px;margin:0 auto;min-height:100vh;background:linear-gradient(180deg,#ffffff 0%,#fbfffd 100%);border-radius:0 0 36px 36px;box-shadow:0 34px 110px rgba(7,26,56,.12);overflow:hidden;position:relative;border-left:1px solid rgba(220,238,231,.7);border-right:1px solid rgba(220,238,231,.7)}
+.topbar{position:sticky;top:0;z-index:120;background:linear-gradient(135deg,#06142d 0%, #0b2248 54%, #0f2d5e 100%);color:#fff;padding:16px 28px;display:flex;align-items:center;justify-content:space-between;gap:18px;border-radius:0 0 32px 32px;box-shadow:0 18px 42px rgba(7,26,56,.26);border-bottom:1px solid rgba(255,255,255,.08)}
+.brand{display:flex;align-items:center;gap:14px;min-width:240px} .brand-mark{width:84px;height:66px;flex:0 0 84px;display:flex;align-items:center;justify-content:center} .brand-mark img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 4px 8px rgba(0,0,0,.24)) drop-shadow(0 0 2px rgba(255,255,255,.45))} .brand-text b{display:block;font-size:1.9rem;line-height:1;font-family:Georgia,serif;letter-spacing:.04em;color:#f7b048} .brand-text span{display:block;font-size:.74rem;font-weight:700;line-height:1.25;margin-top:4px;text-shadow:0 2px 6px rgba(0,0,0,.22)}
+.topic{display:flex;align-items:center;gap:14px;flex:1} .topic-pill{background:linear-gradient(135deg,var(--green-2),var(--green));padding:10px 22px;border-radius:999px;font-size:1.35rem;font-weight:900;box-shadow:inset 0 1px 0 rgba(255,255,255,.18)} .topic-text b{display:block;font-size:1.26rem} .topic-text span{display:block;font-size:.96rem;color:#e9f4ff;margin-top:3px}
+.actions-top{display:flex;gap:10px;align-items:center} .ghost-btn{border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.09);color:#fff;border-radius:999px;min-height:48px;padding:0 16px;font-weight:800;display:inline-flex;align-items:center;gap:8px;justify-content:center;backdrop-filter:blur(12px);box-shadow:inset 0 1px 0 rgba(255,255,255,.08), 0 10px 24px rgba(0,0,0,.14);transition:.2s ease} .menu-btn{display:none;min-width:48px;padding:0}
+.hero{background:radial-gradient(circle at 15% 15%,rgba(27,162,127,.18),transparent 24%),radial-gradient(circle at 84% 14%,rgba(242,182,74,.18),transparent 24%),linear-gradient(90deg,#fbfffd 0%,#f3fcf8 44%,#eef9f5 100%);padding:42px 34px 36px;border-bottom:1px solid #e1efe9;position:relative} .hero.hidden{display:none} .hero-grid{display:grid;grid-template-columns:1.02fr .98fr;gap:26px;align-items:center} .eyebrow{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid #dbece5;border-radius:999px;padding:10px 14px;color:var(--green);font-weight:900} .hero h1{font-size:4rem;line-height:.95;letter-spacing:-.06em;margin:16px 0 12px;color:#082d39} .hero h1 span{display:block;color:var(--green)} .hero p{margin:0;max-width:620px;color:#516871;line-height:1.75;font-size:1.08rem} .hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px} .btn{border:none;border-radius:18px;padding:14px 18px;font-weight:900;display:inline-flex;align-items:center;justify-content:center;gap:8px;box-shadow:var(--shadow)} .btn.primary{background:linear-gradient(135deg,var(--green-2),var(--green));color:#fff} .btn.secondary{background:#fff;border:1px solid #dcece5;color:#18304f} .hero-meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px} .hero-meta span{background:#fff;border:1px solid #dcece5;border-radius:999px;padding:10px 14px;color:#345661;font-weight:800;box-shadow:0 10px 24px rgba(8,24,46,.04)} .hero-note{margin-top:16px;padding:14px 16px;border-radius:18px;background:linear-gradient(135deg,#fffdf6,#ffffff);border:1px solid #efe3c5;color:#655e48;line-height:1.6}
+.visual-card{background:linear-gradient(180deg,rgba(255,255,255,.98),rgba(251,255,253,.98));border:1px solid rgba(220,238,231,.95);border-radius:32px;padding:16px;box-shadow:var(--shadow-lg);position:relative;overflow:hidden} .visual-card::before{content:"";position:absolute;inset:0 0 auto 0;height:6px;background:linear-gradient(90deg,var(--green-2),var(--green),var(--gold),var(--red));border-radius:32px 32px 0 0} .visual-card::after{content:"";position:absolute;right:-44px;bottom:-44px;width:140px;height:140px;border-radius:50%;background:radial-gradient(circle, rgba(27,162,127,.15), rgba(27,162,127,0));pointer-events:none} .visual-wrap{height:308px;border-radius:24px;overflow:hidden;background:linear-gradient(135deg,#fafffd,#ffffff 58%,#eefaf5);border:1px solid #e0efe9} .visual-wrap img{width:100%;height:100%;object-fit:cover} .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px} .stat{background:#fff;border:1px solid #e2efe9;border-radius:18px;padding:12px} .stat b{display:block;font-size:1.18rem;color:var(--green)} .stat span{display:block;font-size:.85rem;line-height:1.45;color:#5c727b;margin-top:5px}
+.nav-dock{position:sticky;top:96px;z-index:100;display:grid;grid-template-columns:repeat(8,1fr);gap:12px;padding:18px 28px;background:rgba(255,255,255,.94);backdrop-filter:blur(16px);border-bottom:1px solid #e1eee8;box-shadow:0 14px 26px rgba(8,24,46,.04)} .nav-dock button{min-height:74px;padding:12px 10px;border-radius:24px;border:1px solid #e2efe8;background:linear-gradient(180deg,#ffffff,#fbfffd);color:#18304f;font-weight:900;box-shadow:var(--shadow-soft);display:flex;flex-direction:column;justify-content:center;align-items:center;gap:4px;transition:.22s ease} .nav-dock button small{font-size:.74rem;font-weight:700;opacity:.78} .nav-dock button.active,.nav-dock button:hover{background:linear-gradient(135deg,var(--green-2),var(--green));color:#fff;transform:translateY(-3px);box-shadow:0 20px 36px rgba(14,109,91,.24)}
+.content{padding:30px 28px 34px;background:linear-gradient(180deg,#ffffff 0%,#fbfffd 100%)} .section{display:none;animation:fade .22s ease} .section.active{display:block} .section + .section{margin-top:6px} @keyframes fade{from{opacity:.35;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.section-head{display:flex;align-items:flex-start;justify-content:space-between;gap:18px;margin-bottom:20px} .section-title{display:flex;gap:14px;align-items:center} .section-icon{width:58px;height:58px;border-radius:22px;background:linear-gradient(135deg,var(--green-2),var(--green));color:#fff;font-size:2rem;font-weight:1000;display:grid;place-items:center;box-shadow:0 16px 30px rgba(14,109,91,.20)} .section-head h2{margin:0;color:#0b3342;font-size:1.95rem;letter-spacing:-.03em} .section-head p{margin:5px 0 0;color:#617680;line-height:1.6}
+.grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px} .grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px} .grid-4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.card{background:linear-gradient(180deg,#ffffff 0%,#fcfffd 100%);border:1px solid #e2efe9;border-radius:30px;padding:20px;box-shadow:var(--shadow);position:relative;overflow:hidden;transition:.22s ease} .card:hover{transform:translateY(-2px);box-shadow:var(--shadow-hover)} .card::before{content:"";position:absolute;left:0;top:0;right:0;height:5px;background:linear-gradient(90deg,var(--green-2),var(--green),var(--gold),var(--red));opacity:.92} .lead{font-size:1.04rem;line-height:1.78;color:#48616a} .notice{margin-top:16px;padding:15px 16px;border-radius:20px;border:1px solid #cfe9df;background:linear-gradient(180deg,#f0fbf6,#edf9f4);color:#2b5560;line-height:1.72;box-shadow:inset 0 1px 0 rgba(255,255,255,.75)} .micro-note{margin-top:14px;padding:13px 15px;border-radius:18px;background:#f7fcfa;border:1px dashed #c7e4d9;color:#49636c;line-height:1.66}
+.mini{background:linear-gradient(180deg,#ffffff,#fbfffd);border:1px solid #e2efe9;border-radius:24px;padding:15px;min-height:100%;box-shadow:var(--shadow-soft);transition:.2s ease} .mini:hover{transform:translateY(-2px);box-shadow:0 18px 34px rgba(8,24,46,.08)} .mini h3{margin:10px 0 6px;font-size:1.08rem;color:var(--green);letter-spacing:-.01em} .mini p,.mini li{margin:0;color:#58717b;line-height:1.66} .tag{display:inline-flex;align-items:center;justify-content:center;height:34px;min-width:34px;padding:0 11px;border-radius:999px;background:#e8f8f1;color:var(--green);font-weight:900;box-shadow:inset 0 1px 0 rgba(255,255,255,.8)}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px} .kpi{background:linear-gradient(135deg,#ffffff,#f6fbf9);border:1px solid #e2efe9;border-radius:22px;padding:16px 16px 15px;box-shadow:var(--shadow-soft);transition:.2s ease} .kpi:hover{transform:translateY(-2px)} .kpi b{display:block;font-size:1.45rem;color:var(--green);letter-spacing:-.03em} .kpi span{display:block;margin-top:5px;color:#5d737c;line-height:1.58;font-size:.9rem}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:12px} .step{padding:16px;border-radius:22px;border:1px solid #e1eee8;background:linear-gradient(135deg,#fbfffd,#f1fbf7);box-shadow:var(--shadow-soft);transition:.2s ease} .step:hover{transform:translateY(-2px)} .step b{display:grid;place-items:center;width:36px;height:36px;border-radius:12px;background:linear-gradient(135deg,var(--green-2),var(--green));color:#fff;margin-bottom:11px;box-shadow:0 10px 20px rgba(14,109,91,.16)} .step h4{margin:0 0 7px;color:#0f3452} .step p{margin:0;color:#60747c;line-height:1.62;font-size:.92rem}
+.infographic-shell{background:linear-gradient(135deg,#0b2347,#0d5e56 60%,#1ba27f);padding:20px;border-radius:32px;box-shadow:var(--shadow-lg);position:relative;overflow:hidden;border:1px solid rgba(255,255,255,.08)} .infographic-shell::after{content:"";position:absolute;right:-70px;top:-70px;width:220px;height:220px;border-radius:50%;background:rgba(255,255,255,.08)} .infographic-shell::before{content:"";position:absolute;left:-80px;bottom:-80px;width:220px;height:220px;border-radius:50%;background:rgba(255,255,255,.05)} .infographic-note{position:relative;z-index:1;color:#fff;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.10);border-radius:20px;padding:13px 15px;line-height:1.64;margin-bottom:16px;backdrop-filter:blur(8px)}
+.hotspot-stage{position:relative;max-width:760px;margin:0 auto;border-radius:26px;background:#fff;overflow:auto;box-shadow:0 28px 68px rgba(0,0,0,.26);-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:#74cdb8 transparent;border:1px solid rgba(220,238,231,.9)} .scale-wrap{position:relative;width:100%;transform-origin:top left;transition:transform .2s ease} .scale-wrap img{width:100%;height:auto;display:block} .hotspot{position:absolute;border:none;background:transparent;cursor:pointer;min-width:44px;min-height:44px} .hotspot::after{content:"";position:absolute;inset:0;border-radius:18px;border:2px solid rgba(255,255,255,0);transition:.18s} .hotspot:hover::after,.hotspot:focus-visible::after{border-color:rgba(255,255,255,.72);background:rgba(27,162,127,.12)} .zoombar{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:16px;position:relative;z-index:1} .zoombar .btn{min-width:146px}
+.choice-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px} .choice-row button{border-radius:999px;padding:10px 16px;border:1px solid #dcece6;background:#fff;color:#1d324d;font-weight:900;box-shadow:var(--shadow-soft);transition:.18s ease} .choice-row button:hover{transform:translateY(-1px)} .choice-row button.selected{background:linear-gradient(135deg,var(--green-2),var(--green));color:#fff;box-shadow:0 18px 34px rgba(14,109,91,.20)}
+.quiz-card{border:1px solid #e2efe8;border-radius:24px;padding:16px;background:linear-gradient(180deg,#ffffff,#fbfffd);margin-bottom:12px;box-shadow:var(--shadow-soft)} .quiz-card p{margin:0 0 10px;font-weight:800;color:#15324d;line-height:1.55} .quiz-card label{display:block;padding:10px 12px;border-radius:14px;background:#f5fbf8;margin:8px 0;color:#415a64;transition:.18s ease} .quiz-card label:hover{background:#eef8f4} .quiz-result{display:none;margin-top:14px;padding:13px 14px;border-radius:18px;background:#ecf9f1;border:1px solid #caeada;color:#225241;font-weight:800;line-height:1.6}
+.reflection-table{width:100%;border-collapse:separate;border-spacing:0;overflow:hidden;border-radius:22px;border:1px solid #deece7;margin-top:16px;box-shadow:var(--shadow-soft)} .reflection-table th{text-align:left;padding:14px;background:#eaf8f2;color:var(--green)} .reflection-table td{padding:14px;border-top:1px solid #deece7;color:#35535c;vertical-align:top;line-height:1.62} .reflection-table textarea{width:100%;min-height:98px;padding:12px;border:1px solid #d7e9e2;border-radius:16px;resize:vertical;color:#15324d;background:#fff}
+.checklist{display:grid;gap:10px} .checklist label{display:flex;gap:10px;align-items:flex-start;padding:13px 14px;border-radius:18px;border:1px solid #dcece5;background:#fbfffd;color:#36535c;box-shadow:var(--shadow-soft)} .progress-box{display:flex;align-items:center;gap:12px;margin-top:14px;padding:13px 14px;border-radius:20px;background:#f6fbf9;border:1px solid #e1eee8;box-shadow:var(--shadow-soft)} .progressbar{flex:1;height:10px;border-radius:999px;background:#e7f1ed;overflow:hidden} .progressbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--green-2),var(--green),var(--gold));transition:width .2s ease} .progresslabel{min-width:64px;text-align:right;color:var(--green);font-weight:900}
+.summary-box{white-space:pre-wrap;padding:18px;border-radius:22px;border:1px dashed #b9dfd0;background:#f4fbf8;color:#25464f;line-height:1.76;min-height:180px;box-shadow:var(--shadow-soft)}
+.section-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:16px}
+.footer{padding:28px 28px 42px;text-align:center;color:#58727b;background:linear-gradient(180deg,#fbfffd,#f5fbf8);border-top:1px solid #e2efe8} .footer .footer-note{max-width:760px;margin:10px auto 0;line-height:1.78;font-size:.95rem}
+.modal{position:fixed;inset:0;background:rgba(4,13,33,.56);display:none;align-items:center;justify-content:center;padding:18px;z-index:200} .modal.show{display:flex} .modal-card{width:min(900px,100%);max-height:88vh;overflow:auto;background:#fff;border-radius:28px;border:1px solid rgba(255,255,255,.92);padding:22px;box-shadow:0 42px 100px rgba(0,0,0,.32);position:relative} .modal-card::before{content:"";position:absolute;left:0;right:0;top:0;height:6px;border-radius:28px 28px 0 0;background:linear-gradient(90deg,var(--green-2),var(--green),var(--gold),var(--red))} .close-row{display:flex;justify-content:flex-end;position:sticky;top:-22px;background:linear-gradient(180deg,rgba(255,255,255,.98),rgba(255,255,255,.92));padding-bottom:8px;margin-top:-2px} .close{border:none;background:#112647;color:#fff;border-radius:999px;padding:10px 15px;font-weight:900} .btn{transition:.2s ease} .btn:hover{transform:translateY(-1px);box-shadow:0 18px 34px rgba(8,24,46,.12)} .btn.primary{box-shadow:0 16px 32px rgba(14,109,91,.24)} .btn.secondary:hover{background:#f8fcfa} .ghost-btn:hover{transform:translateY(-1px);background:rgba(255,255,255,.13)} .stat,.kpi,.mini,.step,.quiz-card,.checklist label,.progress-box,.summary-box,.reflection-table{backdrop-filter:saturate(120%)}
+body.dark-mode{background:linear-gradient(180deg,#061023 0%,#08152d 46%,#0c1834 100%);color:#eef2ff} body.dark-mode .app{background:linear-gradient(180deg,#071126 0%,#08142b 100%);box-shadow:0 28px 80px rgba(0,0,0,.42)} body.dark-mode .topbar{background:linear-gradient(135deg,#030916,#061535 72%,#112142)} body.dark-mode .hero{background:radial-gradient(circle at 15% 15%,rgba(27,162,127,.16),transparent 24%),radial-gradient(circle at 84% 14%,rgba(242,182,74,.12),transparent 24%),linear-gradient(90deg,#101827 0%,#112335 42%,#0a1832 100%);border-bottom-color:#20355d} body.dark-mode .hero h1,body.dark-mode .hero h1 span,body.dark-mode .section-head h2,body.dark-mode .topic-text b,body.dark-mode .topic-text span,body.dark-mode .brand-text span,body.dark-mode .mini h3,body.dark-mode .quiz-card p,body.dark-mode .stat b,body.dark-mode .kpi b,body.dark-mode .modal-card h3,body.dark-mode .reflection-table th{color:#fff} body.dark-mode .brand-text b{color:#ffb252} body.dark-mode .hero p,body.dark-mode .lead,body.dark-mode .section-head p,body.dark-mode .mini p,body.dark-mode .mini li,body.dark-mode .step p,body.dark-mode .kpi span,body.dark-mode .stat span,body.dark-mode .summary-box,body.dark-mode .notice,body.dark-mode .micro-note,body.dark-mode .quiz-card label,body.dark-mode .checklist label,body.dark-mode .reflection-table td,body.dark-mode .footer,body.dark-mode .footer-note,body.dark-mode .modal-card p,body.dark-mode .modal-card li,body.dark-mode .infographic-note,body.dark-mode .hero-note{color:#e6ecff} body.dark-mode .visual-card,body.dark-mode .card,body.dark-mode .mini,body.dark-mode .stat,body.dark-mode .quiz-card,body.dark-mode .modal-card,body.dark-mode .kpi,body.dark-mode .step,body.dark-mode .progress-box{background:linear-gradient(180deg,#101b3a,#0d1730);border-color:#2a3b66} body.dark-mode .nav-dock{background:rgba(7,17,38,.9);border-bottom-color:#22365f} body.dark-mode .nav-dock button{background:#0b1731;color:#eff3ff;border-color:#263862} body.dark-mode .nav-dock button.active,body.dark-mode .nav-dock button:hover{background:linear-gradient(135deg,var(--green-2),var(--green));color:#fff} body.dark-mode .ghost-btn,body.dark-mode .btn.secondary,body.dark-mode .choice-row button{background:#102244;color:#f2f5ff;border-color:#2a3e6b} body.dark-mode .eyebrow,body.dark-mode .hero-meta span{background:#102244;border-color:#27406d;color:#f0f4ff} body.dark-mode .hero-note{background:#1d2540;border-color:#494a64;box-shadow:inset 0 1px 0 rgba(255,255,255,.05)} body.dark-mode .notice{background:linear-gradient(180deg,#113126,#0f2a22);border-color:#245a4a} body.dark-mode .micro-note{background:#0d1b36;border-color:#2e4d73} body.dark-mode .tag{background:#143454;color:#caf8e7} body.dark-mode .reflection-table th{background:#0f2942} body.dark-mode .reflection-table td{border-top-color:#2b406d} body.dark-mode .reflection-table,body.dark-mode .reflection-table textarea{border-color:#33446f;background:#081329;color:#f4f7ff} body.dark-mode .summary-box{background:#0a1834;border-color:#35517d} body.dark-mode .hotspot-stage{background:#09142d} body.dark-mode .infographic-shell{background:linear-gradient(135deg,#071126,#0a2344 46%,#0d5e56)} body.dark-mode .close-row{background:linear-gradient(180deg,rgba(16,27,58,.98),rgba(16,27,58,.92))} body.dark-mode .close{background:#1a3460} body.dark-mode .footer{background:linear-gradient(180deg,#081329,#071126);border-top-color:#22345b} body.dark-mode .progressbar{background:#13284c} body.dark-mode .progresslabel{color:#9cf3d2} body.dark-mode .modal{background:rgba(2,8,23,.72)}
+
+/* DARK MODE READABILITY LOCK */
+body.dark-mode .content .card,
+body.dark-mode .content .mini,
+body.dark-mode .content .kpi,
+body.dark-mode .content .step,
+body.dark-mode .content .quiz-card,
+body.dark-mode .content .stat,
+body.dark-mode .content .progress-box,
+body.dark-mode .content .summary-box,
+body.dark-mode .content .reflection-table,
+body.dark-mode .content .reflection-table textarea,
+body.dark-mode .footer,
+body.dark-mode .modal-card{color:#edf3ff !important;}
+body.dark-mode .content .card h3,
+body.dark-mode .content .card h4,
+body.dark-mode .content .card b,
+body.dark-mode .content .card strong,
+body.dark-mode .content .mini h3,
+body.dark-mode .content .kpi b,
+body.dark-mode .content .stat b,
+body.dark-mode .content .step h4,
+body.dark-mode .content .quiz-card p,
+body.dark-mode .content .reflection-table th,
+body.dark-mode .footer b,
+body.dark-mode .modal-card h3{color:#ffffff !important;}
+body.dark-mode .content .card p,
+body.dark-mode .content .card li,
+body.dark-mode .content .card td,
+body.dark-mode .content .card th,
+body.dark-mode .content .card span,
+body.dark-mode .content .card label,
+body.dark-mode .content .mini p,
+body.dark-mode .content .mini li,
+body.dark-mode .content .kpi span,
+body.dark-mode .content .stat span,
+body.dark-mode .content .step p,
+body.dark-mode .content .quiz-card label,
+body.dark-mode .content .notice,
+body.dark-mode .content .micro-note,
+body.dark-mode .content .summary-box,
+body.dark-mode .content .reflection-table td,
+body.dark-mode .footer,
+body.dark-mode .footer-note,
+body.dark-mode .modal-card p,
+body.dark-mode .modal-card li{color:#e6eeff !important;}
+body.dark-mode .content .card ul,
+body.dark-mode .content .card ol{color:#e6eeff !important;}
+body.dark-mode .content .card input,
+body.dark-mode .content .card textarea{color:#f5f8ff !important;caret-color:#ffffff;background:#081329 !important;}
+body.dark-mode .content .card textarea::placeholder{color:#9db0d0 !important;}
+body.dark-mode .content .choice-row button,
+body.dark-mode .content .btn.secondary,
+body.dark-mode .ghost-btn{color:#f4f7ff !important;}
+body.dark-mode .content .tag{color:#cffff0 !important;}
+body.dark-mode .content .progress-box span,
+body.dark-mode .content .progresslabel{color:#d5ffe8 !important;}
+body.dark-mode .content .quiz-result{color:#eafff4 !important;background:linear-gradient(180deg,#124232,#103a2d) !important;border-color:#2c6d58 !important;}
+body.dark-mode .content .notice{box-shadow:inset 0 1px 0 rgba(255,255,255,.04);} 
+body.dark-mode .content .micro-note{box-shadow:inset 0 1px 0 rgba(255,255,255,.03);} 
+body.dark-mode .nav-dock button small{color:inherit !important;opacity:.9;}
+body.dark-mode .section-head p,
+body.dark-mode .lead{color:#dbe6ff !important;}
+
+@media (max-width:980px){ .hero-grid,.grid-2,.grid-3,.grid-4,.kpis,.steps{grid-template-columns:1fr 1fr} .topbar{padding:14px 16px;flex-wrap:wrap} .topic{order:3;width:100%} .topic-pill{font-size:1.05rem;padding:8px 16px} .topic-text b{font-size:1rem} .topic-text span{font-size:.84rem} .nav-dock{grid-template-columns:repeat(4,1fr);top:88px;padding:16px} .content{padding:22px 16px 30px} }
+@media (max-width:680px){ body{background:#fff} body.dark-mode{background:#061023} .app{width:100%;border-radius:0;box-shadow:none} .topbar{border-radius:0 0 24px 24px;gap:10px} .brand-mark{width:62px;height:50px;flex-basis:62px} .brand-text b{font-size:1.3rem} .brand-text span{display:none} .topic{gap:8px} .topic-pill{font-size:.96rem;padding:7px 13px} .topic-text b{font-size:.92rem} .topic-text span{font-size:.75rem;line-height:1.28} .menu-btn{display:inline-flex} .hide-mobile{display:none} .hero{padding:24px 14px 18px} .hero-grid{grid-template-columns:1fr} .hero h1{font-size:2.55rem} .hero p{font-size:.96rem} .visual-wrap{height:228px} .stats{grid-template-columns:1fr} .stat{display:grid;grid-template-columns:88px 1fr;gap:8px;align-items:center} .nav-dock{display:none;position:fixed;left:10px;right:10px;top:72px;z-index:150;grid-template-columns:1fr 1fr;max-height:72vh;overflow:auto;border:1px solid rgba(229,236,244,.94);border-radius:24px;box-shadow:0 24px 70px rgba(7,26,56,.26)} .nav-dock.open{display:grid} .nav-dock button{min-height:68px} .content{padding:16px 10px 28px} .section-head{margin-bottom:14px} .section-icon{width:48px;height:48px;border-radius:16px;font-size:1.45rem} .section-head h2{font-size:1.34rem;line-height:1.1} .section-head p{font-size:.84rem} .card,.mini,.quiz-card{padding:14px;border-radius:22px} .infographic-shell{padding:10px;border-radius:22px} .infographic-note{font-size:.84rem} .zoombar .btn,.section-actions .btn{width:100%} .modal{padding:8px;align-items:flex-end} .modal-card{width:100%;max-height:90vh;border-radius:24px 24px 0 0;padding:16px} .footer{padding:22px 14px 34px} .kpis,.steps,.grid-2,.grid-3,.grid-4{grid-template-columns:1fr} }
+@media (prefers-reduced-motion:reduce){ *{animation:none!important;transition:none!important;scroll-behavior:auto!important} }
+
+/* FINAL DARK MODE FULL-SURFACE CONTRAST LOCK */
+body.dark-mode,
+body.dark-mode .app,
+body.dark-mode .content,
+body.dark-mode main.content,
+body.dark-mode .section,
+body.dark-mode .footer{
+  background:#071126 !important;
+  color:#f4f7ff !important;
+}
+
+body.dark-mode .content{
+  background:linear-gradient(180deg,#071126 0%,#08142b 100%) !important;
+}
+
+body.dark-mode .section-head,
+body.dark-mode .section-title,
+body.dark-mode .section-head div{
+  background:transparent !important;
+}
+
+body.dark-mode .section-head h2,
+body.dark-mode .section-title h2{
+  color:#ffffff !important;
+  text-shadow:0 1px 2px rgba(0,0,0,.35);
+}
+
+body.dark-mode .section-head p,
+body.dark-mode .section-title p,
+body.dark-mode .section > .section-head p,
+body.dark-mode .content .section-head p{
+  color:#dbe7ff !important;
+  opacity:1 !important;
+  text-shadow:0 1px 2px rgba(0,0,0,.28);
+}
+
+body.dark-mode .card,
+body.dark-mode article.card{
+  background:linear-gradient(180deg,#101b3a,#0d1730) !important;
+  border-color:#2a3b66 !important;
+  color:#f4f7ff !important;
+}
+
+body.dark-mode .card *,
+body.dark-mode .mini *,
+body.dark-mode .kpi *,
+body.dark-mode .step *,
+body.dark-mode .quiz-card *,
+body.dark-mode .notice *,
+body.dark-mode .micro-note *,
+body.dark-mode .reflection-table *,
+body.dark-mode .summary-box *,
+body.dark-mode .footer *{
+  opacity:1 !important;
+}
+
+body.dark-mode .card h1,
+body.dark-mode .card h2,
+body.dark-mode .card h3,
+body.dark-mode .card h4,
+body.dark-mode .card b,
+body.dark-mode .card strong,
+body.dark-mode .mini h3,
+body.dark-mode .kpi b,
+body.dark-mode .step h4,
+body.dark-mode .quiz-card p,
+body.dark-mode .reflection-table th{
+  color:#ffffff !important;
+}
+
+body.dark-mode .card p,
+body.dark-mode .card li,
+body.dark-mode .card td,
+body.dark-mode .card span,
+body.dark-mode .card label,
+body.dark-mode .lead,
+body.dark-mode .notice,
+body.dark-mode .micro-note,
+body.dark-mode .summary-box,
+body.dark-mode .footer-note{
+  color:#e6eeff !important;
+}
+
+body.dark-mode .btn.secondary,
+body.dark-mode .choice-row button:not(.selected){
+  background:#102244 !important;
+  color:#f4f7ff !important;
+  border-color:#2a3e6b !important;
+}
+
+body.dark-mode textarea,
+body.dark-mode input[type="text"]{
+  background:#081329 !important;
+  color:#ffffff !important;
+  border-color:#3a4f7c !important;
+}
+
+body.dark-mode textarea::placeholder{
+  color:#b8c6e5 !important;
+}
+
+body.dark-mode .section-icon{
+  color:#ffffff !important;
+  background:linear-gradient(135deg,#20b98d,#0d6e5a) !important;
+  box-shadow:0 16px 30px rgba(0,0,0,.28);
+}
+
+
+/* Karies Gigi premium precision upgrade */
+.skip-link{position:fixed;top:10px;left:10px;z-index:999;transform:translateY(-140%);background:#fff;color:#102344;border:2px solid #2dd4bf;border-radius:999px;padding:10px 14px;font-weight:900;box-shadow:0 16px 36px rgba(2,8,23,.22)}
+.skip-link:focus{transform:translateY(0)}
+.sr-only{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
+.topbar{display:grid!important;grid-template-columns:minmax(276px,.84fr) minmax(0,1.25fr) auto;align-items:center;gap:28px;min-height:92px;padding:14px 28px!important;background:radial-gradient(circle at 14% 0%,rgba(255,255,255,.18),transparent 30%),linear-gradient(135deg,#08213e 0%,#0f6d5b 52%,#061536 100%)!important;border-bottom:1px solid rgba(255,255,255,.18);box-shadow:0 22px 60px rgba(5,18,48,.22);overflow:hidden}
+.topbar::before{content:"";position:absolute;inset:0 auto 0 0;width:5px;background:linear-gradient(180deg,#f2b64a,#2dd4bf,#1ba27f)}
+.brand{min-width:0;display:grid!important;grid-template-columns:66px minmax(0,1fr);align-items:center;gap:14px!important}
+.brand-mark{width:66px!important;height:66px!important;border-radius:18px!important;padding:5px;background:linear-gradient(145deg,rgba(255,255,255,.22),rgba(255,255,255,.06));border:1px solid rgba(255,255,255,.26);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 14px 34px rgba(0,0,0,.18)}
+.brand-mark img{width:100%;height:100%;object-fit:contain;display:block}
+.brand-text b{display:block;color:#ffd27d!important;font-family:Georgia,"Times New Roman",serif;font-size:1.12rem!important;line-height:1.05;letter-spacing:0!important}
+.brand-text span{display:block!important;color:rgba(245,249,255,.9)!important;font-size:.72rem!important;line-height:1.32;font-weight:800;max-width:250px}
+.topic{position:relative;display:grid!important;grid-template-columns:170px minmax(0,1fr);align-items:center;gap:22px;min-width:0;justify-self:stretch}
+.topic::before{content:"";position:absolute;left:-14px;top:12px;bottom:12px;width:1px;background:linear-gradient(180deg,transparent,rgba(255,255,255,.34),transparent)}
+.topic-pill{height:46px;min-width:170px;border-radius:999px!important;display:inline-flex;align-items:center;justify-content:center;background:linear-gradient(180deg,#fef3c7 0%,#f2b64a 100%)!important;color:#17324f!important;font-size:.98rem!important;font-weight:950;box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 14px 30px rgba(242,182,74,.24)}
+.topic-text{min-width:0;display:flex;flex-direction:column;gap:5px}
+.topic-text b{color:#fff!important;font-size:1.18rem!important;line-height:1.12;font-weight:950;text-wrap:balance}
+.topic-text span{color:rgba(230,255,247,.9)!important;font-size:.84rem!important;line-height:1.35;font-weight:800}
+.actions-top{display:flex;align-items:center;justify-content:flex-end;gap:10px;min-width:max-content}
+.ghost-btn{min-height:44px!important;border-radius:999px!important;border:1px solid rgba(255,255,255,.28)!important;background:rgba(255,255,255,.10)!important;color:#fff!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.18);white-space:nowrap;padding-inline:16px!important;font-size:.82rem!important}
+.menu-btn{width:44px!important;padding:0!important}
+.nav-dock{grid-template-columns:repeat(8,minmax(0,1fr))!important;border:1px solid rgba(15,35,73,.08);box-shadow:0 18px 46px rgba(8,24,56,.10);backdrop-filter:blur(14px)}
+.nav-dock button{min-height:50px!important;border-radius:14px!important}
+.nav-dock button[aria-current="page"]{outline:2px solid rgba(45,212,191,.34);outline-offset:2px}
+.hero{background:radial-gradient(circle at 8% 12%,rgba(45,212,191,.16),transparent 24%),radial-gradient(circle at 85% 10%,rgba(242,182,74,.18),transparent 26%),linear-gradient(90deg,#f7fffb 0%,#f3fbff 52%,#fff8e8 100%)!important}
+.visual-card,.card{border-radius:20px!important;box-shadow:0 18px 52px rgba(30,43,74,.10)!important}
+.micro-note{display:none!important}
+.btn,.choice-row button,.hotspot,.close{transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
+.btn:hover,.choice-row button:hover,.hotspot:hover{transform:translateY(-1px)}
+button:focus-visible,a:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid rgba(45,212,191,.55)!important;outline-offset:3px}
+.choice-row button[aria-pressed="true"]{background:linear-gradient(135deg,#1ba27f,#0f6d5b)!important;color:#fff!important;border-color:transparent!important}
+.privacy-note{margin:0 0 14px;padding:13px 15px;border-radius:16px;border:1px solid rgba(45,212,191,.28);background:linear-gradient(135deg,rgba(45,212,191,.10),rgba(36,104,215,.06));color:#22334f;font-size:.92rem;line-height:1.55}
+.reference-list{display:grid;gap:9px;margin-top:12px}
+.reference-list a{color:#0b6a58;font-weight:900;text-decoration:none;border-bottom:1px solid rgba(11,106,88,.25)}
+.reference-list a:hover{border-bottom-color:currentColor}
+body.modal-open{overflow:hidden}
+.modal-card{outline:none}
+.modal-card h3#modalTitle{font-size:1.45rem;line-height:1.18;margin-right:74px}
+body.dark-mode .privacy-note{background:#0b1732!important;border-color:#2a6c88!important;color:#e6ecff!important}
+body.dark-mode .reference-list a{color:#9cf3d2}
+@media(max-width:900px){
+  .topbar{grid-template-columns:1fr auto;gap:14px;min-height:86px;padding:12px 16px!important}
+  .topic{grid-column:1 / -1;grid-template-columns:154px minmax(0,1fr);gap:14px;padding-top:2px}
+  .topic::before{display:none}
+  .topic-pill{min-width:154px;height:42px;font-size:.9rem!important}
+  .topic-text b{font-size:1rem!important}
+  .topic-text span{font-size:.76rem!important}
+  .brand{grid-template-columns:58px minmax(0,1fr)}
+  .brand-mark{width:58px!important;height:58px!important;border-radius:16px!important}
+  .brand-text b{font-size:1.02rem!important}
+  .brand-text span{font-size:.69rem!important}
+  .actions-top{grid-column:2;grid-row:1}
+}
+@media(max-width:560px){
+  .topbar{grid-template-columns:1fr auto;padding:11px 12px!important}
+  .brand{grid-template-columns:52px minmax(0,1fr);gap:10px!important}
+  .brand-mark{width:52px!important;height:52px!important}
+  .topic{grid-template-columns:1fr;gap:8px}
+  .topic-pill{width:max-content;min-width:132px;height:40px}
+  .actions-top #themeBtn{display:none}
+}
+</style>
+<style id="sakti-home-return-style">
+.sakti-home-return{position:fixed;right:18px;bottom:18px;z-index:2147483000;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:11px 16px;border-radius:8px;background:#153f84;color:#fff!important;text-decoration:none!important;font-family:Arial,Helvetica,sans-serif;font-size:14px;font-weight:900;line-height:1;box-shadow:0 16px 34px rgba(21,63,132,.24);border:1px solid rgba(255,255,255,.28)}
+.sakti-home-return:hover,.sakti-home-return:focus-visible{transform:translateY(-2px);outline:3px solid rgba(39,100,216,.28);outline-offset:3px}
+@media(max-width:640px){.sakti-home-return{left:10px;right:10px;bottom:10px;width:auto;min-height:48px;border-radius:8px}.sakti-home-return span{white-space:nowrap}}
+@media print{.sakti-home-return{display:none!important}}
+</style>
+<link href="sakti_assets/premium.css" rel="stylesheet"/>
+</head>
+<body>
+<a aria-label="Kembali ke Katalog" class="sakti-home-return" href="index.html#katalog"><span>Kembali ke Katalog</span></a>
+<a class="skip-link" href="#mainContent">Lewati ke konten utama</a>
+<div aria-live="polite" class="sr-only" id="appStatus"></div>
+<div class="app">
+<header class="topbar">
+<div class="brand">
+<div class="brand-mark"><img alt="Logo SAKTI" src="karies_gigi_assets/asset-001-sakti-logo.png"/></div>
+<div class="brand-text"><b>SAKTI</b><span>Platform Literasi Kesehatan Interaktif</span></div>
+</div>
+<div class="topic">
+<div class="topic-pill">Karies Gigi</div>
+<div class="topic-text"><b>Modul Edukasi Dental</b><span>Karies, remineralisasi, dan kebiasaan pencegahan harian.</span></div>
+</div>
+<div class="actions-top">
+<button aria-label="Aktifkan mode gelap" aria-pressed="false" class="ghost-btn" id="themeBtn" type="button">Mode Gelap</button>
+<button aria-label="Cetak atau simpan modul sebagai PDF" class="ghost-btn hide-mobile" id="printBtn" type="button">Cetak</button>
+<button aria-controls="navDock" aria-expanded="false" aria-label="Buka navigasi modul" class="ghost-btn menu-btn" id="menuBtn" type="button">☰</button>
+</div>
+</header>
+<section class="hero" id="heroSection">
+<div class="hero-grid">
+<div>
+<span class="eyebrow">🦷 Jenis Teks · Infografis</span>
+<h1>Karies Gigi <span>Sehatkan Senyum Sejak Dini</span></h1>
+<p>Media SAKTI ini dirancang khusus untuk jenis teks infografis kesehatan. Pengguna diajak memahami apa itu karies gigi, faktor penyebab, proses terjadinya karies, tanda bahaya, langkah pencegahan, hingga dukungan alternatif secara visual, ringkas, dan interaktif.</p>
+<div class="hero-actions">
+<button class="btn primary" data-target="infografis" type="button">Mulai dari Infografis</button>
+<button class="btn secondary" data-target="sadari" type="button">Masuk Tahap SAKTI</button>
+</div>
+<div class="hero-meta">
+<span>🪥 Fokus: kebiasaan harian</span>
+<span>🍬 Risiko: gula &amp; bakteri</span>
+<span>🏥 Kunci: deteksi dan perawatan dini</span>
+</div>
+<div class="hero-note"><b>Pesan utama:</b> karies gigi berkembang bertahap. Semakin dini dikenali, semakin besar peluang mencegah nyeri, kehilangan gigi, dan komplikasi yang lebih berat.</div>
+</div>
+<div class="visual-card">
+<div class="visual-wrap"><img alt="Ilustrasi animasi edukasi karies gigi" src="karies_gigi_assets/karies-gigi-hero-edukasi.webp"/></div>
+<div class="stats">
+<div class="stat"><b>58,3%</b><span><i>S. mutans</i> banyak ditemukan pada karies.</span></div>
+<div class="stat"><b>5 tahap</b><span>Proses karies dari gula hingga infeksi jaringan.</span></div>
+<div class="stat"><b>2×/hari</b><span>Sikat gigi berfluoride tetap menjadi fondasi pencegahan.</span></div>
+</div>
+</div>
+</div>
+</section>
+<nav aria-label="Navigasi utama aplikasi" class="nav-dock" id="navDock">
+<button class="active" data-target="awal materi" type="button">🏠 Awal Materi<small>Dashboard</small></button>
+<button data-target="infografis" type="button">🖼️ Infografis<small>Hotspot</small></button>
+<button data-target="sadari" type="button">S · Sadari<small>Niat baca</small></button>
+<button data-target="aktif" type="button">A · Aktif<small>Isi utama</small></button>
+<button data-target="kritis" type="button">K · Kritis<small>Kuis</small></button>
+<button data-target="terbuka" type="button">T · Terbuka<small>Pencegahan</small></button>
+<button data-target="imersif" type="button">I · Imersif<small>Penghayatan</small></button>
+<button data-target="aksi" type="button">✓ Aksi<small>Rencana</small></button>
+<button data-target="ringkasan" type="button">📝 Ringkasan<small>Catatan</small></button>
+</nav>
+<main class="content" id="mainContent" tabindex="-1">
+<section class="section active" id="beranda">
+<div class="section-head">
+<div class="section-title"><div class="section-icon">🦷</div><div><h2>Dashboard Infografis Karies Gigi</h2><p>Ringkasan premium untuk memahami isi infografis secara cepat, visual, dan interaktif.</p></div></div>
+</div>
+<div class="grid-2">
+<article class="card">
+<p class="lead">Aplikasi ini memakai <b>jenis teks infografis kesehatan</b>. Informasi utama disajikan melalui visual, hotspot, kuis, refleksi SAKTI, pelacak tindakan, dan ringkasan pribadi. Tujuannya membantu pembaca bergerak dari <b>mengenali risiko karies</b> menuju <b>membangun kebiasaan pencegahan</b> yang dapat diterapkan setiap hari.</p>
+<div class="notice"><b>Inti infografis:</b> karies gigi terjadi ketika bakteri memetabolisme gula dan menghasilkan asam yang merusak enamel. Jika dibiarkan, kerusakan dapat berlanjut ke dentin, pulpa, bahkan menimbulkan infeksi.</div>
+<div class="section-actions">
+<button class="btn primary" data-target="infografis" type="button">Lihat Infografis Interaktif</button>
+<button class="btn secondary" data-target="kritis" type="button">Coba Kuis</button>
+</div>
+</article>
+<article class="card">
+<div class="kpis">
+<div class="kpi"><b>58,3%</b><span><i>S. mutans</i> disebut sebagai bakteri paling kariogenik yang banyak ditemukan pada karies.</span></div>
+<div class="kpi"><b>pH &lt; 5,5</b><span>Titik kritis enamel mulai mengalami demineralisasi.</span></div>
+<div class="kpi"><b>6 faktor</b><span>Faktor penyebab utama ditampilkan dalam infografis.</span></div>
+<div class="kpi"><b>2×/hari</b><span>Sikat gigi berfluoride menjadi kebiasaan kunci pencegahan.</span></div>
+</div>
+</article>
+</div>
+<article class="card" style="margin-top:18px">
+<h3 style="margin-top:4px;color:#10324d">Alur Baca SAKTI untuk Karies Gigi</h3>
+<div class="steps">
+<div class="step"><b>1</b><h4>Infografis</h4><p>Buka visual utama dan pahami area penting melalui hotspot interaktif.</p></div>
+<div class="step"><b>2</b><h4>Sadari &amp; Aktif</h4><p>Bangun niat belajar, lalu uraikan pengertian, faktor penyebab, dan proses karies.</p></div>
+<div class="step"><b>3</b><h4>Kritis &amp; Terbuka</h4><p>Uji pemahaman, kenali tanda bahaya, dan terbuka memperbaiki kebiasaan.</p></div>
+<div class="step"><b>4</b><h4>Aksi &amp; Ringkasan</h4><p>Susun langkah nyata, simpan refleksi, dan buat ringkasan belajar pribadi.</p></div>
+</div>
+</article>
+</section>
+<section class="section" id="infografis">
+<div class="section-head">
+<div class="section-title"><div class="section-icon">🖼️</div><div><h2>Infografis Interaktif</h2><p>Klik setiap area infografis untuk membuka isi yang lebih rinci.</p></div></div>
+</div>
+<article class="card">
+<p class="lead">Infografis ini menjadi sumber visual utama aplikasi. Area klik dibuat transparan agar tampilan tetap bersih, tetapi setiap bagian dapat dibuka melalui pop-up yang merangkum teks penting dari infografis.</p>
+<div class="infographic-shell">
+<div class="infographic-note">Klik bagian: <b>judul</b>, <b>apa itu karies gigi</b>, <b>faktor penyebab</b>, <b>proses terjadinya karies</b>, <b>tanda bahaya</b>, <b>cara pencegahan</b>, atau <b>alternatif herbal &amp; biomarker</b>.</div>
+<div class="hotspot-stage" id="stageScroll">
+<div class="scale-wrap" id="scaleWrap">
+<img alt="Infografis Karies Gigi" loading="lazy" src="karies_gigi_assets/karies-gigi-infografis-poster.png"/>
+<button aria-label="Judul infografis" class="hotspot" data-hotspot="judul" style="left:0%;top:0%;width:100%;height:16%" type="button"></button>
+<button aria-label="Apa itu karies gigi" class="hotspot" data-hotspot="apa" style="left:5%;top:16%;width:90%;height:9%" type="button"></button>
+<button aria-label="Faktor penyebab" class="hotspot" data-hotspot="faktor" style="left:4%;top:25%;width:92%;height:11%" type="button"></button>
+<button aria-label="Proses terjadinya karies" class="hotspot" data-hotspot="proses" style="left:4%;top:36%;width:92%;height:22%" type="button"></button>
+<button aria-label="Tanda bahaya" class="hotspot" data-hotspot="bahaya" style="left:4%;top:58%;width:92%;height:16%" type="button"></button>
+<button aria-label="Cara pencegahan" class="hotspot" data-hotspot="cegah" style="left:4%;top:74%;width:92%;height:13%" type="button"></button>
+<button aria-label="Alternatif herbal dan biomarker" class="hotspot" data-hotspot="herbal" style="left:4%;top:87%;width:92%;height:10%" type="button"></button>
+</div>
+</div>
+<div class="zoombar">
+<button class="btn secondary" id="zoomOut" type="button">− Perkecil</button>
+<button class="btn primary" id="zoomReset" type="button">Reset</button>
+<button class="btn secondary" id="zoomIn" type="button">+ Perbesar</button>
+</div>
+</div>
+</article>
+</section>
+<section class="section" id="sadari">
+<div class="section-head">
+<div class="section-title"><div class="section-icon">S</div><div><h2>Sadari</h2><p>Membangun kesadaran bahwa karies gigi berkembang perlahan tetapi dampaknya nyata.</p></div></div>
+</div>
+<article class="card">
+<p class="lead">Karies gigi sering diawali oleh kebiasaan kecil yang tampak sepele, seperti sering mengonsumsi makanan manis, membersihkan gigi tidak optimal, atau menunda pemeriksaan gigi. Tahap ini mengajak pembaca menyadari bahwa pencegahan dimulai dari pengenalan risiko sehari-hari.</p>
+<div class="notice"><b>Pernyataan niat:</b> Saya membaca infografis ini untuk memahami bagaimana karies gigi terjadi, mengenali tanda bahayanya, serta memperbaiki kebiasaan yang dapat menjaga kesehatan gigi dan mulut saya.</div>
+<div class="choice-row" data-choice="niat"><button type="button">SETUJU</button><button type="button">SIAP</button><button type="button">OKE</button><button type="button">BISMILLAH</button></div>
+<div class="section-actions"><button class="btn primary" data-target="aktif" type="button">Lanjut ke Aktif</button></div>
+</article>
+</section>
+<section class="section" id="aktif">
+<div class="section-head">
+<div class="section-title"><div class="section-icon">A</div><div><h2>Aktif</h2><p>Membaca, mengurai, dan memahami isi utama infografis.</p></div></div>
+</div>
+<div class="grid-2">
+<article class="card">
+<h3 style="margin-top:4px;color:#10324d">Apa Itu Karies Gigi?</h3>
+<p class="lead">Karies gigi adalah proses demineralisasi jaringan keras gigi akibat asam organik yang diproduksi bakteri saat metabolisme karbohidrat fermentasi dalam mulut. Jika tidak ditangani, karies dapat menyebabkan nyeri hebat, kehilangan gigi, bahkan infeksi sistemik.</p>
+<div class="notice"><b>Faktor penyebab utama:</b> kebersihan mulut buruk, diet tinggi gula, bakteri <i>S. mutans</i>, gangguan saliva, faktor genetik, serta merokok dan penyakit sistemik.</div>
+<div class="grid-2" style="margin-top:14px">
+<div class="mini"><span class="tag">1</span><h3>Kebersihan mulut buruk</h3><p>Plak dan biofilm bakteri menempel pada gigi.</p></div>
+<div class="mini"><span class="tag">2</span><h3>Diet tinggi gula</h3><p>Karbohidrat fermentasi menjadi bahan bakar bakteri kariogenik.</p></div>
+<div class="mini"><span class="tag">3</span><h3>Bakteri <i>S. mutans</i></h3><p>Bakteri paling kariogenik yang berperan besar dalam pembentukan asam.</p></div>
+<div class="mini"><span class="tag">4</span><h3>Gangguan saliva</h3><p>Penurunan pH, aliran, dan komposisi air liur memengaruhi perlindungan gigi.</p></div>
+<div class="mini"><span class="tag">5</span><h3>Faktor genetik</h3><p>Predisposisi genetik memengaruhi struktur enamel.</p></div>
+<div class="mini"><span class="tag">6</span><h3>Merokok &amp; penyakit</h3><p>Penyakit sistemik dan kebiasaan buruk lainnya meningkatkan risiko.</p></div>
+</div>
+</article>
+<article class="card">
+<h3 style="margin-top:4px;color:#10324d">Proses Terjadinya Karies</h3>
+<div class="grid-2">
+<div class="mini"><span class="tag">1</span><h3>Konsumsi gula &amp; karbohidrat</h3><p>Gula dari makanan dan minuman terperangkap dalam biofilm gigi.</p></div>
+<div class="mini"><span class="tag">2</span><h3>Produksi asam organik</h3><p>Bakteri menghasilkan asam laktat dan asetat sehingga pH turun di bawah 5,5.</p></div>
+<div class="mini"><span class="tag">3</span><h3>Demineralisasi enamel</h3><p>Mineral hidroksiapatit larut dan muncul white spot lesion sebagai tanda awal.</p></div>
+<div class="mini"><span class="tag">4</span><h3>Kavitas dentin</h3><p>Kerusakan meluas ke dentin yang lebih lunak dan sensitif.</p></div>
+<div class="mini"><span class="tag">5</span><h3>Infeksi pulpa &amp; jaringan</h3><p>Risiko abses, kehilangan gigi, dan komplikasi sistemik meningkat drastis.</p></div>
+</div>
+</article>
+</div>
+<table class="reflection-table">
+<tr><th>Ketika Saya Baca</th><th>Apa Kata Saya</th></tr>
+<tr><td>Menurutmu penyebab utama karies gigi (gigi berlubang) adalah...</td><td><textarea aria-label="Tuliskan jawaban Anda" data-save="rAktif" placeholder="Tuliskan jawaban Anda..."></textarea></td></tr>
+</table>
+<div class="section-actions"><button class="btn primary" data-target="kritis" type="button">Lanjut ke Kritis</button></div>
+</section>
+<section class="section" id="kritis">
+<div class="section-head">
+<div class="section-title"><div class="section-icon">K</div><div><h2>Kritis</h2><p>Menguji pemahaman dan mengenali tanda bahaya karies.</p></div></div>
+</div>
+<div class="grid-2">
+<article class="card">
+<h3 style="margin-top:4px;color:#10324d">Kuis Cepat</h3>
+<div class="quiz-card"><p>1. pH kritis enamel yang mempermudah demineralisasi berada di bawah...</p><label><input name="q1" type="radio" value="1"/> 5,5</label><label><input name="q1" type="radio" value="0"/> 7,8</label><label><input name="q1" type="radio" value="0"/> 9,0</label></div>
+<div class="quiz-card"><p>2. Salah satu tanda bahaya karies gigi adalah...</p><label><input name="q2" type="radio" value="0"/> Kulit menjadi lebih halus</label><label><input name="q2" type="radio" value="1"/> Nyeri spontan, sensitivitas tinggi, atau abses</label><label><input name="q2" type="radio" value="0"/> Nafsu makan meningkat</label></div>
+<div class="quiz-card"><p>3. Upaya pencegahan yang paling tepat adalah...</p><label><input name="q3" type="radio" value="0"/> Menambah asupan gula setiap hari</label><label><input name="q3" type="radio" value="1"/> Sikat gigi 2× sehari, floss, dan periksa gigi rutin</label><label><input name="q3" type="radio" value="0"/> Menunggu sampai gigi sangat sakit</label></div>
+<button class="btn primary" id="checkQuiz" type="button">Periksa Jawaban</button>
+<div class="quiz-result" id="quizResult"></div>
+</article>
+<article class="card">
+<h3 style="margin-top:4px;color:#10324d">Tanda Bahaya Karies</h3>
+<ul>
+<li><b>Nyeri spontan:</b> sakit gigi tiba-tiba tanpa rangsangan dari luar.</li>
+<li><b>Sensitivitas tinggi:</b> ngilu pada suhu panas, dingin, atau makanan manis.</li>
+<li><b>Bercak atau lubang terlihat:</b> perubahan warna atau kavitas pada permukaan gigi.</li>
+<li><b>Bau mulut persisten:</b> halitosis akibat aktivitas bakteri yang tidak terkontrol.</li>
+<li><b>Pembengkakan gusi:</b> infeksi menyebar ke jaringan periodontal.</li>
+<li><b>Abses atau nanah:</b> infeksi lanjut dengan pembentukan kantong nanah.</li>
+</ul>
+<div class="notice"><b>Indeks DMFT:</b> pada infografis ditandai sebagai 0–2 ringan, 3–10 sedang, dan &gt;10 parah. Kunjungi dokter gigi bila mengalami satu atau lebih tanda bahaya di atas.</div>
+</article>
+</div>
+<div class="section-actions"><button class="btn primary" data-target="terbuka" type="button">Lanjut ke Terbuka</button></div>
+</section>
+<section class="section" id="terbuka">
+<div class="section-head">
+<div class="section-title"><div class="section-icon">T</div><div><h2>Terbuka</h2><p>Menerima pentingnya perubahan kebiasaan dan perawatan preventif.</p></div></div>
+</div>
+<article class="card">
+<p class="lead">Tahap <b>Terbuka</b> mengajak pembaca menerima bahwa pencegahan karies bukan hanya soal tahu, tetapi juga kesiapan untuk mengubah rutinitas harian. Kebiasaan kecil seperti menyikat gigi pada waktu yang tepat, mengontrol gula, dan memeriksakan gigi secara berkala sangat menentukan kesehatan gigi dalam jangka panjang.</p>
+<div class="grid-3">
+<div class="mini"><span class="tag">T</span><h3>Sikat gigi 2× sehari</h3><p>Pagi dan malam sebelum tidur dengan pasta berfluoride.</p></div>
+<div class="mini"><span class="tag">T</span><h3>Gunakan floss gigi</h3><p>Bersihkan sela-sela gigi minimal sekali sehari.</p></div>
+<div class="mini"><span class="tag">T</span><h3>Kurangi asupan gula</h3><p>Batasi minuman manis dan makanan kariogenik.</p></div>
+<div class="mini"><span class="tag">T</span><h3>Diet seimbang</h3><p>Perbanyak sayur, buah, dan produk kalsium.</p></div>
+<div class="mini"><span class="tag">T</span><h3>Obat kumur antiseptik</h3><p>Gunakan mouthwash untuk kontrol plak tambahan.</p></div>
+<div class="mini"><span class="tag">T</span><h3>Periksa gigi rutin</h3><p>Kunjungi dokter gigi setiap 6 bulan.</p></div>
+</div>
+<div class="notice"><b>Pernyataan keterbukaan:</b> Saya terbuka untuk memperbaiki kebiasaan yang berisiko menyebabkan karies dan bersedia menjaga kesehatan gigi melalui rutinitas pencegahan yang konsisten.</div>
+<div class="choice-row" data-choice="terbuka"><button type="button">SETUJU</button><button type="button">SIAP</button><button type="button">OKE</button><button type="button">BISMILLAH</button></div>
+<table class="reflection-table">
+<tr><th>Ketika Saya Baca</th><th>Apa Kata Saya</th></tr>
+<tr><td>Kebiasaan yang paling perlu saya ubah agar karies tidak berkembang adalah...</td><td><textarea aria-label="Tuliskan refleksi Anda" data-save="r4" placeholder="Tuliskan refleksi Anda..."></textarea></td></tr>
+</table>
+<div class="section-actions"><button class="btn primary" data-target="imersif" type="button">Lanjut ke Imersif</button></div>
+</article>
+</section>
+<section class="section" id="imersif">
+<div class="section-head">
+<div class="section-title"><div class="section-icon">I</div><div><h2>Imersif</h2><p>Menghayati makna informasi ini bagi kesehatan gigi jangka panjang.</p></div></div>
+</div>
+<article class="card">
+<p class="lead">Tahap <b>Imersif</b> mengajak Anda meresapi bahwa gigi sehat adalah investasi jangka panjang. Kebiasaan kecil yang konsisten hari ini akan menentukan apakah gigi Anda tetap kuat dan bebas nyeri di masa depan.</p>
+<div class="notice"><b>Pernyataan penghayatan:</b> Saya menyadari bahwa menjaga gigi tetap sehat adalah bentuk mencintai diri sendiri, dan saya siap menjalani kebiasaan pencegahan ini dengan konsisten.</div>
+<div class="choice-row" data-choice="imersif"><button type="button">SETUJU</button><button type="button">SIAP</button><button type="button">OKE</button><button type="button">BISMILLAH</button></div>
+<table class="reflection-table">
+<tr><th>Ketika Saya Baca</th><th>Apa Kata Saya</th></tr>
+<tr><td>Makna penting yang saya bawa pulang dari infografis karies gigi ini adalah...</td><td><textarea aria-label="Tuliskan refleksi Anda" data-save="r5" placeholder="Tuliskan refleksi Anda..."></textarea></td></tr>
+</table>
+<div class="section-actions"><button class="btn primary" data-target="aksi" type="button">Lanjut ke Aksi</button></div>
+</article>
+</section>
+<section class="section" id="aksi">
+<div class="section-head">
+<div class="section-title"><div class="section-icon">✓</div><div><h2>Aksi dan Refleksi</h2><p>Menerjemahkan pemahaman menjadi langkah nyata.</p></div></div>
+</div>
+<div class="grid-2">
+<article class="card">
+<h3 style="margin-top:4px;color:#10324d">Pelacak Kebiasaan Sehat</h3>
+<div class="checklist" id="checklist">
+<label><input type="checkbox" value="Menyikat gigi 2× sehari dengan pasta gigi berfluoride."/> Menyikat gigi 2× sehari dengan pasta gigi berfluoride.</label>
+<label><input type="checkbox" value="Menggunakan floss gigi untuk membersihkan sela-sela gigi."/> Menggunakan floss gigi untuk membersihkan sela-sela gigi.</label>
+<label><input type="checkbox" value="Mengurangi minuman manis dan camilan tinggi gula."/> Mengurangi minuman manis dan camilan tinggi gula.</label>
+<label><input type="checkbox" value="Menggunakan obat kumur antiseptik bila diperlukan."/> Menggunakan obat kumur antiseptik bila diperlukan.</label>
+<label><input type="checkbox" value="Menjadwalkan pemeriksaan gigi rutin ke dokter gigi."/> Menjadwalkan pemeriksaan gigi rutin ke dokter gigi.</label>
+</div>
+<div class="progress-box"><span>Progres tindakan sehat</span><div aria-label="Progres tindakan pencegahan karies gigi" aria-valuemax="5" aria-valuemin="0" aria-valuenow="0" class="progressbar" role="progressbar"><i id="progressFill"></i></div><span class="progresslabel" id="progressLabel">0/5</span></div>
+</article>
+<article class="card">
+<h3 style="margin-top:4px;color:#10324d">Refleksi SAKTI</h3>
+<table class="reflection-table" style="margin-top:0">
+<tr><th>Ketika Saya Baca</th><th>Apa Kata Saya</th></tr>
+<tr><td>Informasi paling penting dari infografis ini adalah...</td><td><textarea aria-label="Kolom isian refleksi r1" data-save="r1"></textarea></td></tr>
+<tr><td>Tanda bahaya yang paling perlu saya ingat adalah...</td><td><textarea aria-label="Kolom isian refleksi r2" data-save="r2"></textarea></td></tr>
+<tr><td>Langkah kecil yang bisa saya mulai hari ini adalah...</td><td><textarea aria-label="Kolom isian refleksi r3" data-save="r3"></textarea></td></tr>
+</table>
+<div class="section-actions">
+<button class="btn primary" id="makeSummary" type="button">Buat Ringkasan</button>
+<button class="btn secondary" data-target="ringkasan" type="button">Lihat Ringkasan</button>
+</div>
+</article>
+</div>
+</section>
+<section class="section" id="ringkasan">
+<div class="section-head">
+<div class="section-title"><div class="section-icon">📝</div><div><h2>Ringkasan Saya</h2><p>Catatan belajar dari aplikasi infografis karies gigi.</p></div></div>
+</div>
+<article class="card">
+<div class="privacy-note"><b>Privasi:</b> catatan disimpan di perangkat/browser ini saja melalui localStorage. Hindari menulis data medis yang sangat sensitif bila perangkat dipakai bersama.</div><div class="summary-box" id="summaryBox">Ringkasan akan muncul otomatis saat halaman ini dibuka.</div>
+<div class="section-actions">
+<button class="btn primary" id="copySummary" type="button">Salin</button>
+<button class="btn secondary" id="downloadSummary" type="button">Unduh TXT</button>
+</div>
+</article>
+</section>
+</main>
+<footer class="footer">
+<b>SAKTI Interaktif</b> · Karies Gigi · Jenis Teks Infografis
+</footer>
+</div>
+<div aria-describedby="modalDesc" aria-labelledby="modalTitle" aria-modal="true" class="modal" id="modal" role="dialog"><div class="modal-card" tabindex="-1"><div class="close-row"><button aria-label="Tutup panel informasi" class="close" id="closeModal" type="button">Tutup</button></div><h3 id="modalTitle"></h3><div id="modalBody"></div></div></div>
+<script>
+const modal = document.getElementById('modal');
+const modalTitle = document.getElementById('modalTitle');
+const modalBody = document.getElementById('modalBody');
+const navDock = document.getElementById('navDock');
+const menuBtn = document.getElementById('menuBtn');
+const themeBtn = document.getElementById('themeBtn');
+const heroSection = document.getElementById('heroSection');
+const scaleWrap = document.getElementById('scaleWrap');
+const stageScroll = document.getElementById('stageScroll');
+const summaryBox = document.getElementById('summaryBox');
+const modalCard = modal?.querySelector('.modal-card');
+let zoom = 1;
+let lastFocus = null;
+
+const modalData = {
+  judul: ['Karies Gigi', `<p><b>Karies gigi</b> adalah kerusakan jaringan keras gigi akibat proses asam dari bakteri plak yang memecah gula/karbohidrat. Pada tahap awal, kerusakan dapat berupa demineralisasi enamel; bila berlanjut, dapat menjadi lubang, nyeri, infeksi pulpa, hingga abses.</p><div class="notice"><b>Pesan utama:</b> karies sangat bisa dicegah dan tahap awalnya dapat dibantu remineralisasi, tetapi kavitas yang sudah terbentuk perlu dinilai dan ditangani dokter gigi.</div>`],
+  apa: ['Apa Itu Karies Gigi?', `<p>Karies adalah proses dinamis antara demineralisasi dan remineralisasi. Plak, gula, waktu paparan, air liur, dan fluoride memengaruhi apakah enamel melemah atau kembali kuat.</p><p>Jika lubang sudah mencapai dentin atau pulpa, perawatan dapat berupa tambalan, perawatan saluran akar, atau pencabutan sesuai kondisi.</p>`],
+  faktor: ['Faktor Risiko Utama', `<div class="grid-3"><div class="mini"><h3>Plak/Biofilm</h3><p>Bakteri menempel pada permukaan gigi dan memproduksi asam setelah menerima gula.</p></div><div class="mini"><h3>Sering Konsumsi Gula</h3><p>Frekuensi camilan/minuman manis memperpanjang waktu asam menyerang enamel.</p></div><div class="mini"><h3>Kurang Fluoride</h3><p>Fluoride membantu enamel lebih tahan asam dan mendukung remineralisasi awal.</p></div><div class="mini"><h3>Mulut Kering</h3><p>Aliran saliva rendah mengurangi perlindungan alami terhadap asam.</p></div><div class="mini"><h3>Kebersihan Kurang Optimal</h3><p>Sikat dan pembersihan sela gigi yang tidak konsisten membuat plak bertahan.</p></div><div class="mini"><h3>Kontrol Gigi Tertunda</h3><p>Lesi kecil dapat berkembang tanpa disadari bila tidak diperiksa.</p></div></div>`],
+  proses: ['Proses Terjadinya Karies', `<div class="grid-2"><div class="mini"><span class="tag">1</span><h3>Gula Menempel</h3><p>Sisa makanan/minuman manis tertahan di plak.</p></div><div class="mini"><span class="tag">2</span><h3>Asam Terbentuk</h3><p>Bakteri menghasilkan asam dan pH plak turun.</p></div><div class="mini"><span class="tag">3</span><h3>Enamel Kehilangan Mineral</h3><p>Muncul white spot lesion sebagai tanda awal demineralisasi.</p></div><div class="mini"><span class="tag">4</span><h3>Kavitas Terbentuk</h3><p>Kerusakan menembus permukaan enamel dan meluas ke dentin.</p></div><div class="mini"><span class="tag">5</span><h3>Infeksi Lebih Dalam</h3><p>Jika mencapai pulpa, dapat terjadi nyeri berat, abses, dan kebutuhan perawatan lebih kompleks.</p></div></div>`],
+  bahaya: ['Tanda Bahaya', `<div class="grid-2"><div class="mini"><h3>Ngilu atau Nyeri</h3><p>Terutama saat makanan manis, dingin, panas, atau menggigit.</p></div><div class="mini"><h3>Bercak Putih/Cokelat</h3><p>Perubahan warna dapat menjadi tanda awal atau lanjutan.</p></div><div class="mini"><h3>Lubang Terlihat</h3><p>Kavitas atau gigi terasa kasar/cekung saat disentuh lidah.</p></div><div class="mini"><h3>Bau Mulut Persisten</h3><p>Dapat berkaitan dengan plak, karies, atau infeksi.</p></div><div class="mini"><h3>Bengkak atau Nanah</h3><p>Tanda infeksi yang perlu diperiksa segera.</p></div><div class="mini"><h3>Demam atau Sulit Membuka Mulut</h3><p>Bisa menandakan infeksi menyebar dan perlu pertolongan cepat.</p></div></div><div class="notice"><b>Segera periksa ke dokter gigi</b> bila ada nyeri berat, bengkak, nanah, demam, atau gigi patah/berlubang besar.</div>`],
+  cegah: ['Pencegahan Berbasis Bukti', `<div class="grid-3"><div class="mini"><h3>Sikat Gigi Berfluoride</h3><p>Minimal dua kali sehari, terutama sebelum tidur.</p></div><div class="mini"><h3>Bersihkan Sela Gigi</h3><p>Gunakan floss atau interdental brush sesuai kebutuhan.</p></div><div class="mini"><h3>Batasi Frekuensi Gula</h3><p>Kurangi minuman manis dan camilan lengket yang sering berulang.</p></div><div class="mini"><h3>Air Putih</h3><p>Bantu membersihkan sisa makanan dan menjaga kelembapan mulut.</p></div><div class="mini"><h3>Kontrol Berkala</h3><p>Dokter gigi dapat menilai risiko, memberi fluoride varnish, sealant, atau perawatan dini.</p></div><div class="mini"><h3>Jangan Tunda Lubang Kecil</h3><p>Tambalan dini biasanya lebih sederhana dibanding perawatan infeksi lanjut.</p></div></div>`],
+  herbal: ['Pendukung & Sumber', `<div class="grid-3"><div class="mini"><h3>Berkumur Air</h3><p>Membantu membersihkan mulut setelah makan, tetapi bukan pengganti sikat gigi.</p></div><div class="mini"><h3>Permen Karet Tanpa Gula</h3><p>Dapat merangsang saliva pada sebagian orang.</p></div><div class="mini"><h3>Rempah/Herbal</h3><p>Boleh sebagai pendukung kenyamanan, tetapi tidak menambal lubang atau menghentikan infeksi.</p></div></div><div class="notice"><b>Catatan keamanan:</b> obat rumahan, minyak cengkeh, daun sirih, madu, atau bawang putih tidak menggantikan diagnosis dan perawatan dokter gigi.</div><div class="reference-list"><a href="https://www.cdc.gov/oral-health/about/cavities-tooth-decay.html" target="_blank" rel="noopener">CDC - Cavities / tooth decay</a><a href="https://www.cdc.gov/oral-health/prevention/about-fluoride.html" target="_blank" rel="noopener">CDC - About fluoride</a><a href="https://www.ada.org/resources/ada-library/oral-health-topics/toothpastes" target="_blank" rel="noopener">ADA - Toothpastes and fluoride</a><a href="https://keslan.kemkes.go.id/view_artikel/2116/pengaruh-perilaku-pemeliharaan-gigi-dan-mulut-pada-karies" target="_blank" rel="noopener">Kemenkes - Pemeliharaan gigi dan mulut pada karies</a></div>`]
+};
+
+function save(key, value){ try{ localStorage.setItem('sakti_karies_' + key, value); }catch(e){} }
+function load(key){ try{ return localStorage.getItem('sakti_karies_' + key) || ''; }catch(e){ return ''; } }
+function setStatus(message){ const el = document.getElementById('appStatus'); if(el) el.textContent = message; }
+function setThemeLabel(){
+  if(!themeBtn) return;
+  const dark = document.body.classList.contains('dark-mode');
+  themeBtn.textContent = dark ? 'Mode Terang' : 'Mode Gelap';
+  themeBtn.setAttribute('aria-pressed', dark ? 'true' : 'false');
+  themeBtn.setAttribute('aria-label', dark ? 'Nonaktifkan mode gelap' : 'Aktifkan mode gelap');
+}
+
+function showSection(id, options = {}){
+  const target = document.getElementById(id);
+  if(!target || !target.classList.contains('section')) return;
+  document.querySelectorAll('.section').forEach(section => {
+    const active = section.id === id;
+    section.classList.toggle('active', active);
+    section.setAttribute('aria-hidden', active ? 'false' : 'true');
+  });
+  document.querySelectorAll('[data-target]').forEach(button => {
+    const active = button.dataset.target === id;
+    button.classList.toggle('active', active);
+    if(button.closest('#navDock')){
+      if(active) button.setAttribute('aria-current', 'page');
+      else button.removeAttribute('aria-current');
+    }
+  });
+  heroSection?.classList.toggle('hidden', id !== 'beranda');
+  navDock?.classList.remove('open');
+  menuBtn?.setAttribute('aria-expanded', 'false');
+  if(id === 'ringkasan') buildSummary();
+  save('lastSection', id);
+  if(options.hash !== false && location.hash.slice(1) !== id){
+    history.replaceState(null, '', '#' + id);
+  }
+  setStatus('Membuka bagian ' + (target.querySelector('h2')?.textContent || id) + '.');
+  window.scrollTo({ top: 0, behavior: options.instant ? 'auto' : 'smooth' });
+}
+
+function buildSummary(){
+  const r = key => (document.querySelector('[data-save="' + key + '"]')?.value || load(key) || '-').trim() || '-';
+  const niat = document.querySelector('[data-choice="niat"] button.selected')?.textContent || load('niat') || '-';
+  const terbuka = document.querySelector('[data-choice="terbuka"] button.selected')?.textContent || load('terbuka') || '-';
+  const imersif = document.querySelector('[data-choice="imersif"] button.selected')?.textContent || load('imersif') || '-';
+  const checks = [...document.querySelectorAll('#checklist input:checked')].map(item => '- ' + item.value);
+  const txt = `RINGKASAN SAKTI - KARIES GIGI
+
+Jenis teks: Infografis Kesehatan
+Fokus: memahami proses karies, tanda bahaya, dan kebiasaan pencegahan harian.
+
+1. Menurut saya, penyebab utama karies gigi
+${r('rAktif')}
+
+2. Informasi paling penting
+${r('r1')}
+
+3. Tanda bahaya yang paling perlu saya ingat
+${r('r2')}
+
+4. Langkah kecil yang bisa saya mulai hari ini
+${r('r3')}
+
+5. Kebiasaan yang perlu saya ubah
+${r('r4')}
+
+6. Makna penting yang saya bawa pulang
+${r('r5')}
+
+7. Pernyataan niat, keterbukaan, dan penghayatan
+- Niat baca: ${niat}
+- Keterbukaan: ${terbuka}
+- Penghayatan: ${imersif}
+
+8. Rencana aksi
+${checks.length ? checks.join('\n') : '- Belum ada tindakan yang dipilih.'}
+
+Catatan penting
+Karies gigi berkembang dari demineralisasi enamel hingga risiko infeksi. Pencegahan utama dilakukan melalui kebersihan mulut, pembatasan gula, penggunaan fluoride, dan kontrol rutin ke dokter gigi.`;
+  if(summaryBox) summaryBox.textContent = txt;
+  return txt;
+}
+
+function updateZoom(){
+  if(!scaleWrap) return;
+  scaleWrap.style.transform = 'scale(' + zoom + ')';
+  if(stageScroll) stageScroll.style.cursor = zoom > 1 ? 'grab' : 'default';
+}
+
+function openModal(key){
+  const data = modalData[key];
+  if(!data || !modal || !modalTitle || !modalBody) return;
+  lastFocus = document.activeElement;
+  modalTitle.textContent = data[0];
+  modalBody.innerHTML = '<div id="modalDesc">' + data[1] + '</div>';
+  modal.classList.add('show');
+  document.body.classList.add('modal-open');
+  requestAnimationFrame(() => (document.getElementById('closeModal') || modalCard)?.focus({ preventScroll: true }));
+}
+
+function closeModal(){
+  if(!modal) return;
+  modal.classList.remove('show');
+  document.body.classList.remove('modal-open');
+  if(lastFocus && typeof lastFocus.focus === 'function') lastFocus.focus();
+}
+
+function updateProgress(){
+  const items = [...document.querySelectorAll('#checklist input')];
+  const done = items.filter(item => item.checked).length;
+  const total = items.length || 1;
+  const fill = document.getElementById('progressFill');
+  const label = document.getElementById('progressLabel');
+  const bar = document.querySelector('.progressbar');
+  if(fill) fill.style.width = ((done / total) * 100) + '%';
+  if(label) label.textContent = done + '/' + total;
+  if(bar){
+    bar.setAttribute('aria-valuenow', String(done));
+    bar.setAttribute('aria-valuemax', String(total));
+  }
+  save('checks', JSON.stringify(items.map(item => item.checked)));
+}
+
+function selectChoice(button, persist = true){
+  const row = button.closest('.choice-row');
+  if(!row) return;
+  row.querySelectorAll('button').forEach(item => {
+    item.classList.toggle('selected', item === button);
+    item.setAttribute('aria-pressed', item === button ? 'true' : 'false');
+  });
+  if(persist) save(row.dataset.choice, button.textContent.trim());
+}
+
+document.addEventListener('keydown', event => {
+  if(event.key === 'Escape' && modal?.classList.contains('show')) closeModal();
+  if(event.key === 'Tab' && modal?.classList.contains('show')){
+    const focusable = [...modal.querySelectorAll('button,[href],input,textarea,select,[tabindex]:not([tabindex="-1"])')].filter(item => !item.disabled);
+    if(!focusable.length) return;
+    const first = focusable[0];
+    const last = focusable[focusable.length - 1];
+    if(event.shiftKey && document.activeElement === first){ event.preventDefault(); last.focus(); }
+    else if(!event.shiftKey && document.activeElement === last){ event.preventDefault(); first.focus(); }
+  }
+});
+
+window.addEventListener('DOMContentLoaded', () => {
+  document.querySelectorAll('button').forEach(button => {
+    if(!button.hasAttribute('type')) button.setAttribute('type', 'button');
+  });
+  if(load('dark') === '1') document.body.classList.add('dark-mode');
+  setThemeLabel();
+
+  document.querySelectorAll('[data-target]').forEach(button => button.addEventListener('click', () => showSection(button.dataset.target)));
+  menuBtn?.addEventListener('click', () => {
+    const open = !navDock.classList.contains('open');
+    navDock.classList.toggle('open', open);
+    menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  themeBtn?.addEventListener('click', () => {
+    const dark = !document.body.classList.contains('dark-mode');
+    document.body.classList.toggle('dark-mode', dark);
+    save('dark', dark ? '1' : '0');
+    setThemeLabel();
+  });
+  document.getElementById('printBtn')?.addEventListener('click', () => window.print());
+
+  document.querySelectorAll('textarea[data-save]').forEach(textarea => {
+    textarea.value = load(textarea.dataset.save);
+    textarea.addEventListener('input', () => save(textarea.dataset.save, textarea.value));
+  });
+
+  document.querySelectorAll('.choice-row').forEach(row => {
+    const saved = load(row.dataset.choice);
+    row.querySelectorAll('button').forEach(button => {
+      button.setAttribute('aria-pressed', 'false');
+      if(saved && button.textContent.trim() === saved) selectChoice(button, false);
+      button.addEventListener('click', () => selectChoice(button));
+    });
+  });
+
+  document.querySelectorAll('[data-hotspot]').forEach(hotspot => hotspot.addEventListener('click', () => openModal(hotspot.dataset.hotspot)));
+  document.getElementById('closeModal')?.addEventListener('click', closeModal);
+  modal?.addEventListener('click', event => { if(event.target === modal) closeModal(); });
+  document.getElementById('zoomIn')?.addEventListener('click', () => { zoom = Math.min(1.8, +(zoom + .1).toFixed(2)); updateZoom(); });
+  document.getElementById('zoomOut')?.addEventListener('click', () => { zoom = Math.max(.75, +(zoom - .1).toFixed(2)); updateZoom(); });
+  document.getElementById('zoomReset')?.addEventListener('click', () => { zoom = 1; updateZoom(); });
+
+  const savedChecks = (() => { try{ return JSON.parse(load('checks') || '[]'); }catch(e){ return []; } })();
+  document.querySelectorAll('#checklist input').forEach((item, index) => {
+    if(typeof savedChecks[index] === 'boolean') item.checked = savedChecks[index];
+    item.addEventListener('change', updateProgress);
+  });
+  updateProgress();
+
+  document.getElementById('checkQuiz')?.addEventListener('click', () => {
+    let score = 0;
+    ['q1','q2','q3'].forEach(name => {
+      const answer = document.querySelector('input[name="' + name + '"]:checked');
+      if(answer && answer.value === '1') score++;
+    });
+    const result = document.getElementById('quizResult');
+    if(result){
+      result.style.display = 'block';
+      result.setAttribute('aria-live', 'polite');
+      result.textContent = 'Skor Anda: ' + score + '/3. ' + (score === 3 ? 'Pemahaman sangat baik.' : 'Coba baca kembali bagian proses karies, tanda bahaya, dan pencegahan.');
+    }
+  });
+
+  document.getElementById('makeSummary')?.addEventListener('click', () => { buildSummary(); showSection('ringkasan'); });
+  document.getElementById('copySummary')?.addEventListener('click', async event => {
+    try{
+      await navigator.clipboard.writeText(buildSummary());
+      event.currentTarget.textContent = 'Tersalin';
+      setTimeout(() => { event.currentTarget.textContent = 'Salin'; }, 1200);
+    }catch(e){
+      alert('Ringkasan belum dapat disalin.');
+    }
+  });
+  document.getElementById('downloadSummary')?.addEventListener('click', () => {
+    const blob = new Blob([buildSummary()], { type: 'text/plain;charset=utf-8' });
+    const link = document.createElement('a');
+    link.href = URL.createObjectURL(blob);
+    link.download = 'ringkasan-sakti-karies-gigi.txt';
+    link.click();
+    URL.revokeObjectURL(link.href);
+  });
+
+  const initial = location.hash.slice(1) || load('lastSection') || 'beranda';
+  showSection(document.getElementById(initial)?.classList.contains('section') ? initial : 'beranda', { hash: Boolean(location.hash), instant: true });
+  window.addEventListener('hashchange', () => {
+    const id = location.hash.slice(1);
+    if(id) showSection(id, { hash: false });
+  });
+});
+</script>
+<script src="sakti_assets/premium.js"></script>
+</body>
+</html>

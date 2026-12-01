@@ -1,0 +1,2040 @@
+
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>SAKTI Interaktif — Jantung &amp; Pertolongan Pertama</title><meta content="Aplikasi literasi kesehatan interaktif berbasis cerpen tentang serangan jantung dan pertolongan pertama." name="description"/>
+<style>
+:root{--navy:#06164a;--ink:#06154d;--muted:#4f6687;--cream:#fff3df;--sky:#eaf2ff;--purple:#7750e6;--orange:#f5a623;--coral:#f2757b;--red:#d93b47;--card:#fff;--line:#dfe7f5;--shadow:0 18px 44px rgba(6,22,74,.12);--shadow2:0 9px 24px rgba(6,22,74,.09);--radius:28px;--font:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:var(--font);color:var(--ink);background:linear-gradient(180deg,#f6f7fb 0%,#edf2f9 100%);min-height:100vh;-webkit-text-size-adjust:100%}button,textarea,input{font-family:inherit}.app-shell{max-width:1220px;margin:0 auto;padding:0 18px 38px}
+.topbar{position:sticky;top:0;z-index:80;display:grid;grid-template-columns:auto auto minmax(260px,1fr) auto;align-items:center;gap:16px;min-height:88px;padding:12px 22px;margin:0 -18px 20px;background:linear-gradient(180deg,#06164a 0%,#081f63 100%);border-radius:0 0 34px 34px;box-shadow:0 14px 34px rgba(3,14,52,.18)}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}.brand-logo{width:64px;height:64px;border-radius:18px;display:grid;place-items:center;position:relative;overflow:hidden;background:radial-gradient(circle at 30% 25%,#77e6ff 0 12%,transparent 13%),linear-gradient(135deg,#172e79,#0a1b53);border:1px solid rgba(255,255,255,.16)}.brand-logo:before{content:"📖";font-size:1.6rem}.brand-logo:after{content:"SAKTI";position:absolute;bottom:7px;font-size:.62rem;color:#9eefff;font-weight:1000;letter-spacing:.08em}.brand strong{display:block;color:#ffb13c;font-size:1.3rem;line-height:1;font-weight:1000}.brand span{display:block;color:#fff;font-size:.74rem;font-weight:750;line-height:1.15;margin-top:2px}.topic-pill{justify-self:start;white-space:nowrap;color:#fff;font-weight:950;font-size:1.1rem;padding:12px 30px;border-radius:999px;background:linear-gradient(135deg,#c14343,#e65a63);box-shadow:0 12px 24px rgba(217,59,71,.28)}.topic-copy{min-width:0;color:#fff}.topic-copy b{font-size:1.12rem;line-height:1.08;color:#fff;display:block}.topic-copy span{font-size:.78rem;line-height:1.25;color:#eaf2ff;display:block;margin-top:3px}.header-actions{display:flex;gap:10px;justify-content:flex-end}.icon-btn{min-height:44px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.08);color:#fff;border-radius:999px;padding:10px 16px;font-weight:900;cursor:pointer}
+.nav-dock{max-width:1180px;margin:14px auto 20px;padding:14px 16px;background:linear-gradient(180deg,#fff,#fbfcff);border:1px solid #e7edf6;border-radius:24px;box-shadow:var(--shadow2)}.nav{display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap}.nav-chip{min-height:44px;border:1px solid #d7e0ef;border-radius:999px;padding:10px 16px;background:#f8fbff;color:#15356c;font-weight:900;cursor:pointer;box-shadow:0 4px 12px rgba(16,53,127,.05)}.nav-chip.active{background:linear-gradient(135deg,#ffb295,#f2757b);color:#fff;border-color:transparent}.progress-wrap{display:flex;align-items:center;gap:10px;margin:0 0 20px}.progress-track{height:7px;background:#e3eaf4;border-radius:999px;overflow:hidden;flex:1}.progress-fill{height:100%;width:0;background:linear-gradient(90deg,#7750e6,#f5a623,#e65a63);transition:.3s ease}.progress-label{min-width:46px;text-align:right;color:#455d81;font-weight:900;font-size:.82rem}
+.section{display:none;animation:fade .26s ease}.section.active{display:block}@keyframes fade{from{opacity:.1;transform:translateY(8px)}to{opacity:1;transform:none}}
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:0;align-items:stretch;margin-bottom:22px}.panel{background:#fff;border:1px solid var(--line);box-shadow:var(--shadow)}.hero-main{padding:44px 42px 34px;border-radius:30px 0 0 30px;background:linear-gradient(180deg,#fff0d7 0%,#fff0d7 54%,#e9f0fb 54%,#e9f0fb 100%)}.hero-side{padding:24px;border-radius:0 30px 30px 0;overflow:hidden;position:relative;background:radial-gradient(280px 220px at 35% 72%,rgba(119,80,230,.16),transparent 60%),linear-gradient(180deg,#fff0d7 0%,#fff0d7 54%,#e9f0fb 54%,#e9f0fb 100%)}.eyebrow{display:inline-flex;align-items:center;gap:8px;background:#fff7ea;color:#955d0b;border:1px solid #e7bc6a;border-radius:999px;padding:9px 14px;font-weight:950;margin-bottom:18px}h1,h2,h3{margin:0;color:var(--ink)}h1{font-size:clamp(3rem,5vw,4.75rem);line-height:.97;letter-spacing:-.055em;max-width:9.4ch;text-wrap:balance;margin-bottom:18px}h2{font-size:clamp(1.6rem,3vw,2.5rem);line-height:1.12;margin-bottom:12px}h3{font-size:1.18rem;margin-bottom:8px}p,li{line-height:1.72;color:#264463;font-weight:620}.hero-main p{font-size:1.06rem;line-height:1.72;color:#123a85;max-width:34ch;margin:0}.cta-row,.bottom-actions,.viewer-tools{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}.btn{min-height:44px;border:0;border-radius:16px;padding:12px 18px;font-weight:1000;cursor:pointer;transition:.18s ease}.btn:hover,.nav-chip:hover,.icon-btn:hover{transform:translateY(-1px)}.btn.primary{background:linear-gradient(135deg,#7750e6,#6b44d7);color:#fff}.btn.secondary{background:linear-gradient(135deg,#f7b13c,#f1a22b);color:#17224a}.btn.ghost{background:#fff;color:#5640af;border:1px solid #d7ccff}
+.illustration{min-height:420px;position:relative;border-radius:24px;overflow:hidden;background:linear-gradient(180deg,#fdf7ed 0%,#edf4ff 55%,#d7e5f8 100%);border:1px solid #dfe7f5}.scene-wall{position:absolute;inset:0 0 43%;background:linear-gradient(90deg,#fff5e4,#f7e7d4)}.scene-floor{position:absolute;inset:43% 0 0;background:linear-gradient(180deg,#e4edf9,#cbd9eb)}.mall-sign{position:absolute;right:28px;top:26px;background:#fff;border:1px solid #e6d3aa;color:#985e0d;padding:12px 20px;border-radius:16px;transform:rotate(3deg);font-weight:950}.clinic-tag{position:absolute;left:54%;top:50%;background:#fff;color:#15356c;padding:10px 16px;border-radius:999px;font-weight:900;box-shadow:var(--shadow2)}.bench{position:absolute;left:30%;right:5%;bottom:54px;height:96px;background:rgba(120,71,26,.78);border-radius:22px}.character{position:absolute;bottom:52px;width:92px;height:220px;animation:float 4s ease-in-out infinite}.character .head{position:absolute;left:25px;top:0;width:46px;height:52px;border-radius:50% 50% 46% 46%;background:#efc19a}.character .hair{position:absolute;left:18px;top:-6px;width:58px;height:30px;border-radius:28px 28px 16px 16px;background:#2d2442}.character .body{position:absolute;left:18px;top:50px;width:58px;height:104px;border-radius:24px 24px 12px 12px;background:#486aa2}.character .leg{position:absolute;top:150px;width:20px;height:68px;background:#3b425c;border-radius:12px}.character .leg.l{left:25px}.character .leg.r{right:25px}.character .arm{position:absolute;top:68px;width:16px;height:70px;background:#efc19a;border-radius:12px}.character .arm.l{left:10px;transform:rotate(18deg)}.character .arm.r{right:10px;transform:rotate(-18deg)}.char-aku{left:58%;bottom:54px}.char-aku .body{background:#2f6fb2}.char-rena{left:73%;bottom:50px;animation-delay:.5s}.char-rena .body{background:#7d5bcf}.char-ibu{left:39%;bottom:46px;transform:rotate(-5deg);animation:weak 3s ease-in-out infinite}.char-ibu .body{background:#b86570}.char-ibu .hair{background:#8f8f9a}.char-medis{left:18%;bottom:52px;animation-delay:.8s}.char-medis .body{background:#fff;border:3px solid #d8e5f3}.pulse-heart{position:absolute;left:40px;top:42px;width:142px;height:142px;border-radius:50%;display:grid;place-items:center;background:#fff;box-shadow:var(--shadow2)}.pulse-heart:before{content:"♥";font-size:4.1rem;color:#d93b47;animation:pulse 1.5s ease-in-out infinite}.ecg{position:absolute;left:36px;bottom:38px;width:260px;height:92px;border-radius:22px;background:rgba(255,255,255,.9);display:flex;align-items:center;justify-content:center;box-shadow:var(--shadow2);overflow:hidden}.ecg svg{width:230px;height:70px}.ecg path{fill:none;stroke:#d93b47;stroke-width:7;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:680;animation:ecg 2.5s ease-in-out infinite}@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.1)}}@keyframes ecg{0%{stroke-dashoffset:680}65%,100%{stroke-dashoffset:0}}@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}@keyframes weak{0%,100%{transform:rotate(-5deg) translateY(0)}50%{transform:rotate(-5deg) translateY(4px)}}
+.stat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}.stat-card,.info-box,.scene-card,.action-item,.summary-box{background:#fff;border:1px solid #e0e8f4;border-radius:20px;padding:14px;box-shadow:var(--shadow2)}.stat-card b{display:block;color:#15336a;font-size:1.04rem}.stat-card span{display:block;color:#37597d;font-weight:650;line-height:1.55;margin-top:4px}.journey{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin:22px 0}.step{background:#fff;border:1px solid #e4ebf5;border-radius:20px;padding:13px;text-align:center;box-shadow:var(--shadow2);cursor:pointer}.step.active{background:linear-gradient(160deg,#f4efff,#fff);border-color:#d5c6ff}.step .num{width:30px;height:30px;border-radius:12px;background:#7750e6;color:#fff;margin:0 auto 7px;display:grid;place-items:center;font-weight:1000}.step b{display:block;color:#0d2b72;font-size:.92rem}.step span{display:block;color:#5a7192;font-size:.78rem;margin-top:2px;font-weight:650}
+.content-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:30px;margin-bottom:18px;box-shadow:var(--shadow)}.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:18px}.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.info-box.red{background:#fff2f3;border-color:#ffd0d5}.info-box.cream{background:#fff8ec;border-color:#f2d7a9}.info-box.mint{background:#effcf6;border-color:#bcead5}.story-box{background:linear-gradient(180deg,#fff,#fff9ef);border:1px solid #f0d8aa;border-radius:24px;padding:22px;box-shadow:var(--shadow2)}.story-box p{color:#2d4565;font-size:1.02rem}.story-title{display:inline-flex;background:#fff4df;color:#9a5f0a;border:1px solid #ecc77f;border-radius:999px;padding:8px 12px;font-weight:950;margin-bottom:10px}.scene-grid{display:grid;grid-template-columns:repeat(5,minmax(220px,1fr));gap:14px;overflow-x:auto;padding-bottom:8px}.scene-card{min-width:220px;cursor:pointer;text-align:left}.scene-card b{display:block;color:#0d2b72;margin-bottom:6px}.scene-card span{color:#4b6686;font-weight:650;line-height:1.45}.choice-row{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0 18px}.choice{border:1px solid #d4def0;border-radius:999px;padding:10px 14px;background:#fff;color:#0d2b72;font-weight:1000;cursor:pointer}.choice.selected{background:#7750e6;color:#fff;border-color:#7750e6}.table-reflect{width:100%;border-collapse:separate;border-spacing:0 10px}.table-reflect th{text-align:left;color:#0d2b72}.table-reflect td,.table-reflect th{padding:8px}.reflect{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin:14px 0}.choicebox{background:#fbfcff;border:1px solid var(--line);border-radius:16px;padding:14px}.choicebox label b{color:#0d2b72}textarea{width:100%;min-height:118px;border:2px solid #d5deee;border-radius:16px;padding:12px;color:#06154d;background:#fff;line-height:1.55;resize:vertical}textarea::placeholder{color:#6a7d95;opacity:1}.action-list{display:grid;gap:12px}.action-item{display:flex;gap:12px;align-items:flex-start;cursor:pointer}.action-item input{transform:scale(1.25);margin-top:5px}.summary-box{white-space:pre-wrap;line-height:1.7;min-height:160px;color:#15336a;font-weight:650}.refs{font-size:.9rem;color:#304f73;line-height:1.55}.refs li{margin-bottom:10px}.modal-backdrop{position:fixed;inset:0;background:rgba(3,14,52,.66);display:none;align-items:center;justify-content:center;z-index:120;padding:20px}.modal-backdrop.open{display:flex}.modal{width:min(820px,100%);max-height:90vh;overflow:auto;background:#fff;border-radius:28px;padding:26px;box-shadow:0 28px 82px rgba(0,0,0,.32);position:relative}.modal-close{position:absolute;right:16px;top:14px;width:42px;height:42px;border-radius:999px;border:0;background:#f3f6ff;color:#0d2b72;font-weight:1000;cursor:pointer;font-size:1.25rem}.modal-stage{display:inline-flex;background:#fff4df;color:#955d0b;border-radius:999px;padding:7px 12px;font-weight:950;margin-bottom:10px}.footer{text-align:center;color:#5b728f;font-size:.88rem;margin-top:22px;padding:18px}
+body.dark-mode{background:linear-gradient(180deg,#081229,#0d1933 100%);color:#f4f7ff}body.dark-mode .topbar{background:linear-gradient(180deg,#06103f,#07184e)}body.dark-mode .nav-dock,body.dark-mode .content-card,body.dark-mode .panel,body.dark-mode .info-box,body.dark-mode .stat-card,body.dark-mode .step,body.dark-mode .scene-card,body.dark-mode .action-item,body.dark-mode .summary-box,body.dark-mode .modal{background:#121f40!important;border-color:#273c70!important;color:#eef6ff!important}body.dark-mode p,body.dark-mode li,body.dark-mode span,body.dark-mode label,body.dark-mode textarea,body.dark-mode .stat-card span,body.dark-mode .scene-card span,body.dark-mode .summary-box,body.dark-mode .refs{color:#dcecff!important}body.dark-mode h1,body.dark-mode h2,body.dark-mode h3,body.dark-mode b,body.dark-mode strong,body.dark-mode .step b,body.dark-mode .scene-card b{color:#fff!important}body.dark-mode .hero-main,body.dark-mode .hero-side{background:linear-gradient(180deg,#1a2746 0%,#1a2746 54%,#15223c 54%,#15223c 100%)!important}body.dark-mode textarea{background:#0f1b35;color:#fff;border-color:#395281}body.dark-mode .nav-chip,body.dark-mode .icon-btn{background:#17284d;color:#eef6ff;border-color:#2c4273}body.dark-mode .nav-chip.active{background:linear-gradient(135deg,#ffb295,#f2757b);color:#fff}
+@media(max-width:920px){.hero,.grid-2{grid-template-columns:1fr}.hero-main{border-radius:28px 28px 0 0}.hero-side{border-radius:0 0 28px 28px}.journey{grid-template-columns:repeat(3,1fr)}.grid-3{grid-template-columns:1fr}.topbar{grid-template-columns:1fr auto}.topic-pill,.topic-copy{grid-column:1/-1}}
+@media(max-width:640px){.app-shell{padding:0 10px 28px}.topbar{margin:0 -10px 14px;padding:12px 14px;gap:10px;border-radius:0 0 24px 24px}.brand-logo{width:52px;height:52px;flex-basis:52px}.brand strong{font-size:1.05rem}.brand span{font-size:.66rem}.header-actions{grid-column:1/-1}.topic-pill{font-size:.86rem;padding:8px 14px}.topic-copy span{font-size:.7rem;max-width:none}.nav-dock{margin:10px 0 16px;padding:10px 12px;border-radius:20px;overflow:hidden}.nav{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}.nav::-webkit-scrollbar{display:none}.nav-chip{flex:0 0 auto;padding:10px 14px}.hero-main,.hero-side,.content-card{padding:20px;border-radius:22px}.hero-main{border-radius:22px 22px 0 0}.hero-side{border-radius:0 0 22px 22px}h1{font-size:clamp(2.25rem,10.5vw,3.15rem);line-height:1;max-width:9.6ch}.hero-main p{max-width:none;font-size:.98rem}.illustration{min-height:360px}.character{transform:scale(.83);transform-origin:bottom center}.char-medis{left:4%}.char-ibu{left:31%}.char-aku{left:54%}.char-rena{left:71%}.pulse-heart{width:104px;height:104px;left:18px}.ecg{width:210px;left:18px}.stat-row{grid-template-columns:1fr}.journey{grid-template-columns:1fr 1fr;gap:8px}.step{min-height:82px;padding:11px 8px}.scene-grid{grid-template-columns:1fr;overflow:visible}.scene-card{min-width:0}.cta-row,.bottom-actions,.viewer-tools{display:grid;grid-template-columns:1fr;gap:10px}.btn{width:100%}.modal-backdrop.open{align-items:flex-end;padding:0}.modal{border-radius:24px 24px 0 0;max-height:88vh;padding:20px}}
+
+/* ===== FINAL APP AUDIT: CHARACTER-INTEGRATED CERpen JANTUNG ===== */
+html,body{max-width:100%;overflow-x:hidden!important}
+img{max-width:100%;height:auto}
+button,.btn,.nav-chip,.choice,.step,.scene-card,.action-item{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.nav-dock .nav{scrollbar-width:none}
+.nav-dock .nav::-webkit-scrollbar{display:none}
+.hero-cast-card img,.cast-feature img,.cast-card img{
+  object-fit:contain!important;
+  object-position:center!important;
+}
+.hero-side{
+  min-height:100%;
+}
+.illustration{
+  min-height:430px!important;
+}
+.hero-cast-wrap{
+  z-index:5;
+}
+.hero-cast-card{
+  overflow:hidden;
+}
+.cast-card img{
+  aspect-ratio:4/5;
+  object-fit:cover!important;
+  object-position:top center!important;
+}
+.cast-feature img{
+  object-fit:contain!important;
+}
+.content-card p,.content-card li,.story-box p,.info-box p,.cast-card p,.support-card p{
+  color:#263f61!important;
+  opacity:1!important;
+  font-weight:640!important;
+}
+.content-card h2,.content-card h3,.cast-card h4,.support-card h4{
+  color:#06154d!important;
+  opacity:1!important;
+}
+body.dark-mode .content-card p,
+body.dark-mode .content-card li,
+body.dark-mode .story-box p,
+body.dark-mode .info-box p,
+body.dark-mode .cast-card p,
+body.dark-mode .support-card p{
+  color:#dcecff!important;
+}
+body.dark-mode .content-card h2,
+body.dark-mode .content-card h3,
+body.dark-mode .cast-card h4,
+body.dark-mode .support-card h4{
+  color:#ffffff!important;
+}
+@media(max-width:920px){
+  .hero{grid-template-columns:1fr!important}
+  .hero-main{border-radius:28px 28px 0 0!important}
+  .hero-side{border-radius:0 0 28px 28px!important}
+  .cast-gallery{grid-template-columns:1fr!important}
+}
+@media(max-width:640px){
+  .topbar{
+    grid-template-columns:1fr!important;
+    align-items:start!important;
+  }
+  .header-actions{
+    display:grid!important;
+    grid-template-columns:1fr 1fr!important;
+    width:100%!important;
+  }
+  .header-actions .icon-btn{
+    width:100%!important;
+    min-height:44px!important;
+  }
+  .topic-pill{
+    justify-self:start!important;
+  }
+  .nav-dock .nav{
+    flex-wrap:nowrap!important;
+    overflow-x:auto!important;
+    justify-content:flex-start!important;
+  }
+  .nav-chip{
+    white-space:nowrap!important;
+  }
+  .illustration{
+    min-height:365px!important;
+  }
+  .hero-cast-wrap{
+    inset:14px 10px 12px 10px!important;
+  }
+  .hero-cast-card{
+    padding:10px!important;
+    border-radius:20px!important;
+  }
+  .hero-cast-meta{
+    gap:5px!important;
+  }
+  .hero-cast-tag{
+    font-size:.68rem!important;
+    padding:5px 8px!important;
+  }
+  .pulse-heart{
+    opacity:.55;
+  }
+  .ecg{
+    opacity:.85;
+  }
+  .cast-grid,.support-grid,.grid-2,.grid-3{
+    grid-template-columns:1fr!important;
+  }
+  .cast-card img{
+    aspect-ratio:auto!important;
+    object-fit:contain!important;
+  }
+  .table-reflect{
+    display:block;
+    overflow-x:auto;
+  }
+  .table-reflect td,.table-reflect th{
+    min-width:180px;
+  }
+}
+
+
+/* ===== HERO CERITA RELEVAN FINAL ===== */
+.illustration-story{
+  min-height:430px!important;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:18px;
+  background:linear-gradient(180deg,#f7f0e3 0%,#eef4ff 100%)!important;
+}
+.story-hero-frame{
+  position:relative;
+  width:100%;
+  height:100%;
+  min-height:390px;
+  border-radius:28px;
+  overflow:hidden;
+  background:linear-gradient(180deg,#fffaf0,#eef4ff);
+  border:1px solid #e3e8f6;
+  box-shadow:0 22px 46px rgba(16,33,79,.14);
+}
+.story-hero-img{
+  width:100%;
+  height:100%;
+  min-height:390px;
+  object-fit:cover;
+  display:block;
+}
+.story-hero-frame::after{
+  content:"";
+  position:absolute; inset:0;
+  background:linear-gradient(180deg,rgba(6,17,45,.04) 0%,rgba(6,17,45,.08) 45%,rgba(6,17,45,.52) 100%);
+  pointer-events:none;
+}
+.story-hero-overlay{
+  position:absolute;
+  left:18px; right:18px; bottom:18px;
+  z-index:2;
+  background:rgba(255,255,255,.90);
+  backdrop-filter:blur(8px);
+  border:1px solid rgba(255,255,255,.92);
+  border-radius:22px;
+  padding:16px 18px;
+  box-shadow:0 12px 30px rgba(12,28,75,.16);
+}
+.story-kicker{
+  display:inline-flex;
+  align-items:center;
+  padding:7px 12px;
+  border-radius:999px;
+  font-weight:900;
+  font-size:.8rem;
+  letter-spacing:.02em;
+  color:#0b356b;
+  background:#eef4ff;
+  border:1px solid #dce8ff;
+  margin-bottom:10px;
+}
+.story-title{
+  font-size:1.15rem;
+  line-height:1.35;
+  font-weight:900;
+  color:#081949;
+  margin-bottom:6px;
+}
+.story-sub{
+  font-size:.94rem;
+  line-height:1.65;
+  color:#304a6f;
+  font-weight:640;
+}
+.story-chip{
+  position:absolute;
+  z-index:2;
+  padding:10px 14px;
+  border-radius:999px;
+  font-weight:900;
+  box-shadow:0 14px 24px rgba(13,29,73,.12);
+  border:1px solid rgba(255,255,255,.88);
+}
+.story-chip.chip-a{
+  left:18px; top:18px;
+  background:rgba(255,255,255,.92);
+  color:#0e326b;
+}
+.story-chip.chip-b{
+  right:18px; top:18px;
+  background:#fff4de;
+  color:#9a5a0a;
+  transform:rotate(-3deg);
+}
+body.dark-mode .illustration-story{
+  background:linear-gradient(180deg,#0b1839 0%,#12224d 100%)!important;
+}
+body.dark-mode .story-hero-frame{
+  background:linear-gradient(180deg,#0d1b40,#12224b);
+  border-color:#223866;
+  box-shadow:0 20px 46px rgba(0,0,0,.34);
+}
+body.dark-mode .story-hero-frame::after{
+  background:linear-gradient(180deg,rgba(0,0,0,.12) 0%,rgba(0,0,0,.18) 42%,rgba(4,10,28,.66) 100%);
+}
+body.dark-mode .story-hero-overlay{
+  background:rgba(8,19,53,.88);
+  border-color:rgba(129,163,230,.22);
+}
+body.dark-mode .story-kicker{
+  background:#152a60;
+  border-color:#24427a;
+  color:#eef4ff;
+}
+body.dark-mode .story-title{color:#ffffff}
+body.dark-mode .story-sub{color:#d9e6ff}
+body.dark-mode .story-chip.chip-a{
+  background:rgba(8,19,53,.88);
+  color:#eef4ff;
+  border-color:#26477f;
+}
+body.dark-mode .story-chip.chip-b{
+  background:#30220f;
+  color:#ffd893;
+  border-color:#6d5527;
+}
+@media (max-width:640px){
+  .illustration-story{padding:12px; min-height:360px!important}
+  .story-hero-frame,
+  .story-hero-img{min-height:320px}
+  .story-hero-overlay{
+    left:12px; right:12px; bottom:12px;
+    padding:12px 14px;
+    border-radius:18px;
+  }
+  .story-title{font-size:1rem}
+  .story-sub{font-size:.87rem; line-height:1.55}
+  .story-chip{
+    padding:7px 11px;
+    font-size:.75rem;
+  }
+  .story-chip.chip-b{
+    max-width:56%;
+    text-align:center;
+  }
+}
+
+
+/* ===== FINAL HERO REFINEMENT · CERITA JANTUNG PREMIUM ===== */
+.hero-refined{
+  display:grid!important;
+  grid-template-columns:.98fr 1.02fr!important;
+  gap:0!important;
+  align-items:stretch!important;
+  margin-bottom:16px!important;
+  border-radius:30px!important;
+  overflow:hidden!important;
+  box-shadow:0 24px 52px rgba(6,22,74,.12)!important;
+}
+.hero-refined .hero-main,
+.hero-refined .hero-side{
+  box-shadow:none!important;
+  border:0!important;
+}
+.hero-refined .hero-main{
+  min-height:520px!important;
+  padding:42px 40px 34px!important;
+  display:flex!important;
+  flex-direction:column!important;
+  justify-content:center!important;
+  background:
+    radial-gradient(520px 240px at 15% 10%, rgba(255,255,255,.55), transparent 60%),
+    linear-gradient(180deg,#fff0d7 0%,#fff0d7 53%,#e8f1ff 53%,#e8f1ff 100%)!important;
+  border-radius:0!important;
+}
+.hero-refined .hero-main h1{
+  display:flex!important;
+  flex-direction:column!important;
+  gap:2px!important;
+  font-size:clamp(3.05rem,4.9vw,4.55rem)!important;
+  line-height:.96!important;
+  letter-spacing:-.052em!important;
+  max-width:8.9ch!important;
+  margin:0 0 22px!important;
+}
+.hero-refined .hero-main h1 span{
+  display:block!important;
+}
+.hero-refined .hero-main p{
+  font-size:1.08rem!important;
+  line-height:1.72!important;
+  max-width:34ch!important;
+  color:#123a85!important;
+  margin:0!important;
+}
+.hero-refined .hero-side{
+  min-height:520px!important;
+  padding:24px!important;
+  display:grid!important;
+  grid-template-rows:minmax(0,1fr) auto!important;
+  gap:14px!important;
+  background:
+    radial-gradient(360px 260px at 45% 70%, rgba(119,80,230,.15), transparent 60%),
+    linear-gradient(180deg,#fff0d7 0%,#fff0d7 53%,#e8f1ff 53%,#e8f1ff 100%)!important;
+  border-radius:0!important;
+}
+.hero-refined .illustration-story{
+  min-height:0!important;
+  height:100%!important;
+  padding:0!important;
+  background:transparent!important;
+}
+.hero-refined .story-hero-frame{
+  height:100%!important;
+  min-height:330px!important;
+  border-radius:26px!important;
+  box-shadow:0 18px 42px rgba(9,30,74,.14)!important;
+}
+.hero-refined .story-hero-img{
+  height:100%!important;
+  min-height:330px!important;
+  object-fit:cover!important;
+  object-position:center center!important;
+}
+.hero-refined .story-hero-frame::after{
+  background:linear-gradient(180deg,rgba(6,17,45,.02) 0%,rgba(6,17,45,.06) 55%,rgba(6,17,45,.18) 100%)!important;
+}
+.hero-refined .story-hero-overlay{
+  display:none!important;
+}
+.story-caption-card{
+  background:rgba(255,255,255,.92)!important;
+  border:1px solid rgba(255,255,255,.95)!important;
+  border-radius:24px!important;
+  padding:16px 18px!important;
+  box-shadow:0 14px 34px rgba(8,28,74,.10)!important;
+  backdrop-filter:blur(8px)!important;
+}
+.story-caption-card .story-kicker{
+  margin-bottom:9px!important;
+}
+.story-caption-card .story-title{
+  display:block!important;
+  width:100%!important;
+  border-radius:18px!important;
+  background:#fff8e8!important;
+  border:1px solid #edcc88!important;
+  color:#071955!important;
+  padding:11px 14px!important;
+  font-size:1.05rem!important;
+  line-height:1.35!important;
+  font-weight:950!important;
+  margin-bottom:10px!important;
+}
+.story-caption-card .story-sub{
+  color:#304a6f!important;
+  font-size:.94rem!important;
+  line-height:1.62!important;
+  font-weight:680!important;
+}
+.hero-refined .story-chip{
+  font-size:.86rem!important;
+  padding:9px 14px!important;
+}
+.hero-refined .story-chip.chip-a{
+  left:18px!important;
+  top:18px!important;
+}
+.hero-refined .story-chip.chip-b{
+  right:18px!important;
+  top:18px!important;
+  transform:rotate(-2deg)!important;
+}
+.stat-row-refined{
+  grid-template-columns:repeat(3, minmax(0, 1fr))!important;
+  gap:14px!important;
+  margin:0 0 22px!important;
+}
+.stat-row-refined .stat-card{
+  min-height:108px!important;
+  display:flex!important;
+  flex-direction:column!important;
+  justify-content:center!important;
+  padding:18px 20px!important;
+  border-radius:22px!important;
+  border:1px solid #dfe7f5!important;
+  background:linear-gradient(180deg,#ffffff 0%,#fbfdff 100%)!important;
+  box-shadow:0 12px 28px rgba(9,30,74,.08)!important;
+}
+.stat-row-refined .stat-card b{
+  font-size:1.18rem!important;
+  color:#08266e!important;
+  margin-bottom:5px!important;
+}
+.stat-row-refined .stat-card span{
+  color:#254c7b!important;
+  line-height:1.58!important;
+  font-weight:720!important;
+}
+.hero-refined .cta-row{
+  margin-top:26px!important;
+}
+.hero-refined .btn{
+  box-shadow:0 10px 22px rgba(8,28,74,.08)!important;
+}
+
+/* Dark mode refinement */
+body.dark-mode .hero-refined .hero-main,
+body.dark-mode .hero-refined .hero-side{
+  background:
+    radial-gradient(520px 240px at 15% 10%, rgba(255,255,255,.05), transparent 60%),
+    linear-gradient(180deg,#1a2746 0%,#1a2746 53%,#15223c 53%,#15223c 100%)!important;
+}
+body.dark-mode .story-caption-card{
+  background:rgba(9,20,52,.90)!important;
+  border-color:rgba(135,165,230,.22)!important;
+}
+body.dark-mode .story-caption-card .story-title{
+  background:#1d2b54!important;
+  border-color:#344d87!important;
+  color:#ffffff!important;
+}
+body.dark-mode .story-caption-card .story-sub{
+  color:#dce8ff!important;
+}
+body.dark-mode .stat-row-refined .stat-card{
+  background:linear-gradient(180deg,#132249 0%,#101f43 100%)!important;
+  border-color:#2a4174!important;
+}
+body.dark-mode .stat-row-refined .stat-card b{
+  color:#ffffff!important;
+}
+body.dark-mode .stat-row-refined .stat-card span{
+  color:#dce8ff!important;
+}
+
+/* Tablet */
+@media(max-width:920px){
+  .hero-refined{
+    grid-template-columns:1fr!important;
+    border-radius:28px!important;
+  }
+  .hero-refined .hero-main{
+    min-height:auto!important;
+    padding:34px 30px 28px!important;
+  }
+  .hero-refined .hero-side{
+    min-height:auto!important;
+    padding:22px!important;
+  }
+  .hero-refined .hero-main h1{
+    max-width:10.5ch!important;
+  }
+}
+
+/* HP */
+@media(max-width:640px){
+  .hero-refined{
+    border-radius:22px!important;
+    margin-bottom:14px!important;
+  }
+  .hero-refined .hero-main{
+    padding:26px 20px 22px!important;
+  }
+  .hero-refined .hero-main h1{
+    font-size:clamp(2.25rem,10.6vw,3.08rem)!important;
+    line-height:1!important;
+    max-width:9.6ch!important;
+    margin-bottom:16px!important;
+  }
+  .hero-refined .hero-main p{
+    max-width:none!important;
+    font-size:.98rem!important;
+    line-height:1.66!important;
+  }
+  .hero-refined .hero-side{
+    padding:14px!important;
+    gap:12px!important;
+  }
+  .hero-refined .story-hero-frame,
+  .hero-refined .story-hero-img{
+    min-height:260px!important;
+  }
+  .hero-refined .story-hero-img{
+    object-position:center top!important;
+  }
+  .story-caption-card{
+    padding:13px 14px!important;
+    border-radius:20px!important;
+  }
+  .story-caption-card .story-title{
+    font-size:.96rem!important;
+    padding:10px 12px!important;
+  }
+  .story-caption-card .story-sub{
+    font-size:.86rem!important;
+  }
+  .hero-refined .story-chip{
+    font-size:.72rem!important;
+    padding:7px 10px!important;
+  }
+  .hero-refined .story-chip.chip-b{
+    max-width:52%!important;
+    text-align:center!important;
+  }
+  .stat-row-refined{
+    grid-template-columns:1fr!important;
+    gap:10px!important;
+    margin-bottom:18px!important;
+  }
+  .stat-row-refined .stat-card{
+    min-height:0!important;
+    padding:14px 16px!important;
+  }
+}
+
+
+/* ===== HOTFIX: LABEL HERO TIDAK MENUTUPI GAMBAR ===== */
+.hero-refined .hero-side{
+  grid-template-rows:minmax(0,1fr) auto auto!important;
+}
+.story-meta-row{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  flex-wrap:wrap;
+  margin-top:-2px;
+}
+.story-meta-pill{
+  display:inline-flex;
+  align-items:center;
+  min-height:42px;
+  padding:10px 16px;
+  border-radius:999px;
+  font-weight:900;
+  font-size:.88rem;
+  box-shadow:0 8px 18px rgba(12,29,73,.08);
+  border:1px solid #e3e7f4;
+  background:#ffffff;
+  line-height:1.2;
+}
+.story-meta-pill.location{
+  color:#0b3270;
+  background:#ffffff;
+}
+.story-meta-pill.quote{
+  color:#9a5a0a;
+  background:#fff7e7;
+  border-color:#f0d390;
+}
+.hero-refined .story-chip{
+  display:none!important;
+}
+body.dark-mode .story-meta-pill{
+  background:#13254d;
+  border-color:#284575;
+  color:#eef4ff;
+  box-shadow:0 8px 20px rgba(0,0,0,.22);
+}
+body.dark-mode .story-meta-pill.quote{
+  background:#31230f;
+  color:#ffd797;
+  border-color:#6c5428;
+}
+@media(max-width:640px){
+  .story-meta-row{
+    gap:8px;
+  }
+  .story-meta-pill{
+    min-height:36px;
+    padding:8px 12px;
+    font-size:.77rem;
+  }
+}
+
+
+/* ===== PREMIUM LEVEL-UP FINAL · CERITA JANTUNG ===== */
+:root{
+  --premium-navy:#06164a;
+  --premium-blue:#0d2d78;
+  --premium-gold:#f3ad38;
+  --premium-red:#d8444f;
+  --premium-cream:#fff2dc;
+  --premium-sky:#eaf2ff;
+  --premium-ink:#06154d;
+  --premium-muted:#28496e;
+}
+body{
+  background:
+    radial-gradient(900px 420px at -10% 0%, rgba(243,173,56,.16), transparent 60%),
+    radial-gradient(760px 360px at 108% 5%, rgba(216,68,79,.12), transparent 60%),
+    linear-gradient(180deg,#f7f8fc 0%,#edf3fa 100%)!important;
+}
+.topbar{
+  background:
+    radial-gradient(600px 160px at 12% 0%, rgba(255,177,60,.12), transparent 60%),
+    linear-gradient(180deg,#06164a 0%,#071e63 100%)!important;
+  box-shadow:0 18px 40px rgba(3,14,52,.20)!important;
+}
+.nav-dock{
+  background:rgba(255,255,255,.82)!important;
+  backdrop-filter:blur(12px)!important;
+  border:1px solid rgba(225,234,248,.88)!important;
+  box-shadow:0 14px 34px rgba(6,22,74,.10)!important;
+}
+.content-card{
+  background:
+    radial-gradient(520px 220px at 100% 0%, rgba(243,173,56,.08), transparent 66%),
+    linear-gradient(180deg,#ffffff 0%,#fbfdff 100%)!important;
+  border:1px solid #dfe7f5!important;
+  box-shadow:0 22px 52px rgba(6,22,74,.11)!important;
+}
+.section-heading{
+  max-width:820px;
+  margin-bottom:20px;
+}
+.section-kicker,
+.reader-pill{
+  display:inline-flex;
+  align-items:center;
+  padding:8px 13px;
+  border-radius:999px;
+  background:#fff4dd;
+  color:#9a5a0a;
+  border:1px solid #efd093;
+  font-weight:950;
+  font-size:.86rem;
+  margin-bottom:10px;
+}
+.section-heading h2{
+  margin-bottom:8px!important;
+}
+.section-heading p{
+  margin:0;
+  color:#294b70!important;
+  font-weight:660!important;
+}
+.story-premium-card{
+  overflow:hidden;
+}
+.premium-scene-grid{
+  margin:14px 0 18px;
+}
+.premium-scene-grid .scene-card{
+  position:relative;
+  overflow:hidden;
+  border-radius:24px!important;
+  background:
+    linear-gradient(180deg,#ffffff 0%,#f8fbff 100%)!important;
+  border:1px solid #dfe7f5!important;
+}
+.premium-scene-grid .scene-card::before{
+  content:"";
+  position:absolute;
+  inset:0 0 auto 0;
+  height:5px;
+  background:linear-gradient(90deg,#7750e6,#f3ad38,#d8444f);
+}
+.premium-scene-grid .scene-card b{
+  color:#071955!important;
+  font-weight:950!important;
+}
+.premium-scene-grid .scene-card span{
+  color:#37577a!important;
+  font-weight:680!important;
+}
+.story-note-box{
+  padding:16px 18px;
+  border-radius:22px;
+  background:linear-gradient(180deg,#fff5e6 0%,#fffaf2 100%);
+  border:1px solid #efd39f;
+  color:#6f4308;
+  font-weight:720;
+  line-height:1.68;
+  margin:4px 0 20px;
+}
+.full-story-reader{
+  margin-top:20px;
+  padding:24px;
+  border-radius:30px;
+  background:
+    linear-gradient(180deg,#fffdf9 0%,#ffffff 100%);
+  border:1px solid #e4eaf5;
+  box-shadow:0 16px 38px rgba(6,22,74,.08);
+}
+.reader-head{
+  border-bottom:1px solid #e7edf7;
+  padding-bottom:16px;
+  margin-bottom:18px;
+}
+.reader-head h3{
+  font-size:clamp(1.55rem,2.6vw,2.25rem)!important;
+  margin:0 0 8px!important;
+  color:#06154d!important;
+}
+.reader-head p{
+  margin:0!important;
+  max-width:760px;
+  color:#36577b!important;
+  font-weight:660!important;
+}
+.chapter-block{
+  position:relative;
+  padding:22px 22px 22px 28px;
+  margin:16px 0;
+  border-radius:24px;
+  background:
+    linear-gradient(180deg,#ffffff 0%,#fbfdff 100%);
+  border:1px solid #e1e8f4;
+  box-shadow:0 10px 24px rgba(6,22,74,.06);
+}
+.chapter-block img{
+  width:100%;
+  max-height:420px;
+  object-fit:contain;
+  background:#f4f6fb;
+  border-radius:18px;
+  margin-bottom:14px;
+  box-shadow:0 10px 24px rgba(6,22,74,.08);
+}
+.chapter-block::before{
+  content:"";
+  position:absolute;
+  left:0;
+  top:20px;
+  bottom:20px;
+  width:6px;
+  border-radius:999px;
+  background:linear-gradient(180deg,#d8444f,#f3ad38);
+}
+.chapter-label{
+  display:inline-flex;
+  padding:7px 12px;
+  border-radius:999px;
+  background:#eef4ff;
+  color:#0e3472;
+  border:1px solid #dbe7fb;
+  font-weight:950;
+  font-size:.84rem;
+  margin-bottom:10px;
+}
+.chapter-block p{
+  margin:10px 0 0!important;
+  color:#263f61!important;
+  font-size:1.02rem!important;
+  line-height:1.82!important;
+  font-weight:620!important;
+}
+.story-caption-card{
+  border-color:#e5ebf5!important;
+  box-shadow:0 16px 34px rgba(6,22,74,.10)!important;
+}
+.story-caption-card .story-title{
+  background:linear-gradient(180deg,#fff7e8 0%,#fffaf2 100%)!important;
+}
+.stat-row-refined .stat-card{
+  position:relative;
+  overflow:hidden;
+}
+.stat-row-refined .stat-card::before{
+  content:"";
+  position:absolute;
+  inset:0 auto 0 0;
+  width:5px;
+  background:linear-gradient(180deg,#d8444f,#f3ad38);
+}
+.cast-card,
+.cast-feature,
+.support-card,
+.info-box,
+.story-box,
+.action-item,
+.summary-box{
+  box-shadow:0 12px 30px rgba(6,22,74,.08)!important;
+}
+.btn.primary{
+  background:linear-gradient(135deg,#7251e6 0%,#5c3fd4 100%)!important;
+  box-shadow:0 12px 24px rgba(114,81,230,.22)!important;
+}
+.btn.secondary{
+  background:linear-gradient(135deg,#f3ad38 0%,#ee9821 100%)!important;
+  box-shadow:0 12px 24px rgba(243,173,56,.18)!important;
+}
+.btn.ghost{
+  background:#ffffff!important;
+  color:#5c3fd4!important;
+}
+
+/* Dark mode premium */
+body.dark-mode{
+  background:
+    radial-gradient(900px 420px at -10% 0%, rgba(243,173,56,.08), transparent 60%),
+    radial-gradient(760px 360px at 108% 5%, rgba(216,68,79,.08), transparent 60%),
+    linear-gradient(180deg,#071228 0%,#0d1933 100%)!important;
+}
+body.dark-mode .nav-dock,
+body.dark-mode .content-card,
+body.dark-mode .full-story-reader,
+body.dark-mode .chapter-block{
+  background:linear-gradient(180deg,#121f40 0%,#0f1b38 100%)!important;
+  border-color:#273c70!important;
+}
+body.dark-mode .reader-head{
+  border-color:#273c70!important;
+}
+body.dark-mode .reader-head h3,
+body.dark-mode .chapter-block p,
+body.dark-mode .section-heading h2{
+  color:#ffffff!important;
+}
+body.dark-mode .reader-head p,
+body.dark-mode .section-heading p,
+body.dark-mode .chapter-block p{
+  color:#dcecff!important;
+}
+body.dark-mode .chapter-label{
+  background:#152a60!important;
+  color:#eef4ff!important;
+  border-color:#2a477d!important;
+}
+body.dark-mode .story-note-box{
+  background:#2d2214!important;
+  color:#ffdca1!important;
+  border-color:#6a532b!important;
+}
+
+/* HP final */
+@media(max-width:640px){
+  .content-card{
+    padding:20px!important;
+    border-radius:24px!important;
+  }
+  .full-story-reader{
+    padding:16px;
+    border-radius:24px;
+  }
+  .chapter-block{
+    padding:18px 16px 18px 22px;
+    border-radius:20px;
+  }
+  .chapter-block p{
+    font-size:.98rem!important;
+    line-height:1.75!important;
+  }
+  .reader-head h3{
+    font-size:1.45rem!important;
+  }
+  .section-kicker,
+  .reader-pill,
+  .chapter-label{
+    font-size:.76rem;
+  }
+}
+
+
+/* ===== LOGO SAKTI DISERAGAMKAN ===== */
+.brand{
+  display:flex!important;
+  align-items:center!important;
+  gap:14px!important;
+  min-width:300px!important;
+}
+.brand-logo{
+  width:86px!important;
+  height:58px!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  background:transparent!important;
+  border:none!important;
+  border-radius:0!important;
+  overflow:visible!important;
+  box-shadow:none!important;
+}
+.brand-logo::before,
+.brand-logo::after{
+  content:none!important;
+}
+.brand-logo img{
+  width:86px!important;
+  height:58px!important;
+  object-fit:contain!important;
+  display:block!important;
+  filter:drop-shadow(0 8px 15px rgba(0,0,0,.22));
+}
+.brand-title strong{
+  display:block!important;
+  color:#f6a53b!important;
+  font-family:Georgia,serif!important;
+  font-size:1.95rem!important;
+  line-height:1!important;
+  letter-spacing:.04em!important;
+  font-weight:900!important;
+}
+.brand-title span{
+  display:block!important;
+  color:#eef3ff!important;
+  font-size:.76rem!important;
+  line-height:1.18!important;
+  margin-top:4px!important;
+  font-weight:800!important;
+}
+@media (max-width: 820px){
+  .brand{
+    min-width:0!important;
+    gap:10px!important;
+  }
+  .brand-logo{
+    width:72px!important;
+    height:48px!important;
+  }
+  .brand-logo img{
+    width:72px!important;
+    height:48px!important;
+  }
+  .brand-title strong{
+    font-size:1.55rem!important;
+  }
+  .brand-title span{
+    font-size:.66rem!important;
+  }
+}
+@media (max-width: 560px){
+  .brand{
+    gap:8px!important;
+  }
+  .brand-logo{
+    width:64px!important;
+    height:44px!important;
+  }
+  .brand-logo img{
+    width:64px!important;
+    height:44px!important;
+  }
+  .brand-title strong{
+    font-size:1.28rem!important;
+  }
+  .brand-title span{
+    font-size:.60rem!important;
+  }
+}
+
+
+/* ===== DARK MODE TOTAL READABILITY PATCH ===== */
+body.dark-mode{color:#f3f7ff!important}
+body.dark-mode .section,
+body.dark-mode .content-card,
+body.dark-mode .full-story-reader,
+body.dark-mode .chapter-block,
+body.dark-mode .cast-card,
+body.dark-mode .cast-feature,
+body.dark-mode .support-card,
+body.dark-mode .story-box,
+body.dark-mode .story-premium-card,
+body.dark-mode .story-caption-card,
+body.dark-mode .story-note-box,
+body.dark-mode .summary-box,
+body.dark-mode .info-box,
+body.dark-mode .action-item,
+body.dark-mode .scene-card,
+body.dark-mode .stat-card,
+body.dark-mode .modal,
+body.dark-mode .panel,
+body.dark-mode .nav-dock,
+body.dark-mode .footer{
+  color:#eef4ff!important;
+}
+body.dark-mode p,
+body.dark-mode li,
+body.dark-mode span,
+body.dark-mode label,
+body.dark-mode small,
+body.dark-mode em,
+body.dark-mode textarea,
+body.dark-mode input,
+body.dark-mode select,
+body.dark-mode option,
+body.dark-mode .refs,
+body.dark-mode .reader-head p,
+body.dark-mode .chapter-block p,
+body.dark-mode .section-heading p,
+body.dark-mode .hero-main p,
+body.dark-mode .scene-card span,
+body.dark-mode .stat-card span,
+body.dark-mode .cast-card p,
+body.dark-mode .support-card p,
+body.dark-mode .summary-box p,
+body.dark-mode .story-sub,
+body.dark-mode .story-note-box,
+body.dark-mode .story-caption-card p,
+body.dark-mode .story-box p,
+body.dark-mode .action-item p,
+body.dark-mode .footer,
+body.dark-mode .progress-label{
+  color:#dfe8ff!important;
+  opacity:1!important;
+}
+body.dark-mode h1,
+body.dark-mode h2,
+body.dark-mode h3,
+body.dark-mode h4,
+body.dark-mode strong,
+body.dark-mode b,
+body.dark-mode .story-title,
+body.dark-mode .reader-head h3,
+body.dark-mode .chapter-block h3,
+body.dark-mode .content-card > h2,
+body.dark-mode .content-card > h3,
+body.dark-mode .scene-card b,
+body.dark-mode .stat-card b,
+body.dark-mode .cast-card b,
+body.dark-mode .support-card b,
+body.dark-mode .topic-copy b,
+body.dark-mode .brand-title strong{
+  color:#ffffff!important;
+}
+body.dark-mode .eyebrow,
+body.dark-mode .section-kicker,
+body.dark-mode .reader-pill,
+body.dark-mode .chapter-label,
+body.dark-mode .mini-label,
+body.dark-mode .story-meta-pill,
+body.dark-mode .modal-stage{
+  background:#1b2f59!important;
+  border-color:#4867a8!important;
+  color:#ffffff!important;
+}
+body.dark-mode .info-box,
+body.dark-mode .chapter-block,
+body.dark-mode .full-story-reader,
+body.dark-mode .cast-card,
+body.dark-mode .cast-feature,
+body.dark-mode .support-card,
+body.dark-mode .story-box,
+body.dark-mode .story-premium-card,
+body.dark-mode .story-caption-card,
+body.dark-mode .summary-box,
+body.dark-mode .action-item,
+body.dark-mode .scene-card,
+body.dark-mode .stat-card{
+  background:linear-gradient(180deg,#142446 0%,#0f1d39 100%)!important;
+  border-color:#2f4a7f!important;
+  box-shadow:0 14px 30px rgba(0,0,0,.26)!important;
+}
+body.dark-mode .story-note-box{
+  background:linear-gradient(180deg,#2d2440 0%,#221b35 100%)!important;
+  border-color:#6d5b97!important;
+  color:#f6ecff!important;
+}
+body.dark-mode .story-title,
+body.dark-mode .story-caption-card .story-title{
+  background:linear-gradient(180deg,#182d58 0%,#142648 100%)!important;
+  border-color:#39598f!important;
+  color:#ffffff!important;
+}
+body.dark-mode .choice,
+body.dark-mode .btn.ghost,
+body.dark-mode .btn.secondary,
+body.dark-mode .icon-btn,
+body.dark-mode .nav-chip{
+  background:#182b53!important;
+  color:#f4f8ff!important;
+  border:1px solid #395789!important;
+}
+body.dark-mode .choice.active,
+body.dark-mode .choice.selected,
+body.dark-mode .btn.primary,
+body.dark-mode .nav-chip.active{
+  color:#ffffff!important;
+}
+body.dark-mode textarea,
+body.dark-mode input,
+body.dark-mode select{
+  background:#0b1730!important;
+  color:#ffffff!important;
+  border:1px solid #3c578a!important;
+}
+body.dark-mode textarea::placeholder,
+body.dark-mode input::placeholder{
+  color:#adc2e8!important;
+}
+body.dark-mode .topbar{background:linear-gradient(180deg,#07153d 0%,#092652 100%)!important}
+body.dark-mode .hero-main,
+body.dark-mode .hero-side{
+  background:linear-gradient(180deg,#172a4f 0%,#172a4f 54%,#12213f 54%,#12213f 100%)!important;
+}
+body.dark-mode .topic-copy span,
+body.dark-mode .brand-title span{
+  color:#eef4ff!important;
+}
+body.dark-mode .footer{border-top:1px solid rgba(138,167,219,.18)}
+body.dark-mode .progress-track{background:#22365f!important}
+body.dark-mode .modal-close{background:#f4f7ff!important;color:#112c63!important}
+body.dark-mode .info-box.red,
+body.dark-mode .info-box.mint,
+body.dark-mode .info-box.cream,
+body.dark-mode .info-box.blue,
+body.dark-mode .info-box.green,
+body.dark-mode .info-box.orange{
+  background:linear-gradient(180deg,#172a4f 0%,#11203e 100%)!important;
+}
+body.dark-mode .chapter-block::before,
+body.dark-mode .stat-row-refined .stat-card::before,
+body.dark-mode .premium-scene-grid .scene-card::before{
+  opacity:1!important;
+}
+
+/* ===== FINAL OPERATIONAL LOCK ===== */
+button,.btn,.nav-chip,.choice,.step,.scene-card,.action-item,.icon-btn,.modal-close{
+  min-height:44px!important;
+}
+button:focus-visible,
+.btn:focus-visible,
+.nav-chip:focus-visible,
+.choice:focus-visible,
+.step:focus-visible,
+.scene-card:focus-visible,
+.action-item:focus-visible,
+.icon-btn:focus-visible,
+.modal-close:focus-visible,
+textarea:focus-visible{
+  outline:3px solid rgba(243,173,56,.55)!important;
+  outline-offset:3px!important;
+}
+.section.active{display:block!important}
+.section:not(.active){display:none!important}
+.modal-backdrop.open{display:flex!important}
+img{max-width:100%!important}
+@media(max-width:640px){
+  .table-reflect{display:block!important;overflow-x:auto!important}
+  .table-reflect td,.table-reflect th{min-width:180px!important}
+  .modal{width:100%!important}
+  .story-hero-img{max-height:420px!important}
+}
+body.dark-mode button:focus-visible,
+body.dark-mode textarea:focus-visible{
+  outline-color:rgba(255,216,150,.75)!important;
+}
+
+
+/* ===== FINAL ZERO-ERROR AUDIT PATCH ===== */
+#resetAll[hidden]{display:none!important}
+html,body{max-width:100%;overflow-x:hidden!important}
+*{box-sizing:border-box}
+img,svg,video{max-width:100%}
+@media(max-width:640px){
+  .app-shell{max-width:100%!important}
+  .hero-refined,.content-card,.nav-dock,.journey,.stat-row-refined{max-width:100%!important}
+}
+
+
+
+/* ===== CODEX JANTUNG PREMIUM POLISH ===== */
+:root{
+  --heart-navy:#06164a;
+  --heart-blue:#0e3d8f;
+  --heart-red:#d9414e;
+  --heart-rose:#fff0f2;
+  --heart-gold:#f5ad37;
+  --heart-mint:#eafaf4;
+}
+body{
+  background:
+    radial-gradient(820px 420px at 0% 8%,rgba(217,65,78,.13),transparent 62%),
+    radial-gradient(760px 360px at 100% 0%,rgba(245,173,55,.12),transparent 60%),
+    linear-gradient(180deg,#f8fbff 0%,#f3f7ff 48%,#fff8f9 100%)!important;
+}
+.app-shell{max-width:1280px!important;}
+.topbar{
+  background:
+    linear-gradient(135deg,rgba(6,22,74,.98),rgba(14,61,143,.96) 54%,rgba(142,31,49,.94))!important;
+  border:1px solid rgba(255,255,255,.10);
+  box-shadow:0 18px 42px rgba(9,29,80,.22)!important;
+}
+.brand-title b{color:#ffd178!important;}
+.topic-pill{
+  background:linear-gradient(135deg,var(--heart-red),#f06f79)!important;
+  box-shadow:0 14px 28px rgba(217,65,78,.24)!important;
+}
+.nav-dock{
+  position:sticky;
+  top:94px;
+  z-index:65;
+  background:rgba(255,255,255,.90)!important;
+  border-color:rgba(230,205,214,.88)!important;
+  box-shadow:0 18px 44px rgba(34,46,96,.12)!important;
+}
+.nav-chip.active{
+  background:linear-gradient(135deg,var(--heart-red),var(--heart-blue))!important;
+  color:#fff!important;
+}
+.progress-fill{
+  background:linear-gradient(90deg,var(--heart-blue),var(--heart-red),var(--heart-gold))!important;
+}
+.hero-refined{
+  gap:18px!important;
+  overflow:visible!important;
+  box-shadow:none!important;
+}
+.hero-refined .hero-main,
+.hero-refined .hero-side{
+  border-radius:32px!important;
+  border:1px solid rgba(227,211,219,.92)!important;
+  background:
+    radial-gradient(circle at 18% 12%,rgba(255,255,255,.96),transparent 30%),
+    linear-gradient(180deg,#ffffff 0%,#fff4f6 52%,#f4f8ff 100%)!important;
+  box-shadow:0 24px 58px rgba(39,49,101,.13)!important;
+}
+.eyebrow,.section-kicker,.reader-pill{
+  background:#fff0f2!important;
+  border-color:#ffd2d8!important;
+  color:#9b1f2e!important;
+}
+.hero-refined h1{color:#06164a!important;}
+.btn{transition:transform .18s ease,box-shadow .18s ease,filter .18s ease;}
+.btn:hover{transform:translateY(-2px);filter:saturate(1.06);}
+.primary{background:linear-gradient(135deg,var(--heart-red),#f06f79)!important;color:#fff!important;}
+.secondary{background:linear-gradient(135deg,var(--heart-gold),#ffd37c)!important;color:#251436!important;}
+.ghost{border-color:#d9e2f2!important;color:#0e3d8f!important;background:#fff!important;}
+.stat-row-refined .stat-card,
+.content-card,
+.cast-card,
+.support-card,
+.story-box,
+.summary-box,
+.action-item{
+  border-color:#e5d9e2!important;
+  background:linear-gradient(180deg,#fff,#fffafa)!important;
+  box-shadow:0 16px 36px rgba(39,49,101,.10)!important;
+}
+.stat-row-refined .stat-card b{color:var(--heart-red)!important;}
+.story-hero-frame{
+  background:linear-gradient(180deg,#fff,#fff6f7)!important;
+  border-color:#ffd4da!important;
+}
+.story-hero-img{
+  object-fit:contain!important;
+  background:linear-gradient(180deg,#fff6f7,#eef5ff);
+}
+.story-meta-pill,
+.story-caption-card{
+  border-color:#f1d7de!important;
+  box-shadow:0 14px 30px rgba(39,49,101,.11)!important;
+}
+.story-caption-card .story-title{color:#06164a!important;}
+.story-caption-card .story-sub{color:#304a6f!important;}
+.journey{
+  grid-template-columns:repeat(4,minmax(150px,1fr))!important;
+}
+.step{
+  border-color:#e5d9e2!important;
+  background:linear-gradient(180deg,#fff,#fffafa)!important;
+  transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease;
+}
+.step:hover,.step:focus-visible{
+  transform:translateY(-2px);
+  border-color:#ffb8c1!important;
+}
+.step.active{
+  background:linear-gradient(180deg,#fff0f2,#fff)!important;
+  border-color:#ffadb7!important;
+}
+.num{background:linear-gradient(135deg,var(--heart-red),var(--heart-blue))!important;}
+.premium-scene-grid .scene-card{
+  border-color:#e5d9e2!important;
+  background:linear-gradient(180deg,#fff,#fffafb)!important;
+  transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease;
+}
+.premium-scene-grid .scene-card:hover,
+.premium-scene-grid .scene-card:focus-visible,
+.premium-scene-grid .scene-card.is-active{
+  transform:translateY(-2px);
+  border-color:#ffadb7!important;
+  box-shadow:0 18px 36px rgba(217,65,78,.13)!important;
+}
+.premium-scene-grid .scene-card::before{
+  background:linear-gradient(90deg,var(--heart-red),var(--heart-gold),var(--heart-blue))!important;
+}
+.full-story-reader{
+  border-color:#e5d9e2!important;
+  background:linear-gradient(180deg,#fff,#fffafa)!important;
+  box-shadow:0 22px 52px rgba(39,49,101,.11)!important;
+}
+.reader-head{
+  background:
+    radial-gradient(circle at 100% 0%,rgba(217,65,78,.12),transparent 40%),
+    linear-gradient(135deg,#fff0f2,#f4f8ff)!important;
+  border-color:#ffd2d8!important;
+}
+.chapter-block{
+  border-color:#eadde5!important;
+  background:linear-gradient(180deg,#fff,#fbfdff)!important;
+  transition:border-color .18s ease,box-shadow .18s ease,transform .18s ease;
+}
+.chapter-block:hover,
+.chapter-block.is-reading{
+  border-color:#ffadb7!important;
+  box-shadow:0 14px 30px rgba(217,65,78,.10)!important;
+}
+.chapter-label{
+  background:#fff0f2!important;
+  color:#9b1f2e!important;
+  border-color:#ffd2d8!important;
+}
+textarea{
+  border-color:#d9e2f2!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.76);
+}
+.choice.selected{
+  background:linear-gradient(135deg,var(--heart-red),var(--heart-blue))!important;
+  border-color:transparent!important;
+}
+.reading-meter{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  margin-top:14px;
+  color:#315075;
+  font-size:.9rem;
+  font-weight:850;
+}
+.reading-meter i{
+  height:7px;
+  flex:1;
+  border-radius:999px;
+  overflow:hidden;
+  background:#eef2fb;
+  position:relative;
+}
+.reading-meter i::after{
+  content:"";
+  position:absolute;
+  inset:0 auto 0 0;
+  width:var(--story-progress,0%);
+  background:linear-gradient(90deg,var(--heart-red),var(--heart-gold));
+  border-radius:999px;
+  transition:width .18s ease;
+}
+.toast{
+  position:fixed;
+  left:50%;
+  bottom:24px;
+  z-index:160;
+  transform:translate(-50%,18px);
+  opacity:0;
+  pointer-events:none;
+  padding:12px 16px;
+  border-radius:999px;
+  background:#06164a;
+  color:#fff;
+  font-weight:900;
+  box-shadow:0 18px 44px rgba(3,14,52,.24);
+  transition:opacity .18s ease,transform .18s ease;
+}
+.toast.show{opacity:1;transform:translate(-50%,0);}
+body.reading-mode .content-card,
+body.reading-mode .full-story-reader{
+  font-size:1.07rem;
+  line-height:1.8;
+}
+body.dark-mode{
+  background:
+    radial-gradient(820px 420px at 0% 8%,rgba(217,65,78,.09),transparent 62%),
+    radial-gradient(760px 360px at 100% 0%,rgba(245,173,55,.07),transparent 60%),
+    linear-gradient(180deg,#071228,#0d1933)!important;
+}
+body.dark-mode .nav-dock{background:rgba(14,29,57,.92)!important;}
+body.dark-mode .hero-refined .hero-main,
+body.dark-mode .hero-refined .hero-side,
+body.dark-mode .content-card,
+body.dark-mode .cast-card,
+body.dark-mode .support-card,
+body.dark-mode .story-box,
+body.dark-mode .summary-box,
+body.dark-mode .action-item,
+body.dark-mode .scene-card,
+body.dark-mode .stat-card,
+body.dark-mode .full-story-reader,
+body.dark-mode .chapter-block{
+  background:linear-gradient(180deg,#142446,#0f1d39)!important;
+  border-color:#2f4a7f!important;
+  color:#eef4ff!important;
+}
+body.dark-mode h1,body.dark-mode h2,body.dark-mode h3,
+body.dark-mode .story-caption-card .story-title{
+  color:#fff!important;
+}
+body.dark-mode p,body.dark-mode li,body.dark-mode span,
+body.dark-mode label,body.dark-mode .story-caption-card .story-sub{
+  color:#dfe8ff!important;
+}
+body.dark-mode .reader-head,
+body.dark-mode .story-caption-card{
+  background:linear-gradient(180deg,#172a4f,#12213f)!important;
+  border-color:#2f4a7f!important;
+}
+body.dark-mode .reading-meter{color:#dfe8ff!important;}
+body.dark-mode .reading-meter i{background:#22365f!important;}
+@media(max-width:1050px){
+  .nav-dock{top:88px;}
+  .journey{grid-template-columns:repeat(2,1fr)!important;}
+}
+@media(max-width:640px){
+  .nav-dock{position:relative;top:auto;}
+  .journey{grid-template-columns:1fr 1fr!important;}
+  .hero-refined .hero-main,.hero-refined .hero-side{min-height:auto!important;}
+}
+@media print{
+  .topbar,.nav-dock,.progress-wrap,.footer,.cta-row,.bottom-actions,.toast{display:none!important;}
+  .section{display:block!important;}
+  .content-card,.full-story-reader,.chapter-block,.stat-card,.scene-card{box-shadow:none!important;border:1px solid #ddd!important;}
+}
+
+
+
+/* ===== CODEX JANTUNG DARK MODE OPERABILITY LOCK ===== */
+body.dark,
+body.dark-mode{
+  color:#f3f7ff!important;
+  background:
+    radial-gradient(820px 420px at 0% 8%,rgba(217,65,78,.12),transparent 62%),
+    radial-gradient(760px 360px at 100% 0%,rgba(245,173,55,.08),transparent 60%),
+    linear-gradient(180deg,#071228 0%,#0d1933 100%)!important;
+}
+body.dark .topbar,
+body.dark-mode .topbar{
+  background:linear-gradient(135deg,#06113a 0%,#08245b 58%,#5e1724 100%)!important;
+  border-color:rgba(255,255,255,.14)!important;
+}
+body.dark .nav-dock,
+body.dark-mode .nav-dock{
+  background:rgba(12,24,48,.96)!important;
+  border-color:rgba(138,167,219,.22)!important;
+}
+body.dark .hero-main,
+body.dark .hero-side,
+body.dark .panel,
+body.dark .content-card,
+body.dark .full-story-reader,
+body.dark .chapter-block,
+body.dark .cast-card,
+body.dark .cast-feature,
+body.dark .support-card,
+body.dark .story-box,
+body.dark .story-premium-card,
+body.dark .story-caption-card,
+body.dark .story-note-box,
+body.dark .summary-box,
+body.dark .info-box,
+body.dark .action-item,
+body.dark .scene-card,
+body.dark .stat-card,
+body.dark .modal,
+body.dark .reader-head,
+body.dark-mode .hero-main,
+body.dark-mode .hero-side,
+body.dark-mode .panel,
+body.dark-mode .content-card,
+body.dark-mode .full-story-reader,
+body.dark-mode .chapter-block,
+body.dark-mode .cast-card,
+body.dark-mode .cast-feature,
+body.dark-mode .support-card,
+body.dark-mode .story-box,
+body.dark-mode .story-premium-card,
+body.dark-mode .story-caption-card,
+body.dark-mode .story-note-box,
+body.dark-mode .summary-box,
+body.dark-mode .info-box,
+body.dark-mode .action-item,
+body.dark-mode .scene-card,
+body.dark-mode .stat-card,
+body.dark-mode .modal,
+body.dark-mode .reader-head{
+  background:linear-gradient(180deg,#142446 0%,#0f1d39 100%)!important;
+  border-color:rgba(138,167,219,.24)!important;
+  color:#eef4ff!important;
+  box-shadow:0 16px 34px rgba(0,0,0,.28)!important;
+}
+body.dark h1,
+body.dark h2,
+body.dark h3,
+body.dark h4,
+body.dark strong,
+body.dark b,
+body.dark .story-title,
+body.dark .story-caption-card .story-title,
+body.dark .reader-head h3,
+body.dark .chapter-block h3,
+body.dark .section-heading h2,
+body.dark .scene-card b,
+body.dark .stat-card b,
+body.dark .cast-card b,
+body.dark .support-card b,
+body.dark .topic-copy b,
+body.dark .brand-title strong,
+body.dark-mode h1,
+body.dark-mode h2,
+body.dark-mode h3,
+body.dark-mode h4,
+body.dark-mode strong,
+body.dark-mode b,
+body.dark-mode .story-title,
+body.dark-mode .story-caption-card .story-title,
+body.dark-mode .reader-head h3,
+body.dark-mode .chapter-block h3,
+body.dark-mode .section-heading h2,
+body.dark-mode .scene-card b,
+body.dark-mode .stat-card b,
+body.dark-mode .cast-card b,
+body.dark-mode .support-card b,
+body.dark-mode .topic-copy b,
+body.dark-mode .brand-title strong{
+  color:#ffffff!important;
+}
+body.dark p,
+body.dark li,
+body.dark span,
+body.dark label,
+body.dark small,
+body.dark em,
+body.dark .story-sub,
+body.dark .story-caption-card .story-sub,
+body.dark .reader-head p,
+body.dark .chapter-block p,
+body.dark .section-heading p,
+body.dark .hero-main p,
+body.dark .scene-card span,
+body.dark .stat-card span,
+body.dark .cast-card p,
+body.dark .support-card p,
+body.dark .summary-box p,
+body.dark .story-box p,
+body.dark .action-item p,
+body.dark .footer,
+body.dark .progress-label,
+body.dark .reading-meter,
+body.dark-mode p,
+body.dark-mode li,
+body.dark-mode span,
+body.dark-mode label,
+body.dark-mode small,
+body.dark-mode em,
+body.dark-mode .story-sub,
+body.dark-mode .story-caption-card .story-sub,
+body.dark-mode .reader-head p,
+body.dark-mode .chapter-block p,
+body.dark-mode .section-heading p,
+body.dark-mode .hero-main p,
+body.dark-mode .scene-card span,
+body.dark-mode .stat-card span,
+body.dark-mode .cast-card p,
+body.dark-mode .support-card p,
+body.dark-mode .summary-box p,
+body.dark-mode .story-box p,
+body.dark-mode .action-item p,
+body.dark-mode .footer,
+body.dark-mode .progress-label,
+body.dark-mode .reading-meter{
+  color:#dfe8ff!important;
+  opacity:1!important;
+}
+body.dark .eyebrow,
+body.dark .section-kicker,
+body.dark .reader-pill,
+body.dark .chapter-label,
+body.dark .mini-label,
+body.dark .story-meta-pill,
+body.dark .modal-stage,
+body.dark-mode .eyebrow,
+body.dark-mode .section-kicker,
+body.dark-mode .reader-pill,
+body.dark-mode .chapter-label,
+body.dark-mode .mini-label,
+body.dark-mode .story-meta-pill,
+body.dark-mode .modal-stage{
+  background:#1d2f59!important;
+  color:#f8fbff!important;
+  border-color:rgba(146,179,238,.32)!important;
+}
+body.dark .choice,
+body.dark .btn.ghost,
+body.dark .btn.secondary,
+body.dark .icon-btn,
+body.dark .nav-chip,
+body.dark-mode .choice,
+body.dark-mode .btn.ghost,
+body.dark-mode .btn.secondary,
+body.dark-mode .icon-btn,
+body.dark-mode .nav-chip{
+  background:#172a4f!important;
+  color:#f3f7ff!important;
+  border-color:rgba(146,179,238,.30)!important;
+}
+body.dark .choice.active,
+body.dark .choice.selected,
+body.dark .btn.primary,
+body.dark .nav-chip.active,
+body.dark .step.active,
+body.dark .scene-card.is-active,
+body.dark-mode .choice.active,
+body.dark-mode .choice.selected,
+body.dark-mode .btn.primary,
+body.dark-mode .nav-chip.active,
+body.dark-mode .step.active,
+body.dark-mode .scene-card.is-active{
+  background:linear-gradient(135deg,#d9414e,#0e3d8f)!important;
+  color:#ffffff!important;
+  border-color:transparent!important;
+}
+body.dark textarea,
+body.dark input,
+body.dark select,
+body.dark option,
+body.dark-mode textarea,
+body.dark-mode input,
+body.dark-mode select,
+body.dark-mode option{
+  background:#0b1730!important;
+  color:#ffffff!important;
+  border-color:rgba(146,179,238,.34)!important;
+  caret-color:#ffd178!important;
+}
+body.dark textarea::placeholder,
+body.dark input::placeholder,
+body.dark-mode textarea::placeholder,
+body.dark-mode input::placeholder{
+  color:#b9c8e8!important;
+  opacity:1!important;
+}
+body.dark input[type="checkbox"],
+body.dark-mode input[type="checkbox"]{
+  accent-color:#f06f79!important;
+}
+body.dark .progress-track,
+body.dark .reading-meter i,
+body.dark-mode .progress-track,
+body.dark-mode .reading-meter i{
+  background:#22365f!important;
+}
+body.dark .progress-fill,
+body.dark .reading-meter i::after,
+body.dark-mode .progress-fill,
+body.dark-mode .reading-meter i::after{
+  background:linear-gradient(90deg,#f06f79,#ffd178,#6ea8ff)!important;
+}
+body.dark .modal-backdrop,
+body.dark-mode .modal-backdrop{
+  background:rgba(3,10,28,.78)!important;
+}
+body.dark .modal-close,
+body.dark-mode .modal-close{
+  background:#f4f7ff!important;
+  color:#112c63!important;
+}
+body.dark .story-hero-frame,
+body.dark-mode .story-hero-frame{
+  background:linear-gradient(180deg,#172a4f,#0f1d39)!important;
+  border-color:rgba(146,179,238,.26)!important;
+}
+body.dark .story-hero-img,
+body.dark-mode .story-hero-img{
+  background:#0f1d39!important;
+}
+body.dark .toast,
+body.dark-mode .toast{
+  background:#f4f7ff!important;
+  color:#06164a!important;
+}
+body.dark .footer,
+body.dark-mode .footer{
+  border-top:1px solid rgba(138,167,219,.18)!important;
+}
+body.dark button:focus-visible,
+body.dark .btn:focus-visible,
+body.dark .nav-chip:focus-visible,
+body.dark .choice:focus-visible,
+body.dark .step:focus-visible,
+body.dark .scene-card:focus-visible,
+body.dark .action-item:focus-visible,
+body.dark .icon-btn:focus-visible,
+body.dark .modal-close:focus-visible,
+body.dark textarea:focus-visible,
+body.dark-mode button:focus-visible,
+body.dark-mode .btn:focus-visible,
+body.dark-mode .nav-chip:focus-visible,
+body.dark-mode .choice:focus-visible,
+body.dark-mode .step:focus-visible,
+body.dark-mode .scene-card:focus-visible,
+body.dark-mode .action-item:focus-visible,
+body.dark-mode .icon-btn:focus-visible,
+body.dark-mode .modal-close:focus-visible,
+body.dark-mode textarea:focus-visible{
+  outline:3px solid rgba(255,209,120,.86)!important;
+  outline-offset:3px!important;
+}
+
+</style>
+<style id="sakti-home-return-style">
+.sakti-home-return{position:fixed;right:18px;bottom:18px;z-index:2147483000;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:11px 16px;border-radius:8px;background:#153f84;color:#fff!important;text-decoration:none!important;font-family:Arial,Helvetica,sans-serif;font-size:14px;font-weight:900;line-height:1;box-shadow:0 16px 34px rgba(21,63,132,.24);border:1px solid rgba(255,255,255,.28)}
+.sakti-home-return:hover,.sakti-home-return:focus-visible{transform:translateY(-2px);outline:3px solid rgba(39,100,216,.28);outline-offset:3px}
+@media(max-width:640px){.sakti-home-return{left:10px;right:10px;bottom:10px;width:auto;min-height:48px;border-radius:8px}.sakti-home-return span{white-space:nowrap}}
+@media print{.sakti-home-return{display:none!important}}
+</style>
+<link href="sakti_assets/premium.css" rel="stylesheet"/>
+</head><body>
+<a aria-label="Kembali ke Katalog" class="sakti-home-return" href="index.html#katalog"><span>Kembali ke Katalog</span></a>
+<div class="app-shell">
+<header class="topbar" role="banner">
+<div class="brand">
+<div class="brand-logo">
+<img alt="Logo SAKTI" src="jantung_assets/jantung-asset-001-d3c75e2e2c.png"/>
+</div>
+<div class="brand-title">
+<strong>SAKTI</strong>
+<span>Platform Literasi Kesehatan Interaktif</span>
+</div>
+</div><div class="topic-pill">Jantung</div><div class="topic-copy"><b>Cerpen Edukasi Kesehatan</b><span>Ibu Maria Masih Bisa Tertawa</span></div><div class="header-actions"><button class="icon-btn" id="readingMode" type="button">A+ Mode Baca</button><button class="icon-btn" id="darkMode" type="button">🌙 Dark</button></div></header>
+<div class="nav-dock"><nav class="nav" id="topNav"><button class="nav-chip active" data-target="home" type="button">🏠 Awal Materi</button><button class="nav-chip" data-target="petunjuk" type="button">📌 Petunjuk</button><button class="nav-chip" data-target="tokoh" type="button">👥 Tokoh</button><button class="nav-chip" data-target="cerita" type="button">📖 Cerita</button><button class="nav-chip" data-target="sadar" type="button">S Sadari</button><button class="nav-chip" data-target="aktif" type="button">A Aktif</button><button class="nav-chip" data-target="kritis" type="button">K Kritis</button><button class="nav-chip" data-target="terbuka" type="button">T Terbuka</button><button class="nav-chip" data-target="imersif" type="button">I Imersif</button><button class="nav-chip" data-target="aksi" type="button">✓ Aksi</button><button class="nav-chip" data-target="ringkasan" type="button">📝 Ringkasan</button></nav></div>
+<div class="progress-wrap"><div class="progress-track"><div class="progress-fill" id="progressFill"></div></div><div class="progress-label" id="progressLabel">0%</div></div>
+<button aria-hidden="true" hidden="" id="resetAll" type="button">Reset</button>
+<main id="main" tabindex="-1">
+<section class="section active" id="home">
+<div class="hero hero-refined">
+<div class="panel hero-main">
+<span class="eyebrow">Media Literasi Kesehatan Berbasis Cerpen</span>
+<h1><span>Ibu Maria</span><span>Masih Bisa</span><span>Tertawa</span></h1>
+<p>Cerpen interaktif tentang serangan jantung, keberanian memberi pertolongan pertama, dan pentingnya mengenali tanda darurat sejak awal.</p>
+<div class="cta-row">
+<button class="btn primary" data-target="cerita" type="button">Mulai Membaca Cerita</button>
+<button class="btn secondary" data-target="tokoh" type="button">Lihat Tokoh Cerita</button>
+<button class="btn ghost" data-target="petunjuk" type="button">Petunjuk</button>
+</div>
+</div>
+<div class="panel hero-side">
+<div class="illustration illustration-story">
+<div class="story-hero-frame">
+<img alt="Adegan cerpen serangan jantung di mall" class="story-hero-img" src="jantung_assets/Adegan%201.png"/></div>
+</div>
+<div aria-label="Informasi adegan" class="story-meta-row">
+<span class="story-meta-pill location">Mall Lantai Lima</span>
+<span class="story-meta-pill quote">“Setiap detik berarti.”</span>
+</div>
+<div class="story-caption-card">
+<span class="story-kicker">Adegan Cerita</span>
+<div class="story-title">Pertolongan pertama dimulai dari keberanian bertindak</div>
+<div class="story-sub">Aku membantu Ibu Maria, Rena menelepon darurat, dan semua bergerak cepat untuk menyelamatkan nyawa.</div>
+</div>
+</div>
+</div>
+<div class="stat-row stat-row-refined">
+<div class="stat-card"><b>7–10%</b><span>Peluang bertahan hidup dapat turun setiap menit tanpa pertolongan.</span></div>
+<div class="stat-card"><b>CPR</b><span>Tekanan dada dapat menjadi rantai keselamatan awal.</span></div>
+</div>
+<div class="journey">
+<button class="step active" data-target="home" type="button"><span class="num">🏠</span><b>Awal Materi</b><span>Mulai</span></button><button class="step" data-target="cerita" type="button"><span class="num">1</span><b>Cerita</b><span>Kisah utama</span></button><button class="step" data-target="sadar" type="button"><span class="num">S</span><b>Sadari</b><span>Niat</span></button><button class="step" data-target="aktif" type="button"><span class="num">A</span><b>Aktif</b><span>Informasi</span></button><button class="step" data-target="kritis" type="button"><span class="num">K</span><b>Kritis</b><span>Refleksi</span></button><button class="step" data-target="aksi" type="button"><span class="num">✓</span><b>Aksi</b><span>Siap</span></button></div></section>
+<section class="section" id="petunjuk"><div class="content-card"><h2>Petunjuk Penggunaan Media</h2><div class="grid-2"><div class="info-box cream"><h3>Selamat datang</h3><p>Media interaktif ini berbasis cerpen dan dirancang agar pembaca memahami serangan jantung melalui cerita, refleksi, dan rencana aksi.</p><ul><li>“Ibu Maria Masih Bisa Tertawa” adalah kisah tentang serangan jantung dan kekuatan pertolongan pertama.</li><li>Anda akan menemukan informasi penting tentang gejala dan penanganan serangan jantung.</li><li>Ikuti setiap tahap dengan tenang dan sesuai kenyamanan Anda.</li></ul></div><div class="info-box"><h3>Pembuka</h3><p>Assalamualaikum warahmatullahi wabarakatuh. Salam sehat untuk Anda. Semoga Allah melindungi Anda dan memberi ilmu yang bermanfaat. Amin.</p><p>Selamat datang di Ruang Membaca SAKTI. Yuk, pahami serangan jantung agar Anda bisa mengenali tanda-tandanya lebih cepat dan tahu apa yang harus dilakukan.</p></div></div><div class="bottom-actions"><button class="btn primary" data-target="tokoh" type="button">Lanjut ke Tokoh</button></div></div></section>
+<section class="section" id="tokoh"><div class="content-card"><h2>Tokoh Cerita</h2><p>Karena jenis teksnya adalah cerpen edukasi kesehatan, bagian ini menampilkan tokoh cerita, bukan tokoh drama. Visual berikut sudah diintegrasikan agar pengalaman membaca terasa lebih hidup, emosional, dan selaras dengan alur cerpen tentang pertolongan pertama pada serangan jantung.</p><div class="cast-gallery"><div class="cast-feature"><h3>Lineup Tokoh Utama</h3><p>Empat tokoh utama menjadi pusat cerita. Masing masing mewakili reaksi manusiawi saat menghadapi situasi darurat, mulai dari panik, takut, hingga berani bertindak cepat.</p><img alt="Lineup tokoh utama cerita jantung" loading="lazy" src="jantung_assets/Adegan%201.png"/></div><div class="cast-grid"><div class="cast-card"><span class="mini-label">Narator</span><img alt="Tokoh Aku" loading="lazy" src="jantung_assets/Tokoh%20Aku.png"/><h4>Aku</h4><p>Narator yang awalnya terkejut, lalu memilih sigap membantu. Tokoh ini menjadi jembatan bagi pembaca untuk memahami pentingnya keberanian, ketenangan, dan respons cepat.</p></div><div class="cast-card"><span class="mini-label">Pasien</span><img alt="Tokoh Ibu Maria" loading="lazy" src="jantung_assets/Tokoh%20Ibu%20Maria.png"/><h4>Ibu Maria</h4><p>Korban serangan jantung yang membutuhkan pertolongan pertama sesegera mungkin. Perubahan ekspresinya membantu pembaca mengenali tanda bahaya sejak awal.</p></div><div class="cast-card"><span class="mini-label">Anak</span><img alt="Tokoh Rena" loading="lazy" src="jantung_assets/Tokoh%20Rena.png"/><h4>Rena</h4><p>Anak Ibu Maria yang panik, mencari bantuan, dan menjadi saksi penting dalam momen kedaruratan. Tokoh ini memperlihatkan bahwa meminta tolong adalah langkah yang benar.</p></div><div class="cast-card"><span class="mini-label">Memori Penguat</span><img alt="Tokoh Ayah" loading="lazy" src="jantung_assets/Tokoh%20Ayah.png"/><h4>Ayah</h4><p>Sosok kenangan yang memberi kekuatan batin bagi tokoh “Aku”. Ayah menjadi simbol pengalaman, keteladanan, dan dorongan untuk tidak hanya diam melihat.</p></div></div></div><div class="support-grid"><div class="support-card"><h4>Petugas Medis</h4><p>Pihak profesional yang mengambil alih penanganan setelah bantuan awal dilakukan. Kehadirannya menegaskan bahwa pertolongan pertama warga awam tetap harus diikuti evaluasi medis.</p></div><div class="support-card"><h4>Pengunjung Mall</h4><p>Kerumunan menjadi latar sosial yang menguatkan suasana darurat. Bagian ini mengingatkan bahwa orang biasa pun dapat menjadi bagian dari rantai keselamatan jika tahu langkah yang tepat.</p></div></div><div class="bottom-actions"><button class="btn primary" data-target="cerita" type="button">Baca Cerita</button></div></div></section>
+<section class="section" id="cerita">
+<div class="content-card story-premium-card">
+<div class="section-heading">
+<span class="section-kicker">Cerpen Edukasi Kesehatan</span>
+<h2>Cerita Utama</h2>
+<p>Kisah disajikan lengkap dan bertahap dari awal hingga akhir agar alur cerpen tidak terpotong.</p>
+</div>
+<div class="story-note-box">
+<b>Sinyal darurat dalam cerita:</b> wajah membiru, tangan mencengkeram dada, kehilangan respons, dan kepanikan keluarga adalah tanda bahwa bantuan harus segera dipanggil.
+    </div>
+<div class="full-story-reader">
+<div class="reader-head">
+<span class="reader-pill">Naskah Cerpen Lengkap</span>
+<h3>Ibu Maria Masih Bisa Tertawa</h3>
+<p>Bagian ini memuat cerita secara utuh agar pembaca dapat mengikuti alur dari awal, konflik, tindakan pertolongan, hingga akhir pemulihan.</p>
+</div>
+<article class="chapter-block">
+<span class="chapter-label">Adegan 1 · Kerumunan di Mall</span><img alt="Kerumunan di Mall" loading="lazy" src="jantung_assets/Adegan%201.png"/>
+<p>Kerumunan tiba-tiba saja terjadi disertai jeritan seorang wanita yang menggemparkan seisi lantai lima mall paling besar di kota ini. Setiap pasang mata memalingkan pandangan mereka pada kerumunan yang memancing perhatian itu. Aku yang sedang asyik menyeruput kopi juga tidak tinggal diam.</p>
+<p>“Tolong! Ibu saya!” Suara itu kembali pecah, kali ini lebih jelas.</p>
+<p>Aku berlutut di samping wanita itu. Wajahnya mulai membiru, dan tangannya mencengkeram dadanya sendiri dengan sangat kuat hingga buku-bukunya memutih. Ini bukan sekadar pingsan biasa.</p>
+</article>
+<article class="chapter-block">
+<span class="chapter-label">Adegan 2 · Riwayat Jantung dan Panggilan Bantuan</span><img alt="Riwayat Jantung dan Panggilan Bantuan" loading="lazy" src="jantung_assets/Adegan%202.png"/>
+<p>“Apakah ibumu memiliki riwayat penyakit jantung?” aku memberanikan diri bertanya kepada putri wanita itu. Ia tidak menjawab dan terus terisak histeris. Aku sekali lagi mengajukan pertanyaan yang sama dan akhirnya ia mengangguk.</p>
+<p>Anggukan itu terasa seperti hantaman godam di dadaku. Kebiruan di wajahnya, aku bisa menebaknya, ini sianosis, tanda bahwa oksigen tidak lagi sampai ke tujuan. Ketakutanku masih ada, gemetar di ujung jariku tidak bisa bohong, tapi aku tahu diam adalah vonis mati bagi wanita ini.</p>
+<p>“Cari bantuan! Panggil petugas medis mall atau siapapun yang punya tabung oksigen!” teriakku. “Tolong, hubungi 119! Siapapun, tolong!”</p>
+</article>
+<article class="chapter-block">
+<span class="chapter-label">Adegan 3 · Menjadi Jantung Pengganti</span><img alt="Menjadi Jantung Pengganti" loading="lazy" src="jantung_assets/Adegan%203.png"/>
+<p>Bayangan Ayah datang lebih cepat dari keraguanku, dan kali ini, aku tidak ingin hanya berdiri dan melihat.</p>
+<p>Aku memosisikan tumit tanganku di tengah dada Ibu Maria. Dingin lantai marmer merambat ke lututku, tapi fokusku hanya satu: detak yang mulai hilang itu. Bagaimana kalau aku salah? Bagaimana kalau tekanan justru memperburuk kondisinya? Pikiranku sempat goyah. Tapi bayangan Ayah datang lebih cepat dari keraguanku, dan kali ini, aku tidak ingin hanya berdiri dan melihat.</p>
+<p>“Satu... dua... tiga...” aku mulai melakukan tekanan ritmis, mencoba menjadi jantung pengganti bagi tubuh yang sedang mengkhianati pemiliknya ini.</p>
+</article>
+<article class="chapter-block">
+<span class="chapter-label">Adegan 4 · Sirine dan Harapan</span><img alt="Sirine dan Harapan" loading="lazy" src="jantung_assets/Adegan%204.png"/>
+<p>Sayup terdengar suara sirine dari kejauhan. Aku terus melakukan resusitasi pada wanita yang belum sadarkan diri ini hingga tangan petugas medis akhirnya mengambil alih posisi tanganku, dan tak lama kemudian, raungan sirene ambulans menjauh dari pelataran mall, membawa Ibu Maria dan Rena menuju harapan yang lebih pasti.</p>
+<p>Aku berdiri dengan lutut yang masih gemetar, menatap sisa kopi hitamku yang sudah mendingin sepenuhnya di atas meja kafe.</p>
+</article>
+<article class="chapter-block">
+<span class="chapter-label">Adegan 5 · Ibu Maria Tertawa Lagi</span><img alt="Ibu Maria Tertawa Lagi" loading="lazy" src="jantung_assets/Adegan%205.png"/>
+<p>“Terima kasih telah menjadi malaikat bagi Ibu saya. Dokter bilang, bantuan pertama Anda adalah alasan utama Ibu masih ada bersama kami hari ini. Ibu sudah pulih, bahkan sudah bisa tertawa lagi.”</p>
+<p>Bersamaan dengan pesan itu, terlampir sebuah foto. Ibu Maria tampak duduk di sebuah taman. Wajahnya yang tempo hari membiru kini sudah kembali merona segar. Ia tersenyum ke arah kamera, memegang sebuah buket bunga kecil dengan binar mata yang jernih.</p>
+<p>Aku menyandarkan punggung ke kursi, mengembuskan napas lega yang luar biasa panjang. Untuk pertama kalinya setelah sekian lama, aku bisa menyeruput kopi hitamku dengan rasa syukur yang utuh, tahu bahwa kali ini ceritanya berakhir dengan kehidupan yang menang.</p>
+</article>
+</div>
+<div class="bottom-actions"><button class="btn primary" data-target="sadar" type="button">Lanjut ke Sadari</button></div>
+</div>
+</section>
+<section class="section" id="sadar"><div class="content-card"><h2>S — Sadari · Pernyataan Niat</h2><p>Silakan ucapkan pernyataan niat berikut dengan tenang. Pilih respons yang paling sesuai. Anda boleh memilih lebih dari satu.</p><div class="info-box cream"><h3>♥ Pernyataan niat 1</h3><p>Saya membaca informasi ini dengan niat menjaga diri dan keluarga dari bahaya serangan jantung, dan ingin menjadi pribadi yang siap memberikan pertolongan pertama dengan benar.</p><div class="choice-row" data-group="sadar1"><button class="choice" type="button">SETUJU</button><button class="choice" type="button">SIAP</button><button class="choice" type="button">OKE</button><button class="choice" type="button">BISMILLAH</button></div></div><div class="info-box mint"><h3>♥ Pernyataan niat 2</h3><p>Saya percaya bahwa saya mampu memahami dan menghadapi informasi tentang serangan jantung ini dengan bijak tanpa rasa khawatir.</p><div class="choice-row" data-group="sadar2"><button class="choice" type="button">SETUJU</button><button class="choice" type="button">SIAP</button><button class="choice" type="button">OKE</button><button class="choice" type="button">BISMILLAH</button></div></div><div class="bottom-actions"><button class="btn primary" data-target="aktif" type="button">Lanjut ke Aktif</button></div></div></section>
+<section class="section" id="aktif"><div class="content-card"><h2>A — Aktif · Membaca Teks Utama</h2><p>Pada tahap ini, Anda diajak menyerap informasi penting tentang serangan jantung. Bacalah dengan tenang, semua ini untuk membantu Anda lebih siap.</p><div class="grid-2"><div class="info-box red"><h3>Apa Itu Serangan Jantung &amp; Cardiac Arrest?</h3><p>Serangan jantung terjadi ketika aliran darah ke bagian jantung tersumbat, sementara Sudden Cardiac Arrest (SCA) adalah kondisi ketika jantung tiba-tiba berhenti berdetak secara efektif. Keduanya adalah kedaruratan medis. Setiap menit tanpa pertolongan mengurangi peluang bertahan hidup sebesar 7–10%.</p></div></div><div class="grid-2" style="margin-top:18px"><div class="info-box"><h3>Gejala yang Perlu Anda Waspadai</h3><ul><li>Nyeri atau rasa tertekan di dada yang kuat</li><li>Wajah dan bibir membiru (sianosis), tanda kekurangan oksigen</li><li>Kehilangan kesadaran atau tidak responsif</li><li>Nadi sangat lemah, tidak teratur, atau tidak teraba</li><li>Sesak napas mendadak dan berat</li><li>Keringat dingin dan rasa cemas ekstrem</li><li>Tangan mencengkeram dada secara refleks</li></ul></div><div class="info-box cream"><h3>Rantai Keselamatan</h3><p>① Kenali tanda → ② Hubungi 119 segera → ③ Lakukan CPR (30 tekanan dada : 2 napas buatan) → ④ Gunakan AED jika tersedia → ⑤ Serahkan ke tim medis profesional.</p><h3>Teknik CPR</h3><p>Posisikan tumit tangan di tengah dada korban. Tekan sedalam 5–6 cm dengan ritme 100–120 kali per menit. Jangan berhenti hingga bantuan medis tiba atau korban kembali sadar.</p><p><b>Catatan:</b> Materi edukasi ini tidak menggantikan pelatihan BLS/CPR resmi. Ikuti pelatihan pertolongan pertama di fasilitas kesehatan terdekat untuk kesiapan yang lebih baik.</p></div></div><div class="reflect"><div class="choicebox"><label><b>Menurut saya, bagian penting dari cerita Ibu Maria Masih Bisa Tertawa adalah…</b></label><textarea aria-label="Tuliskan jawaban Anda" data-save="aktif1" placeholder="Tuliskan jawaban Anda..."></textarea></div></div><div class="bottom-actions"><button class="btn primary" data-target="kritis" type="button">Lanjut ke Kritis</button></div></div></section>
+<section class="section" id="kritis"><div class="content-card"><h2>K — Kritis · Refleksi Diri</h2><p>Saatnya Anda merefleksikan apa yang baru saja dibaca dan mengaitkannya dengan pengalaman sendiri. Perhatikan bagaimana rasa takut sempat menghentikan langkah tokoh ini, lalu bagaimana ia akhirnya memilih bertindak.</p><div class="story-box"><span class="story-title">Ketika takut dan tetap bertindak</span><p>Bayangan Ayah datang lebih cepat dari keraguanku, dan kali ini, aku tidak ingin hanya berdiri dan melihat.</p>
+<p>Aku memosisikan tumit tanganku di tengah dada Ibu Maria. Dingin lantai marmer merambat ke lututku, tapi fokusku hanya satu: detak yang mulai hilang itu. Bagaimana kalau aku salah? Bagaimana kalau tekanan justru memperburuk kondisinya? Pikiranku sempat goyah. Tapi bayangan Ayah datang lebih cepat dari keraguanku, dan kali ini, aku tidak ingin hanya berdiri dan melihat.</p>
+<p>“Satu... dua... tiga...” aku mulai melakukan tekanan ritmis, mencoba menjadi jantung pengganti bagi tubuh yang sedang mengkhianati pemiliknya ini.</p></div><div class="reflect"><div class="choicebox"><label><b>Hal yang paling saya pelajari tentang serangan jantung yang relevan dengan kondisi saya adalah…</b></label><textarea aria-label="Tuliskan refleksi Anda" data-save="kritik1" placeholder="Tuliskan refleksi Anda..."></textarea></div><div class="choicebox"><label><b>Pengalaman pribadi saya yang berkaitan dengan informasi ini adalah…</b></label><textarea aria-label="Tuliskan refleksi Anda" data-save="kritik2" placeholder="Tuliskan refleksi Anda..."></textarea></div><div class="choicebox"><label><b>Satu hal yang ingin saya lakukan berbeda setelah membaca ini adalah…</b></label><textarea aria-label="Tuliskan refleksi Anda" data-save="kritik3" placeholder="Tuliskan refleksi Anda..."></textarea></div></div><div class="bottom-actions"><button class="btn primary" data-target="terbuka" type="button">Lanjut ke Terbuka</button></div></div></section>
+<section class="section" id="terbuka"><div class="content-card"><h2>T — Terbuka · Pernyataan Keterbukaan</h2><div class="grid-2"><div class="info-box cream"><h3>♥ Pernyataan 1</h3><p>Saya ingin memahami bahwa dalam keadaan darurat, keberanian kecil saya bisa menjadi penentu kehidupan seseorang yang saya cintai.</p><div class="choice-row" data-group="terbuka1"><button class="choice" type="button">SETUJU</button><button class="choice" type="button">SIAP</button><button class="choice" type="button">OKE</button><button class="choice" type="button">BISMILLAH</button></div></div><div class="info-box mint"><h3>♥ Pernyataan 2</h3><p>Dengan memahami serangan jantung, saya sedang belajar mencintai diri sendiri dan keluarga saya.</p><div class="choice-row" data-group="terbuka2"><button class="choice" type="button">SETUJU</button><button class="choice" type="button">SIAP</button><button class="choice" type="button">OKE</button><button class="choice" type="button">BISMILLAH</button></div></div></div><div class="info-box" style="margin-top:18px"><h3>Mengapa Pengetahuan CPR Penting bagi Anda?</h3><ul><li>Rasa takut salah adalah hal yang wajar, tetapi CPR yang tidak sempurna jauh lebih baik dari tidak ada pertolongan sama sekali</li><li>Anda tidak harus menjadi tenaga medis untuk menyelamatkan nyawa</li><li>Mengetahui nomor 119 dan cara memanggil bantuan adalah langkah pertama yang bisa Anda lakukan sekarang</li><li>Pelatihan CPR singkat tersedia di banyak Puskesmas dan RS, dan itu bisa mengubah segalanya</li></ul></div><div class="bottom-actions"><button class="btn primary" data-target="imersif" type="button">Lanjut ke Imersif</button></div></div></section>
+<section class="section" id="imersif"><div class="content-card"><h2>I — Imersif · Penghayatan</h2><p>Pada tahap ini, Anda diajak meresapi informasi secara lebih dalam dan membiarkannya menjadi bagian dari cara melihat serta menjaga kehidupan.</p><div class="grid-3"><div class="info-box"><p>♥ Setiap informasi yang saya baca membawa saya lebih memahami tubuh saya dan kehidupan saya sendiri.</p><div class="choice-row" data-group="imersi1"><button class="choice" type="button">SETUJU</button><button class="choice" type="button">SIAP</button><button class="choice" type="button">OKE</button><button class="choice" type="button">BISMILLAH</button></div></div><div class="info-box"><p>♥ Saya mengizinkan diri saya untuk terhubung dengan setiap informasi tentang pertolongan jantung ini, agar saya siap menjadi bagian dari rantai keselamatan bagi orang-orang di sekitar saya.</p><div class="choice-row" data-group="imersi2"><button class="choice" type="button">SETUJU</button><button class="choice" type="button">SIAP</button><button class="choice" type="button">OKE</button><button class="choice" type="button">BISMILLAH</button></div></div><div class="info-box"><p>♥ Pengetahuan ini adalah anugerah, dan saya siap menghadapi segala tantangan untuk hidup lebih sehat dan lebih siap.</p><div class="choice-row" data-group="imersi3"><button class="choice" type="button">SETUJU</button><button class="choice" type="button">SIAP</button><button class="choice" type="button">OKE</button><button class="choice" type="button">BISMILLAH</button></div></div></div><div class="story-box" style="margin-top:18px"><span class="story-title">Akhir kisah: kehidupan yang menang</span><p>“Terima kasih telah menjadi malaikat bagi Ibu saya. Dokter bilang, bantuan pertama Anda adalah alasan utama Ibu masih ada bersama kami hari ini. Ibu sudah pulih, bahkan sudah bisa tertawa lagi.”</p>
+<p>Bersamaan dengan pesan itu, terlampir sebuah foto. Ibu Maria tampak duduk di sebuah taman. Wajahnya yang tempo hari membiru kini sudah kembali merona segar. Ia tersenyum ke arah kamera, memegang sebuah buket bunga kecil dengan binar mata yang jernih.</p>
+<p>Aku menyandarkan punggung ke kursi, mengembuskan napas lega yang luar biasa panjang. Untuk pertama kalinya setelah sekian lama, aku bisa menyeruput kopi hitamku dengan rasa syukur yang utuh, tahu bahwa kali ini ceritanya berakhir dengan kehidupan yang menang.</p></div><div class="bottom-actions"><button class="btn primary" data-target="aksi" type="button">Lanjut ke Aksi</button></div></div></section>
+<section class="section" id="aksi"><div class="content-card"><h2>Aksi · Langkah yang Bisa Anda Mulai Hari Ini</h2><div class="action-list"><label class="action-item"><input data-action="Simpan nomor 119 di ponsel." type="checkbox"/><span>Simpan nomor <b>119</b> di ponsel Anda sekarang, sebelum menutup halaman ini.</span></label><label class="action-item"><input data-action="Ceritakan pelajaran kepada keluarga." type="checkbox"/><span>Ceritakan apa yang Anda pelajari hari ini kepada satu anggota keluarga.</span></label><label class="action-item"><input data-action="Tanyakan pelatihan CPR terdekat." type="checkbox"/><span>Tanyakan kepada dokter atau petugas Puskesmas tentang jadwal pelatihan CPR terdekat.</span></label><label class="action-item"><input data-action="Kenali riwayat penyakit jantung keluarga." type="checkbox"/><span>Kenali riwayat penyakit jantung dalam keluarga Anda dan pastikan orang terdekat tahu cara merespons.</span></label></div><div class="info-box cream" style="margin-top:18px"><h3>Penutup</h3><p>Anda sudah melangkah jauh dengan membaca hingga halaman ini. Serangan jantung bisa datang kapan saja, tetapi dengan pengetahuan yang dimiliki sekarang, Anda tidak lagi hanya bisa berdiri dan melihat.</p></div><h3 style="margin-top:18px">Refleksi Akhir</h3><div class="reflect"><div class="choicebox"><label><b>Langkah kecil yang siap saya mulai hari ini untuk lebih siap menghadapi kedaruratan jantung adalah…</b></label><textarea aria-label="Tuliskan jawaban Anda" data-save="akhir1" placeholder="Tuliskan jawaban Anda..."></textarea></div><div class="choicebox"><label><b>Orang terdekat yang ingin saya ajak berdiskusi tentang informasi ini adalah…</b></label><textarea aria-label="Tuliskan jawaban Anda" data-save="akhir2" placeholder="Tuliskan jawaban Anda..."></textarea></div></div><div class="grid-2"><div class="info-box mint"><p>♥ Setelah membaca tentang serangan jantung, saya merasa lebih siap dan lebih berani untuk menjadi bagian dari pertolongan pertama bagi orang di sekitar saya.</p><div class="choice-row" data-group="aksi1"><button class="choice" type="button">SETUJU</button><button class="choice" type="button">SIAP</button><button class="choice" type="button">OKE</button><button class="choice" type="button">BISMILLAH</button></div></div><div class="info-box mint"><p>♥ Saya merasa lebih sadar, lebih peduli, dan lebih siap bertindak setelah memahami bahwa setiap detik pertolongan adalah nyawa yang dipertaruhkan.</p><div class="choice-row" data-group="aksi2"><button class="choice" type="button">SETUJU</button><button class="choice" type="button">SIAP</button><button class="choice" type="button">OKE</button><button class="choice" type="button">BISMILLAH</button></div></div></div><div class="info-box" style="margin-top:18px"><p>🌱 Terima kasih, mari bersama siap siaga dan cegah kematian akibat serangan jantung! 🌿</p></div><details class="info-box" style="margin-top:18px"><summary><b>Daftar Referensi</b></summary><ol class="refs"><li>Oliveira, N. C., Oliveira, H., Silva, T. L. C., Boné, M., &amp; Bonito, J. (2025). The role of bystander CPR in out-of-hospital cardiac arrest: what the evidence tells us. Hellenic Journal of Cardiology, 82, 86–98. https://doi.org/10.1016/j.hjc.2024.09.002</li><li>Lee, J., Lee, W., Lee, Y. J., Sim, H., &amp; Lee, W. K. (2020). Effectiveness of bystander cardiopulmonary resuscitation in improving the survival and neurological recovery of patients with out-of-hospital cardiac arrest. PLOS ONE, 15(12), e0243757. https://doi.org/10.1371/journal.pone.0243757</li><li>Merchant, R. M., et al. (2020). Part 1: Executive summary: 2020 American Heart Association guidelines for cardiopulmonary resuscitation and emergency cardiovascular care. Circulation, 142(16_suppl_2), S337–S357. https://doi.org/10.1161/CIR.0000000000000918</li><li>Sasson, C., Rogers, M. A. M., Dahl, J., &amp; Kellermann, A. L. (2010). Predictors of survival from out-of-hospital cardiac arrest: A systematic review and meta-analysis. Circulation: Cardiovascular Quality and Outcomes, 3(1), 63–81. https://doi.org/10.1161/CIRCOUTCOMES.109.889576</li></ol></details><div class="bottom-actions"><button class="btn primary" data-target="ringkasan" type="button">Buat Ringkasan</button></div></div></section>
+<section class="section" id="ringkasan"><div class="content-card"><h2>Ringkasan Refleksi SAKTI</h2><p>Ringkasan ini dibuat dari jawaban dan pilihan Anda selama menggunakan aplikasi.</p><div class="summary-box" id="summaryBox">Ringkasan akan muncul di sini.</div><div class="bottom-actions"><button class="btn primary" id="copySummary" type="button">Salin Ringkasan</button><button class="btn ghost" id="resetAll2" type="button">Reset Jawaban</button></div></div></section>
+</main><footer class="footer">SAKTI Interaktif · Jantung &amp; Pertolongan Pertama · Jenis Teks Cerpen Edukasi Kesehatan</footer></div>
+<script>
+const sections = ["home","petunjuk","tokoh","cerita","sadar","aktif","kritis","terbuka","imersif","aksi","ringkasan"];
+const progressMap = {home:0,petunjuk:10,tokoh:18,cerita:26,sadar:35,aktif:48,kritis:60,terbuka:72,imersif:84,aksi:94,ringkasan:100};
+function save(key,val){ localStorage.setItem("saktiJantung_"+key,val); }
+function load(key){ return localStorage.getItem("saktiJantung_"+key) || ""; }
+function showSection(id){
+  sections.forEach(s => {
+    const el = document.getElementById(s);
+    if(el) el.classList.toggle("active", s === id);
+  });
+  document.querySelectorAll("[data-target]").forEach(btn => btn.classList.toggle("active", btn.dataset.target === id));
+  const p = progressMap[id] ?? 0;
+  document.getElementById("progressFill").style.width = p + "%";
+  document.getElementById("progressLabel").textContent = p + "%";
+  window.scrollTo({top:0, behavior:"smooth"});
+  if(id === "ringkasan") buildSummary();
+}
+document.querySelectorAll("[data-target]").forEach(btn => btn.addEventListener("click", () => showSection(btn.dataset.target)));
+document.getElementById("darkMode").addEventListener("click", () => {
+  document.body.classList.toggle("dark-mode");
+  localStorage.setItem("saktiJantung_dark", document.body.classList.contains("dark-mode") ? "1" : "0");
+});
+document.getElementById("readingMode").addEventListener("click", () => {
+  document.body.classList.toggle("reading-mode");
+  document.body.style.fontSize = document.body.classList.contains("reading-mode") ? "18px" : "";
+  localStorage.setItem("saktiJantung_reading", document.body.classList.contains("reading-mode") ? "1" : "0");
+});
+if(localStorage.getItem("saktiJantung_dark") === "1") document.body.classList.add("dark-mode");
+if(localStorage.getItem("saktiJantung_reading") === "1"){ document.body.classList.add("reading-mode"); document.body.style.fontSize = "18px"; }
+document.querySelectorAll(".choice-row").forEach(row => {
+  const group = row.dataset.group;
+  row.querySelectorAll(".choice").forEach(ch => {
+    const key = group + "_" + ch.textContent.trim();
+    if(load(key) === "1") ch.classList.add("selected");
+    ch.addEventListener("click", () => {
+      ch.classList.toggle("selected");
+      save(key, ch.classList.contains("selected") ? "1" : "0");
+    });
+  });
+});
+document.querySelectorAll("textarea[data-save]").forEach(t => {
+  t.value = load(t.dataset.save);
+  t.addEventListener("input", () => save(t.dataset.save, t.value));
+});
+document.querySelectorAll("input[data-action]").forEach((cb,i) => {
+  cb.checked = load("act_"+i) === "1";
+  cb.addEventListener("change", () => save("act_"+i, cb.checked ? "1" : "0"));
+});
+function selectedChoices(){
+  const arr = [];
+  document.querySelectorAll(".choice.selected").forEach(ch => {
+    const group = ch.closest(".choice-row")?.dataset.group || "";
+    arr.push(group + ": " + ch.textContent.trim());
+  });
+  return arr;
+}
+function buildSummary(){
+  const reflections = [
+    ["Pelajaran penting", load("kritik1")],
+    ["Pengalaman pribadi", load("kritik2")],
+    ["Hal yang ingin dilakukan berbeda", load("kritik3")],
+    ["Langkah kecil", load("akhir1")],
+    ["Orang yang ingin diajak berdiskusi", load("akhir2")]
+  ].filter(x => x[1].trim());
+  const actions = [];
+  document.querySelectorAll("input[data-action]").forEach(cb => { if(cb.checked) actions.push(cb.dataset.action); });
+  let text = "RINGKASAN SAKTI · JANTUNG & PERTOLONGAN PERTAMA\n\n";
+  text += "Pilihan afirmasi:\n" + (selectedChoices().length ? selectedChoices().join("\n") : "Belum ada pilihan afirmasi.") + "\n\n";
+  text += "Refleksi pribadi:\n" + (reflections.length ? reflections.map(x => "• " + x[0] + ": " + x[1]).join("\n") : "Belum ada refleksi tertulis.") + "\n\n";
+  text += "Rencana aksi:\n" + (actions.length ? actions.map(a => "• " + a).join("\n") : "Belum ada rencana aksi yang dipilih.") + "\n\n";
+  text += "Catatan penting: jika menemukan tanda darurat serangan jantung atau henti jantung, segera hubungi 119 dan cari bantuan medis.";
+  document.getElementById("summaryBox").textContent = text;
+}
+document.getElementById("copySummary").addEventListener("click", async () => {
+  buildSummary();
+  try{
+    await navigator.clipboard.writeText(document.getElementById("summaryBox").textContent);
+    alert("Ringkasan berhasil disalin.");
+  }catch(e){
+    alert("Ringkasan sudah dibuat. Silakan salin manual jika browser tidak mengizinkan salin otomatis.");
+  }
+});
+function resetAll(){
+  if(!confirm("Hapus semua jawaban dan pilihan pada aplikasi ini?")) return;
+  Object.keys(localStorage).filter(k => k.startsWith("saktiJantung_")).forEach(k => localStorage.removeItem(k));
+  location.reload();
+}
+const resetAllBtn = document.getElementById("resetAll");
+if(resetAllBtn) resetAllBtn.addEventListener("click", resetAll);
+const resetAllBtn2 = document.getElementById("resetAll2");
+if(resetAllBtn2) resetAllBtn2.addEventListener("click", resetAll);
+showSection("home");
+
+
+/* ===== CODEX JANTUNG PREMIUM INTERACTION ===== */
+(function(){
+  const ready=(fn)=>document.readyState==="loading"?document.addEventListener("DOMContentLoaded",fn):fn();
+  ready(()=>{
+    document.body.dataset.codexPremium="jantung";
+    const toast=document.createElement("div");
+    toast.className="toast";
+    toast.setAttribute("role","status");
+    toast.setAttribute("aria-live","polite");
+    document.body.appendChild(toast);
+    let toastTimer=0;
+    window.codexToast=(message)=>{
+      window.clearTimeout(toastTimer);
+      toast.textContent=message;
+      toast.classList.add("show");
+      toastTimer=window.setTimeout(()=>toast.classList.remove("show"),1900);
+    };
+
+    const reader=document.querySelector(".full-story-reader");
+    if(reader && !reader.querySelector(".reading-meter")){
+      const meter=document.createElement("div");
+      meter.className="reading-meter";
+      meter.innerHTML='<span>Progres baca cerpen</span><i aria-hidden="true"></i><b>0%</b>';
+      const head=reader.querySelector(".reader-head");
+      if(head) head.appendChild(meter);
+      const label=meter.querySelector("b");
+      const update=()=>{
+        const rect=reader.getBoundingClientRect();
+        const total=Math.max(1,rect.height-window.innerHeight*.65);
+        const read=Math.min(total,Math.max(0,-rect.top+window.innerHeight*.25));
+        const pct=Math.round(read/total*100);
+        reader.style.setProperty("--story-progress",pct+"%");
+        if(label) label.textContent=pct+"%";
+      };
+      update();
+      window.addEventListener("scroll",update,{passive:true});
+      window.addEventListener("resize",update);
+    }
+
+    const chapters=[...document.querySelectorAll(".chapter-block")];
+    if("IntersectionObserver" in window && chapters.length){
+      const observer=new IntersectionObserver((entries)=>{
+        entries.forEach(entry=>{
+          if(entry.isIntersecting){
+            chapters.forEach(ch=>ch.classList.remove("is-reading"));
+            entry.target.classList.add("is-reading");
+          }
+        });
+      },{threshold:.42});
+      chapters.forEach(ch=>observer.observe(ch));
+    }
+
+    const copy=document.getElementById("copySummary");
+    if(copy){
+      copy.addEventListener("click",()=>window.setTimeout(()=>window.codexToast&&window.codexToast("Ringkasan siap disalin."),80));
+    }
+    const reset=document.getElementById("resetAll");
+    if(reset){
+      reset.addEventListener("click",()=>window.setTimeout(()=>window.codexToast&&window.codexToast("Jawaban direset."),120));
+    }
+  });
+})();
+
+
+
+/* ===== CODEX JANTUNG DARK MODE STATE SYNC ===== */
+(function(){
+  const ready=(fn)=>document.readyState==="loading"?document.addEventListener("DOMContentLoaded",fn):fn();
+  ready(()=>{
+    const darkBtn=document.getElementById("darkMode");
+    const syncDark=()=>{
+      const on=document.body.classList.contains("dark-mode")||document.body.classList.contains("dark");
+      if(darkBtn){
+        darkBtn.setAttribute("aria-pressed",on?"true":"false");
+        darkBtn.setAttribute("title",on?"Mode terang":"Mode gelap");
+      }
+      document.documentElement.style.colorScheme=on?"dark":"light";
+    };
+    syncDark();
+    if(darkBtn) darkBtn.addEventListener("click",()=>window.setTimeout(syncDark,0));
+    new MutationObserver(syncDark).observe(document.body,{attributes:true,attributeFilter:["class"]});
+  });
+})();
+
+</script>
+<script src="sakti_assets/premium.js"></script>
+</body></html>

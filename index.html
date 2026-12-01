@@ -1,0 +1,2800 @@
+<!DOCTYPE html>
+
+<html lang="id">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SAKTI - Katalog Aplikasi Penyakit</title>
+<style>
+    :root {
+      --ink: #142033;
+      --muted: #637085;
+      --line: #dce5ef;
+      --panel: #ffffff;
+      --soft: #f6f8fb;
+      --blue: #2764d8;
+      --teal: #0f8f7b;
+      --rose: #d6486f;
+      --amber: #c77b12;
+      --shadow: 0 18px 44px rgba(23, 35, 58, .10);
+      --shadow-soft: 0 10px 28px rgba(23, 35, 58, .08);
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--ink);
+      background:
+        linear-gradient(180deg, #eef4fb 0%, #f8fbfd 42%, #ffffff 100%);
+    }
+
+    a { color: inherit; }
+
+    .wrap {
+      width: min(1180px, calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(255, 255, 255, .88);
+      border-bottom: 1px solid rgba(220, 229, 239, .86);
+      backdrop-filter: blur(14px);
+    }
+
+    .topbar-inner {
+      min-height: 74px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      min-width: 0;
+    }
+
+    .brand img {
+      width: 52px;
+      height: 52px;
+      object-fit: contain;
+      background: #ffffff;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 6px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .brand strong {
+      display: block;
+      font-size: 1.08rem;
+      letter-spacing: 0;
+    }
+
+    .brand span {
+      display: block;
+      color: var(--muted);
+      font-size: .84rem;
+      line-height: 1.3;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .nav a {
+      text-decoration: none;
+      min-height: 40px;
+      display: inline-flex;
+      align-items: center;
+      padding: 9px 13px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      color: #2c3b51;
+      font-weight: 800;
+      font-size: .9rem;
+    }
+
+    .nav a:hover,
+    .nav a:focus-visible {
+      background: #ffffff;
+      border-color: var(--line);
+      outline: none;
+    }
+
+    .hero {
+      padding: 36px 0 28px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(300px, .75fr);
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .hero-main,
+    .guide-panel,
+    .toolbar,
+    .module,
+    .stat,
+    .note {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      box-shadow: var(--shadow);
+    }
+
+    .hero-main {
+      padding: clamp(22px, 4vw, 42px);
+      min-height: 380px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .hero-main::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto;
+      height: 6px;
+      background: linear-gradient(90deg, var(--teal), var(--blue), var(--rose), var(--amber));
+    }
+
+    .eyebrow {
+      width: fit-content;
+      max-width: 100%;
+      min-height: 32px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: #eff7f5;
+      color: #086f61;
+      border: 1px solid #cfe9e3;
+      font-size: .82rem;
+      font-weight: 900;
+    }
+
+    h1 {
+      margin: 18px 0 12px;
+      max-width: 820px;
+      font-size: clamp(2.2rem, 5.5vw, 4.8rem);
+      line-height: 1.02;
+      letter-spacing: 0;
+    }
+
+    .lead {
+      max-width: 760px;
+      color: var(--muted);
+      font-size: clamp(1rem, 1.8vw, 1.12rem);
+      line-height: 1.74;
+      margin: 0;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 24px;
+    }
+
+    .btn {
+      min-height: 46px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 16px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: #ffffff;
+      color: var(--ink);
+      text-decoration: none;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    .btn.primary {
+      background: #153f84;
+      color: #ffffff;
+      border-color: #153f84;
+      box-shadow: 0 12px 28px rgba(21, 63, 132, .18);
+    }
+
+    .btn:hover,
+    .btn:focus-visible {
+      transform: translateY(-1px);
+      outline: none;
+    }
+
+    .guide-panel {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .guide-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .guide-header img {
+      width: 62px;
+      height: 62px;
+      object-fit: contain;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      padding: 7px;
+      background: #ffffff;
+    }
+
+    .guide-header b {
+      display: block;
+      font-size: 1.2rem;
+    }
+
+    .guide-header span {
+      display: block;
+      color: var(--muted);
+      margin-top: 3px;
+      line-height: 1.4;
+      font-size: .92rem;
+    }
+
+    .steps {
+      display: grid;
+      gap: 10px;
+    }
+
+    .step {
+      display: grid;
+      grid-template-columns: 38px 1fr;
+      gap: 10px;
+      padding: 12px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--soft);
+    }
+
+    .step b:first-child {
+      width: 38px;
+      height: 38px;
+      display: grid;
+      place-items: center;
+      border-radius: 8px;
+      background: #ffffff;
+      color: var(--blue);
+      border: 1px solid var(--line);
+    }
+
+    .step strong {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .step span {
+      color: var(--muted);
+      line-height: 1.5;
+      font-size: .92rem;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 22px;
+    }
+
+    .stat {
+      padding: 16px;
+      min-height: 102px;
+    }
+
+    .stat b {
+      display: block;
+      font-size: 1.8rem;
+      line-height: 1;
+      color: #153f84;
+    }
+
+    .stat span {
+      display: block;
+      margin-top: 8px;
+      color: var(--muted);
+      line-height: 1.45;
+      font-size: .9rem;
+      font-weight: 700;
+    }
+
+    main {
+      padding: 6px 0 48px;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 14px;
+      margin: 28px 0 14px;
+    }
+
+    h2 {
+      margin: 0;
+      font-size: clamp(1.35rem, 2vw, 1.75rem);
+      letter-spacing: 0;
+    }
+
+    .section-head p {
+      margin: 6px 0 0;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    .count {
+      color: var(--muted);
+      font-size: .92rem;
+      font-weight: 900;
+      white-space: nowrap;
+    }
+
+    .toolbar {
+      display: grid;
+      grid-template-columns: minmax(220px, 1fr) auto;
+      gap: 12px;
+      padding: 14px;
+      margin-bottom: 16px;
+    }
+
+    .search {
+      min-height: 46px;
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 0 14px;
+      font: inherit;
+      color: var(--ink);
+      background: #ffffff;
+    }
+
+    .filters {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .filter {
+      min-height: 46px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #ffffff;
+      padding: 0 12px;
+      font: inherit;
+      font-weight: 900;
+      color: #2c3b51;
+      cursor: pointer;
+    }
+
+    .filter.active {
+      background: #153f84;
+      color: #ffffff;
+      border-color: #153f84;
+    }
+
+    .type-groups {
+      display: grid;
+      gap: 22px;
+    }
+
+    .type-group {
+      display: grid;
+      gap: 12px;
+    }
+
+    .type-group-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 0 2px;
+    }
+
+    .type-group-head h3 {
+      margin: 0;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 1.08rem;
+      letter-spacing: 0;
+    }
+
+    .type-group-head span {
+      color: var(--muted);
+      font-size: .86rem;
+      font-weight: 800;
+    }
+
+    .group-mark {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--blue);
+      flex: 0 0 12px;
+    }
+
+    .type-group[data-group="sastra"] .group-mark { background: var(--rose); }
+    .type-group[data-group="informatif"] .group-mark { background: var(--blue); }
+    .type-group[data-group="infografis"] .group-mark { background: var(--teal); }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .module {
+      min-height: 188px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      text-decoration: none;
+      color: inherit;
+      transition: transform .16s ease, border-color .16s ease, box-shadow .16s ease;
+      position: relative;
+      overflow: hidden;
+      isolation: isolate;
+    }
+
+    .module::before {
+      content: "";
+      position: absolute;
+      inset: -35% -25% auto auto;
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(35, 169, 197, .16), transparent 64%);
+      z-index: -1;
+    }
+
+    .module:hover,
+    .module:focus-visible {
+      transform: translateY(-2px);
+      border-color: #9ab8e8;
+      box-shadow: 0 22px 54px rgba(23, 35, 58, .14);
+      outline: none;
+    }
+
+    .module-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .module-visual {
+      width: 92px;
+      height: 92px;
+      display: grid;
+      place-items: center;
+      border-radius: 22px;
+      border: 1px solid rgba(207, 224, 232, .95);
+      background:
+        linear-gradient(135deg, rgba(255,255,255,.94), rgba(239, 251, 248, .86)),
+        #ffffff;
+      box-shadow: 0 16px 34px rgba(15, 46, 70, .12);
+      overflow: hidden;
+      position: relative;
+      animation: moduleIconFloat 5.8s ease-in-out infinite;
+      animation-delay: var(--icon-delay, 0s);
+    }
+
+    .module-visual::after {
+      content: "";
+      position: absolute;
+      inset: -40% auto auto -55%;
+      width: 65%;
+      height: 180%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,.7), transparent);
+      transform: rotate(25deg);
+      animation: moduleIconShine 6.6s ease-in-out infinite;
+      animation-delay: calc(var(--icon-delay, 0s) + .8s);
+      pointer-events: none;
+    }
+
+    .module-visual img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform: scale(1.05);
+    }
+
+    @keyframes moduleIconFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-5px); }
+    }
+
+    @keyframes moduleIconShine {
+      0%, 48% { left: -65%; opacity: 0; }
+      56% { opacity: 1; }
+      72%, 100% { left: 105%; opacity: 0; }
+    }
+
+    .tag {
+      min-height: 28px;
+      display: inline-flex;
+      align-items: center;
+      max-width: 100%;
+      padding: 5px 9px;
+      border-radius: 999px;
+      background: var(--soft);
+      color: var(--muted);
+      border: 1px solid var(--line);
+      font-size: .76rem;
+      font-weight: 900;
+      line-height: 1.2;
+    }
+
+    .type-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      flex: 0 0 12px;
+      background: var(--blue);
+    }
+
+    .module[data-type="sastra"] .type-dot { background: var(--rose); }
+    .module[data-type="informatif"] .type-dot { background: var(--blue); }
+    .module[data-type="infografis"] .type-dot { background: var(--teal); }
+
+    .module h3 {
+      margin: 2px 0 0;
+      font-size: 1.26rem;
+      letter-spacing: 0;
+    }
+
+    .module p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.62;
+      font-size: .95rem;
+      flex: 1;
+    }
+
+    .open-label {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 40px;
+      width: fit-content;
+      padding: 9px 12px;
+      border-radius: 8px;
+      background: #eef4ff;
+      color: #153f84;
+      border: 1px solid #d8e6ff;
+      font-size: .88rem;
+      font-weight: 900;
+    }
+
+    .note {
+      margin-top: 24px;
+      padding: 16px;
+      color: #405064;
+      line-height: 1.65;
+      background: #fffaf0;
+      border-color: #f0d8ab;
+    }
+
+    .empty {
+      display: none;
+      padding: 20px;
+      border: 1px dashed #b9c7d9;
+      border-radius: 8px;
+      color: var(--muted);
+      background: #ffffff;
+      text-align: center;
+      font-weight: 800;
+    }
+
+    .sakti-model {
+      margin: 24px 0 28px;
+      padding: clamp(18px, 3vw, 24px);
+      scroll-margin-top: 96px;
+      border: 1px solid #cfe4e3;
+      border-radius: 8px;
+      background:
+        linear-gradient(135deg, rgba(255, 255, 255, .96), rgba(239, 252, 249, .94)),
+        #ffffff;
+      box-shadow: var(--shadow);
+    }
+
+    .model-head {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 16px;
+      align-items: start;
+      margin-bottom: 18px;
+    }
+
+    .model-head p {
+      margin: 8px 0 0;
+      max-width: 820px;
+      color: #4d6178;
+      line-height: 1.68;
+    }
+
+    .model-badge {
+      min-height: 42px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 9px 12px;
+      border-radius: 999px;
+      background: #eaf8f5;
+      border: 1px solid #c6e6dd;
+      color: #086f61;
+      font-weight: 950;
+      white-space: nowrap;
+    }
+
+    .stage-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 10px;
+      margin: 18px 0;
+    }
+
+    .stage-card {
+      min-height: 138px;
+      padding: 14px;
+      border: 1px solid #d2e7e4;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, .86);
+      display: grid;
+      align-content: start;
+      gap: 8px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .stage-card span {
+      width: 34px;
+      height: 34px;
+      display: grid;
+      place-items: center;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #0c7f73, #23a9c5);
+      color: #ffffff;
+      font-weight: 950;
+    }
+
+    .stage-card b {
+      color: #102033;
+      font-size: .96rem;
+      letter-spacing: .02em;
+    }
+
+    .stage-card p {
+      margin: 0;
+      color: #5f7187;
+      font-size: .83rem;
+      line-height: 1.48;
+    }
+
+    .principle-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .principle-card {
+      min-height: 132px;
+      padding: 15px;
+      border: 1px solid #d5e7ed;
+      border-radius: 8px;
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, .9), rgba(247, 252, 251, .92));
+    }
+
+    .principle-card b {
+      display: block;
+      color: #153856;
+      margin-bottom: 7px;
+      line-height: 1.25;
+    }
+
+    .principle-card p {
+      margin: 0;
+      color: #5f7187;
+      line-height: 1.55;
+      font-size: .9rem;
+    }
+
+    .beta-strip,
+    .medical-note,
+    .trial-guide,
+    .feedback-form {
+      border: 1px solid #cfe4e3;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, .88);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .beta-strip {
+      align-self: end;
+      margin-top: 18px;
+      padding: 11px 14px;
+      color: #244054;
+      background: linear-gradient(135deg, #f0fbf8, #eef5ff);
+      font-size: .9rem;
+      line-height: 1.45;
+    }
+
+    .medical-note {
+      padding: 14px 16px;
+      margin: 14px 0 18px;
+      color: #405064;
+      background: #fffaf0;
+      border-color: #f0d8ab;
+      line-height: 1.58;
+    }
+
+    .trial-guide {
+      padding: 16px;
+      margin: 16px 0;
+      background: linear-gradient(135deg, rgba(240, 251, 248, .94), rgba(239, 246, 255, .92));
+    }
+
+    .trial-guide ol {
+      margin: 10px 0 0;
+      padding-left: 22px;
+      color: #405064;
+      line-height: 1.65;
+    }
+
+    .feedback-form {
+      display: grid;
+      gap: 13px;
+      padding: 16px;
+      margin-top: 16px;
+      background: #ffffff;
+    }
+
+    .field {
+      display: grid;
+      gap: 6px;
+    }
+
+    .field label,
+    .field legend {
+      color: #102033;
+      font-weight: 900;
+      font-size: .92rem;
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      border: 1px solid #cfe0e8;
+      border-radius: 8px;
+      padding: 11px 12px;
+      font: inherit;
+      color: var(--ink);
+      background: #fbfefd;
+    }
+
+    .field textarea {
+      min-height: 94px;
+      resize: vertical;
+    }
+
+    fieldset.field {
+      margin: 0;
+      padding: 0;
+      border: 0;
+    }
+
+    .radio-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .radio-grid label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 42px;
+      padding: 9px 10px;
+      border: 1px solid #d5e7ed;
+      border-radius: 8px;
+      background: #f8fcfb;
+      font-weight: 800;
+      color: #405064;
+      text-align: left;
+    }
+
+    .radio-grid input {
+      width: auto;
+      flex: 0 0 auto;
+    }
+
+    .analytics-note {
+      margin: 8px 0 0;
+      color: #667085;
+      font-size: .82rem;
+      line-height: 1.5;
+    }
+
+    footer {
+      padding: 26px 0 40px;
+      color: var(--muted);
+      text-align: center;
+      font-size: .9rem;
+    }
+
+    @media (max-width: 960px) {
+      .hero-grid { grid-template-columns: 1fr; }
+      .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .stage-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .principle-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .model-head { grid-template-columns: 1fr; }
+      .toolbar { grid-template-columns: 1fr; }
+      .filters { justify-content: flex-start; }
+    }
+
+    @media (max-width: 640px) {
+      .wrap { width: min(100% - 22px, 1180px); }
+      .topbar-inner { align-items: flex-start; flex-direction: column; padding: 12px 0; }
+      .nav { justify-content: flex-start; }
+      .nav a { min-height: 36px; padding: 8px 10px; }
+      .hero { padding-top: 18px; }
+      .hero-main { min-height: auto; padding: 22px 16px; }
+      .guide-panel { padding: 16px; }
+      .stats,
+      .grid,
+      .stage-grid,
+      .principle-grid { grid-template-columns: 1fr; }
+      .sakti-model { padding: 16px; }
+      .section-head { align-items: flex-start; flex-direction: column; gap: 5px; }
+      .filter { flex: 1 1 42%; }
+      .btn { width: 100%; }
+    }
+
+    /* Modern health theme refresh */
+    :root {
+      --ink: #102033;
+      --muted: #5f7187;
+      --line: #d9e8ee;
+      --panel: #ffffff;
+      --soft: #f2f8f7;
+      --blue: #245fce;
+      --teal: #0b9b8d;
+      --mint: #35b779;
+      --rose: #d94f74;
+      --amber: #c9851d;
+      --cyan: #23a9c5;
+      --shadow: 0 18px 44px rgba(15, 46, 70, .11);
+      --shadow-soft: 0 10px 26px rgba(15, 46, 70, .08);
+    }
+
+    body {
+      background:
+        radial-gradient(circle at 18% 12%, rgba(53, 183, 121, .16), transparent 28%),
+        radial-gradient(circle at 86% 18%, rgba(35, 169, 197, .14), transparent 30%),
+        linear-gradient(90deg, rgba(11, 155, 141, .055) 1px, transparent 1px),
+        linear-gradient(180deg, rgba(36, 95, 206, .045) 1px, transparent 1px),
+        linear-gradient(180deg, #ecfbf7 0%, #f7fbff 48%, #ffffff 100%);
+      background-size: 100% 100%, 100% 100%, 42px 42px, 42px 42px, auto;
+      background-repeat: no-repeat, no-repeat, repeat, repeat, no-repeat;
+      overflow-x: hidden;
+    }
+
+    .topbar {
+      background: rgba(248, 253, 252, .9);
+      border-bottom-color: rgba(201, 222, 232, .9);
+      box-shadow: 0 8px 26px rgba(14, 52, 74, .06);
+    }
+
+    .brand img {
+      border-color: #cde5df;
+      box-shadow: 0 10px 24px rgba(11, 155, 141, .12);
+    }
+
+    .brand strong {
+      color: #153856;
+    }
+
+    .nav a {
+      color: #294259;
+      background: rgba(255, 255, 255, .52);
+    }
+
+    .nav a:hover,
+    .nav a:focus-visible {
+      background: #ffffff;
+      border-color: #bdded8;
+      color: #086f61;
+    }
+
+    .hero {
+      padding: 34px 0 24px;
+    }
+
+    .hero-main,
+    .guide-panel,
+    .toolbar,
+    .module,
+    .stat,
+    .note {
+      border-color: #d5e7ed;
+      border-radius: 8px;
+      box-shadow: var(--shadow);
+      max-width: 100%;
+      min-width: 0;
+    }
+
+    .hero-main {
+      background:
+        linear-gradient(135deg, rgba(255, 255, 255, .98), rgba(247, 255, 252, .94) 58%, rgba(240, 247, 255, .92)),
+        linear-gradient(135deg, rgba(11, 155, 141, .18), rgba(36, 95, 206, .13));
+      min-height: 0;
+      padding: clamp(22px, 3.3vw, 36px);
+      border-color: #cbe5e2;
+    }
+
+    .hero-main::before {
+      height: 7px;
+      background: linear-gradient(90deg, var(--teal), var(--cyan), var(--blue), var(--mint), var(--amber));
+    }
+
+    .eyebrow {
+      background: #e9f8f5;
+      color: #086f61;
+      border-color: #bfe8de;
+    }
+
+    h1 {
+      color: #102033;
+      max-width: 740px;
+      font-size: clamp(2.15rem, 4.35vw, 3.75rem);
+      line-height: 1.04;
+    }
+
+    .lead {
+      color: #4d6178;
+      max-width: 720px;
+    }
+
+    .wellness-visual {
+      position: relative;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(150px, .46fr);
+      gap: 14px;
+      align-items: stretch;
+      width: min(760px, 100%);
+      margin-top: 20px;
+    }
+
+    .hero-sakti-image {
+      position: relative;
+      width: min(760px, 100%);
+      margin: 22px 0 0;
+      border: 1px solid rgba(174, 218, 216, .95);
+      border-radius: 8px;
+      background: #eef9fb;
+      box-shadow: 0 18px 42px rgba(15, 72, 88, .14);
+      overflow: hidden;
+      aspect-ratio: 16 / 7.7;
+    }
+
+    .hero-sakti-image img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+      object-position: center;
+      transform: scale(1.012);
+      animation: heroImageFloat 9s ease-in-out infinite;
+    }
+
+    .hero-sakti-image::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, rgba(255,255,255,.12), transparent 32%, rgba(255,255,255,.18));
+      pointer-events: none;
+    }
+
+    .hero-sakti-caption {
+      position: absolute;
+      left: 14px;
+      bottom: 14px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 36px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      color: #10324d;
+      background: rgba(255, 255, 255, .86);
+      border: 1px solid rgba(199, 230, 228, .95);
+      font-size: .82rem;
+      font-weight: 950;
+      box-shadow: 0 10px 24px rgba(15, 72, 88, .12);
+      backdrop-filter: blur(12px);
+    }
+
+    @keyframes heroImageFloat {
+      0%, 100% { transform: scale(1.012) translateY(0); }
+      50% { transform: scale(1.026) translateY(-4px); }
+    }
+
+    .wellness-monitor,
+    .wellness-side {
+      border: 1px solid rgba(174, 218, 216, .9);
+      border-radius: 8px;
+      background: rgba(255, 255, 255, .82);
+      box-shadow: 0 16px 34px rgba(15, 72, 88, .09);
+      overflow: hidden;
+    }
+
+    .wellness-monitor {
+      position: relative;
+      padding: 16px;
+      min-height: 168px;
+      background:
+        linear-gradient(135deg, rgba(239, 252, 249, .9), rgba(255, 255, 255, .95)),
+        #ffffff;
+    }
+
+    .wellness-monitor::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(90deg, rgba(12, 127, 115, .055) 1px, transparent 1px),
+        linear-gradient(180deg, rgba(35, 169, 197, .055) 1px, transparent 1px);
+      background-size: 24px 24px;
+      pointer-events: none;
+    }
+
+    .wellness-top {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .wellness-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .wellness-brand img {
+      width: 44px;
+      height: 44px;
+      object-fit: contain;
+      border-radius: 8px;
+      background: #ffffff;
+      border: 1px solid #cfe4e3;
+      padding: 5px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .wellness-brand b,
+    .wellness-score b {
+      display: block;
+      color: #102033;
+      line-height: 1.15;
+    }
+
+    .wellness-brand span,
+    .wellness-score span {
+      display: block;
+      color: #5f7187;
+      font-size: .78rem;
+      font-weight: 800;
+      margin-top: 2px;
+    }
+
+    .wellness-score {
+      min-width: 98px;
+      padding: 9px 10px;
+      border-radius: 8px;
+      border: 1px solid #cfe4e3;
+      background: rgba(255, 255, 255, .86);
+      text-align: right;
+    }
+
+    .wellness-wave {
+      position: relative;
+      z-index: 1;
+      height: 56px;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 0 4px;
+    }
+
+    .wellness-wave i {
+      display: block;
+      flex: 1;
+      height: 5px;
+      border-radius: 999px;
+      background: #0c7f73;
+      animation: healthBeat 2.6s ease-in-out infinite;
+      box-shadow: 0 0 16px rgba(12, 127, 115, .18);
+    }
+
+    .wellness-wave i:nth-child(2) { height: 22px; background: #23a9c5; animation-delay: .12s; }
+    .wellness-wave i:nth-child(3) { height: 8px; background: #245fce; animation-delay: .24s; }
+    .wellness-wave i:nth-child(4) { height: 42px; background: #35b779; animation-delay: .36s; }
+    .wellness-wave i:nth-child(5) { height: 12px; background: #d94f74; animation-delay: .48s; }
+    .wellness-wave i:nth-child(6) { height: 30px; background: #23a9c5; animation-delay: .6s; }
+    .wellness-wave i:nth-child(7) { height: 6px; background: #0c7f73; animation-delay: .72s; }
+
+    .wellness-caption {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .wellness-chip {
+      min-height: 30px;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid #cbe5e2;
+      background: rgba(255, 255, 255, .88);
+      color: #153856;
+      font-size: .78rem;
+      font-weight: 900;
+      animation: floatSoft 4s ease-in-out infinite;
+    }
+
+    .wellness-chip:nth-child(2) { animation-delay: .55s; }
+    .wellness-chip:nth-child(3) { animation-delay: 1.1s; }
+
+    .wellness-icon {
+      width: 15px;
+      height: 15px;
+      border-radius: 4px;
+      background: linear-gradient(135deg, #0c7f73, #35b779);
+      position: relative;
+      flex: 0 0 15px;
+    }
+
+    .wellness-icon::before,
+    .wellness-icon::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      background: #ffffff;
+      border-radius: 999px;
+      transform: translate(-50%, -50%);
+    }
+
+    .wellness-icon::before { width: 9px; height: 3px; }
+    .wellness-icon::after { width: 3px; height: 9px; }
+
+    .wellness-side {
+      display: grid;
+      gap: 10px;
+      padding: 14px;
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, .9), rgba(235, 250, 247, .9));
+    }
+
+    .wellness-mini {
+      display: grid;
+      grid-template-columns: 34px 1fr;
+      gap: 9px;
+      align-items: center;
+      min-height: 48px;
+      padding: 8px;
+      border: 1px solid #d5e7ed;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, .82);
+      animation: liftCard 5s ease-in-out infinite;
+    }
+
+    .wellness-mini:nth-child(2) { animation-delay: .8s; }
+    .wellness-mini:nth-child(3) { animation-delay: 1.6s; }
+
+    .mini-symbol {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      color: #ffffff;
+      background: linear-gradient(135deg, #0c7f73, #23a9c5);
+      font-weight: 950;
+      font-size: .92rem;
+    }
+
+    .wellness-mini b {
+      display: block;
+      font-size: .82rem;
+      color: #102033;
+      line-height: 1.18;
+    }
+
+    .wellness-mini span {
+      display: block;
+      margin-top: 2px;
+      color: #637085;
+      font-size: .72rem;
+      font-weight: 800;
+      line-height: 1.25;
+    }
+
+    @keyframes healthBeat {
+      0%, 100% { transform: scaleY(.72); opacity: .78; }
+      38% { transform: scaleY(1.18); opacity: 1; }
+      58% { transform: scaleY(.86); opacity: .9; }
+    }
+
+    @keyframes floatSoft {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-4px); }
+    }
+
+    @keyframes liftCard {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-3px); }
+    }
+
+    .health-snapshot {
+      display: grid;
+      grid-template-columns: .78fr 1.1fr .88fr;
+      gap: 10px;
+      margin-top: 18px;
+      max-width: 760px;
+      min-width: 0;
+    }
+
+    .snapshot-card {
+      min-height: 96px;
+      padding: 14px;
+      border: 1px solid #cfe3ea;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, .82);
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+      min-width: 0;
+    }
+
+    .snapshot-card span {
+      color: #5c7084;
+      font-size: .82rem;
+      font-weight: 900;
+    }
+
+    .snapshot-card strong {
+      color: #086f61;
+      font-size: 2.05rem;
+      line-height: 1;
+    }
+
+    .snapshot-card small {
+      color: #637085;
+      line-height: 1.35;
+      font-weight: 800;
+      overflow-wrap: anywhere;
+    }
+
+    .signal-card {
+      background:
+        linear-gradient(180deg, rgba(239, 250, 248, .92), rgba(255, 255, 255, .9));
+    }
+
+    .pulse-line {
+      height: 32px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      margin: 4px 0;
+    }
+
+    .pulse-line i {
+      display: block;
+      flex: 1;
+      height: 3px;
+      border-radius: 999px;
+      background: var(--teal);
+    }
+
+    .pulse-line i:nth-child(2) { height: 18px; background: var(--cyan); }
+    .pulse-line i:nth-child(3) { height: 7px; background: var(--blue); }
+    .pulse-line i:nth-child(4) { height: 26px; background: var(--mint); }
+    .pulse-line i:nth-child(5) { height: 4px; background: var(--amber); }
+
+    .btn {
+      border-color: #cfe0e8;
+      background: #ffffff;
+      color: #153856;
+      box-shadow: 0 8px 18px rgba(15, 46, 70, .06);
+    }
+
+    .btn.primary {
+      background: #0c7f73;
+      border-color: #0c7f73;
+      box-shadow: 0 14px 28px rgba(12, 127, 115, .18);
+    }
+
+    .guide-panel {
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, .96), rgba(247, 252, 251, .96));
+      border-color: #cfe4e3;
+    }
+
+    .guide-header {
+      border-bottom-color: #d5e7ed;
+    }
+
+    .guide-header b {
+      color: #102033;
+    }
+
+    .step {
+      background: #f4faf9;
+      border-color: #d6e8e7;
+    }
+
+    .step b:first-child {
+      color: #0c7f73;
+      border-color: #cde5df;
+    }
+
+    .stat {
+      background: rgba(255, 255, 255, .76);
+      border-color: #cfe3ea;
+    }
+
+    .stat b {
+      color: #0c7f73;
+    }
+
+    .section-head {
+      margin-top: 34px;
+    }
+
+    h2 {
+      color: #102033;
+    }
+
+    .toolbar {
+      background: rgba(255, 255, 255, .92);
+      border-color: #d1e4ec;
+      position: sticky;
+      top: 82px;
+      z-index: 12;
+    }
+
+    .search {
+      background: #fbfefd;
+      border-color: #cfe0e8;
+    }
+
+    .search:focus {
+      outline: none;
+      border-color: #0c7f73;
+      box-shadow: 0 0 0 4px rgba(11, 155, 141, .13);
+    }
+
+    .filter {
+      background: #fbfefd;
+      border-color: #cfe0e8;
+    }
+
+    .filter:hover,
+    .filter:focus-visible {
+      outline: none;
+      border-color: #9ed2c8;
+      color: #086f61;
+    }
+
+    .filter.active {
+      background: #0c7f73;
+      border-color: #0c7f73;
+    }
+
+    .type-group-head {
+      padding: 2px 0;
+    }
+
+    .type-group-head h3 {
+      color: #153856;
+      font-size: 1.14rem;
+    }
+
+    .type-group-head span,
+    .count {
+      color: #4f6479;
+    }
+
+    .module {
+      background:
+        linear-gradient(180deg, #ffffff, #fafdff);
+      border-color: #d5e7ed;
+    }
+
+    .module:hover,
+    .module:focus-visible {
+      border-color: #8bcfc4;
+      box-shadow: 0 22px 54px rgba(11, 97, 122, .15);
+    }
+
+    .tag {
+      background: #f0f8f7;
+      border-color: #d2e7e4;
+      color: #4e6378;
+    }
+
+    .module h3 {
+      color: #102033;
+    }
+
+    .open-label {
+      background: #eaf8f5;
+      color: #086f61;
+      border-color: #c6e6dd;
+    }
+
+    .note {
+      background: #fffaf1;
+      border-color: #efd9aa;
+    }
+
+    footer {
+      color: #5f7187;
+    }
+
+    @media (max-width: 960px) {
+      .hero-grid { grid-template-columns: 1fr; }
+      .toolbar { position: static; }
+      .health-snapshot { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .stage-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .principle-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .model-head { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 640px) {
+      html,
+      body {
+        max-width: 100%;
+        overflow-x: hidden;
+      }
+
+      .wrap {
+        width: calc(100vw - 22px) !important;
+        max-width: calc(100vw - 22px) !important;
+      }
+
+      .hero { padding-top: 18px; }
+      .hero-grid {
+        width: calc(100vw - 22px) !important;
+        max-width: calc(100vw - 22px) !important;
+        gap: 14px;
+      }
+
+      .hero-main,
+      .guide-panel {
+        width: 100% !important;
+      }
+
+      h1 {
+        font-size: clamp(2rem, 10vw, 2.55rem);
+        width: 100% !important;
+        max-width: 320px !important;
+        white-space: normal;
+      }
+
+      .lead {
+        width: 100% !important;
+        max-width: 320px !important;
+        overflow-wrap: break-word;
+      }
+
+      .wellness-visual {
+        width: 100% !important;
+        max-width: 320px !important;
+        grid-template-columns: 1fr;
+      }
+
+      .hero-sakti-image {
+        width: 100% !important;
+        max-width: 320px !important;
+        aspect-ratio: 16 / 10.5;
+      }
+
+      .hero-sakti-caption {
+        left: 10px;
+        right: 10px;
+        bottom: 10px;
+        justify-content: center;
+        white-space: normal;
+        text-align: center;
+      }
+
+      .wellness-monitor {
+        min-height: 156px;
+      }
+
+      .wellness-side {
+        grid-template-columns: 1fr;
+      }
+
+      .health-snapshot {
+        width: 100% !important;
+        max-width: 320px !important;
+        grid-template-columns: 1fr;
+      }
+
+      .stage-grid,
+      .principle-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .sakti-model {
+        padding: 16px;
+      }
+
+      .hero-actions {
+        width: 100% !important;
+        max-width: 320px !important;
+      }
+
+      .snapshot-card { min-height: 88px; }
+    }
+
+    /* Landing reference refresh */
+    body {
+      background:
+        radial-gradient(circle at 8% 10%, rgba(139, 118, 255, .42), transparent 32%),
+        radial-gradient(circle at 92% 12%, rgba(37, 99, 235, .38), transparent 34%),
+        linear-gradient(135deg, #8c7cff 0%, #eff7ff 42%, #bdf5e8 100%);
+    }
+
+    .topbar {
+      position: sticky;
+      top: 14px;
+      width: min(1440px, calc(100% - 40px));
+      margin: 14px auto 0;
+      border: 1px solid rgba(219, 229, 245, .92);
+      border-bottom: 0;
+      border-radius: 14px 14px 0 0;
+      background: rgba(255, 255, 255, .94);
+      box-shadow: 0 26px 70px rgba(35, 57, 123, .18);
+      overflow: hidden;
+    }
+
+    .topbar::before {
+      content: "";
+      position: absolute;
+      left: 24px;
+      top: 18px;
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      background: #ff5f57;
+      box-shadow: 22px 0 #ffbd2e, 44px 0 #28c840;
+    }
+
+    .topbar::after {
+      content: "sakti.id";
+      position: absolute;
+      left: 50%;
+      top: 10px;
+      transform: translateX(-50%);
+      width: min(380px, 32vw);
+      height: 28px;
+      display: grid;
+      place-items: center;
+      border-radius: 999px;
+      background: rgba(246, 248, 252, .94);
+      color: #6d7890;
+      font-size: .78rem;
+      font-weight: 800;
+      pointer-events: none;
+    }
+
+    .topbar-inner {
+      min-height: 108px;
+      padding-top: 28px;
+    }
+
+    .brand img {
+      display: none;
+    }
+
+    .brand strong {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      color: #2252d4;
+      font-size: 1.72rem;
+      font-weight: 950;
+      letter-spacing: .02em;
+    }
+
+    .brand strong::before {
+      content: "S";
+      width: 38px;
+      height: 38px;
+      display: grid;
+      place-items: center;
+      border-radius: 10px;
+      color: #fff;
+      background: linear-gradient(135deg, #22c1d6, #314bde);
+      box-shadow: 0 14px 26px rgba(49, 75, 222, .24);
+      transform: rotate(-10deg);
+      font-weight: 950;
+    }
+
+    .brand span span {
+      display: none;
+    }
+
+    .nav {
+      gap: 22px;
+    }
+
+    .nav a {
+      min-height: 42px;
+      padding: 8px 6px;
+      border-radius: 0;
+      background: transparent;
+      color: #07133f;
+      border: 0;
+      position: relative;
+    }
+
+    .nav a.active::after {
+      content: "";
+      position: absolute;
+      left: 8px;
+      right: 8px;
+      bottom: 1px;
+      height: 3px;
+      border-radius: 999px;
+      background: #2f62ff;
+    }
+
+    .page-panel[hidden] {
+      display: none !important;
+    }
+
+    .page-panel {
+      animation: pageFade .28s ease both;
+    }
+
+    @keyframes pageFade {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .nav .login-link {
+      min-width: 112px;
+      justify-content: center;
+      padding: 9px 16px;
+      border: 1px solid #c9d7f4;
+      border-radius: 8px;
+      background: #fff;
+      box-shadow: 0 10px 24px rgba(51, 82, 155, .08);
+    }
+
+    .hero {
+      padding: 0 0 34px;
+    }
+
+    .hero-grid {
+      width: min(1440px, calc(100% - 40px));
+      max-width: none;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0;
+      background: #ffffff;
+      border: 1px solid rgba(219, 229, 245, .92);
+      border-top: 0;
+      border-radius: 0 0 14px 14px;
+      box-shadow: 0 34px 80px rgba(35, 57, 123, .18);
+      overflow: visible;
+    }
+
+    .hero-main {
+      display: grid;
+      grid-template-columns: minmax(360px, .88fr) minmax(520px, 1.12fr);
+      grid-template-areas:
+        "eyebrow image"
+        "title image"
+        "lead image"
+        "beta image"
+        "actions image"
+        "stages stages";
+      align-items: center;
+      column-gap: 28px;
+      min-height: 560px;
+      padding: 56px 84px 0;
+      border: 0;
+      border-radius: 0;
+      box-shadow: none;
+      background:
+        linear-gradient(90deg, rgba(255,255,255,.98) 0%, rgba(255,255,255,.92) 42%, rgba(255,255,255,.32) 58%, rgba(255,255,255,0) 100%),
+        linear-gradient(180deg, rgba(245, 249, 255, .45), rgba(230, 242, 255, .28));
+      overflow: visible;
+    }
+
+    .hero-main::before {
+      display: none;
+    }
+
+    .eyebrow {
+      grid-area: eyebrow;
+      background: #eef5ff;
+      color: #2252d4;
+      border-color: #d8e6ff;
+      margin-bottom: 8px;
+    }
+
+    .landing-title {
+      grid-area: title;
+      max-width: 650px;
+      margin: 8px 0 16px;
+      font-size: clamp(3rem, 5.1vw, 5rem);
+      line-height: .98;
+      color: #07133f;
+    }
+
+    .word-teal { color: #16a6a0; }
+    .word-orange { color: #f19a21; }
+    .word-purple { color: #7a48de; }
+    .word-blue { color: #2f62d8; }
+
+    .lead {
+      grid-area: lead;
+      max-width: 560px;
+      color: #15224b;
+      font-size: 1.04rem;
+      line-height: 1.58;
+    }
+
+    .beta-strip {
+      grid-area: beta;
+      max-width: 560px;
+    }
+
+    .hero-actions {
+      grid-area: actions;
+      margin-top: 20px;
+    }
+
+    .btn {
+      min-height: 48px;
+      border-radius: 10px;
+      padding: 12px 24px;
+    }
+
+    .btn.primary {
+      background: linear-gradient(135deg, #6848ef, #0e66df);
+      border-color: transparent;
+      box-shadow: 0 18px 34px rgba(35, 83, 217, .28);
+    }
+
+    .hero-sakti-image {
+      grid-area: image;
+      justify-self: stretch;
+      align-self: stretch;
+      width: auto;
+      max-width: none;
+      height: 100%;
+      margin: -12px -84px 0 0;
+      aspect-ratio: auto;
+      border: 0;
+      border-radius: 0;
+      box-shadow: none;
+      background: transparent;
+    }
+
+    .hero-sakti-image img {
+      object-fit: cover;
+      object-position: center center;
+      transform: none;
+      animation: none;
+    }
+
+    .hero-sakti-image::after {
+      background: linear-gradient(90deg, rgba(255,255,255,.48), transparent 34%);
+    }
+
+    .health-snapshot {
+      grid-area: stages;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 0;
+      width: min(1240px, 100%);
+      max-width: none;
+      margin: 0 auto -40px;
+      padding: 18px 22px;
+      border: 1px solid #dce7fb;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, .96);
+      box-shadow: 0 22px 58px rgba(39, 63, 138, .14);
+      z-index: 2;
+    }
+
+    .snapshot-card {
+      min-height: 74px;
+      padding: 4px 22px;
+      border: 0;
+      border-radius: 0;
+      background: transparent;
+      box-shadow: none;
+      display: grid;
+      grid-template-columns: 48px 1fr;
+      grid-template-rows: auto auto;
+      column-gap: 12px;
+      align-content: center;
+      justify-content: start;
+      border-right: 1px solid #dde6f5;
+    }
+
+    .snapshot-card:last-child {
+      border-right: 0;
+    }
+
+    .snapshot-card strong {
+      grid-row: 1 / span 2;
+      width: 48px;
+      height: 48px;
+      display: grid;
+      place-items: center;
+      border-radius: 14px;
+      color: #ffffff;
+      font-size: 1.2rem;
+      background: linear-gradient(135deg, #25c5c0, #177edc);
+    }
+
+    .snapshot-card:nth-child(2) strong { background: linear-gradient(135deg, #ffb038, #f07818); }
+    .snapshot-card:nth-child(3) strong { background: linear-gradient(135deg, #9258ef, #6339d7); }
+    .snapshot-card:nth-child(4) strong { background: linear-gradient(135deg, #4d8dff, #2462d5); }
+    .snapshot-card:nth-child(5) strong { background: linear-gradient(135deg, #16b8ae, #0d8e88); }
+
+    .snapshot-card span {
+      color: #0f1d4b;
+      font-size: 1rem;
+    }
+
+    .snapshot-card small {
+      color: #4d5f82;
+      font-size: .76rem;
+      font-weight: 700;
+    }
+
+    .guide-panel {
+      display: none;
+    }
+
+    main.wrap {
+      width: min(1240px, calc(100% - 40px));
+      max-width: none;
+      margin-top: 54px;
+    }
+
+    .sakti-premium-dashboard,
+    .toolbar,
+    .module,
+    .sakti-model {
+      border-radius: 12px;
+    }
+
+    @media (max-width: 1080px) {
+      .topbar,
+      .hero-grid {
+        width: min(100% - 24px, 1440px);
+      }
+
+      .topbar::after {
+        display: none;
+      }
+
+      .hero-main {
+        grid-template-columns: 1fr;
+        grid-template-areas:
+          "eyebrow"
+          "title"
+          "lead"
+          "beta"
+          "actions"
+          "image"
+          "stages";
+        padding: 34px 26px 0;
+      }
+
+      .hero-sakti-image {
+        min-height: 320px;
+        margin: 22px -26px 0;
+      }
+
+      .health-snapshot {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        margin-bottom: -28px;
+      }
+
+      .snapshot-card {
+        border-right: 0;
+        border-bottom: 1px solid #dde6f5;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .topbar {
+        top: 0;
+        width: 100vw !important;
+        max-width: 100vw !important;
+        margin: 0 !important;
+        border-radius: 0;
+      }
+
+      .topbar::before,
+      .topbar::after {
+        display: none;
+      }
+
+      .topbar-inner {
+        min-height: auto;
+        padding: 12px 10px 10px;
+        align-items: flex-start;
+        flex-direction: column;
+        width: min(100%, 390px) !important;
+        max-width: 390px !important;
+        margin: 0 !important;
+      }
+
+      .brand strong {
+        font-size: 1.35rem;
+      }
+
+      .nav {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        width: min(100%, 370px) !important;
+        gap: 6px;
+        max-width: 370px !important;
+        overflow: visible;
+      }
+
+      .nav a {
+        justify-content: center;
+        min-width: 0 !important;
+        max-width: 100% !important;
+        min-height: 36px;
+        padding: 7px 5px;
+        border-radius: 8px;
+        background: rgba(255,255,255,.76);
+        font-size: .78rem;
+        white-space: nowrap;
+      }
+
+      .nav .login-link {
+        min-width: auto;
+        width: 100%;
+      }
+
+      .hero {
+        padding-top: 0;
+      }
+
+      .hero-grid {
+        width: 100vw !important;
+        max-width: 100vw !important;
+        margin: 0 !important;
+        border-radius: 0;
+        border-left: 0;
+        border-right: 0;
+      }
+
+      .hero-main {
+        width: 100% !important;
+        max-width: 100vw !important;
+        grid-template-columns: minmax(0, 1fr) !important;
+        padding: 28px 18px 0;
+        overflow: hidden;
+      }
+
+      .landing-title {
+        max-width: 354px !important;
+        width: min(100%, 354px) !important;
+        font-size: clamp(2.25rem, 10.4vw, 2.95rem);
+        line-height: 1.04;
+      }
+
+      .lead,
+      .hero-actions,
+      .health-snapshot {
+        max-width: 354px !important;
+        min-width: 0 !important;
+        width: min(100%, 354px) !important;
+      }
+
+      .lead {
+        font-size: .96rem;
+        line-height: 1.55;
+        overflow-wrap: anywhere;
+      }
+
+      .hero-sakti-image {
+        width: min(calc(100% + 36px), 390px) !important;
+        max-width: 390px !important;
+        min-height: 260px;
+        margin: 20px -18px 0;
+        aspect-ratio: auto;
+      }
+
+      .health-snapshot {
+        grid-template-columns: 1fr;
+        margin-bottom: -24px;
+        padding: 10px 14px;
+      }
+
+      .snapshot-card {
+        min-height: 68px;
+        padding: 10px 0;
+        border-bottom: 1px solid #dde6f5;
+      }
+
+      .snapshot-card:last-child {
+        border-bottom: 0;
+      }
+
+      main.wrap {
+        width: calc(100vw - 22px) !important;
+        max-width: calc(100vw - 22px) !important;
+        margin-top: 42px;
+        overflow-x: hidden;
+      }
+
+      .catalog-page .section-head,
+      .catalog-page .type-group-head {
+        width: min(100%, 354px);
+        margin-left: auto;
+        margin-right: auto;
+        padding-left: 14px;
+        padding-right: 14px;
+      }
+
+      .catalog-page .section-head > div,
+      .catalog-page .section-head p {
+        max-width: 100%;
+        min-width: 0;
+        overflow-wrap: break-word;
+      }
+
+      .catalog-page .count,
+      .type-group-head span {
+        white-space: nowrap;
+      }
+
+      .catalog-page .type-group-head {
+        width: min(100%, 320px);
+      }
+    }
+
+    @media (max-width: 640px) {
+      :root {
+        --sakti-mobile-safe: min(300px, calc(100vw - 76px));
+        --sakti-mobile-card: min(330px, calc(100vw - 42px));
+      }
+
+      body[data-active-page="beranda"] main#appPages {
+        display: none;
+      }
+
+      body[data-active-page="beranda"] footer {
+        padding-top: 20px;
+      }
+
+      .topbar {
+        position: relative;
+      }
+
+      .topbar-inner {
+        width: var(--sakti-mobile-card) !important;
+        max-width: var(--sakti-mobile-card) !important;
+        padding: 14px 12px 12px !important;
+        margin-left: auto !important;
+        margin-right: auto !important;
+      }
+
+      .brand {
+        width: var(--sakti-mobile-safe) !important;
+        max-width: var(--sakti-mobile-safe) !important;
+      }
+
+      .brand strong {
+        font-size: 1.45rem !important;
+      }
+
+      .brand strong::before {
+        width: 42px;
+        height: 42px;
+        border-radius: 11px;
+      }
+
+      .nav {
+        width: var(--sakti-mobile-safe) !important;
+        max-width: var(--sakti-mobile-safe) !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 8px !important;
+        margin-left: auto !important;
+        margin-right: auto !important;
+      }
+
+      .nav a {
+        width: 100% !important;
+        min-height: 44px !important;
+        border-radius: 10px !important;
+        background: rgba(255,255,255,.82) !important;
+        box-shadow: 0 8px 20px rgba(35,57,123,.06);
+        font-size: .86rem !important;
+      }
+
+      .hero-main {
+        display: block !important;
+        padding: 28px 18px 0 !important;
+      }
+
+      .hero-main > .eyebrow,
+      .hero-main > .landing-title,
+      .hero-main > .lead,
+      .hero-main > .beta-strip,
+      .hero-main > .hero-actions,
+      .hero-main > .health-snapshot {
+        max-width: var(--sakti-mobile-safe) !important;
+        width: var(--sakti-mobile-safe) !important;
+        min-width: 0 !important;
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .landing-title {
+        font-size: clamp(1.95rem, 8.8vw, 2.45rem) !important;
+        line-height: 1.05 !important;
+        overflow-wrap: anywhere;
+      }
+
+      .lead,
+      .beta-strip,
+      .hero-actions,
+      .health-snapshot {
+        overflow-wrap: anywhere;
+      }
+
+      .beta-strip {
+        padding: 10px 12px !important;
+        font-size: .82rem !important;
+      }
+
+      .hero-actions {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+
+      .hero-actions .btn {
+        width: 100% !important;
+        min-width: 0 !important;
+      }
+
+      .hero-sakti-image {
+        width: 100vw !important;
+        max-width: 100vw !important;
+        height: auto !important;
+        min-height: 0 !important;
+        aspect-ratio: 16 / 9 !important;
+        margin: 18px calc(50% - 50vw) 0 !important;
+      }
+
+      .hero-sakti-image img {
+        width: 100% !important;
+        height: 100% !important;
+        object-fit: cover !important;
+        object-position: center !important;
+      }
+
+      .health-snapshot {
+        margin-bottom: 0 !important;
+        border-radius: 12px 12px 0 0;
+      }
+
+      .sakti-model,
+      .note,
+      .catalog-page {
+        width: var(--sakti-mobile-card) !important;
+        max-width: var(--sakti-mobile-card) !important;
+        margin-left: auto !important;
+        margin-right: auto !important;
+        overflow: hidden;
+      }
+
+      .model-head,
+      .section-head {
+        min-width: 0;
+      }
+
+      .model-head p,
+      .section-head p,
+      .principle-card p,
+      .stage-card p {
+        width: 100% !important;
+        max-width: 100% !important;
+        white-space: normal !important;
+        overflow-wrap: anywhere;
+      }
+
+      .sakti-model h2,
+      .note h2 {
+        max-width: 100% !important;
+        overflow-wrap: anywhere;
+      }
+
+      .model-badge {
+        width: 100% !important;
+        max-width: 100% !important;
+        justify-content: flex-start;
+        white-space: normal;
+        line-height: 1.35;
+        font-size: .78rem;
+        padding: 9px 12px;
+      }
+
+      .stage-grid,
+      .principle-grid {
+        grid-template-columns: 1fr !important;
+      }
+
+      .radio-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .module {
+        display: grid;
+        grid-template-columns: 78px minmax(0, 1fr);
+        grid-template-areas:
+          "top top"
+          "visual title"
+          "visual desc"
+          "visual action"
+          "status status";
+        column-gap: 14px;
+        align-items: start;
+      }
+
+      .module-top { grid-area: top; }
+      .module-visual {
+        grid-area: visual;
+        width: 78px;
+        height: 78px;
+      }
+      .module h3 { grid-area: title; }
+      .module p { grid-area: desc; }
+      .module .open-label { grid-area: action; }
+      .module .sakti-premium-card-status { grid-area: status; }
+
+      .feedback-form,
+      .trial-guide,
+      .medical-note {
+        padding: 14px;
+      }
+
+      .stage-card,
+      .principle-card {
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+      }
+
+      footer .wrap {
+        width: var(--sakti-mobile-safe) !important;
+        max-width: var(--sakti-mobile-safe) !important;
+        font-size: .78rem;
+        line-height: 1.34;
+        overflow-wrap: anywhere;
+      }
+    }
+  </style>
+<link href="sakti_assets/premium.css" rel="stylesheet"/>
+</head>
+<body>
+<header class="topbar">
+<div class="wrap topbar-inner">
+<a aria-label="Beranda SAKTI" class="brand" href="index.html">
+<img alt="Logo SAKTI" src="sakti_assets/sakti-logo.png"/>
+<span>
+<strong>SAKTI</strong>
+<span>Platform Literasi Kesehatan Interaktif</span>
+</span>
+</a>
+<nav aria-label="Navigasi katalog" class="nav">
+<a aria-current="page" class="active" data-page-link="beranda" href="#beranda">Beranda</a>
+<a data-page-link="fitur" href="#fitur">Fitur</a>
+<a data-page-link="katalog" href="#katalog">Katalog</a>
+<a data-page-link="modul" href="#modul">Modul</a>
+<a data-page-link="refleksi" href="#refleksi">Refleksi</a>
+</nav>
+</div>
+</header>
+<section class="hero page-panel" data-page="beranda" id="beranda-panel">
+<div class="wrap hero-grid">
+<div class="hero-main">
+<h1 class="landing-title">Belajar Lebih <span class="word-teal">Sadari</span>, <span class="word-orange">Aktif</span>, <span class="word-purple">Kritis</span>, <span class="word-blue">Terbuka</span>, dan <span class="word-teal">Imersif</span>.</h1>
+<p class="lead">
+          SAKTI adalah aplikasi pembelajaran interaktif yang membantu pengguna mengeksplorasi materi secara reflektif, menarik, dan bermakna.
+        </p>
+<p class="beta-strip">
+          Aplikasi ini sedang dalam tahap uji coba pembelajaran dan bukan pengganti konsultasi medis, diagnosis, atau terapi dari tenaga kesehatan.
+        </p>
+<div class="hero-actions">
+<a class="btn primary" data-page-trigger="katalog" href="#katalog">Mulai Sekarang</a>
+<a class="btn" data-page-trigger="katalog" href="#katalog">Lihat Katalog</a>
+</div>
+<figure aria-label="Ilustrasi tahapan SAKTI dalam aplikasi literasi kesehatan" class="hero-sakti-image">
+<img alt="Ilustrasi animasi pengguna belajar dengan tahapan SAKTI: Sadari, Aktif, Kritis, Terbuka, dan Imersif" src="sakti_assets/sakti-hero-tahapan.webp"/>
+</figure>
+<div aria-label="Ringkasan pengalaman SAKTI" class="health-snapshot">
+<div class="snapshot-card"><span>Sadari</span><strong>S</strong><small>Kenali tujuan dan makna belajar.</small></div>
+<div class="snapshot-card"><span>Aktif</span><strong>A</strong><small>Terlibat langsung dalam proses belajar.</small></div>
+<div class="snapshot-card"><span>Kritis</span><strong>K</strong><small>Analisis, evaluasi, dan temukan pemahaman baru.</small></div>
+<div class="snapshot-card"><span>Terbuka</span><strong>T</strong><small>Berbagi ide dan perspektif dengan percaya diri.</small></div>
+<div class="snapshot-card"><span>Imersif</span><strong>I</strong><small>Rasakan pengalaman belajar yang mendalam.</small></div>
+</div>
+</div>
+<aside aria-labelledby="guideTitle" class="guide-panel" id="panduan">
+<div class="guide-header">
+<img alt="Logo SAKTI" src="sakti_assets/sakti-logo.png"/>
+<div>
+<b id="guideTitle">Panduan Penggunaan</b>
+<span>Gunakan aplikasi ini sebagai media literasi, diskusi, dan refleksi kesehatan.</span>
+</div>
+</div>
+<div class="steps">
+<div class="step"><b>1</b><span><strong>Pilih penyakit.</strong>Buka modul sesuai topik yang ingin dipelajari dari katalog.</span></div>
+<div class="step"><b>2</b><span><strong>Ikuti alur SAKTI.</strong>Mulai dari beranda modul, baca konten, isi refleksi, lalu lanjut ke aksi.</span></div>
+<div class="step"><b>3</b><span><strong>Simpan ringkasan.</strong>Gunakan fitur salin, unduh, atau cetak bila tersedia pada modul.</span></div>
+<div class="step"><b>4</b><span><strong>Kembali ke katalog.</strong>Tekan tombol Kembali ke Katalog pada modul untuk memilih aplikasi lain.</span></div>
+</div>
+</aside>
+</div>
+</section>
+<main class="wrap" id="appPages">
+<section aria-labelledby="fiturSaktiTitle" class="sakti-model page-panel" data-page="fitur" hidden="" id="fitur-sakti">
+<div class="section-head">
+<div>
+<h2 id="fiturSaktiTitle">Fitur Utama SAKTI</h2>
+<p>Setiap fitur dirancang agar pengguna tidak hanya membaca, tetapi juga memahami, merefleksikan, dan mengambil keputusan belajar yang bertanggung jawab.</p>
+</div>
+</div>
+<div aria-label="Ciri utama aplikasi SAKTI" class="principle-grid">
+<article class="principle-card"><b>Literasi Edukatif</b><p>Cocok untuk kesehatan, sosial, budaya, sastra, dan isu edukatif berbasis teks informatif, cerpen, drama, atau infografik.</p></article>
+<article class="principle-card"><b>Humanis dan Reflektif</b><p>Pengguna tidak hanya diberi informasi, tetapi diarahkan memahami makna, risiko, sikap, dan tindakan.</p></article>
+<article class="principle-card"><b>Premium dan Terbaca</b><p>Desain dibuat modern, elegan, responsif, dan tetap menjaga kontras, navigasi, aksesibilitas, serta keterbacaan.</p></article>
+<article class="principle-card"><b>Visual Interaktif</b><p>Tokoh animasi, adegan, dialog, infografik klik, pop-up, dan kartu ringkasan mendukung pengalaman belajar.</p></article>
+</div>
+</section>
+<section aria-labelledby="katalogTitle" class="catalog-page page-panel" data-page="katalog" hidden="" id="katalog-panel">
+<div class="section-head">
+<div>
+<h2 id="katalogTitle">Katalog Penyakit</h2>
+<p>Cari berdasarkan nama penyakit atau saring berdasarkan jenis teks: Sastra, Informatif, dan Infografis.</p>
+</div>
+<span class="count" id="resultCount">21 aplikasi</span>
+</div>
+<div class="toolbar" role="search">
+<input aria-label="Cari aplikasi penyakit" class="search" id="searchInput" placeholder="Cari penyakit, misalnya diabetes, TBC, gigi..." type="search"/>
+<div aria-label="Filter jenis teks" class="filters">
+<button class="filter active" data-filter="all" type="button">Semua</button>
+<button class="filter" data-filter="sastra" type="button">Sastra</button>
+<button class="filter" data-filter="informatif" type="button">Informatif</button>
+<button class="filter" data-filter="infografis" type="button">Infografis</button>
+</div>
+</div>
+<div class="type-groups" id="moduleGrid">
+<section aria-labelledby="sastraTitle" class="type-group" data-group="sastra">
+<div class="type-group-head">
+<h3 id="sastraTitle"><span class="group-mark"></span>Sastra</h3>
+<span>7 aplikasi</span>
+</div>
+<div class="grid">
+<a class="module" data-keywords="tbc tuberculosis sastra cerpen batuk oat pengobatan" data-type="sastra" href="tbc.html"><div class="module-top"><span class="tag">Sastra - Cerpen</span><span class="type-dot"></span></div><span class="module-visual"><img alt="Ikon animasi TBC" loading="lazy" src="sakti_assets/catalog-icons/tbc.svg"/></span><h3>TBC</h3><p>Cerpen edukatif tentang pengobatan, dukungan, kepatuhan OBAT, dan keberanian pulih.</p><span class="open-label">Buka aplikasi</span></a>
+<a class="module" data-keywords="jantung sastra cerpen pertolongan pertama keluarga" data-type="sastra" href="jantung.html"><div class="module-top"><span class="tag">Sastra - Cerpen</span><span class="type-dot"></span></div><span class="module-visual"><img alt="Ikon animasi Jantung" loading="lazy" src="sakti_assets/catalog-icons/jantung.svg"/></span><h3>Jantung</h3><p>Cerpen tentang pertolongan pertama dan kepedulian keluarga saat menghadapi kondisi jantung.</p><span class="open-label">Buka aplikasi</span></a>
+<a class="module" data-keywords="kanker kanker sastra naskah drama kesehatan jiwa pasien dukungan" data-type="sastra" href="kanker.html"><div class="module-top"><span class="tag">Sastra - Naskah Drama</span><span class="type-dot"></span></div><span class="module-visual"><img alt="Ikon animasi Kanker" loading="lazy" src="sakti_assets/catalog-icons/kanker.svg"/></span><h3>Kanker</h3><p>Naskah drama reflektif tentang dukungan psikologis, keluarga, dan langkah kecil pasien.</p><span class="open-label">Buka aplikasi</span></a>
+<a class="module" data-keywords="penyakit kulit kusta lepra sastra cerpen stigma mdt kulit saraf" data-type="sastra" href="kusta.html"><div class="module-top"><span class="tag">Sastra - Cerpen</span><span class="type-dot"></span></div><span class="module-visual"><img alt="Ikon animasi Penyakit Kulit" loading="lazy" src="sakti_assets/catalog-icons/kusta.svg"/></span><h3>Penyakit Kulit</h3><p>Cerpen edukatif tentang gejala, pengobatan, stigma, dan dukungan sosial pada penyakit kulit/kusta.</p><span class="open-label">Buka aplikasi</span></a>
+<a class="module" data-keywords="hiv aids sastra naskah drama arv stigma martabat" data-type="sastra" href="hiv.html"><div class="module-top"><span class="tag">Sastra - Naskah Drama</span><span class="type-dot"></span></div><span class="module-visual"><img alt="Ikon animasi HIV/AIDS" loading="lazy" src="sakti_assets/catalog-icons/hiv.svg"/></span><h3>HIV/AIDS</h3><p>Naskah drama tentang stigma, martabat, tes, terapi, dan pemulihan.</p><span class="open-label">Buka aplikasi</span></a>
+<a class="module" data-keywords="penyakit menular seksual sifilis ims sastra cerpen infeksi periksa" data-type="sastra" href="sifilis.html"><div class="module-top"><span class="tag">Sastra - Cerpen</span><span class="type-dot"></span></div><span class="module-visual"><img alt="Ikon animasi Penyakit Menular Seksual" loading="lazy" src="sakti_assets/catalog-icons/sifilis.svg"/></span><h3>Penyakit Menular Seksual</h3><p>Cerpen edukatif tentang keberanian periksa, pengobatan, kerahasiaan, dan dukungan.</p><span class="open-label">Buka aplikasi</span></a>
+<a class="module" data-keywords="depresi gangguan kesehatan mental remaja bullying sastra naskah drama dukungan" data-type="sastra" href="bullying.html"><div class="module-top"><span class="tag">Sastra - Naskah Drama</span><span class="type-dot"></span></div><span class="module-visual"><img alt="Ikon animasi Depresi dan Gangguan Kesehatan Mental Remaja" loading="lazy" src="sakti_assets/catalog-icons/mental-health.svg"/></span><h3>Depresi dan Gangguan Kesehatan Mental Remaja</h3><p>Naskah drama untuk mengenali tekanan emosi, rasa aman, dan peta dukungan.</p><span class="open-label">Buka aplikasi</span></a>
+</div>
+</section>
+<section aria-labelledby="informatifTitle" class="type-group" data-group="informatif">
+<div class="type-group-head">
+<h3 id="informatifTitle"><span class="group-mark"></span>Informatif</h3>
+<span>8 aplikasi</span>
+</div>
+<div class="grid">
+<a class="module" data-keywords="gagal ginjal penyakit ginjal kronis informatif" data-type="informatif" href="ginjal.html"><div class="module-top"><span class="tag">Informatif</span><span class="type-dot"></span></div><span class="module-visual"><img alt="Ikon animasi Gagal Ginjal" loading="lazy" src="sakti_assets/catalog-icons/ginjal.svg"/></span><h3>Gagal Ginjal</h3><p>Informasi fungsi ginjal, faktor risiko, dan rencana menjaga kesehatan ginjal.</p><span class="open-label">Buka aplikasi</span></a>
+<a class="module" data-keywords="diabetes informatif gula darah insulin gaya hidup" data-type="informatif" href="diabetes.html"><div class="module-top"><span class="tag">Informatif</span><span class="type-dot"></span></div><span class="module-visual"><img alt="Ikon animasi Diabetes" loading="lazy" src="sakti_assets/catalog-icons/diabetes.svg"/></span><h3>Diabetes</h3><p>Memahami gula darah, gejala, risiko, serta aksi gaya hidup sehat.</p><span class="open-label">Buka aplikasi</span></a>
+<a class="module" data-keywords="hipertensi informatif tekanan darah video" data-type="informatif" href="hipertensi.html"><div class="module-top"><span class="tag">Informatif</span><span class="type-dot"></span></div><span class="module-visual"><img alt="Ikon animasi Hipertensi" loading="lazy" src="sakti_assets/catalog-icons/hipertensi.svg"/></span><h3>Hipertensi</h3><p>Pelajari tekanan darah, faktor risiko, kebiasaan pencegahan, dan rencana aksi tujuh hari.</p><span class="open-label">Buka aplikasi</span></a>
+<a class="module" data-keywords="infeksi saluran pernapasan akut ispa pernafasan informatif batuk pilek" data-type="informatif" href="ispa.html"><div class="module-top"><span class="tag">Informatif</span><span class="type-dot"></span></div><span class="module-visual"><img alt="Ikon animasi Infeksi Saluran Pernapasan Akut" loading="lazy" src="sakti_assets/catalog-icons/ispa.svg"/></span><h3>Infeksi Saluran Pernapasan Akut</h3><p>Informasi saluran pernapasan, pencegahan, dan aksi sederhana sehari-hari.</p><span class="open-label">Buka aplikasi</span></a>
+<a class="module" data-keywords="gerd gerd lambung informatif asam refluks" data-type="informatif" href="gerd.html"><div class="module-top"><span class="tag">Informatif</span><span class="type-dot"></span></div><span class="module-visual"><img alt="Ikon animasi GERD/Lambung" loading="lazy" src="sakti_assets/catalog-icons/gerd.svg"/></span><h3>GERD/Lambung</h3><p>Mengenali keluhan lambung, pemicu refluks, dan kebiasaan yang membantu.</p><span class="open-label">Buka aplikasi</span></a>
+<a class="module" data-keywords="kutil veruka informatif hpv kulit" data-type="informatif" href="kutil.html"><div class="module-top"><span class="tag">Informatif</span><span class="type-dot"></span></div><span class="module-visual"><img alt="Ikon animasi Kutil" loading="lazy" src="sakti_assets/catalog-icons/kutil.svg"/></span><h3>Kutil</h3><p>Mengenali penyebab, penularan, pencegahan, dan penanganan kutil (veruka).</p><span class="open-label">Buka aplikasi</span></a>
+<a class="module" data-keywords="bisul furunkel informatif infeksi kulit bakteri" data-type="informatif" href="bisul.html"><div class="module-top"><span class="tag">Informatif</span><span class="type-dot"></span></div><span class="module-visual"><img alt="Ikon animasi Bisul" loading="lazy" src="sakti_assets/catalog-icons/bisul.svg"/></span><h3>Bisul</h3><p>Memahami penyebab, tanda bahaya, dan cara mengelola bisul (furunkel).</p><span class="open-label">Buka aplikasi</span></a>
+<a class="module" data-keywords="sariawan stomatitis aftosa informatif luka mulut" data-type="informatif" href="sariawan.html"><div class="module-top"><span class="tag">Informatif</span><span class="type-dot"></span></div><span class="module-visual"><img alt="Ikon animasi Sariawan" loading="lazy" src="sakti_assets/catalog-icons/sariawan.svg"/></span><h3>Sariawan</h3><p>Mengenali penyebab, gejala, dan cara meredakan sariawan (stomatitis aftosa).</p><span class="open-label">Buka aplikasi</span></a>
+</div>
+</section>
+<section aria-labelledby="infografisTitle" class="type-group" data-group="infografis">
+<div class="type-group-head">
+<h3 id="infografisTitle"><span class="group-mark"></span>Infografis</h3>
+<span>6 aplikasi</span>
+</div>
+<div class="grid">
+<a class="module" data-keywords="karies gigi infografis mulut fluoride" data-type="infografis" href="karies-gigi.html"><div class="module-top"><span class="tag">Infografis</span><span class="type-dot"></span></div><span class="module-visual"><img alt="Ikon animasi Karies Gigi" loading="lazy" src="sakti_assets/catalog-icons/karies-gigi.svg"/></span><h3>Karies Gigi</h3><p>Pahami gigi berlubang, kebiasaan perawatan mulut, serta pencegahan sejak dini.</p><span class="open-label">Buka aplikasi</span></a>
+<a class="module" data-keywords="maloklusi gigi infografis rahang ortodonti" data-type="infografis" href="maloklusi-gigi.html"><div class="module-top"><span class="tag">Infografis</span><span class="type-dot"></span></div><span class="module-visual"><img alt="Ikon animasi Maloklusi" loading="lazy" src="sakti_assets/catalog-icons/maloklusi.svg"/></span><h3>Maloklusi</h3><p>Mengenali susunan gigi dan rahang, mitos, fakta, serta refleksi personal.</p><span class="open-label">Buka aplikasi</span></a>
+<a class="module" data-keywords="nekrosis gigi infografis pulpa akar abses" data-type="infografis" href="nekrosis-gigi.html"><div class="module-top"><span class="tag">Infografis</span><span class="type-dot"></span></div><span class="module-visual"><img alt="Ikon animasi Nekrosis Gigi" loading="lazy" src="sakti_assets/catalog-icons/nekrosis-gigi.svg"/></span><h3>Nekrosis Gigi</h3><p>Kenali tanda bahaya kerusakan pulpa, pilihan perawatan, dan langkah pencegahan.</p><span class="open-label">Buka aplikasi</span></a>
+<a class="module" data-keywords="obesitas infografis berat badan aktivitas fisik gizi" data-type="infografis" href="obesitas.html"><div class="module-top"><span class="tag">Infografis</span><span class="type-dot"></span></div><span class="module-visual"><img alt="Ikon animasi Obesitas" loading="lazy" src="sakti_assets/catalog-icons/obesitas.svg"/></span><h3>Obesitas</h3><p>Memahami risiko obesitas dan membangun kebiasaan sehat secara bertahap.</p><span class="open-label">Buka aplikasi</span></a>
+<a class="module" data-keywords="demam tifoid typus tifus infografis kebersihan" data-type="infografis" href="typus.html"><div class="module-top"><span class="tag">Infografis</span><span class="type-dot"></span></div><span class="module-visual"><img alt="Ikon animasi Demam Tifoid" loading="lazy" src="sakti_assets/catalog-icons/tifoid.svg"/></span><h3>Demam Tifoid</h3><p>Belajar tentang demam tifoid, kebersihan makanan, dan pencegahan infeksi.</p><span class="open-label">Buka aplikasi</span></a>
+<a class="module" data-keywords="diare infografis pencegahan cairan oralit" data-type="infografis" href="diare.html"><div class="module-top"><span class="tag">Infografis</span><span class="type-dot"></span></div><span class="module-visual"><img alt="Ikon animasi Diare" loading="lazy" src="sakti_assets/catalog-icons/diare.svg"/></span><h3>Diare</h3><p>Kenali penyebab, tanda bahaya, pencegahan, dan langkah penanganan awal diare.</p><span class="open-label">Buka aplikasi</span></a>
+</div>
+</section>
+</div>
+<div class="empty" id="emptyState">Tidak ada aplikasi yang cocok dengan pencarian.</div>
+</section>
+<section aria-labelledby="modulTitle" class="sakti-model page-panel" data-page="modul" hidden="" id="modul-panel">
+<div class="section-head">
+<div>
+<h2 id="modulTitle">Modul Interaktif</h2>
+<p>Modul SAKTI disusun berdasarkan jenis teks agar pengguna dapat belajar melalui bacaan, cerita, drama, visual, refleksi, dan aktivitas interaktif.</p>
+</div>
+</div>
+<div aria-label="Jenis modul SAKTI" class="principle-grid">
+<article class="principle-card"><b>Sastra</b><p>Cerpen dan naskah drama yang menghadirkan tokoh, konflik, empati, dialog, dan pilihan sikap.</p><a class="open-label" data-filter-target="sastra" data-page-trigger="katalog" href="#katalog">Lihat modul sastra</a></article>
+<article class="principle-card"><b>Informatif</b><p>Teks penjelasan kesehatan yang membantu pengguna memahami definisi, gejala, risiko, pencegahan, dan aksi aman.</p><a class="open-label" data-filter-target="informatif" data-page-trigger="katalog" href="#katalog">Lihat modul informatif</a></article>
+<article class="principle-card"><b>Infografis</b><p>Visual edukatif yang diperkaya ringkasan, kartu klik, tanda bahaya, dan pemahaman cepat.</p><a class="open-label" data-filter-target="infografis" data-page-trigger="katalog" href="#katalog">Lihat modul infografis</a></article>
+<article class="principle-card"><b>Semua Aplikasi</b><p>Buka katalog lengkap untuk memilih seluruh aplikasi penyakit sesuai kebutuhan belajar.</p><a class="open-label" data-filter-target="all" data-page-trigger="katalog" href="#katalog">Buka katalog lengkap</a></article>
+</div>
+</section>
+<section aria-labelledby="refleksiTitle" class="note page-panel" data-page="refleksi" hidden="" id="catatan">
+<h2 id="refleksiTitle">Refleksi Penggunaan</h2>
+<div class="medical-note">
+<strong>Catatan uji coba:</strong> Aplikasi SAKTI bersifat edukatif dan tidak menggantikan pemeriksaan, diagnosis, atau terapi dari tenaga kesehatan. Untuk keluhan berat atau tanda bahaya, hubungi fasilitas kesehatan terdekat.
+      </div>
+<div class="trial-guide">
+<h3>Panduan Uji Coba Pengguna</h3>
+<ol>
+<li>Buka tautan aplikasi melalui HP atau laptop.</li>
+<li>Pilih satu modul penyakit dari Katalog.</li>
+<li>Pelajari modul selama 10-15 menit.</li>
+<li>Isi refleksi atau aktivitas yang tersedia di dalam modul.</li>
+<li>Kembali ke Katalog, lalu isi form umpan balik di bawah ini.</li>
+</ol>
+</div>
+<form action="/terima-kasih.html" class="feedback-form" data-netlify="true" method="POST" name="sakti-feedback" netlify-honeypot="bot-field">
+<input name="form-name" type="hidden" value="sakti-feedback"/>
+<p aria-hidden="true" hidden="" style="display:none !important;"><label>Jangan isi bagian ini: <input aria-hidden="true" autocomplete="off" name="bot-field" tabindex="-1"/></label></p>
+<input name="subject" type="hidden" value="Umpan Balik Uji Coba SAKTI"/>
+<div class="field">
+<label for="feedbackName">Nama atau inisial</label>
+<input id="feedbackName" name="nama" placeholder="Contoh: Aulia / Responden 1" type="text"/>
+</div>
+<div class="field">
+<label for="feedbackRole">Peran pengguna</label>
+<select id="feedbackRole" name="peran" required="">
+<option value="">Pilih peran</option>
+<option>Siswa/Mahasiswa</option>
+<option>Guru/Dosen</option>
+<option>Tenaga kesehatan</option>
+<option>Pengguna umum</option>
+<option>Tim pengembang/peneliti</option>
+</select>
+</div>
+<div class="field">
+<label for="feedbackModule">Modul yang diuji</label>
+<input id="feedbackModule" name="modul" placeholder="Contoh: TBC, Diare, Hipertensi" required="" type="text"/>
+</div>
+<fieldset class="field">
+<legend>Apakah aplikasi mudah dipahami?</legend>
+<div class="radio-grid">
+<label><input name="mudah_dipahami" required="" type="radio" value="Sangat mudah"/> Sangat mudah</label>
+<label><input name="mudah_dipahami" type="radio" value="Cukup mudah"/> Cukup mudah</label>
+<label><input name="mudah_dipahami" type="radio" value="Perlu arahan"/> Perlu arahan</label>
+<label><input name="mudah_dipahami" type="radio" value="Membingungkan"/> Membingungkan</label>
+</div>
+</fieldset>
+<fieldset class="field">
+<legend>Apakah teks nyaman dibaca di perangkat Anda?</legend>
+<div class="radio-grid">
+<label><input name="keterbacaan" required="" type="radio" value="Sangat nyaman"/> Sangat nyaman</label>
+<label><input name="keterbacaan" type="radio" value="Cukup nyaman"/> Cukup nyaman</label>
+<label><input name="keterbacaan" type="radio" value="Ada bagian sulit dibaca"/> Ada bagian sulit dibaca</label>
+<label><input name="keterbacaan" type="radio" value="Banyak terpotong"/> Banyak terpotong</label>
+</div>
+</fieldset>
+<fieldset class="field">
+<legend>Apakah tombol dan navigasi berfungsi?</legend>
+<div class="radio-grid">
+<label><input name="fungsi_tombol" required="" type="radio" value="Berfungsi baik"/> Berfungsi baik</label>
+<label><input name="fungsi_tombol" type="radio" value="Sebagian perlu diperbaiki"/> Sebagian perlu diperbaiki</label>
+<label><input name="fungsi_tombol" type="radio" value="Ada tombol membingungkan"/> Ada tombol membingungkan</label>
+<label><input name="fungsi_tombol" type="radio" value="Tidak berfungsi"/> Tidak berfungsi</label>
+</div>
+</fieldset>
+<div class="field">
+<label for="feedbackClear">Bagian yang paling mudah dipahami</label>
+<textarea id="feedbackClear" name="bagian_mudah" placeholder="Tuliskan bagian yang menurut Anda jelas dan membantu."></textarea>
+</div>
+<div class="field">
+<label for="feedbackConfusing">Bagian yang membingungkan atau perlu diperbaiki</label>
+<textarea id="feedbackConfusing" name="bagian_membingungkan" placeholder="Tuliskan bagian yang terpotong, sulit dibaca, tombol tidak jelas, atau konten kurang tepat."></textarea>
+</div>
+<div class="field">
+<label for="feedbackHelp">Apakah aplikasi ini membantu proses belajar?</label>
+<textarea id="feedbackHelp" name="manfaat" placeholder="Ceritakan manfaat yang Anda rasakan setelah mencoba modul."></textarea>
+</div>
+<button class="btn primary" type="submit">Kirim Umpan Balik</button>
+<p class="analytics-note">Data umpan balik digunakan untuk penyempurnaan prototipe SAKTI. Jangan menuliskan data medis pribadi yang sensitif.</p>
+</form>
+</section>
+</main>
+<form aria-hidden="true" data-netlify="true" hidden="" method="POST" name="sakti-analytics" netlify-honeypot="bot-field" style="display:none !important;">
+<input name="form-name" type="hidden" value="sakti-analytics"/>
+<input aria-hidden="true" autocomplete="off" name="bot-field" tabindex="-1" type="hidden"/>
+<input name="event" type="hidden"/>
+<input name="page" type="hidden"/>
+<input name="module" type="hidden"/>
+<input name="device_width" type="hidden"/>
+<input name="timestamp" type="hidden"/>
+</form>
+<script>
+    const searchInput = document.getElementById('searchInput');
+    const filters = [...document.querySelectorAll('.filter')];
+    const modules = [...document.querySelectorAll('.module')];
+    const typeGroups = [...document.querySelectorAll('.type-group')];
+    const resultCount = document.getElementById('resultCount');
+    const emptyState = document.getElementById('emptyState');
+    const pagePanels = [...document.querySelectorAll('[data-page]')];
+    const pageLinks = [...document.querySelectorAll('[data-page-link]')];
+    const pageTriggers = [...document.querySelectorAll('[data-page-trigger]')];
+    const moduleIconMap = {
+      'tbc.html': 'sakti_assets/catalog-icons/tbc.svg',
+      'jantung.html': 'sakti_assets/catalog-icons/jantung.svg',
+      'kanker.html': 'sakti_assets/catalog-icons/kanker.svg',
+      'kusta.html': 'sakti_assets/catalog-icons/kusta.svg',
+      'hiv.html': 'sakti_assets/catalog-icons/hiv.svg',
+      'sifilis.html': 'sakti_assets/catalog-icons/sifilis.svg',
+      'bullying.html': 'sakti_assets/catalog-icons/mental-health.svg',
+      'ginjal.html': 'sakti_assets/catalog-icons/ginjal.svg',
+      'diabetes.html': 'sakti_assets/catalog-icons/diabetes.svg',
+      'hipertensi.html': 'sakti_assets/catalog-icons/hipertensi.svg',
+      'ispa.html': 'sakti_assets/catalog-icons/ispa.svg',
+      'gerd.html': 'sakti_assets/catalog-icons/gerd.svg',
+      'karies-gigi.html': 'sakti_assets/catalog-icons/karies-gigi.svg',
+      'maloklusi-gigi.html': 'sakti_assets/catalog-icons/maloklusi.svg',
+      'nekrosis-gigi.html': 'sakti_assets/catalog-icons/nekrosis-gigi.svg',
+      'obesitas.html': 'sakti_assets/catalog-icons/obesitas.svg',
+      'typus.html': 'sakti_assets/catalog-icons/tifoid.svg',
+      'diare.html': 'sakti_assets/catalog-icons/diare.svg',
+      'kutil.html': 'sakti_assets/catalog-icons/kutil.svg',
+      'bisul.html': 'sakti_assets/catalog-icons/bisul.svg',
+      'sariawan.html': 'sakti_assets/catalog-icons/sariawan.svg'
+    };
+    const hashToPage = {
+      '#beranda': 'beranda',
+      '#fitur': 'fitur',
+      '#fitur-sakti': 'fitur',
+      '#katalog': 'katalog',
+      '#modul': 'modul',
+      '#refleksi': 'refleksi',
+      '#catatan': 'refleksi'
+    };
+    let activeFilter = 'all';
+    const analyticsSeen = new Set();
+
+    function normalizeHref(value) {
+      try {
+        return decodeURIComponent((value || '').split('#')[0].split('?')[0]);
+      } catch (error) {
+        return value || '';
+      }
+    }
+
+    function enhanceCatalogIcons() {
+      modules.forEach((module, index) => {
+        if (module.querySelector('.module-visual')) return;
+        const key = normalizeHref(module.getAttribute('href'));
+        const src = moduleIconMap[key];
+        if (!src) return;
+        const title = module.querySelector('h3')?.textContent?.trim() || 'modul penyakit';
+        const visual = document.createElement('span');
+        visual.className = 'module-visual';
+        visual.style.setProperty('--icon-delay', ((index % 6) * .22) + 's');
+        const image = document.createElement('img');
+        image.src = src;
+        image.alt = 'Ikon animasi ' + title;
+        image.loading = 'lazy';
+        visual.appendChild(image);
+        module.querySelector('.module-top')?.insertAdjacentElement('afterend', visual);
+      });
+    }
+
+    function submitAnalytics(eventName, detail = {}) {
+      if (!location.protocol.startsWith('http')) return;
+      const payload = new URLSearchParams({
+        'form-name': 'sakti-analytics',
+        event: eventName,
+        page: detail.page || document.body.dataset.activePage || 'beranda',
+        module: detail.module || '',
+        device_width: String(window.innerWidth || ''),
+        timestamp: new Date().toISOString()
+      });
+
+      fetch('/', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: payload.toString(),
+        keepalive: true
+      }).catch(() => {});
+    }
+
+    function trackPage(page) {
+      const key = 'page:' + page;
+      if (analyticsSeen.has(key)) return;
+      analyticsSeen.add(key);
+      submitAnalytics('page_view', { page });
+    }
+
+    function showPage(page, options = {}) {
+      const targetPage = page || 'beranda';
+      document.body.dataset.activePage = targetPage;
+
+      pagePanels.forEach(panel => {
+        panel.hidden = panel.dataset.page !== targetPage;
+      });
+
+      pageLinks.forEach(link => {
+        const active = link.dataset.pageLink === targetPage;
+        link.classList.toggle('active', active);
+        if (active) {
+          link.setAttribute('aria-current', 'page');
+        } else {
+          link.removeAttribute('aria-current');
+        }
+      });
+
+      if (targetPage === 'katalog') {
+        updateCatalog();
+      }
+
+      if (!options.skipHistory) {
+        const activeLink = pageLinks.find(link => link.dataset.pageLink === targetPage);
+        const nextHash = activeLink ? activeLink.getAttribute('href') : '#beranda';
+        history.pushState({ page: targetPage }, '', nextHash);
+      }
+
+      if (!options.skipScroll) {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      trackPage(targetPage);
+    }
+
+    function updateCatalog() {
+      const query = (searchInput.value || '').trim().toLowerCase();
+      let visible = 0;
+
+      modules.forEach(module => {
+        const haystack = [
+          module.textContent,
+          module.dataset.keywords || '',
+          module.dataset.type || ''
+        ].join(' ').toLowerCase();
+        const matchFilter = activeFilter === 'all' || module.dataset.type === activeFilter;
+        const matchSearch = !query || haystack.includes(query);
+        const show = matchFilter && matchSearch;
+        module.style.display = show ? '' : 'none';
+        if (show) visible++;
+      });
+
+      typeGroups.forEach(group => {
+        const hasVisibleModule = [...group.querySelectorAll('.module')].some(module => module.style.display !== 'none');
+        group.style.display = hasVisibleModule ? '' : 'none';
+      });
+
+      resultCount.textContent = visible + ' aplikasi';
+      emptyState.style.display = visible ? 'none' : 'block';
+    }
+
+    filters.forEach(button => {
+      button.addEventListener('click', () => {
+        activeFilter = button.dataset.filter;
+        filters.forEach(item => item.classList.toggle('active', item === button));
+        updateCatalog();
+      });
+    });
+
+    searchInput.addEventListener('input', updateCatalog);
+
+    modules.forEach(module => {
+      module.addEventListener('click', () => {
+        const title = module.querySelector('h3')?.textContent?.trim() || module.getAttribute('href') || '';
+        submitAnalytics('module_open', { page: 'katalog', module: title });
+      });
+    });
+
+    pageLinks.forEach(link => {
+      link.addEventListener('click', event => {
+        event.preventDefault();
+        showPage(link.dataset.pageLink);
+      });
+    });
+
+    pageTriggers.forEach(trigger => {
+      trigger.addEventListener('click', event => {
+        event.preventDefault();
+        const filterTarget = trigger.dataset.filterTarget;
+        if (filterTarget) {
+          activeFilter = filterTarget;
+          filters.forEach(item => item.classList.toggle('active', item.dataset.filter === filterTarget));
+        }
+        showPage(trigger.dataset.pageTrigger);
+      });
+    });
+
+    window.addEventListener('popstate', () => {
+      showPage(hashToPage[window.location.hash] || 'beranda', { skipHistory: true });
+    });
+
+    enhanceCatalogIcons();
+    showPage(hashToPage[window.location.hash] || 'beranda', { skipHistory: true });
+  </script>
+<script src="sakti_assets/premium.js"></script>
+</body>
+</html>

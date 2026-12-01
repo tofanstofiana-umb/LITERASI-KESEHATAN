@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+
+<html lang="id">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SAKTI Interaktif · Obesitas · Infografis Kesehatan</title>
+<meta content="Aplikasi SAKTI Interaktif penyakit Obesitas dengan jenis teks infografis kesehatan." name="description"/>
+<style>
+:root {
+  --navy:#061536;
+  --orange:#f56610;
+  --orange2:#ff8b3d;
+  --blue:#2468d7;
+  --blue2:#6fa7ff;
+  --red:#e83f3f;
+  --green:#18a772;
+  --mint:#e8fbf4;
+  --cream:#fff6ec;
+  --soft:#fffaf4;
+  --ink:#161b2e;
+  --muted:#657083;
+  --card:#ffffff;
+  --line:#eadfd3;
+  --shadow:0 22px 58px rgba(20,33,66,.11);
+  --shadow2:0 12px 30px rgba(20,33,66,.08);
+  --font:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--font);color:var(--ink);background:linear-gradient(180deg,#fff3e7 0%,#ffffff 48%,#fff9f2 100%);min-height:100vh;overflow-x:hidden}
+img{max-width:100%}
+button,input,textarea{font-family:inherit}
+button{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid rgba(255,139,61,.55);outline-offset:3px}
+.app{max-width:1180px;margin:0 auto;background:#fff;border-radius:0 0 34px 34px;box-shadow:0 30px 86px rgba(6,21,54,.12);overflow:hidden;position:relative;min-height:100vh;isolation:isolate}
+.app::before{content:"";position:absolute;inset:0 0 auto 0;height:260px;background:radial-gradient(circle at 12% 6%,rgba(245,102,16,.14),transparent 24%),radial-gradient(circle at 88% 7%,rgba(36,104,215,.10),transparent 22%);pointer-events:none;z-index:0}
+.top{background:linear-gradient(135deg,var(--navy),#0a214a 72%,#123160);color:#fff;border-radius:0 0 42px 42px;padding:18px 30px;display:flex;align-items:center;justify-content:space-between;gap:18px;position:sticky;top:0;z-index:100;box-shadow:0 18px 40px rgba(6,21,54,.25)}
+.brand{display:flex;align-items:center;gap:16px;min-width:270px}
+.brand-mark{width:88px;height:70px;flex:0 0 88px;display:flex;align-items:center;justify-content:center;background:transparent;border:none;box-shadow:none;overflow:visible;padding:0}
+.brand-mark img{width:100%;height:100%;object-fit:contain;display:block;filter:drop-shadow(0 4px 8px rgba(0,0,0,.24)) drop-shadow(0 0 3px rgba(255,255,255,.58))}
+.brand-title b{display:block;font-size:1.95rem;letter-spacing:.05em;color:#f6a53b;font-family:Georgia,serif;line-height:1;text-shadow:0 2px 8px rgba(0,0,0,.22)}
+.brand-title span{display:block;font-size:.72rem;color:#fff;font-weight:700;line-height:1.2;margin-top:3px;text-shadow:0 2px 6px rgba(0,0,0,.28)}
+.topic{display:flex;align-items:center;gap:14px;flex:1;justify-content:flex-start}
+.topic .pill{background:linear-gradient(135deg,#ff8b3d,#f56610);padding:9px 26px;border-radius:999px;font-size:1.45rem;font-weight:900;box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 12px 28px rgba(245,102,16,.22)}
+.topic .txt b{font-size:1.35rem;font-weight:800}
+.topic .txt span{display:block;font-size:1rem;color:#f2f4ff;margin-top:3px}
+.top-actions{display:flex;align-items:center;gap:12px}
+.icon-btn,.mode-btn,.theme-btn{border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.08);color:#fff;border-radius:999px;min-height:50px;padding:0 18px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;gap:9px;backdrop-filter:blur(10px)}
+.icon-btn{width:50px;padding:0} .menu-btn{display:none}
+.hero{position:relative;min-height:430px;background:radial-gradient(circle at 10% 18%,rgba(255,139,61,.20),transparent 24%),radial-gradient(circle at 85% 16%,rgba(36,104,215,.12),transparent 24%),linear-gradient(90deg,#fffaf4 0%,#fff6ed 42%,#fff0df 100%);overflow:hidden;padding:42px 40px;border-bottom:1px solid rgba(234,223,211,.85)}
+.hero.is-hidden{display:none}
+.hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:1.05fr .95fr;gap:28px;align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;background:#fff;border:1px solid #f2decb;border-radius:999px;padding:10px 16px;font-weight:800;color:#b94700}
+.hero h1{font-size:4.45rem;line-height:.95;margin:18px 0 14px;letter-spacing:-.065em;color:#111d36}
+.hero h1 span{display:block;color:#f56610}
+.hero p{font-size:1.1rem;line-height:1.72;color:#555f70;max-width:640px}
+.hero-actions,.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.hero-meta{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.hero-meta span{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.94);border:1px solid #f1dfcf;border-radius:999px;padding:10px 14px;color:#4f5665;font-weight:800;box-shadow:0 10px 24px rgba(20,33,66,.05)}
+.hero-note{margin-top:16px;padding:14px 16px;border-radius:18px;background:linear-gradient(135deg,#fff7ed,#ffffff);border:1px solid #f2d2b8;color:#5d4c3e;box-shadow:0 10px 26px rgba(157,85,20,.08)}
+.btn{border:none;border-radius:18px;padding:14px 20px;font-weight:900;font-size:1rem;box-shadow:var(--shadow2);display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:.18s}
+.btn:hover{transform:translateY(-2px)}
+.btn.primary{background:linear-gradient(135deg,#ff8b3d,#f56610);color:#fff}
+.btn.secondary{background:#fff;color:#18304f;border:1px solid #e7dbe0}
+.hero-card{background:rgba(255,255,255,.92);border:1px solid rgba(255,255,255,.86);border-radius:30px;padding:18px;box-shadow:var(--shadow);position:relative;backdrop-filter:blur(14px)}
+.hero-card::before{content:"";position:absolute;inset:-1px;border-radius:30px;padding:1px;background:linear-gradient(135deg,rgba(245,102,16,.72),rgba(36,104,215,.46),rgba(232,63,63,.34));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+.obesity-visual{height:278px;border-radius:24px;background:linear-gradient(135deg,#fff7ed,#ffffff 55%,#eef5ff);border:1px solid #f0dfd0;display:grid;place-items:center;overflow:hidden;position:relative;padding:0}.obesity-visual img{width:100%;height:100%;object-fit:cover;display:block}
+.obesity-visual svg{width:100%;height:100%}
+.stat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.stat{background:#fff;border:1px solid #eee1d5;border-radius:18px;padding:12px 13px}
+.stat b{display:block;font-size:1.2rem;color:#f56610}
+.stat span{display:block;font-size:.86rem;color:#657083;line-height:1.4;margin-top:4px}
+@keyframes floatUp{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes pulseSoft{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+@keyframes waveMove{0%{transform:translateX(0)}50%{transform:translateX(10px)}100%{transform:translateX(0)}}
+.bubble-a{animation:floatUp 5s ease-in-out infinite} .bubble-b{animation:floatUp 6s ease-in-out infinite .8s} .pulse-a{animation:pulseSoft 3.3s ease-in-out infinite} .wave-a{animation:waveMove 4.2s ease-in-out infinite}
+.nav-dock{padding:22px 32px;background:rgba(255,255,255,.92);display:grid;grid-template-columns:repeat(8,1fr);gap:12px;border-bottom:1px solid var(--line);position:sticky;top:106px;z-index:70;backdrop-filter:blur(16px)}
+.nav-dock button{border:1px solid #f0e2d7;background:#fff;border-radius:20px;padding:14px 10px;font-weight:900;color:#1f3350;box-shadow:var(--shadow2);transition:.18s;min-height:72px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.nav-dock button.active,.nav-dock button:hover{background:linear-gradient(135deg,#ff8b3d,#f56610);color:#fff;transform:translateY(-2px)}
+.nav-dock small{display:block;margin-top:4px;font-weight:700;color:inherit;opacity:.85}
+.content{padding:30px 32px 42px} .section{display:none;animation:fade .25s ease} .section.active{display:block}
+@keyframes fade{from{opacity:.3;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.section-head{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:20px}
+.section-title{display:flex;align-items:center;gap:14px}
+.letter{width:62px;height:62px;border-radius:22px;display:grid;place-items:center;color:#fff;font-size:2rem;font-weight:1000;background:linear-gradient(135deg,#ff8b3d,#f56610)}
+.section-title h2{margin:0;font-size:1.9rem;color:#17213b} .section-title p{margin:4px 0 0;color:#667083}
+.grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px} .grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.card{background:#fff;border:1px solid #eee1d5;border-radius:26px;padding:18px;box-shadow:var(--shadow2);transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease;position:relative;overflow:hidden}
+.card::before{content:"";position:absolute;left:0;top:0;right:0;height:6px;background:linear-gradient(90deg,#f56610,#ff8b3d,#2468d7,#e83f3f);opacity:.88}
+.card:hover{transform:translateY(-2px);box-shadow:0 18px 44px rgba(20,33,66,.10)}
+.lead{font-size:1.05rem;line-height:1.74;color:#4e5b6a}
+.notice{margin-top:14px;padding:14px 16px;border-left:5px solid var(--orange);background:#fff4eb;border:1px solid #f5d7c0;border-radius:18px;color:#5b4330;box-shadow:0 10px 24px rgba(245,102,16,.08)}
+.mini{background:#fff;border:1px solid #eee1d5;border-radius:20px;padding:14px;transition:transform .18s ease, box-shadow .18s ease, border-color .18s ease;position:relative;overflow:hidden}
+.mini:hover{border-color:rgba(245,102,16,.30);transform:translateY(-1px)}
+.mini h3{margin:4px 0 8px;font-size:1.2rem;color:#f56610} .mini p,.mini li{margin:0;color:#5f6d7d;line-height:1.6}
+.tag{display:inline-flex;align-items:center;justify-content:center;min-width:32px;height:32px;padding:0 10px;border-radius:999px;background:#fff0e4;color:#f56610;font-size:.95rem;font-weight:900}
+.premium-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:18px;margin-top:18px}
+.strip-note{margin-top:16px;padding:15px 16px;border-radius:18px;border:1px dashed #f0b48b;background:#fffaf4;color:#614a39}
+.infographic-shell{background:linear-gradient(135deg,#0a214a,#f56610 58%,#ff8b3d);border-radius:30px;padding:18px;box-shadow:var(--shadow);margin-top:18px;position:relative;overflow:hidden}
+.infographic-shell::after{content:"";position:absolute;right:-90px;top:-90px;width:220px;height:220px;border-radius:50%;background:rgba(255,255,255,.10);pointer-events:none}
+.infographic-note{color:#fff;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.20);border-radius:18px;padding:13px 15px;line-height:1.55;margin-bottom:14px}
+.hotspot-stage{position:relative;max-width:737px;margin:0 auto;border-radius:24px;overflow:auto;background:#fff;box-shadow:0 24px 60px rgba(0,0,0,.26);-webkit-overflow-scrolling:touch}
+.hotspot-stage img{display:block;width:737px;max-width:none;height:auto;user-select:none;-webkit-user-drag:none}
+.infographic-scale{position:relative;width:737px;transform-origin:top center;transition:transform .2s ease}
+.zoombar{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:14px}
+.hotspot{position:absolute;border:none;background:transparent;cursor:pointer;min-width:44px;min-height:44px}
+.hotspot::after{content:"";position:absolute;inset:0;border-radius:18px;border:2px solid rgba(255,255,255,0);transition:.18s}
+.hotspot:hover::after,.hotspot:focus-visible::after{border-color:rgba(255,255,255,.72);background:rgba(245,102,16,.12)}
+.choice-row{display:flex;gap:10px;flex-wrap:wrap}
+.choice-row button{border:1px solid #eadfd3;background:#fff;border-radius:999px;padding:10px 14px;font-weight:900;color:#1d324d}
+.choice-row button.selected{background:linear-gradient(135deg,#ff8b3d,#f56610);color:#fff}
+.quiz-card{border:1px solid #eee1d5;border-radius:22px;padding:16px;margin:13px 0;background:#fff}
+.quiz-card p{font-weight:800;margin:0 0 10px}
+.quiz-card label{display:block;margin:8px 0;padding:10px;border-radius:14px;background:#fff8f2;cursor:pointer;color:#425061}
+.quiz-result{display:none;margin-top:14px;background:#fff3e8;border:1px solid #f0cfb7;border-radius:16px;padding:13px 14px;color:#5b3a24;font-weight:800}
+.checklist{display:grid;gap:10px}
+.checklist label{display:flex;align-items:flex-start;gap:10px;padding:12px 14px;border-radius:16px;border:1px solid #eadfd3;background:#fffdf9;color:#344152}
+.checklist input{margin-top:3px}
+.checklist-progress,.progress-box{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px;padding:12px 14px;border-radius:18px;background:#fffaf4;border:1px solid #eadfd3}
+.progressbar{height:10px;border-radius:999px;background:#f2e3d8;overflow:hidden;flex:1}
+.progressbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#f56610,#ff8b3d,#2468d7);border-radius:999px;transition:width .2s ease}
+.progresslabel{font-weight:900;color:#f56610;min-width:64px;text-align:right}
+.reflection-table{width:100%;border-collapse:separate;border-spacing:0;overflow:hidden;border-radius:20px;border:1px solid #eadfd3}
+.reflection-table th{background:#fff0e4;color:#a34100;padding:14px;text-align:left}
+.reflection-table td{padding:14px;border-top:1px solid #eadfd3;vertical-align:top;color:#384654}
+.reflection-table textarea{width:100%;min-height:90px;border:1px solid #eadfd3;border-radius:14px;padding:12px;resize:vertical;background:#fff;color:#193549}
+.summary-box{white-space:pre-wrap;background:#fffaf4;border:1px dashed #eab894;padding:16px;border-radius:18px;color:#374554;line-height:1.7}
+.footer{padding:28px 32px 40px;text-align:center;color:#637082;background:linear-gradient(180deg,#fffdf9,#fff7ec);border-top:1px solid #eadfd3}
+.footer .footer-note{max-width:760px;margin:10px auto 0;line-height:1.7;font-size:.95rem}
+.modal{position:fixed;inset:0;background:rgba(4,13,33,.55);display:none;align-items:center;justify-content:center;padding:18px;z-index:140;overscroll-behavior:contain}
+.modal.show{display:flex}
+.modal-card{position:relative;width:min(920px,100%);max-height:88vh;overflow:auto;background:#fff;border:1px solid rgba(255,255,255,.86);border-radius:30px;padding:22px;box-shadow:0 42px 100px rgba(0,0,0,.36), inset 0 1px 0 rgba(255,255,255,.50)}
+.modal-card::before{content:"";position:absolute;inset:0 0 auto 0;height:7px;border-radius:30px 30px 0 0;background:linear-gradient(90deg,#f56610,#ff8b3d,#2468d7,#e83f3f)}
+.close-row{position:sticky;top:-22px;z-index:5;background:linear-gradient(180deg,rgba(255,255,255,.98),rgba(255,255,255,.90));padding-bottom:8px;margin-top:-4px;display:flex;justify-content:flex-end}
+.close{border:none;background:#112647;color:#fff;border-radius:999px;padding:10px 16px;font-weight:900}
+.modal-card h3{margin:0 0 10px;color:#17213b}
+body.reading-mode .lead, body.reading-mode p, body.reading-mode li, body.reading-mode td{font-size:1.06rem;line-height:1.84}
+body.dark-mode{--ink:#f4f7ff;--muted:#b9c3d8;--card:#111d3f;--line:#26355f;background:linear-gradient(180deg,#050b1d 0%,#071126 52%,#0b1734 100%);color:#f4f7ff}
+body.dark-mode .app{background:#071126;box-shadow:0 30px 80px rgba(0,0,0,.42)} 
+body.dark-mode .top{background:linear-gradient(135deg,#020817,#061536 72%,#111d3f)}
+body.dark-mode .hero{background:radial-gradient(circle at 10% 18%,rgba(245,102,16,.16),transparent 24%),radial-gradient(circle at 85% 16%,rgba(36,104,215,.12),transparent 24%),linear-gradient(90deg,#111726 0%,#132338 42%,#0a1831 100%)}
+body.dark-mode .nav-dock{background:rgba(7,17,38,.90);border-color:#22345a!important}
+body.dark-mode .eyebrow{background:#111d3f;border-color:#33446f;color:#ffc49a}
+body.dark-mode .hero h1,body.dark-mode .hero h1 span,body.dark-mode .topic .txt b,body.dark-mode .topic .txt span,body.dark-mode .brand-title span,body.dark-mode .section-title h2,body.dark-mode .mini h3,body.dark-mode .card h3,body.dark-mode .stat b,body.dark-mode .modal-card h3,body.dark-mode .reflection-table th,body.dark-mode .quiz-result{color:#fff!important}
+body.dark-mode .hero p,body.dark-mode .section-title p,body.dark-mode .lead,body.dark-mode .mini p,body.dark-mode .mini li,body.dark-mode .stat span,body.dark-mode .summary-box,body.dark-mode .checklist label,body.dark-mode .reflection-table td,body.dark-mode .modal-card p,body.dark-mode .modal-card li,body.dark-mode .quiz-card p,body.dark-mode .quiz-card label,body.dark-mode .infographic-note,body.dark-mode .footer,body.dark-mode .notice,body.dark-mode .card p,body.dark-mode .card li,body.dark-mode .strip-note{color:#e6ecff!important;opacity:1!important}
+body.dark-mode .hero-card,body.dark-mode .card,body.dark-mode .quiz-card,body.dark-mode .modal-card{background:#101b3a!important;border-color:#2a3b67!important}
+body.dark-mode .stat,body.dark-mode .mini,body.dark-mode .quiz-card label,body.dark-mode .checklist label,body.dark-mode .reflection-table td,body.dark-mode .summary-box,body.dark-mode .strip-note,body.dark-mode .progress-box{background:#0b1732!important;border-color:#26385f!important}
+body.dark-mode .notice{background:#2d2118!important;border-color:#744326!important;border-left-color:#ff8b3d!important}
+body.dark-mode .footer{background:linear-gradient(180deg,#081329,#071126)!important;border-top-color:#23365f!important;color:#e6ecff!important}
+body.dark-mode .theme-btn,body.dark-mode .mode-btn,body.dark-mode .icon-btn,body.dark-mode .btn.secondary,body.dark-mode .choice-row button,body.dark-mode .nav-dock button{color:#f4f7ff!important;border-color:rgba(255,255,255,.24)!important}
+body.dark-mode .nav-dock button{background:#0b1732!important} body.dark-mode .nav-dock button.active{background:linear-gradient(135deg,#ff8b3d,#f56610)!important}
+body.dark-mode textarea{background:#081329!important;color:#f4f7ff!important;border-color:#33446f!important} body.dark-mode textarea::placeholder{color:#aeb9d2!important}
+body.dark-mode .quiz-result{background:#30221a!important;border:1px solid #855033!important}
+body.dark-mode .reflection-table th{background:#2c1d16!important}
+body.dark-mode .obesity-visual{background:linear-gradient(135deg,#0c1834,#15254a)!important;border-color:#2a3b67!important}
+body.dark-mode .brand-title b{color:#ffb24b!important}
+body.dark-mode .hero-note{background:#1f2540!important;border-color:#4a4b64!important;color:#f0ebcf!important}
+body.dark-mode .hero-meta span{background:#112647!important;border-color:#29416d!important;color:#e6ecff!important}
+body.dark-mode .btn.secondary{background:#112647!important;color:#f4f7ff!important}
+body.dark-mode .choice-row button:not(.selected){background:#112647!important;color:#f4f7ff!important}
+body.dark-mode .tag{background:#352118!important;color:#ffcfad!important}
+body.dark-mode .hotspot-stage{background:#09142d!important}
+body.dark-mode .infographic-shell{background:linear-gradient(135deg,#071126,#0a2344 45%,#f56610)!important}
+body.dark-mode .close{background:#193660!important;color:#fff!important} body.dark-mode .modal{background:rgba(2,8,23,.72)} body.dark-mode .close-row{background:linear-gradient(180deg,rgba(17,29,63,.98),rgba(17,29,63,.90))}
+@media(max-width:900px){
+  .premium-grid{grid-template-columns:1fr 1fr}
+  .top{padding:14px 16px;border-radius:0 0 28px 28px;flex-wrap:wrap}
+  .brand{min-width:0} .brand-mark{width:70px;height:56px;flex-basis:70px} .brand-title b{font-size:1.35rem}
+  .topic{order:3;width:100%} .topic .pill{font-size:1.05rem;padding:8px 16px} .topic .txt b{font-size:1rem} .topic .txt span{font-size:.82rem}
+  .mode-btn.print-btn{display:none} .menu-btn{display:flex}
+  .hero{padding:28px 18px} .hero-grid{grid-template-columns:1fr}
+  .nav-dock{grid-template-columns:repeat(4,1fr);padding:16px;gap:10px;top:86px}
+  .grid-2,.grid-3{grid-template-columns:1fr} .content{padding:22px 18px 34px} .section-title h2{font-size:1.55rem}
+}
+@media(max-width:640px){
+  body{background:#fff} body.dark-mode{background:#050b1d} .app{width:100%;border-radius:0;box-shadow:none}
+  .premium-grid{grid-template-columns:1fr!important} .top{gap:10px;border-radius:0 0 22px 22px!important}
+  .brand-mark{width:60px!important;height:48px!important;flex-basis:60px!important} .brand-title b{font-size:1.22rem!important} .brand-title span{display:none!important}
+  .topic{gap:8px} .topic .pill{font-size:.95rem!important;padding:7px 13px!important} .topic .txt b{font-size:.92rem!important} .topic .txt span{font-size:.76rem!important;line-height:1.25}
+  .theme-btn{min-height:42px;padding:0 12px;font-size:0} .theme-btn::before{content:"🌙";font-size:1.1rem} .icon-btn{min-height:42px;width:44px}
+  .hero{padding:24px 14px 18px;border-radius:0 0 26px 26px} .eyebrow{font-size:.82rem;padding:8px 11px} .hero h1{font-size:2.65rem!important;letter-spacing:-.055em;margin:14px 0 10px} .hero p{font-size:.96rem!important;line-height:1.62!important}
+  .hero-card{border-radius:24px!important;padding:14px!important} .obesity-visual{height:240px!important;border-radius:20px!important}
+  .stat-row{grid-template-columns:1fr!important;gap:8px!important} .stat{display:grid;grid-template-columns:88px 1fr;align-items:center;gap:8px;padding:10px 12px!important} .stat b{font-size:1.08rem!important} .stat span{font-size:.78rem!important}
+  .nav-dock{display:none;position:fixed!important;left:10px;right:10px;top:74px!important;z-index:120;border:1px solid rgba(232,236,245,.95);border-radius:22px;grid-template-columns:1fr 1fr!important;max-height:72vh;overflow:auto;box-shadow:0 24px 70px rgba(6,21,54,.28)}
+  .nav-dock.open{display:grid!important} .nav-dock button{min-height:64px!important}
+  .content{padding:16px 10px 28px!important} .section-head{margin-bottom:14px!important} .section-title{gap:10px!important} .letter{width:48px!important;height:48px!important;border-radius:16px!important;font-size:1.45rem!important} .section-title h2{font-size:1.32rem!important;line-height:1.1} .section-title p{font-size:.84rem}
+  .card,.mini,.quiz-card{border-radius:20px!important;padding:14px!important}
+  .infographic-shell{padding:9px!important;border-radius:20px!important} .infographic-note{font-size:.84rem!important;border-radius:15px!important;padding:11px 12px!important}
+  .hotspot-stage{border-radius:18px!important;max-width:100%!important} .infographic-scale{transform-origin:top left}
+  .zoombar .btn,.actions .btn{width:100%;min-height:44px}
+  .modal{padding:8px!important;align-items:end!important} .modal-card{width:100%!important;max-height:88vh!important;border-radius:24px 24px 0 0!important;padding:16px!important;border-width:1px!important} .modal-card h3{font-size:1.22rem!important;line-height:1.25} .modal-card p,.modal-card li{font-size:.94rem!important;line-height:1.62!important}
+}
+@media(max-width:380px){.hero h1{font-size:2.25rem!important} .nav-dock{grid-template-columns:1fr!important}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media print{.top,.nav-dock,.hero-actions,.actions,.modal,.zoombar{display:none!important} .app{box-shadow:none} .section{display:block!important;page-break-inside:avoid} .hero{min-height:auto} .content{padding:0} .card{box-shadow:none}}
+
+/* Obesitas premium precision upgrade */
+.skip-link{position:fixed;top:10px;left:10px;z-index:999;transform:translateY(-140%);background:#ffffff;color:#102344;border:2px solid #2dd4bf;border-radius:999px;padding:10px 14px;font-weight:900;box-shadow:0 16px 36px rgba(2,8,23,.22)}
+.skip-link:focus{transform:translateY(0)}
+.sr-only{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
+.top{display:grid!important;grid-template-columns:minmax(270px,.8fr) minmax(0,1.22fr) auto;align-items:center;gap:28px;min-height:92px;padding:14px 28px!important;background:radial-gradient(circle at 14% 0%,rgba(255,255,255,.18),transparent 30%),linear-gradient(135deg,#0b214c 0%,#102f6b 45%,#061a45 100%)!important;border-bottom:1px solid rgba(255,255,255,.18);box-shadow:0 22px 60px rgba(5,18,48,.22);overflow:hidden}
+.top::before{content:"";position:absolute;inset:0 auto 0 0;width:5px;background:linear-gradient(180deg,#ff8b3d,#2dd4bf,#2468d7)}
+.brand{min-width:0;display:grid!important;grid-template-columns:66px minmax(0,1fr);align-items:center;gap:14px!important}
+.brand-mark{width:66px!important;height:66px!important;border-radius:18px!important;padding:5px;background:linear-gradient(145deg,rgba(255,255,255,.22),rgba(255,255,255,.06));border:1px solid rgba(255,255,255,.26);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 14px 34px rgba(0,0,0,.18)}
+.brand-mark img{width:100%;height:100%;object-fit:contain;display:block}
+.brand-title{min-width:0}
+.brand-title b{display:block;color:#ffcf7a!important;font-family:Georgia,"Times New Roman",serif;font-size:1.12rem!important;line-height:1.05;letter-spacing:0!important}
+.brand-title span{display:block;color:rgba(245,249,255,.9)!important;font-size:.74rem!important;line-height:1.32;font-weight:800;max-width:235px}
+.topic{position:relative;display:grid!important;grid-template-columns:156px minmax(0,1fr);align-items:center;gap:22px;min-width:0;justify-self:stretch}
+.topic::before{content:"";position:absolute;left:-14px;top:12px;bottom:12px;width:1px;background:linear-gradient(180deg,transparent,rgba(255,255,255,.34),transparent)}
+.topic .pill{height:46px;min-width:156px;border-radius:999px!important;display:inline-flex;align-items:center;justify-content:center;background:linear-gradient(180deg,#a26dff 0%,#7b3fe5 100%)!important;color:#fff!important;font-size:1rem!important;font-weight:950;box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 14px 30px rgba(95,56,220,.32)}
+.topic .txt{min-width:0;display:flex;flex-direction:column;gap:5px}
+.topic .txt b{color:#ffffff!important;font-size:1.18rem!important;line-height:1.12;font-weight:950;text-wrap:balance}
+.topic .txt span{color:rgba(230,240,255,.88)!important;font-size:.85rem!important;line-height:1.35;font-weight:800}
+.top-actions{display:flex;align-items:center;justify-content:flex-end;gap:10px;min-width:max-content}
+.icon-btn,.mode-btn,.theme-btn{min-height:44px!important;border-radius:999px!important;border:1px solid rgba(255,255,255,.28)!important;background:rgba(255,255,255,.10)!important;color:#fff!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.18);white-space:nowrap}
+.mode-btn.print-btn,.theme-btn{padding-inline:16px!important;font-size:.82rem!important}
+.icon-btn{width:44px!important;padding:0!important}
+.nav-dock{border:1px solid rgba(15,35,73,.08);box-shadow:0 18px 46px rgba(8,24,56,.10);backdrop-filter:blur(14px)}
+.nav-dock button{min-height:48px;border-radius:14px!important}
+.nav-dock button[aria-current="page"]{outline:2px solid rgba(45,212,191,.34);outline-offset:2px}
+.hero{background:radial-gradient(circle at 8% 12%,rgba(45,212,191,.16),transparent 24%),radial-gradient(circle at 85% 10%,rgba(255,139,61,.18),transparent 26%),linear-gradient(90deg,#fffaf4 0%,#f7fbff 52%,#fff3e5 100%)!important}
+.hero-card,.card{border-radius:20px!important;box-shadow:0 18px 52px rgba(30,43,74,.10)!important}
+.btn,.choice-row button,.hotspot,.close{transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
+.btn:hover,.choice-row button:hover,.hotspot:hover{transform:translateY(-1px)}
+button:focus-visible,a:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid rgba(45,212,191,.55)!important;outline-offset:3px}
+.choice-row button[aria-pressed="true"]{background:linear-gradient(135deg,#ff8b3d,#f56610)!important;color:#fff!important;border-color:transparent!important}
+.privacy-note{margin:0 0 14px;padding:13px 15px;border-radius:16px;border:1px solid rgba(45,212,191,.28);background:linear-gradient(135deg,rgba(45,212,191,.10),rgba(36,104,215,.06));color:#22334f;font-size:.92rem;line-height:1.55}
+.reference-list{display:grid;gap:9px;margin-top:12px}
+.reference-list a{color:#1455c0;font-weight:900;text-decoration:none;border-bottom:1px solid rgba(20,85,192,.25)}
+.reference-list a:hover{border-bottom-color:currentColor}
+body.modal-open{overflow:hidden}
+.modal-card{outline:none}
+.modal-card h3#modalTitle{font-size:1.45rem;line-height:1.18;margin-right:74px}
+body.dark-mode .privacy-note{background:#0b1732!important;border-color:#2a6c88!important;color:#e6ecff!important}
+body.dark-mode .reference-list a{color:#9bd7ff}
+@media(max-width:900px){
+  .top{grid-template-columns:1fr auto;gap:14px;min-height:86px;padding:12px 16px!important}
+  .topic{grid-column:1 / -1;grid-template-columns:132px minmax(0,1fr);gap:14px;padding-top:2px}
+  .topic::before{display:none}
+  .topic .pill{min-width:132px;height:42px;font-size:.94rem!important}
+  .topic .txt b{font-size:1rem!important}
+  .topic .txt span{font-size:.76rem!important}
+  .brand{grid-template-columns:58px minmax(0,1fr)}
+  .brand-mark{width:58px!important;height:58px!important;border-radius:16px!important}
+  .brand-title b{font-size:1.02rem!important}
+  .brand-title span{font-size:.69rem!important}
+  .top-actions{grid-column:2;grid-row:1}
+}
+@media(max-width:560px){
+  .top{grid-template-columns:1fr auto;padding:11px 12px!important}
+  .brand{grid-template-columns:52px minmax(0,1fr);gap:10px!important}
+  .brand-mark{width:52px!important;height:52px!important}
+  .topic{grid-template-columns:1fr;gap:8px}
+  .topic .pill{width:max-content;min-width:126px;height:40px}
+  .top-actions .theme-btn{display:none}
+}
+</style>
+<style id="sakti-home-return-style">
+.sakti-home-return{position:fixed;right:18px;bottom:18px;z-index:2147483000;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:11px 16px;border-radius:8px;background:#153f84;color:#fff!important;text-decoration:none!important;font-family:Arial,Helvetica,sans-serif;font-size:14px;font-weight:900;line-height:1;box-shadow:0 16px 34px rgba(21,63,132,.24);border:1px solid rgba(255,255,255,.28)}
+.sakti-home-return:hover,.sakti-home-return:focus-visible{transform:translateY(-2px);outline:3px solid rgba(39,100,216,.28);outline-offset:3px}
+@media(max-width:640px){.sakti-home-return{left:10px;right:10px;bottom:10px;width:auto;min-height:48px;border-radius:8px}.sakti-home-return span{white-space:nowrap}}
+@media print{.sakti-home-return{display:none!important}}
+</style>
+<link href="sakti_assets/premium.css" rel="stylesheet"/>
+</head>
+<body>
+<a aria-label="Kembali ke Katalog" class="sakti-home-return" href="index.html#katalog"><span>Kembali ke Katalog</span></a>
+<a class="skip-link" href="#mainContent">Lewati ke konten utama</a>
+<div aria-live="polite" class="sr-only" id="appStatus"></div>
+<div class="app">
+<header class="top">
+<div class="brand">
+<div class="brand-mark"><img alt="Logo SAKTI" src="obesitas_assets/asset-001-sakti-logo.png"/></div>
+<div class="brand-title"><b>SAKTI</b><span>Literasi Kesehatan Interaktif</span></div>
+</div>
+<div class="topic">
+<div class="pill">Obesitas</div>
+<div class="txt"><b>Modul Edukasi Klinis</b><span>Obesitas, risiko metabolik, dan rencana aksi sehat.</span></div>
+</div>
+<div class="top-actions">
+<button aria-label="Aktifkan mode gelap" aria-pressed="false" class="theme-btn" id="darkBtn" type="button">Mode Gelap</button>
+<button aria-label="Cetak atau simpan modul sebagai PDF" class="mode-btn print-btn" id="printBtn" type="button">Cetak</button>
+<button aria-controls="navDock" aria-expanded="false" aria-label="Buka navigasi modul" class="icon-btn menu-btn" id="menuBtn" type="button">☰</button>
+</div>
+</header>
+<section class="hero" id="heroSection">
+<div class="hero-grid">
+<div>
+<span class="eyebrow">🖼️ Jenis Teks · Infografis</span>
+<h1>Obesitas <span>Pahami, Cegah, dan Atasi</span></h1>
+<p>Media SAKTI ini membantu pembaca memahami obesitas melalui infografis interaktif, mulai dari penyebab, konsep keseimbangan energi, klasifikasi BMI, risiko kesehatan, pencegahan, pilihan penanganan medis, hingga refleksi tindakan yang bisa dimulai secara bertahap.</p>
+<div class="hero-actions"><button class="btn primary" data-target="infografis" type="button">Mulai dari Infografis</button><button class="btn secondary" data-target="sadari" type="button">Masuk SAKTI</button></div>
+<div class="hero-meta"><span>⚖️ Fokus utama: keseimbangan energi</span><span>❤️ Risiko: diabetes, jantung, hipertensi</span><span>🏃 Kunci: aktivitas, pola makan, tidur, stres</span></div>
+<div class="hero-note"><b>Pesan utama:</b> Obesitas bukan sekadar masalah berat badan, melainkan kondisi kesehatan yang berkaitan dengan metabolisme, kebiasaan hidup, faktor psikologis, dan risiko penyakit serius.</div>
+</div>
+<div class="hero-card">
+<div aria-label="Ilustrasi animasi edukasi obesitas" class="obesity-visual">
+<img alt="Ilustrasi animasi gaya hidup sehat untuk pencegahan obesitas" src="obesitas_assets/obesitas-hero-edukasi.webp"/>
+<div class="stat"><b>5 Juta</b><span>kematian per tahun akibat BMI tinggi.</span></div>
+<div class="stat"><b>$4.32T</b><span>proyeksi biaya global tahunan pada 2035.</span></div>
+<div class="stat"><b>BMI ≥ 30</b><span>kriteria obesitas menurut WHO.</span></div>
+</div>
+</div>
+</div>
+</section>
+<nav aria-label="Navigasi utama aplikasi" class="nav-dock" id="navDock">
+<button class="active" data-target="awal materi" type="button">🏠 Awal Materi<small>Ringkasan</small></button>
+<button data-target="infografis" type="button">🖼️ Infografis<small>Hotspot</small></button>
+<button data-target="sadari" type="button">S · Sadari<small>Niat baca</small></button>
+<button data-target="aktif" type="button">A · Aktif<small>Poin kunci</small></button>
+<button data-target="kritis" type="button">K · Kritis<small>Kuis &amp; risiko</small></button>
+<button data-target="terbuka" type="button">T · Terbuka<small>Refleksi</small></button>
+<button data-target="imersif" type="button">I · Imersif<small>Penghayatan</small></button>
+<button data-target="aksi" type="button">✓ Aksi<small>Rencana</small></button>
+<button data-target="ringkasan" type="button">📝 Ringkasan<small>Catatan</small></button>
+</nav>
+<main class="content" id="mainContent" tabindex="-1">
+<section class="section active" id="beranda">
+<div class="section-head"><div class="section-title"><div class="letter">O</div><div><h2>Dashboard Infografis Obesitas</h2><p>Memahami isi infografis secara cepat, visual, dan interaktif.</p></div></div></div>
+<div class="premium-grid">
+<article class="card">
+<p class="lead">Aplikasi ini menggunakan <b>jenis teks infografis kesehatan</b>. Informasi utama disajikan melalui visual, hotspot, kuis, refleksi SAKTI, pelacak tindakan, dan ringkasan pribadi. Fokusnya ialah membantu pembaca memahami obesitas sebagai masalah kesehatan yang dapat dicegah dan dikelola secara bertahap.</p>
+<div class="notice"><b>Pesan utama:</b> Obesitas terjadi ketika asupan energi lebih besar daripada energi yang digunakan tubuh. Jika berlangsung lama, kelebihan energi disimpan sebagai lemak dan dapat meningkatkan risiko penyakit jantung, hipertensi, diabetes, gangguan psikologis, dan komplikasi lainnya.</div>
+<div class="hero-actions"><button class="btn primary" data-target="infografis" type="button">Lihat Infografis Interaktif</button><button class="btn secondary" data-target="kritis" type="button">Coba Kuis</button></div>
+<div class="strip-note"><b>Catatan penting:</b> Informasi dalam aplikasi ini bersifat edukatif dan tidak menggantikan konsultasi dengan tenaga kesehatan.</div>
+</article>
+<article class="card">
+<h3 style="margin-top:6px">Peta Cepat Isi Infografis</h3>
+<div class="grid-2" style="margin-top:12px">
+<div class="mini"><span class="tag">1</span><h3>Penyebab</h3><p>Pola makan tinggi kalori, kurang aktivitas fisik, stres psikologis, faktor genetik dan hormonal.</p></div>
+<div class="mini"><span class="tag">2</span><h3>Proses</h3><p>Asupan kalori berlebih, energi tidak terpakai, lemak menumpuk, BMI mencapai 30 atau lebih.</p></div>
+<div class="mini"><span class="tag">3</span><h3>Bahaya</h3><p>Diabetes tipe 2, penyakit kardiovaskular, kanker, sleep apnea, gout, hipertensi, dan osteoartritis.</p></div>
+<div class="mini"><span class="tag">4</span><h3>Pencegahan</h3><p>Olahraga teratur, diet seimbang, cukup minum, tidur cukup, dan kelola stres.</p></div>
+</div>
+</article>
+</div>
+</section>
+<section class="section" id="infografis">
+<div class="section-head"><div class="section-title"><div class="letter">🖼️</div><div><h2>Infografis Interaktif</h2><p>Klik area pada infografis untuk membuka penjelasan.</p></div></div></div>
+<article class="card">
+<p class="lead">Infografis di bawah menjadi sumber visual utama aplikasi. Area klik dibuat transparan agar tampilan tetap bersih, tetapi setiap bagian tetap interaktif dan dapat dibaca melalui pop-up.</p>
+<div class="infographic-shell">
+<div class="infographic-note">Klik bagian: <b>judul</b>, <b>penyebab</b>, <b>proses obesitas</b>, <b>tanda bahaya &amp; risiko</b>, <b>pencegahan &amp; penanganan</b>, atau <b>pilihan alami &amp; herbal</b>.</div>
+<div class="hotspot-stage">
+<div class="infographic-scale" id="scaleWrap">
+<img alt="Infografis Obesitas" loading="lazy" src="obesitas_assets/obesitas-infografis-poster.png"/>
+<button aria-label="Judul dan pengantar obesitas" class="hotspot" data-hotspot="judul" style="left:0%;top:0%;width:100%;height:15%" type="button"></button>
+<button aria-label="Penyebab obesitas" class="hotspot" data-hotspot="penyebab" style="left:2%;top:15.5%;width:96%;height:17%" type="button"></button>
+<button aria-label="Bagaimana obesitas terjadi" class="hotspot" data-hotspot="proses" style="left:2%;top:33%;width:96%;height:19%" type="button"></button>
+<button aria-label="Tanda bahaya dan risiko kesehatan" class="hotspot" data-hotspot="bahaya" style="left:2%;top:52%;width:96%;height:20%" type="button"></button>
+<button aria-label="Pencegahan dan penanganan" class="hotspot" data-hotspot="pencegahan" style="left:2%;top:72%;width:96%;height:15%" type="button"></button>
+<button aria-label="Pilihan alami dan herbal" class="hotspot" data-hotspot="alami" style="left:2%;top:87%;width:96%;height:8%" type="button"></button>
+<button aria-label="Sumber referensi" class="hotspot" data-hotspot="sumber" style="left:2%;top:95%;width:96%;height:5%" type="button"></button>
+</div>
+</div>
+<div class="zoombar"><button class="btn secondary" id="zoomOut" type="button">− Perkecil</button><button class="btn primary" id="zoomReset" type="button">Reset</button><button class="btn secondary" id="zoomIn" type="button">+ Perbesar</button></div>
+</div>
+<div class="actions"><button class="btn secondary" data-target="awal materi" type="button">← Kembali ke Awal Materi</button><button class="btn primary" data-target="sadari" type="button">Lanjut ke Sadari →</button></div>
+</article>
+</section>
+<section class="section" id="sadari">
+<div class="section-head"><div class="section-title"><div class="letter">S</div><div><h2>Sadari</h2><p>Membaca infografis dengan kesadaran bahwa obesitas berkaitan dengan keseimbangan energi dan kesehatan jangka panjang.</p></div></div></div>
+<article class="card">
+<p class="lead">Sadari bahwa obesitas tidak terjadi tiba-tiba. Ia sering berkembang perlahan melalui pola makan tinggi kalori, kurang aktivitas fisik, stres berkepanjangan, tidur yang kurang, serta faktor genetik atau hormonal. Kesadaran awal membantu pembaca melihat obesitas bukan sebagai stigma, melainkan sebagai kondisi kesehatan yang perlu dipahami dan dikelola.</p>
+<div class="notice"><b>Pernyataan niat:</b> Saya membaca infografis ini untuk memahami obesitas secara lebih jernih, mengenali faktor risikonya, dan menyusun langkah kecil yang dapat mendukung kesehatan saya.</div>
+<div class="choice-row" data-choice="niat"><button type="button">SETUJU</button><button type="button">SIAP</button><button type="button">OKE</button><button type="button">BISMILLAH</button></div>
+<div class="actions"><button class="btn secondary" data-target="infografis" type="button">← Kembali ke Infografis</button><button class="btn primary" data-target="aktif" type="button">Lanjut ke Aktif</button></div>
+</article>
+</section>
+<section class="section" id="aktif">
+<div class="section-head"><div class="section-title"><div class="letter">A</div><div><h2>Aktif</h2><p>Mengurai poin utama infografis secara aktif.</p></div></div></div>
+<div class="grid-3">
+<div class="mini"><span class="tag">1</span><h3>Definisi</h3><p>Obesitas adalah kondisi tingginya kadar lemak yang menumpuk di dalam tubuh akibat asupan kalori melebihi energi yang digunakan.</p></div>
+<div class="mini"><span class="tag">2</span><h3>Penyebab</h3><p>Pola makan tidak sehat, kurang aktivitas fisik, stres psikologis, serta faktor genetik dan hormonal.</p></div>
+<div class="mini"><span class="tag">3</span><h3>Keseimbangan Energi</h3><p>Surplus energi menaikkan berat badan, keseimbangan menjaga berat stabil, dan defisit energi membantu penurunan berat badan.</p></div>
+<div class="mini"><span class="tag">4</span><h3>Klasifikasi BMI</h3><p>BMI 25 sampai 29,9 tergolong overweight, sedangkan BMI 30 atau lebih tergolong obesitas.</p></div>
+<div class="mini"><span class="tag">5</span><h3>Risiko Kesehatan</h3><p>Obesitas meningkatkan risiko diabetes tipe 2, penyakit kardiovaskular, kanker, sleep apnea, gout, hipertensi kronis, dan osteoartritis.</p></div>
+<div class="mini"><span class="tag">6</span><h3>Penanganan</h3><p>Penanganan dapat berupa olahraga, diet, cukup minum, tidur cukup, kelola stres, terapi perilaku, farmakologi, atau bedah bariatrik sesuai indikasi medis.</p></div>
+</div>
+<table class="reflection-table">
+<tr><th>Ketika Saya Baca</th><th>Apa Kata Saya</th></tr>
+<tr><td>Menurutmu penyebab obesitas yang sering terjadi adalah...</td><td><textarea aria-label="Tuliskan jawaban Anda" data-save="r6" placeholder="Tuliskan jawaban Anda..."></textarea></td></tr>
+</table>
+<div class="actions"><button class="btn secondary" data-target="sadari" type="button">← Kembali ke Sadari</button><button class="btn primary" data-target="kritis" type="button">Lanjut ke Kritis</button></div>
+</section>
+<section class="section" id="kritis">
+<div class="section-head"><div class="section-title"><div class="letter">K</div><div><h2>Kritis</h2><p>Menguji pemahaman tentang faktor penyebab, risiko, dan tindakan tepat.</p></div></div></div>
+<article class="card">
+<div class="quiz-card"><p>1. Pernyataan mana yang paling tepat?</p><label><input name="q1" type="radio" value="1"/> Obesitas berkaitan dengan kelebihan energi yang tersimpan sebagai lemak.</label><label><input name="q1" type="radio" value="0"/> Obesitas hanya disebabkan oleh kurang olahraga saja.</label><label><input name="q1" type="radio" value="0"/> Obesitas tidak memiliki hubungan dengan risiko penyakit lain.</label></div>
+<div class="quiz-card"><p>2. Menurut infografis, BMI yang menunjukkan obesitas adalah...</p><label><input name="q2" type="radio" value="0"/> BMI kurang dari 18,5.</label><label><input name="q2" type="radio" value="0"/> BMI 18,5 sampai 24,9.</label><label><input name="q2" type="radio" value="1"/> BMI 30 atau lebih.</label></div>
+<div class="quiz-card"><p>3. Manakah yang termasuk pencegahan dan penanganan utama?</p><label><input name="q3" type="radio" value="1"/> Olahraga teratur, diet seimbang, cukup minum, tidur cukup, dan kelola stres.</label><label><input name="q3" type="radio" value="0"/> Mengandalkan herbal tanpa mengubah kebiasaan hidup.</label><label><input name="q3" type="radio" value="0"/> Mengabaikan stres dan tidur karena tidak berhubungan dengan obesitas.</label></div>
+<button class="btn primary" id="checkQuiz" type="button">Periksa Jawaban</button><div class="quiz-result" id="quizResult"></div>
+<div class="actions"><button class="btn secondary" data-target="aktif" type="button">← Kembali ke Aktif</button><button class="btn primary" data-target="terbuka" type="button">Lanjut ke Terbuka</button></div>
+</article>
+</section>
+<section class="section" id="terbuka">
+<div class="section-head"><div class="section-title"><div class="letter">T</div><div><h2>Terbuka</h2><p>Mengaitkan isi infografis dengan kebiasaan hidup sehari-hari.</p></div></div></div>
+<article class="card">
+<p class="lead">Tahap ini mengajak pembaca terbuka melihat kebiasaan yang mungkin berkontribusi pada kenaikan berat badan, tanpa menyalahkan diri sendiri. Perubahan yang sehat dimulai dari kejujuran kecil dan rencana yang realistis.</p>
+<table class="reflection-table">
+<tr><th>No.</th><th>Ketika Saya Baca</th><th>Apa Kata Saya</th></tr>
+<tr><td>1</td><td>Kebiasaan makan atau minum yang paling perlu saya perbaiki adalah...</td><td><textarea aria-label="Kolom isian refleksi r1" data-save="r1"></textarea></td></tr>
+<tr><td>2</td><td>Aktivitas fisik yang realistis saya lakukan minggu ini adalah...</td><td><textarea aria-label="Kolom isian refleksi r2" data-save="r2"></textarea></td></tr>
+<tr><td>3</td><td>Hal yang paling sering memicu makan berlebih atau kurang bergerak pada diri saya adalah...</td><td><textarea aria-label="Kolom isian refleksi r3" data-save="r3"></textarea></td></tr>
+</table>
+<div class="notice"><b>Pernyataan keterbukaan:</b> Saya terbuka untuk memahami tubuh saya dengan lebih bijak dan bersedia memulai perubahan kecil yang sehat tanpa merendahkan diri sendiri.</div>
+<div class="choice-row" data-choice="terbuka"><button type="button">SETUJU</button><button type="button">SIAP</button><button type="button">OKE</button><button type="button">BISMILLAH</button></div>
+<div class="actions"><button class="btn secondary" data-target="kritis" type="button">← Kembali ke Kritis</button><button class="btn primary" data-target="imersif" type="button">Lanjut ke Imersif</button></div>
+</article>
+</section>
+<section class="section" id="imersif">
+<div class="section-head"><div class="section-title"><div class="letter">I</div><div><h2>Imersif</h2><p>Menghayati makna merawat tubuh secara berkelanjutan.</p></div></div></div>
+<article class="card">
+<p class="lead">Tahap <b>Imersif</b> mengajak Anda meresapi bahwa merawat berat badan bukan soal tampilan semata, melainkan bentuk kasih sayang terhadap tubuh dan kesehatan jangka panjang Anda sendiri.</p>
+<div class="notice"><b>Pernyataan penghayatan:</b> Saya menyadari bahwa tubuh saya layak dirawat dengan penuh kasih, dan saya siap menjalani perubahan kecil yang sehat tanpa terburu-buru atau menyalahkan diri sendiri.</div>
+<div class="choice-row" data-choice="imersif"><button type="button">SETUJU</button><button type="button">SIAP</button><button type="button">OKE</button><button type="button">BISMILLAH</button></div>
+<table class="reflection-table">
+<tr><th>Ketika Saya Baca</th><th>Apa Kata Saya</th></tr>
+<tr><td>Makna penting yang saya bawa pulang dari infografis obesitas ini adalah...</td><td><textarea aria-label="Tuliskan refleksi Anda" data-save="r7" placeholder="Tuliskan refleksi Anda..."></textarea></td></tr>
+</table>
+<div class="actions"><button class="btn secondary" data-target="terbuka" type="button">← Kembali ke Terbuka</button><button class="btn primary" data-target="aksi" type="button">Lanjut ke Aksi</button></div>
+</article>
+</section>
+<section class="section" id="aksi">
+<div class="section-head"><div class="section-title"><div class="letter">✓</div><div><h2>Aksi</h2><p>Merencanakan tindakan sederhana yang dapat dimulai hari ini.</p></div></div></div>
+<div class="grid-2">
+<article class="card">
+<h3>Pelacak Tindakan Sehat</h3>
+<div class="checklist" id="checklist">
+<label><input type="checkbox" value="Saya akan mulai olahraga ringan secara teratur."/> Saya akan mulai olahraga ringan secara teratur.</label>
+<label><input type="checkbox" value="Saya akan mengurangi porsi kalori berlebih secara bertahap."/> Saya akan mengurangi porsi kalori berlebih secara bertahap.</label>
+<label><input type="checkbox" value="Saya akan minum air cukup setiap hari."/> Saya akan minum air cukup setiap hari.</label>
+<label><input type="checkbox" value="Saya akan memperbaiki waktu tidur."/> Saya akan memperbaiki waktu tidur.</label>
+<label><input type="checkbox" value="Saya akan belajar mengelola stres dengan cara yang lebih sehat."/> Saya akan belajar mengelola stres dengan cara yang lebih sehat.</label>
+<label><input type="checkbox" value="Saya akan berkonsultasi dengan tenaga kesehatan bila membutuhkan pendampingan."/> Saya akan berkonsultasi dengan tenaga kesehatan bila membutuhkan pendampingan.</label>
+</div>
+<div class="progress-box"><span>Progres</span><div aria-label="Progres tindakan sehat" aria-valuemax="6" aria-valuemin="0" aria-valuenow="0" class="progressbar" role="progressbar"><i id="progressFill"></i></div><span class="progresslabel" id="progressLabel">0/6</span></div>
+</article>
+<article class="card">
+<h3>Rencana Aksi Singkat</h3>
+<p class="lead">Tuliskan dua tindakan paling realistis yang dapat Anda mulai.</p>
+<textarea aria-label="Tindakan pertama" data-save="r4" placeholder="Tindakan pertama..."></textarea>
+<textarea aria-label="Tindakan kedua" data-save="r5" placeholder="Tindakan kedua..." style="margin-top:12px"></textarea>
+<div class="notice"><b>Ingat:</b> perubahan sehat tidak harus ekstrem. Langkah kecil yang konsisten lebih mudah dipertahankan.</div>
+</article>
+</div>
+<div class="actions"><button class="btn secondary" data-target="terbuka" type="button">← Kembali ke Terbuka</button><button class="btn primary" data-target="ringkasan" type="button">Lanjut ke Ringkasan</button></div>
+</section>
+<section class="section" id="ringkasan">
+<div class="section-head"><div class="section-title"><div class="letter">📝</div><div><h2>Ringkasan Saya</h2><p>Catatan akhir dari proses membaca infografis obesitas.</p></div></div></div>
+<article class="card">
+<div class="privacy-note"><b>Privasi:</b> catatan disimpan di perangkat/browser ini saja melalui localStorage. Hindari menulis data medis yang sangat sensitif bila perangkat dipakai bersama.</div><div class="summary-box" id="summaryBox">Ringkasan akan muncul otomatis saat halaman ini dibuka.</div>
+<div class="actions"><button class="btn primary" id="copySummary" type="button">Salin Ringkasan</button><button class="btn secondary" id="downloadSummary" type="button">Unduh TXT</button><button class="btn secondary" data-target="awal materi" type="button">Kembali ke Awal Materi</button></div>
+<div class="strip-note">Informasi ini bersifat edukatif. Pemeriksaan, diagnosis, dan tindakan medis tetap perlu dilakukan oleh tenaga kesehatan.</div>
+</article>
+</section>
+</main>
+<footer class="footer">
+<b>SAKTI Interaktif · Obesitas · Jenis Teks Infografis</b>
+<div class="footer-note">Media ini membantu pembaca memahami obesitas, mengenali faktor risiko, dan menyusun langkah pencegahan secara lebih sadar. Informasi ini tidak menggantikan konsultasi dengan tenaga kesehatan.</div>
+</footer>
+</div>
+<div aria-describedby="modalDesc" aria-labelledby="modalTitle" aria-modal="true" class="modal" id="modal" role="dialog"><div class="modal-card" tabindex="-1"><div class="close-row"><button aria-label="Tutup panel informasi" class="close" id="closeModal" type="button">Tutup</button></div><div id="modalBody"></div></div></div>
+<script>
+const modalData = {
+  judul: ['Obesitas', `<p><b>Obesitas</b> adalah kondisi penumpukan lemak berlebih yang dapat mengganggu kesehatan. Pada orang dewasa, WHO menggunakan BMI sebagai indikator skrining: overweight mulai BMI 25, sedangkan obesitas mulai BMI 30.</p><div class="notice"><b>Pesan utama infografis:</b> obesitas bukan sekadar soal bentuk tubuh. Ia berkaitan dengan pola makan, aktivitas, tidur, lingkungan, faktor biologis, dan dukungan kesehatan.</div>`],
+  penyebab: ['Penyebab Obesitas', `<div class="grid-2"><div class="mini"><h3>Pola Makan Tidak Sehat</h3><p>Konsumsi makanan tinggi kalori, cepat saji, porsi besar, dan minuman bergula berlebihan.</p></div><div class="mini"><h3>Kurang Aktivitas Fisik</h3><p>Gaya hidup sedentari, banyak duduk, serta minim gerak harian membuat energi tidak terpakai optimal.</p></div><div class="mini"><h3>Stres & Psikologis</h3><p>Stres kronis dapat memicu emotional eating, gangguan tidur, dan pola makan impulsif.</p></div><div class="mini"><h3>Genetik, Hormonal, dan Obat</h3><p>Faktor keturunan, PCOS, gangguan tiroid, kondisi medis, atau obat tertentu dapat memengaruhi berat badan.</p></div></div>`],
+  proses: ['Bagaimana Obesitas Terjadi?', `<div class="grid-2"><div class="mini"><span class="tag">1</span><h3>Asupan Energi</h3><p>Kalori yang masuk melebihi kebutuhan tubuh.</p></div><div class="mini"><span class="tag">2</span><h3>Energi Tidak Terpakai</h3><p>Aktivitas fisik dan metabolisme tidak cukup mengimbangi asupan.</p></div><div class="mini"><span class="tag">3</span><h3>Lemak Menumpuk</h3><p>Energi berlebih disimpan sebagai jaringan lemak, termasuk lemak visceral.</p></div><div class="mini"><span class="tag">4</span><h3>BMI ≥ 30</h3><p>Pada orang dewasa, BMI 30 atau lebih dikategorikan obesitas oleh WHO.</p></div></div><h3 style="margin-top:16px">Konsep Keseimbangan Energi</h3><div class="grid-3"><div class="mini"><h3>Surplus Energi</h3><p>Asupan lebih besar dari pengeluaran energi, berat badan cenderung naik.</p></div><div class="mini"><h3>Keseimbangan</h3><p>Asupan dan pengeluaran energi relatif seimbang, berat lebih stabil.</p></div><div class="mini"><h3>Defisit Energi</h3><p>Pengeluaran energi lebih besar, berat badan dapat turun secara bertahap.</p></div></div>`],
+  bahaya: ['Tanda Bahaya & Risiko Kesehatan', `<div class="grid-2"><div class="mini"><h3>Klasifikasi BMI Dewasa</h3><ul><li>&lt;18,5: berat badan kurang</li><li>18,5-24,9: kisaran sehat</li><li>25-29,9: overweight</li><li>≥30: obesitas</li></ul></div><div class="mini"><h3>Risiko Global</h3><p>WHO melaporkan 1 dari 8 orang di dunia hidup dengan obesitas pada 2022, dan BMI tinggi berkaitan dengan beban penyakit tidak menular.</p></div><div class="mini"><h3>Komplikasi Penyakit Serius</h3><p>Diabetes tipe 2, hipertensi, penyakit kardiovaskular, beberapa kanker, sleep apnea, gout, dan osteoartritis.</p></div><div class="mini"><h3>Dampak Psikososial</h3><p>Stigma, kecemasan, depresi, penurunan harga diri, isolasi sosial, dan gangguan pola makan.</p></div></div>`],
+  pencegahan: ['Pencegahan & Penanganan', `<h3>Pencegahan</h3><div class="grid-3"><div class="mini"><h3>Aktif Bergerak</h3><p>WHO menganjurkan orang dewasa melakukan 150-300 menit aktivitas aerobik intensitas sedang per minggu, atau setara.</p></div><div class="mini"><h3>Diet Seimbang</h3><p>Perbanyak sayur, buah, kacang-kacangan, biji utuh, serta kurangi gula dan lemak berlebih.</p></div><div class="mini"><h3>Minum Air Cukup</h3><p>Pilih air putih dan batasi minuman berpemanis.</p></div><div class="mini"><h3>Tidur Cukup</h3><p>Jaga rutinitas tidur karena kurang tidur dapat mengganggu regulasi nafsu makan.</p></div><div class="mini"><h3>Kelola Stres</h3><p>Gunakan strategi regulasi emosi, dukungan sosial, konseling, atau bantuan profesional bila perlu.</p></div></div><h3 style="margin-top:16px">Pilihan Penanganan Medis</h3><div class="grid-3"><div class="mini"><h3>Konseling Gizi</h3><p>Rencana makan personal lebih aman bila disesuaikan dengan usia, kondisi metabolik, obat, dan aktivitas.</p></div><div class="mini"><h3>Terapi Perilaku</h3><p>CBT, pemantauan kebiasaan, target bertahap, dan dukungan komunitas dapat membantu konsistensi.</p></div><div class="mini"><h3>Obat atau Tindakan</h3><p>Farmakoterapi dan bedah bariatrik hanya digunakan sesuai indikasi dan pengawasan dokter.</p></div></div>`],
+  alami: ['Pilihan Alami & Pendamping', `<div class="grid-3"><div class="mini"><h3>Sayuran Hijau</h3><p>Rendah kalori, tinggi serat, vitamin, dan mineral.</p></div><div class="mini"><h3>Buah Utuh</h3><p>Lebih baik daripada jus manis karena seratnya membantu rasa kenyang.</p></div><div class="mini"><h3>Protein Sehat</h3><p>Ikan, telur, tahu, tempe, kacang, dan sumber protein tanpa gula tambahan membantu kenyang lebih lama.</p></div><div class="mini"><h3>Rempah & Teh Tawar</h3><p>Dapat menjadi pendamping pola makan sehat, tetapi efeknya tidak menggantikan defisit energi dan aktivitas fisik.</p></div></div><div class="notice"><b>Catatan keamanan:</b> herbal atau suplemen bukan pengganti terapi medis. Konsultasikan bila sedang hamil/menyusui, memiliki penyakit kronis, atau memakai obat rutin.</div>`],
+  sumber: ['Sumber Referensi', `<p>Konten dirapikan berdasarkan rujukan edukasi kesehatan resmi dan tetap bersifat informatif, bukan diagnosis.</p><div class="reference-list"><a href="https://www.who.int/news-room/fact-sheets/detail/obesity-and-overweight" target="_blank" rel="noopener">WHO - Obesity and overweight</a><a href="https://www.who.int/news-room/fact-sheets/detail/physical-activity" target="_blank" rel="noopener">WHO - Physical activity</a><a href="https://ayosehat.kemkes.go.id/6-manfaat-rutin-melakukan-aktivitas-fisik" target="_blank" rel="noopener">Kemenkes Ayo Sehat - Manfaat aktivitas fisik</a></div><div class="notice">Konsultasikan kondisi pribadi dengan dokter, ahli gizi, atau tenaga kesehatan profesional.</div>`]
+};
+
+let zoom = 1;
+let lastFocus = null;
+const modal = document.getElementById('modal');
+const modalBody = document.getElementById('modalBody');
+const navDock = document.getElementById('navDock');
+const hero = document.getElementById('heroSection');
+const scaleWrap = document.getElementById('scaleWrap');
+const menuBtn = document.getElementById('menuBtn');
+const darkBtn = document.getElementById('darkBtn');
+const modalCard = modal?.querySelector('.modal-card');
+
+function save(k, v){ try{ localStorage.setItem('sakti_obesitas_infografis_' + k, v); }catch(e){} }
+function load(k){ try{ return localStorage.getItem('sakti_obesitas_infografis_' + k) || ''; }catch(e){ return ''; } }
+function setStatus(message){ const el = document.getElementById('appStatus'); if(el) el.textContent = message; }
+
+function show(id, options = {}){
+  const target = document.getElementById(id);
+  if(!target || !target.classList.contains('section')) return;
+  document.querySelectorAll('.section').forEach(section => {
+    const active = section.id === id;
+    section.classList.toggle('active', active);
+    section.setAttribute('aria-hidden', active ? 'false' : 'true');
+  });
+  document.querySelectorAll('[data-target]').forEach(button => {
+    const active = button.dataset.target === id;
+    button.classList.toggle('active', active);
+    if(button.closest('#navDock')){
+      if(active) button.setAttribute('aria-current', 'page');
+      else button.removeAttribute('aria-current');
+    }
+  });
+  hero?.classList.toggle('is-hidden', id !== 'beranda');
+  navDock?.classList.remove('open');
+  menuBtn?.setAttribute('aria-expanded', 'false');
+  if(id === 'ringkasan') buildSummary();
+  save('lastSection', id);
+  if(options.hash !== false && location.hash.slice(1) !== id){
+    history.replaceState(null, '', '#' + id);
+  }
+  setStatus('Membuka bagian ' + (target.querySelector('h2')?.textContent || id) + '.');
+  window.scrollTo({ top: 0, behavior: options.instant ? 'auto' : 'smooth' });
+}
+
+function openModal(key){
+  const item = modalData[key];
+  if(!item || !modal || !modalBody) return;
+  lastFocus = document.activeElement;
+  modalBody.innerHTML = '<h3 id="modalTitle">' + item[0] + '</h3><div id="modalDesc">' + item[1] + '</div>';
+  modal.classList.add('show');
+  document.body.classList.add('modal-open');
+  requestAnimationFrame(() => modalCard?.focus());
+}
+
+function closeModal(){
+  if(!modal) return;
+  modal.classList.remove('show');
+  document.body.classList.remove('modal-open');
+  if(lastFocus && typeof lastFocus.focus === 'function') lastFocus.focus();
+}
+
+function applyZoom(){
+  if(scaleWrap) scaleWrap.style.transform = 'scale(' + zoom + ')';
+}
+
+function updateProgress(){
+  const items = [...document.querySelectorAll('#checklist input')];
+  const done = items.filter(item => item.checked).length;
+  const total = items.length || 1;
+  const fill = document.getElementById('progressFill');
+  const label = document.getElementById('progressLabel');
+  const bar = document.querySelector('.progressbar');
+  if(fill) fill.style.width = ((done / total) * 100) + '%';
+  if(label) label.textContent = done + '/' + total;
+  if(bar){
+    bar.setAttribute('aria-valuenow', String(done));
+    bar.setAttribute('aria-valuemax', String(total));
+  }
+  save('checklist', JSON.stringify(items.map(item => item.checked)));
+}
+
+function selectChoice(button, persist = true){
+  const row = button.closest('.choice-row');
+  if(!row) return;
+  row.querySelectorAll('button').forEach(item => {
+    item.classList.toggle('selected', item === button);
+    item.setAttribute('aria-pressed', item === button ? 'true' : 'false');
+  });
+  if(persist) save('choice_' + row.dataset.choice, button.textContent.trim());
+}
+
+function buildSummary(){
+  const r = n => (document.querySelector('[data-save="r' + n + '"]')?.value || '-').trim() || '-';
+  const niat = document.querySelector('[data-choice="niat"] button.selected')?.textContent || '-';
+  const terbuka = document.querySelector('[data-choice="terbuka"] button.selected')?.textContent || '-';
+  const imersif = document.querySelector('[data-choice="imersif"] button.selected')?.textContent || '-';
+  const actions = [...document.querySelectorAll('#checklist input:checked')].map(item => '- ' + item.value).join('\n') || '- Belum ada tindakan yang dipilih.';
+  const text = `RINGKASAN SAKTI - OBESITAS
+
+1. Pemahaman utama
+Obesitas terjadi ketika asupan energi lebih besar daripada energi yang digunakan tubuh. Kelebihan energi tersimpan sebagai lemak dan dapat meningkatkan risiko penyakit metabolik, kardiovaskular, serta dampak psikososial.
+
+2. Menurut saya, penyebab obesitas yang sering terjadi
+${r(6)}
+
+3. Pernyataan niat
+Pilihan saya: ${niat}
+
+4. Refleksi pribadi
+- Kebiasaan makan/minum yang perlu diperbaiki: ${r(1)}
+- Aktivitas fisik realistis minggu ini: ${r(2)}
+- Pemicu makan berlebih atau kurang bergerak: ${r(3)}
+- Pernyataan keterbukaan: ${terbuka}
+
+5. Makna penting yang saya bawa pulang
+${r(7)}
+- Pernyataan penghayatan: ${imersif}
+
+6. Tindakan yang saya pilih
+${actions}
+
+7. Rencana aksi
+- Tindakan pertama: ${r(4)}
+- Tindakan kedua: ${r(5)}
+
+8. Pesan penutup
+Perubahan sehat dimulai dari langkah kecil yang konsisten. Jika membutuhkan pendampingan, konsultasikan dengan tenaga kesehatan.`;
+  const box = document.getElementById('summaryBox');
+  if(box) box.textContent = text;
+  return text;
+}
+
+document.addEventListener('keydown', event => {
+  if(event.key === 'Escape' && modal?.classList.contains('show')) closeModal();
+  if(event.key === 'Tab' && modal?.classList.contains('show')){
+    const focusable = [...modal.querySelectorAll('button,[href],input,textarea,select,[tabindex]:not([tabindex="-1"])')].filter(item => !item.disabled);
+    if(!focusable.length) return;
+    const first = focusable[0];
+    const last = focusable[focusable.length - 1];
+    if(event.shiftKey && document.activeElement === first){ event.preventDefault(); last.focus(); }
+    else if(!event.shiftKey && document.activeElement === last){ event.preventDefault(); first.focus(); }
+  }
+});
+
+document.addEventListener('DOMContentLoaded', () => {
+  document.querySelectorAll('[data-target]').forEach(button => {
+    if(!button.hasAttribute('type')) button.setAttribute('type', 'button');
+    button.addEventListener('click', () => show(button.dataset.target));
+  });
+
+  menuBtn?.addEventListener('click', () => {
+    const open = !navDock.classList.contains('open');
+    navDock.classList.toggle('open', open);
+    menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+
+  darkBtn?.addEventListener('click', () => {
+    const dark = !document.body.classList.contains('dark-mode');
+    document.body.classList.toggle('dark-mode', dark);
+    darkBtn.setAttribute('aria-pressed', dark ? 'true' : 'false');
+    darkBtn.setAttribute('aria-label', dark ? 'Nonaktifkan mode gelap' : 'Aktifkan mode gelap');
+    save('dark', dark ? '1' : '0');
+  });
+  if(load('dark') === '1'){
+    document.body.classList.add('dark-mode');
+    darkBtn?.setAttribute('aria-pressed', 'true');
+    darkBtn?.setAttribute('aria-label', 'Nonaktifkan mode gelap');
+  }
+
+  document.getElementById('printBtn')?.addEventListener('click', () => window.print());
+  document.querySelectorAll('textarea[data-save]').forEach(textarea => {
+    textarea.value = load(textarea.dataset.save);
+    textarea.addEventListener('input', () => save(textarea.dataset.save, textarea.value));
+  });
+
+  document.querySelectorAll('.choice-row').forEach(row => {
+    const saved = load('choice_' + row.dataset.choice);
+    row.querySelectorAll('button').forEach(button => {
+      button.setAttribute('aria-pressed', 'false');
+      if(saved && button.textContent.trim() === saved) selectChoice(button, false);
+      button.addEventListener('click', () => selectChoice(button));
+    });
+  });
+
+  document.querySelectorAll('.hotspot').forEach(hotspot => hotspot.addEventListener('click', () => openModal(hotspot.dataset.hotspot)));
+  document.getElementById('closeModal')?.addEventListener('click', closeModal);
+  modal?.addEventListener('click', event => { if(event.target === modal) closeModal(); });
+  document.getElementById('zoomIn')?.addEventListener('click', () => { zoom = Math.min(1.8, +(zoom + .15).toFixed(2)); applyZoom(); });
+  document.getElementById('zoomOut')?.addEventListener('click', () => { zoom = Math.max(.75, +(zoom - .15).toFixed(2)); applyZoom(); });
+  document.getElementById('zoomReset')?.addEventListener('click', () => { zoom = 1; applyZoom(); });
+
+  const savedChecklist = (() => { try { return JSON.parse(load('checklist') || '[]'); } catch(e) { return []; } })();
+  document.querySelectorAll('#checklist input').forEach((item, index) => {
+    if(typeof savedChecklist[index] === 'boolean') item.checked = savedChecklist[index];
+    item.addEventListener('change', updateProgress);
+  });
+  updateProgress();
+
+  document.getElementById('checkQuiz')?.addEventListener('click', () => {
+    let score = 0;
+    ['q1','q2','q3'].forEach(name => {
+      const chosen = document.querySelector('input[name="' + name + '"]:checked');
+      if(chosen && chosen.value === '1') score++;
+    });
+    const result = document.getElementById('quizResult');
+    if(result){
+      result.style.display = 'block';
+      result.setAttribute('aria-live', 'polite');
+      result.textContent = 'Skor Anda: ' + score + '/3. ' + (score === 3 ? 'Pemahaman sangat baik.' : 'Coba baca kembali bagian penyebab, BMI, risiko, dan pencegahan.');
+    }
+  });
+
+  document.getElementById('copySummary')?.addEventListener('click', async event => {
+    try{
+      await navigator.clipboard.writeText(buildSummary());
+      event.currentTarget.textContent = 'Tersalin';
+      setTimeout(() => { event.currentTarget.textContent = 'Salin Ringkasan'; }, 1200);
+    }catch(e){
+      alert('Ringkasan belum dapat disalin.');
+    }
+  });
+  document.getElementById('downloadSummary')?.addEventListener('click', () => {
+    const blob = new Blob([buildSummary()], { type: 'text/plain;charset=utf-8' });
+    const link = document.createElement('a');
+    link.href = URL.createObjectURL(blob);
+    link.download = 'ringkasan-sakti-obesitas.txt';
+    link.click();
+    URL.revokeObjectURL(link.href);
+  });
+
+  const initial = location.hash.slice(1) || load('lastSection') || 'beranda';
+  show(document.getElementById(initial)?.classList.contains('section') ? initial : 'beranda', { hash: Boolean(location.hash), instant: true });
+  window.addEventListener('hashchange', () => {
+    const id = location.hash.slice(1);
+    if(id) show(id, { hash: false });
+  });
+});
+</script>
+<script src="sakti_assets/premium.js"></script>
+</body>
+</html>
